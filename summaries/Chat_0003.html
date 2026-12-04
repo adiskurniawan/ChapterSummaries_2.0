@@ -354,12 +354,12 @@ body {
   #topHeader .metadata { gap: 5px 10px; font-size: .78rem; }
   #topHeader .header-actions { gap: 6px; }
   #topHeader:not([open]) > summary::after {
-    content: "›  Buka untuk pencarian dan alat tabel" !important;
+    content: "›  Tampilkan informasi halaman" !important;
     margin-top: 5px;
     font-size: .76rem;
   }
   #topHeader[open] > summary::after {
-    content: "⌄  Tutup informasi dan alat tabel" !important;
+    content: "⌄  Sembunyikan informasi halaman" !important;
     margin-top: 5px;
     font-size: .76rem;
   }
@@ -647,10 +647,13 @@ body {
 </style>
 
 <style id="chat-0003-mobile-table-buttons">
-/* Mobile-only override: show the per-table action buttons as one compact single-row
-   toolbar (same presentation as Docu_0317) instead of the 2-column grid.
-   Scoped to screen so print output is unaffected; desktop is unchanged. */
+/* Mobile-only overrides:
+   1) Per-table action buttons -> one compact single-row toolbar (as Docu_0317).
+   2) Hide "Collapse All Tables" and "Reset All Tables" in the frozen toolbar.
+   3) Frozen viewer controls stay on one compact swipeable row.
+   Scoped to screen so print is unaffected; desktop is unchanged. */
 @media screen and (max-width: 700px) {
+  /* ---- Per-table buttons: one row ---- */
   #mainContent .content-card .table-header-wrapper {
     display: flex !important;
     flex-wrap: nowrap !important;
@@ -693,8 +696,6 @@ body {
     text-align: center;
     justify-content: center;
   }
-  /* Keep the per-table collapse control out of the compact row, as in Docu_0317.
-     The global "Collapse All Tables" control in the header stays available. */
   #mainContent .content-card .table-header-wrapper > .toggle-table-btn,
   #mainContent .content-card .table-header-wrapper > .table-toggle-inline {
     display: none !important;
@@ -702,6 +703,71 @@ body {
   #mainContent .content-card .table-header-wrapper::-webkit-scrollbar { height: 4px; }
   #mainContent .content-card .table-header-wrapper::-webkit-scrollbar-track { background: transparent; }
   #mainContent .content-card .table-header-wrapper::-webkit-scrollbar-thumb { background: var(--accent, #2563eb); border-radius: 2px; }
+
+  /* ---- Frozen toolbar: one compact row ---- */
+  #stickyMainHeader { gap: 5px; }
+  #top #stickyMainHeader #tv-header #toggleAllBtn { display: none !important; }
+  #top #stickyMainHeader #tv-header button[onclick*="resetAllTables"] { display: none !important; }
+  #stickyMainHeader #tv-header {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 6px !important;
+    width: 100% !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent, #2563eb) transparent;
+    padding-bottom: 3px;
+  }
+  #stickyMainHeader #tv-header > div:first-child {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    gap: 6px !important;
+  }
+  #stickyMainHeader #tv-header .viewer-actions,
+  #stickyMainHeader #tv-header > div:last-child {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    width: auto !important;
+    min-width: 0 !important;
+    gap: 6px !important;
+    overflow: visible !important;
+  }
+  #stickyMainHeader #tv-header #searchBox {
+    order: 0 !important;
+    flex: 0 0 auto !important;
+    width: 150px !important;
+    min-width: 120px !important;
+    max-width: 150px !important;
+    height: 28px !important;
+    margin: 0 !important;
+    padding: 3px 8px !important;
+    font-size: 12px !important;
+  }
+  #stickyMainHeader #tv-header button,
+  #stickyMainHeader #tv-header a.primary {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    min-height: 28px !important;
+    margin: 0 !important;
+    padding: 3px 8px !important;
+    border-radius: 6px !important;
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+  }
+  #stickyMainHeader #tv-header::-webkit-scrollbar { height: 4px; }
+  #stickyMainHeader #tv-header::-webkit-scrollbar-track { background: transparent; }
+  #stickyMainHeader #tv-header::-webkit-scrollbar-thumb { background: var(--accent, #2563eb); border-radius: 2px; }
 }
 @media screen and (max-width: 420px) {
   #mainContent .content-card .table-header-wrapper { gap: 5px !important; }
@@ -711,6 +777,82 @@ body {
     padding: 2px 6px !important;
     font-size: 10px !important;
   }
+  #stickyMainHeader #tv-header { gap: 5px !important; }
+  #stickyMainHeader #tv-header button,
+  #stickyMainHeader #tv-header a.primary { min-height: 26px !important; padding: 2px 6px !important; font-size: 10px !important; }
+  #stickyMainHeader #tv-header #searchBox { width: 120px !important; min-width: 100px !important; max-width: 120px !important; height: 26px !important; }
+}
+</style>
+<style id="chat-0003-sticky-toolbar">
+/* Freeze the viewer controls + page actions inside the sticky header.
+   One control row above the TOC on every viewport; anchor offsets track its height. */
+#stickyMainHeader { display: flex; flex-direction: column; gap: 6px; }
+#stickyMainHeader #tv-header {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent, #2563eb) transparent;
+  padding-bottom: 2px;
+}
+#stickyMainHeader #tv-header > div:first-child { display: flex; flex: 0 0 auto; align-items: center; gap: 6px; width: auto; }
+#stickyMainHeader #tv-header .viewer-actions {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  min-width: 0;
+  overflow: visible;
+}
+#stickyMainHeader #tv-header #searchBox { flex: 1 1 220px; min-width: 150px; max-width: none; width: auto; height: 34px; margin: 0; }
+#stickyMainHeader #tv-header button {
+  flex: 0 0 auto;
+  min-height: 34px;
+  padding: 4px 10px;
+  font-size: 13px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+#stickyMainHeader #tv-header a.primary {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 4px 12px;
+  border: 1px solid var(--accent, #2563eb);
+  border-radius: 6px;
+  background: var(--accent, #2563eb);
+  color: #fff !important;
+  font-size: 13px;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+}
+@media (hover: hover) and (pointer: fine) {
+  #stickyMainHeader #tv-header a.primary:hover { filter: brightness(.94); }
+}
+#stickyMainHeader #tv-header #toggleAllBtn,
+#stickyMainHeader #tv-header button[onclick*="resetAllTables"] { display: none !important; }
+#stickyMainHeader #tv-header::-webkit-scrollbar { height: 4px; }
+#stickyMainHeader #tv-header::-webkit-scrollbar-track { background: transparent; }
+#stickyMainHeader #tv-header::-webkit-scrollbar-thumb { background: var(--accent, #2563eb); border-radius: 2px; }
+/* Anchor jumps land below the frozen toolbar + TOC. --tv-sticky-h is kept live by script. */
+html { scroll-padding-top: calc(var(--tv-sticky-h, 96px) + 14px); }
+#mainContent h2[id], :target { scroll-margin-top: calc(var(--tv-sticky-h, 96px) + 14px); }
+#mainContent .content-card > .section-heading { scroll-margin-top: calc(var(--tv-sticky-h, 96px) + 14px) !important; }
+@media print {
+  #stickyMainHeader { position: static !important; box-shadow: none !important; }
 }
 </style>
 </head>
@@ -728,15 +870,17 @@ body {
 <span>Bahasa: Indonesia</span>
 <span>Cakupan: NGO / yayasan / organisasi nirlaba</span>
 </div>
+</div>
+</details>
+<header aria-label="Table of contents" class="viewer-sticky-header" data-toc-sticky-header="true" id="stickyMainHeader">
 <div aria-label="Tables Viewer controls" id="tv-header" role="toolbar"><div><button id="modeBtn" onclick="toggleMode()" type="button">Theme</button><button id="toggleAllBtn" onclick="toggleAllTables()" type="button">Collapse All Tables</button></div><div class="viewer-actions">
 <input aria-label="Search table contents" autocomplete="off" id="searchBox" name="table-search" oninput="searchTable()" placeholder="Search tables..." type="search"/>
 <button onclick="copyAllTablesPlain()" type="button">Copy All Tables (Plain Text)</button>
 <button onclick="copyAllTablesMarkdown()" type="button">Copy All Tables (Markdown)</button>
 <button onclick="resetAllTables()" type="button">Reset All Tables</button>
-</div></div><div class="header-actions"><button onclick="window.print()" type="button">Print / Save as PDF</button><a class="primary" href="#referensi">Lihat referensi</a></div></div>
-</details>
-<header aria-label="Table of contents" class="viewer-sticky-header" data-toc-sticky-header="true" id="stickyMainHeader">
-
+<button onclick="window.print()" type="button">Print / Save as PDF</button>
+<a class="primary" href="#referensi">Lihat referensi</a>
+</div></div>
 <nav aria-label="Daftar isi satu baris; geser horizontal untuk melihat semua bagian" id="tocBar" tabindex="0">
 <ul><li><a href="#section-1">Gambaran umum</a></li>
 <li><a href="#section-2">Konsultan perorangan</a></li>
@@ -1086,6 +1230,18 @@ body {
       topHeader.removeAttribute('open');
     }
   } catch (_) {}
+
+  /* Keep anchor offsets in sync with the frozen toolbar + TOC height. */
+  function syncStickyHeight() {
+    try {
+      var h = Math.ceil(sticky.getBoundingClientRect().height || sticky.offsetHeight || 0);
+      document.documentElement.style.setProperty('--tv-sticky-h', h + 'px');
+    } catch (_) {}
+  }
+  syncStickyHeight();
+  window.addEventListener('resize', syncStickyHeight, { passive: true });
+  window.addEventListener('load', syncStickyHeight);
+  try { new ResizeObserver(syncStickyHeight).observe(sticky); } catch (_) {}
 
   var nativeScrollIntoView = Element.prototype.scrollIntoView;
   Element.prototype.scrollIntoView = function (options) {
