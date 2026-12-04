@@ -1,17 +1,18 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="id">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Panduan praktis bentuk kerja sama NGO dengan orang perseorangan di Indonesia.">
-  <title>Bentuk Kerja Sama NGO dengan Orang Perseorangan</title>
-  <link rel="stylesheet" href="assets/style.css">
-  <link rel="stylesheet" href="assets/overrides.css">
-  <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Panduan praktis bentuk kerja sama NGO dengan orang perseorangan di Indonesia." name="description"/>
+<title>Bentuk Kerja Sama NGO dengan Orang Perseorangan</title>
+<link href="assets/style.css" rel="stylesheet"/>
+<link href="assets/overrides.css" rel="stylesheet"/>
+<style>
     /* Page-scoped layout update: collapsible header, fixed three-row sticky TOC, and viewer-compatible anchor offset. */
     :root { --tv-header-min-height: 0px; }
     html { scroll-behavior: smooth; scroll-padding-top: 180px; }
-    body { margin: 0; min-width: 0; overflow-x: hidden; background: var(--bg, #fff); color: var(--text, #111827); }
+    body { margin: 0; min-width: 0; overflow-x: clip; background: var(--bg, #fff); color: var(--text, #111827); }
     .page-shell { width: min(100% - 32px, 1560px); margin: 0 auto; }
     #topHeader { margin: 18px 0 12px; border: 1px solid var(--border, #e5e7eb); border-radius: 12px; background: var(--panel, #f8fafc); overflow: hidden; }
     #topHeader > summary { cursor: pointer; list-style: none; padding: 16px 18px; display: block; }
@@ -26,6 +27,7 @@
     .header-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
     .header-actions button, .header-actions a { display:inline-flex; align-items:center; justify-content:center; min-height:36px; padding:6px 12px; border:1px solid var(--border, #d1d5db); border-radius:7px; background:var(--button-bg, #f3f4f6); color:var(--button-text, #111827); font:inherit; font-size:.9rem; text-decoration:none; cursor:pointer; white-space:nowrap; }
     .header-actions a.primary { background:var(--accent, #2563eb); color:#fff; border-color:var(--accent, #2563eb); }
+    #tocStickyStart { height:0; margin:0; padding:0; border:0; line-height:0; }
     #stickyMainHeader { position:sticky; top:0; z-index:1002; margin:0 0 16px; padding:8px 10px 10px; border:1px solid var(--border, #d1d5db); border-radius:10px; background:var(--bg, #fff); box-shadow:0 4px 14px rgba(15,23,42,.08); }
     #stickyMainHeader .toc-heading { margin:0 0 6px; font-size:.95rem; font-weight:700; }
     #tocBar { display:block; width:100%; max-width:100%; overflow-x:auto; overflow-y:hidden; padding:0 0 4px; scrollbar-width:thin; }
@@ -82,34 +84,38 @@
       a { color:inherit; text-decoration:none; }
     }
   </style>
-</head>
-<body data-worker-url="assets/worker.js" data-index-url="tables_index.json">
-  <div class="page-shell" id="top">
-    <details id="topHeader" open>
-      <summary>
-        <p class="eyebrow">Panduan NGO • Indonesia</p>
-        <h1>Bentuk Kerja Sama NGO dengan Orang Perseorangan</h1>
-      </summary>
-      <div class="header-body">
-        <p class="subtitle">Panduan praktis mengenai konsultan perorangan dan bentuk hubungan lain antara NGO dengan individu, dilihat dari aspek kontrak, ketenagakerjaan, procurement, pembayaran, pajak, akuntansi, pengendalian internal, dan audit.</p>
-        <div class="metadata">
-          <span>Tanggal referensi: 4 Desember 2026</span>
-          <span>Bahasa: Indonesia</span>
-          <span>Cakupan: NGO / yayasan / organisasi nirlaba</span>
-        </div>
-        <div class="header-actions">
-          <button type="button" onclick="window.print()">Print / Save as PDF</button>
-          <button type="button" onclick="copyDocumentText()">Copy text</button>
-          <button type="button" id="toggleAllBtn" onclick="toggleAllTables()">Collapse All Tables</button>
-          <a class="primary" href="#referensi">Lihat referensi</a>
-        </div>
-      </div>
-    </details>
-
-    <section id="stickyMainHeader" aria-label="Table of contents">
-      <p class="toc-heading">Daftar isi</p>
-      <nav id="tocBar" aria-label="Daftar isi">
-        <ul><li><a href="#section-1">Gambaran umum</a></li>
+<style id="toc-navigation-final-fix">
+    html { scroll-padding-top: 190px !important; }
+    #stickyMainHeader { position: sticky !important; top: 0 !important; z-index: 1002 !important; }
+    #mainContent h2[id] { scroll-margin-top: 190px !important; }
+</style></head>
+<body data-index-url="tables_index.json" data-worker-url="assets/worker.js">
+<div class="page-shell" id="top">
+<details id="topHeader" open="">
+<summary>
+<p class="eyebrow">Panduan NGO • Indonesia</p>
+<h1>Bentuk Kerja Sama NGO dengan Orang Perseorangan</h1>
+</summary>
+<div class="header-body">
+<p class="subtitle">Panduan praktis mengenai konsultan perorangan dan bentuk hubungan lain antara NGO dengan individu, dilihat dari aspek kontrak, ketenagakerjaan, procurement, pembayaran, pajak, akuntansi, pengendalian internal, dan audit.</p>
+<div class="metadata">
+<span>Tanggal referensi: 4 Desember 2026</span>
+<span>Bahasa: Indonesia</span>
+<span>Cakupan: NGO / yayasan / organisasi nirlaba</span>
+</div>
+<div class="header-actions">
+<button onclick="window.print()" type="button">Print / Save as PDF</button>
+<button onclick="copyDocumentText()" type="button">Copy text</button>
+<button id="toggleAllBtn" onclick="toggleAllTables()" type="button">Collapse All Tables</button>
+<a class="primary" href="#referensi">Lihat referensi</a>
+</div>
+</div>
+</details>
+<div id="tocStickyStart" aria-hidden="true"></div>
+<section aria-label="Table of contents" data-toc-sticky-header="true" id="stickyMainHeader">
+<p class="toc-heading">Daftar isi</p>
+<nav aria-label="Daftar isi" id="tocBar">
+<ul><li><a href="#section-1">Gambaran umum</a></li>
 <li><a href="#section-2">Konsultan perorangan</a></li>
 <li><a href="#section-3">Tenaga ahli</a></li>
 <li><a href="#section-4">Penyedia jasa</a></li>
@@ -128,26 +134,25 @@
 <li><a href="#section-17">Akuntansi dan kontrol</a></li>
 <li><a href="#section-18">Rekomendasi klasifikasi</a></li>
 <li><a href="#referensi">Referensi</a></li></ul>
-      </nav>
-    </section>
-
-    <main id="mainContent">
-      <h2 id="section-1" class="section-heading">1. Mengenal berbagai bentuk kerja sama</h2>
+</nav>
+</section>
+<main id="mainContent">
+<h2 class="section-heading" id="section-1" tabindex="-1">1. Mengenal berbagai bentuk kerja sama</h2>
 <p>Kerja sama antara NGO dan orang perseorangan tidak selalu berarti mempekerjakan orang tersebut sebagai karyawan. Bentuk hubungan harus dipilih berdasarkan substansi pekerjaan, tingkat kendali, tanggung jawab, tujuan pembayaran, serta ketentuan hukum dan donor.</p>
 <section class="table-wrapper" id="table-1">
-  <div class="table-caption">1. Mengenal berbagai bentuk kerja sama</div>
-  <div class="table-header-wrapper" aria-label="Table actions">
-    <div class="copy-buttons">
-      <button type="button" class="copy-plain-btn" onclick="copyPlain(this)">Copy Plain Table</button>
-      <button type="button" class="copy-markdown-btn" onclick="copyMarkdown(this)">Copy Markdown Table</button>
-      <button type="button" class="export-csv-btn" onclick="exportCsv(this)">Export CSV</button>
-      <button type="button" class="export-json-btn" onclick="exportJson(this)">Export JSON</button>
-      <button type="button" class="export-xlsx-btn" onclick="exportXlsx(this)">Export XLSX</button>
-      <button type="button" class="export-pdf-btn" onclick="exportPdf(this)">Export PDF</button>
-    </div>
-    <button type="button" class="toggle-table-btn" onclick="toggleTable(this)">Collapse Table</button>
-  </div>
-  <div class="table-container"><table><thead><tr>
+
+<div aria-label="Table actions" class="table-header-wrapper">
+<div class="copy-buttons">
+<button class="copy-plain-btn" onclick="copyPlain(this)" type="button">Copy Plain Table</button>
+<button class="copy-markdown-btn" onclick="copyMarkdown(this)" type="button">Copy Markdown Table</button>
+<button class="export-csv-btn" onclick="exportCsv(this)" type="button">Export CSV</button>
+<button class="export-json-btn" onclick="exportJson(this)" type="button">Export JSON</button>
+<button class="export-xlsx-btn" onclick="exportXlsx(this)" type="button">Export XLSX</button>
+<button class="export-pdf-btn" onclick="exportPdf(this)" type="button">Export PDF</button>
+</div>
+<button class="toggle-table-btn" onclick="toggleTable(this)" type="button">Collapse Table</button>
+</div>
+<div class="table-container"><table><thead><tr>
 <th scope="col">No.</th>
 <th scope="col">Bentuk kerja sama</th>
 <th scope="col">Dokumen utama</th>
@@ -169,7 +174,7 @@
 </tbody></table></div></section>
 <p>Setiap bentuk mempunyai konsekuensi berbeda terhadap pengadaan, kontrak, pembayaran, perpajakan, dan pencatatan keuangan.</p>
 <p class="section-kicker">Bentuk umum untuk jasa konsultansi</p>
-<h2 id="section-2" class="section-heading">2. Individual Consultant (Konsultan Perorangan)</h2>
+<h2 class="section-heading" id="section-2" tabindex="-1">2. Individual Consultant (Konsultan Perorangan)</h2>
 <p>Pengertian. Individual Consultant adalah seseorang yang mempunyai keahlian, pengetahuan, pengalaman, atau kompetensi profesional tertentu dan memberikan jasa konsultansi kepada NGO berdasarkan kontrak. Statusnya tidak otomatis menjadi karyawan NGO.</p>
 <h3>Contoh kebutuhan konsultan</h3>
 <ul class="source-list">
@@ -183,19 +188,19 @@
 </ul>
 <h3>Jenis konsultan perorangan</h3>
 <section class="table-wrapper" id="table-2">
-  <div class="table-caption">Jenis konsultan perorangan</div>
-  <div class="table-header-wrapper" aria-label="Table actions">
-    <div class="copy-buttons">
-      <button type="button" class="copy-plain-btn" onclick="copyPlain(this)">Copy Plain Table</button>
-      <button type="button" class="copy-markdown-btn" onclick="copyMarkdown(this)">Copy Markdown Table</button>
-      <button type="button" class="export-csv-btn" onclick="exportCsv(this)">Export CSV</button>
-      <button type="button" class="export-json-btn" onclick="exportJson(this)">Export JSON</button>
-      <button type="button" class="export-xlsx-btn" onclick="exportXlsx(this)">Export XLSX</button>
-      <button type="button" class="export-pdf-btn" onclick="exportPdf(this)">Export PDF</button>
-    </div>
-    <button type="button" class="toggle-table-btn" onclick="toggleTable(this)">Collapse Table</button>
-  </div>
-  <div class="table-container"><table><thead><tr>
+<div class="table-caption">Jenis konsultan perorangan</div>
+<div aria-label="Table actions" class="table-header-wrapper">
+<div class="copy-buttons">
+<button class="copy-plain-btn" onclick="copyPlain(this)" type="button">Copy Plain Table</button>
+<button class="copy-markdown-btn" onclick="copyMarkdown(this)" type="button">Copy Markdown Table</button>
+<button class="export-csv-btn" onclick="exportCsv(this)" type="button">Export CSV</button>
+<button class="export-json-btn" onclick="exportJson(this)" type="button">Export JSON</button>
+<button class="export-xlsx-btn" onclick="exportXlsx(this)" type="button">Export XLSX</button>
+<button class="export-pdf-btn" onclick="exportPdf(this)" type="button">Export PDF</button>
+</div>
+<button class="toggle-table-btn" onclick="toggleTable(this)" type="button">Collapse Table</button>
+</div>
+<div class="table-container"><table><thead><tr>
 <th scope="col">Jenis konsultan</th>
 <th scope="col">Contoh pekerjaan</th>
 </tr></thead><tbody>
@@ -219,19 +224,19 @@
 <p>Dokumen yang umum digunakan adalah Individual Consultancy Agreement atau Perjanjian Jasa Konsultansi Perorangan. Kontrak sebaiknya dilengkapi Terms of Reference (TOR), yang menjelaskan latar belakang, tujuan, ruang lingkup, deliverables, jadwal, dan kriteria penerimaan hasil.</p>
 <h3>Contoh paket konsultansi</h3>
 <section class="table-wrapper" id="table-3">
-  <div class="table-caption">Contoh paket konsultansi</div>
-  <div class="table-header-wrapper" aria-label="Table actions">
-    <div class="copy-buttons">
-      <button type="button" class="copy-plain-btn" onclick="copyPlain(this)">Copy Plain Table</button>
-      <button type="button" class="copy-markdown-btn" onclick="copyMarkdown(this)">Copy Markdown Table</button>
-      <button type="button" class="export-csv-btn" onclick="exportCsv(this)">Export CSV</button>
-      <button type="button" class="export-json-btn" onclick="exportJson(this)">Export JSON</button>
-      <button type="button" class="export-xlsx-btn" onclick="exportXlsx(this)">Export XLSX</button>
-      <button type="button" class="export-pdf-btn" onclick="exportPdf(this)">Export PDF</button>
-    </div>
-    <button type="button" class="toggle-table-btn" onclick="toggleTable(this)">Collapse Table</button>
-  </div>
-  <div class="table-container"><table><thead><tr>
+<div class="table-caption">Contoh paket konsultansi</div>
+<div aria-label="Table actions" class="table-header-wrapper">
+<div class="copy-buttons">
+<button class="copy-plain-btn" onclick="copyPlain(this)" type="button">Copy Plain Table</button>
+<button class="copy-markdown-btn" onclick="copyMarkdown(this)" type="button">Copy Markdown Table</button>
+<button class="export-csv-btn" onclick="exportCsv(this)" type="button">Export CSV</button>
+<button class="export-json-btn" onclick="exportJson(this)" type="button">Export JSON</button>
+<button class="export-xlsx-btn" onclick="exportXlsx(this)" type="button">Export XLSX</button>
+<button class="export-pdf-btn" onclick="exportPdf(this)" type="button">Export PDF</button>
+</div>
+<button class="toggle-table-btn" onclick="toggleTable(this)" type="button">Collapse Table</button>
+</div>
+<div class="table-container"><table><thead><tr>
 <th scope="col">Komponen</th>
 <th scope="col">Contoh</th>
 </tr></thead><tbody>
@@ -254,27 +259,27 @@
 <p>Hak: menerima pembayaran sesuai kontrak; memperoleh informasi yang diperlukan; mendapatkan persetujuan biaya perjalanan yang disepakati; dan memperoleh perlindungan atas informasi serta hak kekayaan intelektual sesuai kontrak.</p>
 <p>Kewajiban: menyelesaikan pekerjaan sesuai TOR; menyerahkan laporan dan deliverables; menjaga kerahasiaan; mematuhi ketentuan anti-fraud, anti-corruption, safeguarding dan data protection yang relevan; mengungkapkan konflik kepentingan; serta menyerahkan hasil pekerjaan sesuai kontrak.</p>
 <p>Perhatian mengenai status konsultan. Judul Consultancy Agreement tidak otomatis menentukan status hukum. Jika kenyataan hubungan menunjukkan adanya pekerjaan, upah, dan perintah, hubungan tersebut dapat dinilai sebagai hubungan kerja. Uji substansi hubungan, bukan hanya nama kontrak.</p>
-<h2 id="section-3" class="section-heading">3. Individual Expert (Tenaga Ahli Perorangan)</h2>
+<h2 class="section-heading" id="section-3" tabindex="-1">3. Individual Expert (Tenaga Ahli Perorangan)</h2>
 <p>Individual Expert mempunyai kemiripan dengan konsultan, tetapi fokusnya pada kompetensi teknis atau profesional tertentu yang dibutuhkan NGO.</p>
 <p>Contoh: epidemiologist, clinical research expert, public health specialist, statistician, data scientist, laboratory expert, environmental specialist, gender specialist, dan governance expert.</p>
 <p>Konsultan biasanya diminta memberikan solusi atau menghasilkan pekerjaan konsultansi. Tenaga ahli dapat diminta memberikan keahlian teknis, technical review, pendapat profesional, atau kontribusi khusus.</p>
 <p>Dokumen yang dapat digunakan: Individual Expert Agreement, Expert Services Agreement, Letter of Appointment, TOR, atau Technical Assignment. Pembayaran dapat berupa professional fee, honorarium, daily rate, atau lump-sum fee sesuai kontrak.</p>
-<h2 id="section-4" class="section-heading">4. Professional Service Provider (Penyedia Jasa Perorangan)</h2>
+<h2 class="section-heading" id="section-4" tabindex="-1">4. Professional Service Provider (Penyedia Jasa Perorangan)</h2>
 <p>Individu memberikan jasa profesional yang tidak selalu bersifat konsultansi atau pemberian nasihat. Contoh:</p>
 <section class="table-wrapper" id="table-4">
-  <div class="table-caption">4. Professional Service Provider (Penyedia Jasa Perorangan)</div>
-  <div class="table-header-wrapper" aria-label="Table actions">
-    <div class="copy-buttons">
-      <button type="button" class="copy-plain-btn" onclick="copyPlain(this)">Copy Plain Table</button>
-      <button type="button" class="copy-markdown-btn" onclick="copyMarkdown(this)">Copy Markdown Table</button>
-      <button type="button" class="export-csv-btn" onclick="exportCsv(this)">Export CSV</button>
-      <button type="button" class="export-json-btn" onclick="exportJson(this)">Export JSON</button>
-      <button type="button" class="export-xlsx-btn" onclick="exportXlsx(this)">Export XLSX</button>
-      <button type="button" class="export-pdf-btn" onclick="exportPdf(this)">Export PDF</button>
-    </div>
-    <button type="button" class="toggle-table-btn" onclick="toggleTable(this)">Collapse Table</button>
-  </div>
-  <div class="table-container"><table><thead><tr>
+
+<div aria-label="Table actions" class="table-header-wrapper">
+<div class="copy-buttons">
+<button class="copy-plain-btn" onclick="copyPlain(this)" type="button">Copy Plain Table</button>
+<button class="copy-markdown-btn" onclick="copyMarkdown(this)" type="button">Copy Markdown Table</button>
+<button class="export-csv-btn" onclick="exportCsv(this)" type="button">Export CSV</button>
+<button class="export-json-btn" onclick="exportJson(this)" type="button">Export JSON</button>
+<button class="export-xlsx-btn" onclick="exportXlsx(this)" type="button">Export XLSX</button>
+<button class="export-pdf-btn" onclick="exportPdf(this)" type="button">Export PDF</button>
+</div>
+<button class="toggle-table-btn" onclick="toggleTable(this)" type="button">Collapse Table</button>
+</div>
+<div class="table-container"><table><thead><tr>
 <th scope="col">Penyedia jasa</th>
 <th scope="col">Jasa yang diberikan</th>
 </tr></thead><tbody>
@@ -291,7 +296,7 @@
 </tbody></table></div></section>
 <p>Dokumen: Service Agreement, Professional Services Agreement, Purchase Order (PO), Work Order, dan Service Delivery Acceptance Form. Untuk pekerjaan sederhana, dokumennya dapat lebih ringkas, tetapi tetap harus menjelaskan ruang lingkup, harga, hak cipta, dan penerimaan hasil.</p>
 <p>Contoh: NGO menunjuk graphic designer untuk membuat 20 materi publikasi kampanye kesehatan. Pembayaran dilakukan berdasarkan hasil pekerjaan yang telah memenuhi spesifikasi dan diterima.</p>
-<h2 id="section-5" class="section-heading">5. Resource Person / Speaker / Trainer</h2>
+<h2 class="section-heading" id="section-5" tabindex="-1">5. Resource Person / Speaker / Trainer</h2>
 <p>Bentuk kerja sama ini umum untuk kegiatan NGO yang bersifat singkat atau berbasis acara.</p>
 <ul class="source-list">
 <li>Narasumber seminar.</li>
@@ -304,12 +309,12 @@
 <p>Dokumen: Letter of Engagement, Speaker Agreement, Training Agreement, Surat Penugasan Narasumber, atau Honorarium Approval Form.</p>
 <p>Contoh: NGO mengundang akuntan profesional untuk memberikan pelatihan pengelolaan keuangan selama dua hari. Honorarium Rp3.000.000 dan biaya perjalanan/akomodasi dibayarkan sesuai kebijakan dan persetujuan NGO.</p>
 <p>Bedakan honorarium dan reimbursement. Honorarium adalah imbalan atas jasa atau kegiatan. Reimbursement adalah penggantian biaya yang benar-benar dikeluarkan, didukung bukti, dan sesuai kebijakan. Keduanya sebaiknya dipisahkan dalam kontrak, klaim, dan pencatatan.</p>
-<h2 id="section-6" class="section-heading">6. Researcher / Evaluator / Field Research Consultant</h2>
+<h2 class="section-heading" id="section-6" tabindex="-1">6. Researcher / Evaluator / Field Research Consultant</h2>
 <p>Bentuk ini umum pada NGO yang bergerak dalam penelitian, kesehatan, pendidikan, dan pembangunan masyarakat.</p>
 <p>Contoh: Individual Researcher, Survey Consultant, Research Analyst, Independent Evaluator, Field Assessment Consultant, Monitoring Consultant, dan Data Analyst.</p>
 <p>Kontrak dapat menggunakan pendekatan deliverables seperti inception report, metodologi survei, data collection, analysis report, dan final research report. Alternatifnya, pembayaran dapat berdasarkan waktu/aktivitas seperti daily rate enumerator, fee wawancara, analisis data, atau penyusunan laporan.</p>
 <p>Enumerator atau peneliti lapangan yang diatur dan diawasi langsung seperti karyawan dapat menimbulkan persoalan klasifikasi hubungan kerja. Status harus dinilai dari praktik sebenarnya.</p>
-<h2 id="section-7" class="section-heading">7. Independent Implementing Partner (Mitra Pelaksana Perorangan)</h2>
+<h2 class="section-heading" id="section-7" tabindex="-1">7. Independent Implementing Partner (Mitra Pelaksana Perorangan)</h2>
 <p>Dalam program NGO, individu mungkin tidak hanya memberikan jasa profesional, tetapi juga membantu melaksanakan kegiatan di lapangan.</p>
 <p>Contoh: Community Mobilizer, Independent Project Implementer, Local Development Facilitator, Community Coordinator, atau Individual Field Partner.</p>
 <p>Ruang lingkup dapat mencakup mengorganisasi kegiatan, menghubungkan NGO dengan masyarakat, mengoordinasikan peserta, membantu pelaksanaan kegiatan, dan menyusun laporan.</p>
@@ -321,27 +326,27 @@
 <li>Individu sebenarnya bekerja sebagai staf NGO di lapangan.</li>
 </ul>
 <p>Jangan menggunakan Partnership Agreement untuk menyamarkan hubungan kerja atau pembelian jasa. Jika NGO memberikan dana untuk pelaksanaan kegiatan dengan persyaratan penggunaan dan pelaporan tertentu, pertimbangkan Grant Agreement, sepanjang sesuai dengan desain program dan aturan donor.</p>
-<h2 id="section-8" class="section-heading">8. Volunteer (Relawan)</h2>
+<h2 class="section-heading" id="section-8" tabindex="-1">8. Volunteer (Relawan)</h2>
 <p>Volunteer adalah individu yang memberikan kontribusi secara sukarela. Contoh: Community Volunteer, Event Volunteer, Health Campaign Volunteer, Research Volunteer, dan Administrative Volunteer.</p>
 <p>Dokumen: Volunteer Agreement atau Volunteer Commitment Form.</p>
 <p>Dalam pengaturan relawan, peran dan tanggung jawab harus jelas; biaya yang dapat diganti perlu diatur; serta ketentuan keselamatan, perlindungan, kode etik, dan safeguarding perlu diterapkan. Label volunteer tidak otomatis menghilangkan risiko hubungan kerja apabila praktik hubungan menunjukkan unsur pekerjaan, upah, dan perintah.</p>
-<h2 id="section-9" class="section-heading">9. Grant Recipient / Fellowship Recipient</h2>
+<h2 class="section-heading" id="section-9" tabindex="-1">9. Grant Recipient / Fellowship Recipient</h2>
 <p>NGO dapat memberikan dukungan langsung kepada individu, misalnya Research Grant Recipient, Fellowship Recipient, Scholarship Recipient, Community Development Grant Recipient, atau Individual Beneficiary.</p>
 <p>Dokumen: Grant Agreement, Fellowship Agreement, Scholarship Agreement, atau Individual Funding Agreement.</p>
 <section class="table-wrapper" id="table-5">
-  <div class="table-caption">9. Grant Recipient / Fellowship Recipient</div>
-  <div class="table-header-wrapper" aria-label="Table actions">
-    <div class="copy-buttons">
-      <button type="button" class="copy-plain-btn" onclick="copyPlain(this)">Copy Plain Table</button>
-      <button type="button" class="copy-markdown-btn" onclick="copyMarkdown(this)">Copy Markdown Table</button>
-      <button type="button" class="export-csv-btn" onclick="exportCsv(this)">Export CSV</button>
-      <button type="button" class="export-json-btn" onclick="exportJson(this)">Export JSON</button>
-      <button type="button" class="export-xlsx-btn" onclick="exportXlsx(this)">Export XLSX</button>
-      <button type="button" class="export-pdf-btn" onclick="exportPdf(this)">Export PDF</button>
-    </div>
-    <button type="button" class="toggle-table-btn" onclick="toggleTable(this)">Collapse Table</button>
-  </div>
-  <div class="table-container"><table><thead><tr>
+
+<div aria-label="Table actions" class="table-header-wrapper">
+<div class="copy-buttons">
+<button class="copy-plain-btn" onclick="copyPlain(this)" type="button">Copy Plain Table</button>
+<button class="copy-markdown-btn" onclick="copyMarkdown(this)" type="button">Copy Markdown Table</button>
+<button class="export-csv-btn" onclick="exportCsv(this)" type="button">Export CSV</button>
+<button class="export-json-btn" onclick="exportJson(this)" type="button">Export JSON</button>
+<button class="export-xlsx-btn" onclick="exportXlsx(this)" type="button">Export XLSX</button>
+<button class="export-pdf-btn" onclick="exportPdf(this)" type="button">Export PDF</button>
+</div>
+<button class="toggle-table-btn" onclick="toggleTable(this)" type="button">Collapse Table</button>
+</div>
+<div class="table-container"><table><thead><tr>
 <th scope="col">Konsultan</th>
 <th scope="col">Penerima hibah / beasiswa</th>
 </tr></thead><tbody>
@@ -351,7 +356,7 @@
 <tr><td>Ada ruang lingkup jasa.</td><td>Ada tujuan, kriteria penerima, dan persyaratan bantuan.</td></tr>
 </tbody></table></div></section>
 <p>Pastikan dana benar-benar merupakan hibah, bukan pembayaran jasa yang diberi label hibah. Periksa juga apakah donor mengizinkan pemberian hibah langsung kepada individu dan bagaimana pertanggungjawabannya.</p>
-<h2 id="section-10" class="section-heading">10. Hubungan Pekerjaan Tertentu dan Hubungan Kerja</h2>
+<h2 class="section-heading" id="section-10" tabindex="-1">10. Hubungan Pekerjaan Tertentu dan Hubungan Kerja</h2>
 <h3>A. Hubungan Pekerjaan Tertentu (Pasal 102–103 UU 27/2026)</h3>
 <p>UU Nomor 27 Tahun 2026 memperkenalkan bab khusus mengenai Hubungan Pekerjaan Tertentu. Hubungan ini bersifat fleksibel berdasarkan kesepakatan untuk melaksanakan suatu pekerjaan dan dilaksanakan melalui:</p>
 <ul class="source-list">
@@ -366,21 +371,21 @@
 <h3>C. PKWTT (Perjanjian Kerja Waktu Tidak Tertentu)</h3>
 <p>Digunakan untuk hubungan kerja yang tidak dibatasi jangka waktu tertentu. Contoh jabatan: Finance Manager, HR Manager, Procurement Officer, Accountant, atau Programme Manager.</p>
 <p>Karyawan merupakan bagian dari struktur organisasi dan bekerja dalam hubungan kerja berdasarkan pengaturan yang berlaku.</p>
-<h2 id="section-11" class="section-heading">11. Perbandingan: Konsultan vs Karyawan vs Vendor vs Mitra</h2>
+<h2 class="section-heading" id="section-11" tabindex="-1">11. Perbandingan: Konsultan vs Karyawan vs Vendor vs Mitra</h2>
 <section class="table-wrapper" id="table-6">
-  <div class="table-caption">11. Perbandingan: Konsultan vs Karyawan vs Vendor vs Mitra</div>
-  <div class="table-header-wrapper" aria-label="Table actions">
-    <div class="copy-buttons">
-      <button type="button" class="copy-plain-btn" onclick="copyPlain(this)">Copy Plain Table</button>
-      <button type="button" class="copy-markdown-btn" onclick="copyMarkdown(this)">Copy Markdown Table</button>
-      <button type="button" class="export-csv-btn" onclick="exportCsv(this)">Export CSV</button>
-      <button type="button" class="export-json-btn" onclick="exportJson(this)">Export JSON</button>
-      <button type="button" class="export-xlsx-btn" onclick="exportXlsx(this)">Export XLSX</button>
-      <button type="button" class="export-pdf-btn" onclick="exportPdf(this)">Export PDF</button>
-    </div>
-    <button type="button" class="toggle-table-btn" onclick="toggleTable(this)">Collapse Table</button>
-  </div>
-  <div class="table-container"><table><thead><tr>
+
+<div aria-label="Table actions" class="table-header-wrapper">
+<div class="copy-buttons">
+<button class="copy-plain-btn" onclick="copyPlain(this)" type="button">Copy Plain Table</button>
+<button class="copy-markdown-btn" onclick="copyMarkdown(this)" type="button">Copy Markdown Table</button>
+<button class="export-csv-btn" onclick="exportCsv(this)" type="button">Export CSV</button>
+<button class="export-json-btn" onclick="exportJson(this)" type="button">Export JSON</button>
+<button class="export-xlsx-btn" onclick="exportXlsx(this)" type="button">Export XLSX</button>
+<button class="export-pdf-btn" onclick="exportPdf(this)" type="button">Export PDF</button>
+</div>
+<button class="toggle-table-btn" onclick="toggleTable(this)" type="button">Collapse Table</button>
+</div>
+<div class="table-container"><table><thead><tr>
 <th scope="col">Aspek</th>
 <th scope="col">Konsultan</th>
 <th scope="col">Karyawan</th>
@@ -400,7 +405,7 @@
 <tr><td>Bukti penyelesaian</td><td>Deliverable acceptance</td><td>Bukti pelaksanaan kerja</td><td>Service acceptance</td><td>Laporan kegiatan / bukti kontribusi</td></tr>
 </tbody></table></div></section>
 <p>Tabel ini adalah panduan operasional. Klasifikasi hukum, pajak, dan akuntansi tetap harus ditentukan berdasarkan fakta transaksi, kontrak, peraturan, dan kebijakan organisasi.</p>
-<h2 id="section-12" class="section-heading">12. Legal Framework di Indonesia</h2>
+<h2 class="section-heading" id="section-12" tabindex="-1">12. Legal Framework di Indonesia</h2>
 <h3>12.1 UU Nomor 27 Tahun 2026 tentang Pelindungan Ketenagakerjaan</h3>
 <p>Per 4 Desember 2026, UU Nomor 27 Tahun 2026 tentang Pelindungan Ketenagakerjaan tercatat berlaku sejak 28 Oktober 2026. JDIH Kementerian Ketenagakerjaan dan JDIH BPK mencatat undang-undang ini mencabut UU Nomor 13 Tahun 2003 dan mencabut sebagian ketentuan klaster ketenagakerjaan dalam UU Nomor 6 Tahun 2023.</p>
 <p>Undang-undang ini merupakan kerangka ketenagakerjaan yang perlu menjadi rujukan untuk menentukan apakah hubungan dengan individu merupakan hubungan kerja serta untuk memeriksa syarat PKWT, PKWTT, hak pekerja, dan kewajiban pemberi kerja. Peraturan pelaksana harus diperiksa karena undang-undang memberi tenggat pembentukan peraturan pelaksana paling lama satu tahun sejak pengundangan.</p>
@@ -411,26 +416,26 @@
 <p>Untuk kontrak jasa dan kerja sama perdata, rujukan penting adalah KUHPerdata. Pasal 1320 mengatur empat syarat sah perjanjian: kesepakatan, kecakapan, objek tertentu, dan sebab yang tidak terlarang. Pasal 1338 mengatur bahwa perjanjian yang dibuat secara sah mengikat para pihak dan harus dilaksanakan dengan itikad baik.</p>
 <h3>12.4 Undang-Undang Yayasan</h3>
 <p>Apabila NGO berbentuk yayasan, perhatikan UU Nomor 16 Tahun 2001 tentang Yayasan sebagaimana diubah dengan UU Nomor 28 Tahun 2004. Pastikan pihak yang menandatangani kontrak mempunyai kewenangan mewakili yayasan menurut anggaran dasar, keputusan organ yayasan, dan kebijakan internal.</p>
-<h2 id="section-13" class="section-heading">13. Perpajakan: Konsultan Perorangan</h2>
+<h2 class="section-heading" id="section-13" tabindex="-1">13. Perpajakan: Konsultan Perorangan</h2>
 <h3>13.1 PPh Pasal 21</h3>
 <p>Konsultan individu yang menerima penghasilan atas jasa dapat termasuk kategori Bukan Pegawai, sepanjang sesuai dengan definisi dan substansi transaksi. PMK Nomor 168 Tahun 2023 mengatur bahwa dasar pengenaan dan pemotongan PPh 21 untuk Bukan Pegawai pada umumnya sebesar 50% dari jumlah penghasilan bruto yang relevan, kemudian dikenakan tarif Pasal 17 UU PPh.</p>
 <p>Kategori Bukan Pegawai dapat mencakup pemberi jasa profesional. Namun, NGO harus memeriksa kategori penerima, karakter penghasilan, status hubungan, komponen bruto, dan ketentuan terbaru sebelum memotong pajak.</p>
 <h3>Contoh ilustrasi</h3>
 <p>Konsultan menerima consultancy fee bruto Rp10.000.000. Dengan asumsi dasar pengenaan 50% dan tarif lapisan pertama 5% berlaku untuk seluruh dasar pengenaan dalam contoh sederhana ini:</p>
 <section class="table-wrapper" id="table-7">
-  <div class="table-caption">Contoh ilustrasi</div>
-  <div class="table-header-wrapper" aria-label="Table actions">
-    <div class="copy-buttons">
-      <button type="button" class="copy-plain-btn" onclick="copyPlain(this)">Copy Plain Table</button>
-      <button type="button" class="copy-markdown-btn" onclick="copyMarkdown(this)">Copy Markdown Table</button>
-      <button type="button" class="export-csv-btn" onclick="exportCsv(this)">Export CSV</button>
-      <button type="button" class="export-json-btn" onclick="exportJson(this)">Export JSON</button>
-      <button type="button" class="export-xlsx-btn" onclick="exportXlsx(this)">Export XLSX</button>
-      <button type="button" class="export-pdf-btn" onclick="exportPdf(this)">Export PDF</button>
-    </div>
-    <button type="button" class="toggle-table-btn" onclick="toggleTable(this)">Collapse Table</button>
-  </div>
-  <div class="table-container"><table><thead><tr>
+<div class="table-caption">Contoh ilustrasi</div>
+<div aria-label="Table actions" class="table-header-wrapper">
+<div class="copy-buttons">
+<button class="copy-plain-btn" onclick="copyPlain(this)" type="button">Copy Plain Table</button>
+<button class="copy-markdown-btn" onclick="copyMarkdown(this)" type="button">Copy Markdown Table</button>
+<button class="export-csv-btn" onclick="exportCsv(this)" type="button">Export CSV</button>
+<button class="export-json-btn" onclick="exportJson(this)" type="button">Export JSON</button>
+<button class="export-xlsx-btn" onclick="exportXlsx(this)" type="button">Export XLSX</button>
+<button class="export-pdf-btn" onclick="exportPdf(this)" type="button">Export PDF</button>
+</div>
+<button class="toggle-table-btn" onclick="toggleTable(this)" type="button">Collapse Table</button>
+</div>
+<div class="table-container"><table><thead><tr>
 <th scope="col">Komponen</th>
 <th scope="col">Jumlah</th>
 </tr></thead><tbody>
@@ -454,22 +459,22 @@
 <p>Jangan otomatis menggunakan PPh 23 hanya karena pembayaran diberi nama professional fee. Pembayaran kepada individu yang termasuk Bukan Pegawai pada umumnya perlu diuji berdasarkan PPh 21. Jika penyedia jasa adalah badan usaha, klasifikasi dan ketentuan pajaknya dapat berbeda.</p>
 <h3>13.3 Bagaimana dengan PPN?</h3>
 <p>Periksa status Pengusaha Kena Pajak (PKP), karakter transaksi, dan kewajiban perpajakan yang berlaku. Jangan otomatis menambahkan PPN pada semua pembayaran jasa kepada individu.</p>
-<h2 id="section-14" class="section-heading">14. Dokumen yang disiapkan NGO untuk konsultan perorangan</h2>
+<h2 class="section-heading" id="section-14" tabindex="-1">14. Dokumen yang disiapkan NGO untuk konsultan perorangan</h2>
 <h3>A. Sebelum kontrak</h3>
 <section class="table-wrapper" id="table-8">
-  <div class="table-caption">A. Sebelum kontrak</div>
-  <div class="table-header-wrapper" aria-label="Table actions">
-    <div class="copy-buttons">
-      <button type="button" class="copy-plain-btn" onclick="copyPlain(this)">Copy Plain Table</button>
-      <button type="button" class="copy-markdown-btn" onclick="copyMarkdown(this)">Copy Markdown Table</button>
-      <button type="button" class="export-csv-btn" onclick="exportCsv(this)">Export CSV</button>
-      <button type="button" class="export-json-btn" onclick="exportJson(this)">Export JSON</button>
-      <button type="button" class="export-xlsx-btn" onclick="exportXlsx(this)">Export XLSX</button>
-      <button type="button" class="export-pdf-btn" onclick="exportPdf(this)">Export PDF</button>
-    </div>
-    <button type="button" class="toggle-table-btn" onclick="toggleTable(this)">Collapse Table</button>
-  </div>
-  <div class="table-container"><table><thead><tr>
+<div class="table-caption">A. Sebelum kontrak</div>
+<div aria-label="Table actions" class="table-header-wrapper">
+<div class="copy-buttons">
+<button class="copy-plain-btn" onclick="copyPlain(this)" type="button">Copy Plain Table</button>
+<button class="copy-markdown-btn" onclick="copyMarkdown(this)" type="button">Copy Markdown Table</button>
+<button class="export-csv-btn" onclick="exportCsv(this)" type="button">Export CSV</button>
+<button class="export-json-btn" onclick="exportJson(this)" type="button">Export JSON</button>
+<button class="export-xlsx-btn" onclick="exportXlsx(this)" type="button">Export XLSX</button>
+<button class="export-pdf-btn" onclick="exportPdf(this)" type="button">Export PDF</button>
+</div>
+<button class="toggle-table-btn" onclick="toggleTable(this)" type="button">Collapse Table</button>
+</div>
+<div class="table-container"><table><thead><tr>
 <th scope="col">No.</th>
 <th scope="col">Dokumen</th>
 <th scope="col">Tujuan</th>
@@ -486,19 +491,19 @@
 </tbody></table></div></section>
 <h3>B. Pada saat penandatanganan kontrak</h3>
 <section class="table-wrapper" id="table-9">
-  <div class="table-caption">B. Pada saat penandatanganan kontrak</div>
-  <div class="table-header-wrapper" aria-label="Table actions">
-    <div class="copy-buttons">
-      <button type="button" class="copy-plain-btn" onclick="copyPlain(this)">Copy Plain Table</button>
-      <button type="button" class="copy-markdown-btn" onclick="copyMarkdown(this)">Copy Markdown Table</button>
-      <button type="button" class="export-csv-btn" onclick="exportCsv(this)">Export CSV</button>
-      <button type="button" class="export-json-btn" onclick="exportJson(this)">Export JSON</button>
-      <button type="button" class="export-xlsx-btn" onclick="exportXlsx(this)">Export XLSX</button>
-      <button type="button" class="export-pdf-btn" onclick="exportPdf(this)">Export PDF</button>
-    </div>
-    <button type="button" class="toggle-table-btn" onclick="toggleTable(this)">Collapse Table</button>
-  </div>
-  <div class="table-container"><table><thead><tr>
+<div class="table-caption">B. Pada saat penandatanganan kontrak</div>
+<div aria-label="Table actions" class="table-header-wrapper">
+<div class="copy-buttons">
+<button class="copy-plain-btn" onclick="copyPlain(this)" type="button">Copy Plain Table</button>
+<button class="copy-markdown-btn" onclick="copyMarkdown(this)" type="button">Copy Markdown Table</button>
+<button class="export-csv-btn" onclick="exportCsv(this)" type="button">Export CSV</button>
+<button class="export-json-btn" onclick="exportJson(this)" type="button">Export JSON</button>
+<button class="export-xlsx-btn" onclick="exportXlsx(this)" type="button">Export XLSX</button>
+<button class="export-pdf-btn" onclick="exportPdf(this)" type="button">Export PDF</button>
+</div>
+<button class="toggle-table-btn" onclick="toggleTable(this)" type="button">Collapse Table</button>
+</div>
+<div class="table-container"><table><thead><tr>
 <th scope="col">No.</th>
 <th scope="col">Dokumen</th>
 <th scope="col">Tujuan</th>
@@ -516,19 +521,19 @@
 </tbody></table></div></section>
 <h3>C. Pada saat pembayaran</h3>
 <section class="table-wrapper" id="table-10">
-  <div class="table-caption">C. Pada saat pembayaran</div>
-  <div class="table-header-wrapper" aria-label="Table actions">
-    <div class="copy-buttons">
-      <button type="button" class="copy-plain-btn" onclick="copyPlain(this)">Copy Plain Table</button>
-      <button type="button" class="copy-markdown-btn" onclick="copyMarkdown(this)">Copy Markdown Table</button>
-      <button type="button" class="export-csv-btn" onclick="exportCsv(this)">Export CSV</button>
-      <button type="button" class="export-json-btn" onclick="exportJson(this)">Export JSON</button>
-      <button type="button" class="export-xlsx-btn" onclick="exportXlsx(this)">Export XLSX</button>
-      <button type="button" class="export-pdf-btn" onclick="exportPdf(this)">Export PDF</button>
-    </div>
-    <button type="button" class="toggle-table-btn" onclick="toggleTable(this)">Collapse Table</button>
-  </div>
-  <div class="table-container"><table><thead><tr>
+<div class="table-caption">C. Pada saat pembayaran</div>
+<div aria-label="Table actions" class="table-header-wrapper">
+<div class="copy-buttons">
+<button class="copy-plain-btn" onclick="copyPlain(this)" type="button">Copy Plain Table</button>
+<button class="copy-markdown-btn" onclick="copyMarkdown(this)" type="button">Copy Markdown Table</button>
+<button class="export-csv-btn" onclick="exportCsv(this)" type="button">Export CSV</button>
+<button class="export-json-btn" onclick="exportJson(this)" type="button">Export JSON</button>
+<button class="export-xlsx-btn" onclick="exportXlsx(this)" type="button">Export XLSX</button>
+<button class="export-pdf-btn" onclick="exportPdf(this)" type="button">Export PDF</button>
+</div>
+<button class="toggle-table-btn" onclick="toggleTable(this)" type="button">Collapse Table</button>
+</div>
+<div class="table-container"><table><thead><tr>
 <th scope="col">No.</th>
 <th scope="col">Dokumen</th>
 <th scope="col">Tujuan</th>
@@ -547,19 +552,19 @@
 </tbody></table></div></section>
 <h3>D. Setelah pekerjaan selesai</h3>
 <section class="table-wrapper" id="table-11">
-  <div class="table-caption">D. Setelah pekerjaan selesai</div>
-  <div class="table-header-wrapper" aria-label="Table actions">
-    <div class="copy-buttons">
-      <button type="button" class="copy-plain-btn" onclick="copyPlain(this)">Copy Plain Table</button>
-      <button type="button" class="copy-markdown-btn" onclick="copyMarkdown(this)">Copy Markdown Table</button>
-      <button type="button" class="export-csv-btn" onclick="exportCsv(this)">Export CSV</button>
-      <button type="button" class="export-json-btn" onclick="exportJson(this)">Export JSON</button>
-      <button type="button" class="export-xlsx-btn" onclick="exportXlsx(this)">Export XLSX</button>
-      <button type="button" class="export-pdf-btn" onclick="exportPdf(this)">Export PDF</button>
-    </div>
-    <button type="button" class="toggle-table-btn" onclick="toggleTable(this)">Collapse Table</button>
-  </div>
-  <div class="table-container"><table><thead><tr>
+<div class="table-caption">D. Setelah pekerjaan selesai</div>
+<div aria-label="Table actions" class="table-header-wrapper">
+<div class="copy-buttons">
+<button class="copy-plain-btn" onclick="copyPlain(this)" type="button">Copy Plain Table</button>
+<button class="copy-markdown-btn" onclick="copyMarkdown(this)" type="button">Copy Markdown Table</button>
+<button class="export-csv-btn" onclick="exportCsv(this)" type="button">Export CSV</button>
+<button class="export-json-btn" onclick="exportJson(this)" type="button">Export JSON</button>
+<button class="export-xlsx-btn" onclick="exportXlsx(this)" type="button">Export XLSX</button>
+<button class="export-pdf-btn" onclick="exportPdf(this)" type="button">Export PDF</button>
+</div>
+<button class="toggle-table-btn" onclick="toggleTable(this)" type="button">Collapse Table</button>
+</div>
+<div class="table-container"><table><thead><tr>
 <th scope="col">No.</th>
 <th scope="col">Dokumen</th>
 <th scope="col">Tujuan</th>
@@ -572,22 +577,22 @@
 <tr><td>6</td><td>Contract Variation (if applicable)</td><td>Dokumentasi perubahan kontrak.</td></tr>
 </tbody></table></div></section>
 <p>Dokumentasi disesuaikan dengan nilai kontrak, risiko, jenis jasa, kebijakan procurement NGO, dan persyaratan donor.</p>
-<h2 id="section-15" class="section-heading">15. Struktur Individual Consultancy Agreement</h2>
+<h2 class="section-heading" id="section-15" tabindex="-1">15. Struktur Individual Consultancy Agreement</h2>
 <p>Struktur yang dapat digunakan sebagai kerangka awal:</p>
 <section class="table-wrapper" id="table-12">
-  <div class="table-caption">15. Struktur Individual Consultancy Agreement</div>
-  <div class="table-header-wrapper" aria-label="Table actions">
-    <div class="copy-buttons">
-      <button type="button" class="copy-plain-btn" onclick="copyPlain(this)">Copy Plain Table</button>
-      <button type="button" class="copy-markdown-btn" onclick="copyMarkdown(this)">Copy Markdown Table</button>
-      <button type="button" class="export-csv-btn" onclick="exportCsv(this)">Export CSV</button>
-      <button type="button" class="export-json-btn" onclick="exportJson(this)">Export JSON</button>
-      <button type="button" class="export-xlsx-btn" onclick="exportXlsx(this)">Export XLSX</button>
-      <button type="button" class="export-pdf-btn" onclick="exportPdf(this)">Export PDF</button>
-    </div>
-    <button type="button" class="toggle-table-btn" onclick="toggleTable(this)">Collapse Table</button>
-  </div>
-  <div class="table-container"><table><thead><tr>
+
+<div aria-label="Table actions" class="table-header-wrapper">
+<div class="copy-buttons">
+<button class="copy-plain-btn" onclick="copyPlain(this)" type="button">Copy Plain Table</button>
+<button class="copy-markdown-btn" onclick="copyMarkdown(this)" type="button">Copy Markdown Table</button>
+<button class="export-csv-btn" onclick="exportCsv(this)" type="button">Export CSV</button>
+<button class="export-json-btn" onclick="exportJson(this)" type="button">Export JSON</button>
+<button class="export-xlsx-btn" onclick="exportXlsx(this)" type="button">Export XLSX</button>
+<button class="export-pdf-btn" onclick="exportPdf(this)" type="button">Export PDF</button>
+</div>
+<button class="toggle-table-btn" onclick="toggleTable(this)" type="button">Collapse Table</button>
+</div>
+<div class="table-container"><table><thead><tr>
 <th scope="col">Bagian</th>
 <th scope="col">Isi</th>
 </tr></thead><tbody>
@@ -617,21 +622,21 @@
 <tr><td>24. Signatures</td><td>Tanda tangan para pihak.</td></tr>
 </tbody></table></div></section>
 <p>Pastikan hak cipta dan kepemilikan hasil pekerjaan jelas; konsultan tidak boleh menggunakan data penerima manfaat secara sembarangan; perubahan scope disetujui tertulis; pembayaran berhubungan dengan kewajiban kontrak; biaya tambahan disetujui; dan kontrak menjelaskan penyelesaian pembayaran jika pekerjaan dihentikan sebelum selesai.</p>
-<h2 id="section-16" class="section-heading">16. Risiko yang sering terjadi dalam NGO</h2>
+<h2 class="section-heading" id="section-16" tabindex="-1">16. Risiko yang sering terjadi dalam NGO</h2>
 <section class="table-wrapper" id="table-13">
-  <div class="table-caption">16. Risiko yang sering terjadi dalam NGO</div>
-  <div class="table-header-wrapper" aria-label="Table actions">
-    <div class="copy-buttons">
-      <button type="button" class="copy-plain-btn" onclick="copyPlain(this)">Copy Plain Table</button>
-      <button type="button" class="copy-markdown-btn" onclick="copyMarkdown(this)">Copy Markdown Table</button>
-      <button type="button" class="export-csv-btn" onclick="exportCsv(this)">Export CSV</button>
-      <button type="button" class="export-json-btn" onclick="exportJson(this)">Export JSON</button>
-      <button type="button" class="export-xlsx-btn" onclick="exportXlsx(this)">Export XLSX</button>
-      <button type="button" class="export-pdf-btn" onclick="exportPdf(this)">Export PDF</button>
-    </div>
-    <button type="button" class="toggle-table-btn" onclick="toggleTable(this)">Collapse Table</button>
-  </div>
-  <div class="table-container"><table><thead><tr>
+
+<div aria-label="Table actions" class="table-header-wrapper">
+<div class="copy-buttons">
+<button class="copy-plain-btn" onclick="copyPlain(this)" type="button">Copy Plain Table</button>
+<button class="copy-markdown-btn" onclick="copyMarkdown(this)" type="button">Copy Markdown Table</button>
+<button class="export-csv-btn" onclick="exportCsv(this)" type="button">Export CSV</button>
+<button class="export-json-btn" onclick="exportJson(this)" type="button">Export JSON</button>
+<button class="export-xlsx-btn" onclick="exportXlsx(this)" type="button">Export XLSX</button>
+<button class="export-pdf-btn" onclick="exportPdf(this)" type="button">Export PDF</button>
+</div>
+<button class="toggle-table-btn" onclick="toggleTable(this)" type="button">Collapse Table</button>
+</div>
+<div class="table-container"><table><thead><tr>
 <th scope="col">No.</th>
 <th scope="col">Kesalahan</th>
 <th scope="col">Risiko</th>
@@ -649,7 +654,7 @@
 <tr><td>11</td><td>Tidak mengatur kepemilikan hasil pekerjaan.</td><td>Sengketa intellectual property.</td></tr>
 <tr><td>12</td><td>Konsultan digunakan sebagai staf tetap tanpa struktur hubungan kerja yang benar.</td><td>Risiko ketenagakerjaan.</td></tr>
 </tbody></table></div></section>
-<h2 id="section-17" class="section-heading">17. Perspektif Accounting, Procurement, dan Internal Control</h2>
+<h2 class="section-heading" id="section-17" tabindex="-1">17. Perspektif Accounting, Procurement, dan Internal Control</h2>
 <p>Untuk pengendalian keuangan, NGO sebaiknya memiliki alur yang memisahkan pemilihan konsultan, persetujuan kontrak, penerimaan deliverables, penghitungan pajak, dan pembayaran.</p>
 <h3>Alur kontrol pembayaran konsultansi</h3>
 <ul class="source-list">
@@ -665,19 +670,19 @@
 <h3>Contoh jurnal ilustratif</h3>
 <p>Misalnya fee konsultan bruto Rp10.000.000, PPh 21 yang dipotong Rp250.000, dan nilai bersih dibayarkan Rp9.750.000. Jika pengakuan beban dilakukan saat jasa diterima dan kewajiban pajak diakui pada saat pemotongan, contoh pencatatannya:</p>
 <section class="table-wrapper" id="table-14">
-  <div class="table-caption">Contoh jurnal ilustratif</div>
-  <div class="table-header-wrapper" aria-label="Table actions">
-    <div class="copy-buttons">
-      <button type="button" class="copy-plain-btn" onclick="copyPlain(this)">Copy Plain Table</button>
-      <button type="button" class="copy-markdown-btn" onclick="copyMarkdown(this)">Copy Markdown Table</button>
-      <button type="button" class="export-csv-btn" onclick="exportCsv(this)">Export CSV</button>
-      <button type="button" class="export-json-btn" onclick="exportJson(this)">Export JSON</button>
-      <button type="button" class="export-xlsx-btn" onclick="exportXlsx(this)">Export XLSX</button>
-      <button type="button" class="export-pdf-btn" onclick="exportPdf(this)">Export PDF</button>
-    </div>
-    <button type="button" class="toggle-table-btn" onclick="toggleTable(this)">Collapse Table</button>
-  </div>
-  <div class="table-container"><table><thead><tr>
+<div class="table-caption">Contoh jurnal ilustratif</div>
+<div aria-label="Table actions" class="table-header-wrapper">
+<div class="copy-buttons">
+<button class="copy-plain-btn" onclick="copyPlain(this)" type="button">Copy Plain Table</button>
+<button class="copy-markdown-btn" onclick="copyMarkdown(this)" type="button">Copy Markdown Table</button>
+<button class="export-csv-btn" onclick="exportCsv(this)" type="button">Export CSV</button>
+<button class="export-json-btn" onclick="exportJson(this)" type="button">Export JSON</button>
+<button class="export-xlsx-btn" onclick="exportXlsx(this)" type="button">Export XLSX</button>
+<button class="export-pdf-btn" onclick="exportPdf(this)" type="button">Export PDF</button>
+</div>
+<button class="toggle-table-btn" onclick="toggleTable(this)" type="button">Collapse Table</button>
+</div>
+<div class="table-container"><table><thead><tr>
 <th scope="col">Akun</th>
 <th scope="col">Debit (Rp)</th>
 <th scope="col">Kredit (Rp)</th>
@@ -696,21 +701,21 @@
 <li>Kontrol duplikasi pembayaran/invoice dan double charging lintas grant.</li>
 <li>Dokumentasi perubahan kontrak, perpanjangan, additional fee, dan contract closure.</li>
 </ul>
-<h2 id="section-18" class="section-heading">18. Rekomendasi klasifikasi untuk Finance Department NGO</h2>
+<h2 class="section-heading" id="section-18" tabindex="-1">18. Rekomendasi klasifikasi untuk Finance Department NGO</h2>
 <section class="table-wrapper" id="table-15">
-  <div class="table-caption">18. Rekomendasi klasifikasi untuk Finance Department NGO</div>
-  <div class="table-header-wrapper" aria-label="Table actions">
-    <div class="copy-buttons">
-      <button type="button" class="copy-plain-btn" onclick="copyPlain(this)">Copy Plain Table</button>
-      <button type="button" class="copy-markdown-btn" onclick="copyMarkdown(this)">Copy Markdown Table</button>
-      <button type="button" class="export-csv-btn" onclick="exportCsv(this)">Export CSV</button>
-      <button type="button" class="export-json-btn" onclick="exportJson(this)">Export JSON</button>
-      <button type="button" class="export-xlsx-btn" onclick="exportXlsx(this)">Export XLSX</button>
-      <button type="button" class="export-pdf-btn" onclick="exportPdf(this)">Export PDF</button>
-    </div>
-    <button type="button" class="toggle-table-btn" onclick="toggleTable(this)">Collapse Table</button>
-  </div>
-  <div class="table-container"><table><thead><tr>
+
+<div aria-label="Table actions" class="table-header-wrapper">
+<div class="copy-buttons">
+<button class="copy-plain-btn" onclick="copyPlain(this)" type="button">Copy Plain Table</button>
+<button class="copy-markdown-btn" onclick="copyMarkdown(this)" type="button">Copy Markdown Table</button>
+<button class="export-csv-btn" onclick="exportCsv(this)" type="button">Export CSV</button>
+<button class="export-json-btn" onclick="exportJson(this)" type="button">Export JSON</button>
+<button class="export-xlsx-btn" onclick="exportXlsx(this)" type="button">Export XLSX</button>
+<button class="export-pdf-btn" onclick="exportPdf(this)" type="button">Export PDF</button>
+</div>
+<button class="toggle-table-btn" onclick="toggleTable(this)" type="button">Collapse Table</button>
+</div>
+<div class="table-container"><table><thead><tr>
 <th scope="col">Kategori</th>
 <th scope="col">Contoh hubungan</th>
 <th scope="col">Dokumen utama</th>
@@ -724,7 +729,7 @@
 </tbody></table></div></section>
 <p>Dengan klasifikasi tersebut, NGO dapat mengembangkan procurement procedures, consultant management procedures, individual payment checklist, contract register, consultant performance evaluation, tax withholding control, payment approval matrix, dan donor expenditure reporting.</p>
 <p>Prinsip utama: jangan menggunakan satu jenis perjanjian untuk semua orang perseorangan. Pilih bentuk berdasarkan substansi pekerjaan, hak dan kewajiban, mekanisme pembayaran, tanggung jawab hukum, dan ketentuan donor.</p>
-<h2 id="referensi" class="section-heading">19. Referensi hukum dan perpajakan</h2>
+<h2 class="section-heading" id="referensi" tabindex="-1">19. Referensi hukum dan perpajakan</h2>
 <p>Daftar berikut mengarah ke sumber resmi atau sumber pemerintah yang relevan. Status peraturan dicatat berdasarkan informasi yang tersedia per 4 Desember 2026; lakukan pemeriksaan ulang sebelum mengadopsinya ke dalam kontrak atau SOP.</p>
 <ul class="source-list">
 <li>JDIH Kementerian Ketenagakerjaan — UU Nomor 27 Tahun 2026 tentang Pelindungan Ketenagakerjaan, termasuk naskah digital untuk Pasal 1, Pasal 82, dan Pasal 102–103.</li>
@@ -741,10 +746,10 @@
 <p>Jangan tentukan status hanya berdasarkan nama kontrak. Pastikan klasifikasi, pengadaan, pajak, penerimaan hasil, pembayaran, dan pengarsipan saling konsisten.</p>
 <p class="back-to-top"><a href="#top">Kembali ke atas ↑</a></p>
 <p class="source-footer">Dokumen HTML • Bentuk Kerja Sama NGO dengan Orang Perseorangan • Referensi per 4 Desember 2026</p>
-    </main>
-  </div>
-  <script src="assets/xlsx.full.min.js"></script>
-  <script>
+</main>
+</div>
+<script src="assets/xlsx.full.min.js"></script>
+<script>
     function getTable(btn) { return btn.closest('.table-wrapper').querySelector('table'); }
     function tableRows(table) { return Array.from(table.rows).map(row => Array.from(row.cells).map(cell => (cell.innerText || cell.textContent || '').trim())); }
     function plainTable(table) { return tableRows(table).map(row => row.join('\t')).join('\n'); }
@@ -770,12 +775,81 @@
     function toggleAllTables() { const wrappers=Array.from(document.querySelectorAll('.table-wrapper')); const shouldCollapse=wrappers.some(w=>!w.classList.contains('table-collapsed')); wrappers.forEach(w=>{w.classList.toggle('table-collapsed',shouldCollapse); const b=w.querySelector('.toggle-table-btn'); if(b)b.textContent=shouldCollapse?'Expand Table':'Collapse Table';}); updateToggleAllText(); }
     function updateToggleAllText() { const b=document.getElementById('toggleAllBtn'); if(!b)return; const allCollapsed=Array.from(document.querySelectorAll('.table-wrapper')).every(w=>w.classList.contains('table-collapsed')); b.textContent=allCollapsed?'Expand All Tables':'Collapse All Tables'; }
     function copyDocumentText() { const main=document.getElementById('mainContent'); copyText(main.innerText); }
+
+    // Robust page-level TOC navigation: land below the visible sticky navigator.
+    // This runs in capture phase and blocks the legacy bubble-phase handler, which
+    // assumes a different sticky header in its original viewer template.
+    (function installReliableTocNavigation() {
+      const doc = document;
+      function scrollTargetBelowToc(target, updateHash) {
+        if (!target) return false;
+        const toc = doc.getElementById('stickyMainHeader');
+        const rect = target.getBoundingClientRect();
+        let stickyTop = 0;
+        let tocHeight = 0;
+        let tocDocumentTop = 0;
+        const currentScroll = window.scrollY || window.pageYOffset || 0;
+        if (toc) {
+          const tocStyle = window.getComputedStyle(toc);
+          const parsedTop = parseFloat(tocStyle.top);
+          stickyTop = Number.isFinite(parsedTop) ? parsedTop : 0;
+          tocHeight = toc.getBoundingClientRect().height;
+          const marker = doc.getElementById('tocStickyStart');
+          tocDocumentTop = marker
+            ? currentScroll + marker.getBoundingClientRect().top
+            : currentScroll + toc.getBoundingClientRect().top;
+        }
+        const safeGap = 12;
+        const desiredTop = stickyTop + tocHeight + safeGap;
+        const targetDocumentTop = currentScroll + rect.top;
+        const requestedScroll = targetDocumentTop - desiredTop;
+        // Never stop above the TOC's sticky threshold: otherwise a near-top
+        // heading could be placed under the TOC before it pins to the viewport.
+        const stickyThreshold = Math.max(0, tocDocumentTop - stickyTop);
+        const destination = Math.max(0, stickyThreshold, requestedScroll);
+        const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: destination, behavior: reducedMotion ? 'auto' : 'smooth' });
+        if (updateHash && target.id) {
+          try { history.replaceState(null, '', '#' + encodeURIComponent(target.id)); } catch (_) {}
+        }
+        return true;
+      }
+
+      doc.addEventListener('click', function(event) {
+        const link = event.target && event.target.closest
+          ? event.target.closest('#stickyMainHeader a[href^="#"], #topHeader a[href^="#"]')
+          : null;
+        if (!link) return;
+        const raw = link.getAttribute('href') || '';
+        if (!raw.startsWith('#') || raw === '#top') return;
+        let id;
+        try { id = decodeURIComponent(raw.slice(1)); } catch (_) { id = raw.slice(1); }
+        const target = doc.getElementById(id);
+        if (!target) return; // Preserve normal link behavior when the destination is absent.
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        scrollTargetBelowToc(target, true);
+        try { link.blur(); } catch (_) {}
+      }, true);
+
+      function alignInitialHash() {
+        const raw = window.location.hash;
+        if (!raw || raw === '#top') return;
+        let id;
+        try { id = decodeURIComponent(raw.slice(1)); } catch (_) { id = raw.slice(1); }
+        const target = doc.getElementById(id);
+        if (target) scrollTargetBelowToc(target, false);
+      }
+      window.addEventListener('load', () => requestAnimationFrame(() => requestAnimationFrame(alignInitialHash)), { once: true });
+      window.addEventListener('hashchange', () => requestAnimationFrame(alignInitialHash));
+    })();
+
     document.addEventListener('DOMContentLoaded',()=>{
       const links=Array.from(document.querySelectorAll('#tocBar a'));
       const sections=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
       if('IntersectionObserver' in window) { const io=new IntersectionObserver(entries=>{ entries.forEach(entry=>{ if(entry.isIntersecting) { links.forEach(a=>a.classList.toggle('toc-active',a.hash==='#'+entry.target.id)); } }); },{rootMargin:'-18% 0px -70% 0px',threshold:0}); sections.forEach(s=>io.observe(s)); }
     });
   </script>
-  <script src="assets/script.js"></script>
+<script src="assets/script.js"></script>
 </body>
 </html>
