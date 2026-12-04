@@ -1,0 +1,564 @@
+<!doctype html>
+<!-- Chat_0005_Bank_Charges_Allocation.html — rev3: Follow-Up Exchange and Preparation Notes removed;
+     transcript now ends at Key References. All [[n]] citation markers remain hyperlinked [n] citations and
+     Key References uses the benchmark's linked ref-card presentation (Chat_0004.html, inspected 2026-12-05).
+     Shared assets referenced unchanged: assets/style_chat.css, assets/script_chat.js (defer),
+     assets/xlsx.full.min.js (lazy, via script). Page-scoped overrides (documented, minimal): the shared CSS
+     contains a merged no-JavaScript fallback block (@media all) hiding .hero-actions, #backToTop, .sec-anchor,
+     .tv-search-wrap, .theme-btn; the html.js rules below restore them only when JavaScript is enabled.
+     .chat-row.assistant, a.cite and .bubble paragraph margins are additive page-scoped styles.
+     No shared file is edited. -->
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="A comprehensive guide to bank charges allocation across projects, grants, and cost centres, with worked journals, donor rules, systems, and controls.">
+<title>Bank Charges Allocation — A Comprehensive Practical Guide</title>
+<script>document.documentElement.className="js";</script>
+<script src="assets/script_chat.js" defer></script>
+<link rel="stylesheet" href="assets/style_chat.css">
+<style>
+/* Page-scoped overrides — see comment at top of file. */
+html.js .hero-actions{display:flex!important}
+html.js #backToTop{display:block!important}
+html.js .sec-anchor{display:inline-flex!important}
+html.js .tv-search-wrap{display:flex!important}
+html.js .theme-btn{display:inline-flex!important}
+.chat-row.assistant .bubble{background:var(--surface);border-left:4px solid var(--acc-emerald);border-top-left-radius:4px}
+a.cite{font-size:.78em;font-weight:600;vertical-align:.3em;white-space:nowrap;text-decoration:none!important;color:var(--acc-blue)}
+a.cite:hover{text-decoration:underline!important}
+.bubble p{margin:.55em 0}
+.bubble p:first-child{margin-top:0}
+.bubble p:last-child{margin-bottom:0}
+</style>
+</head>
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h11a1 1 0 0 1 1 1v15H7a2 2 0 0 1-2-2z"/><path d="M7 16h10"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.6 3 14.4 0 18M12 3c-3 3.6-3 14.4 0 18"/></symbol>
+<symbol id="i-scope" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5"/><rect x="4" y="8" width="16" height="8" rx="2"/><rect x="7" y="14" width="10" height="7"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M19 13v6a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 7"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5v.5"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.5"/></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M8 21h8M4 7h16"/><path d="M6 7l-2.5 5.5a3 3 0 0 0 5 0zM18 7l-2.5 5.5a3 3 0 0 0 5 0z"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14A8 8 0 1 1 10 4a7 7 0 0 0 10 10z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></symbol>
+<symbol id="i-coins" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
+<symbol id="i-percent" viewBox="0 0 24 24"><path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></symbol>
+<symbol id="i-cycle" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></symbol>
+<symbol id="i-quote" viewBox="0 0 24 24"><path d="M8 6c-2.5 1-4 3-4 6v6h6v-6H6c0-2.5 1-4 3-5zM18 6c-2.5 1-4 3-4 6v6h6v-6h-4c0-2.5 1-4 3-5z"/></symbol>
+</svg>
+<a class="skip-link" href="#conversation">Skip to content</a>
+<div class="bg-mesh" aria-hidden="true"></div>
+<div class="bg-grain" aria-hidden="true"></div>
+
+<header id="stickyMainHeader">
+  <span id="daftar-isi" class="anchor-point" aria-hidden="true"></span>
+  <div class="toc-header-inner">
+    <div class="toc-toprow">
+      <div class="toc-brand">
+        <svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>
+        <div class="toc-brand-text"><strong>Contents</strong><span>14 sections</span></div>
+      </div>
+      <div class="tv-search-wrap" id="searchWrap">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="searchBox" type="search" placeholder="Search tables…" aria-label="Search all tables" autocomplete="off" spellcheck="false">
+        <span id="searchCount" class="search-count" role="status" aria-live="polite" hidden></span>
+        <button type="button" id="searchClear" aria-label="Clear search" hidden><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+        <kbd class="search-kbd" id="searchKbd" aria-hidden="true" title="Press / to focus search">/</kbd>
+      </div>
+      <button type="button" id="modeBtn" class="theme-btn" aria-pressed="false" title="Toggle light / dark theme">
+        <svg class="icon" aria-hidden="true"><use id="modeIcon" href="#i-moon"/></svg><span>Theme</span>
+      </button>
+    </div>
+    <div class="toc-scroll-wrap">
+      <nav id="tocBar" lang="en" aria-label="Document contents">
+        <ul>
+          <li style="--i:0;--acc:var(--acc-blue)"><a class="toc-link" href="#conversation"><span class="toc-num" aria-hidden="true">•</span>Awal Percakapan</a></li>
+          <li style="--i:1;--acc:var(--acc-blue)"><a class="toc-link" href="#charges"><span class="toc-num" aria-hidden="true">1</span>What Are Bank Charges</a></li>
+          <li style="--i:2;--acc:var(--acc-cyan)"><a class="toc-link" href="#accounting"><span class="toc-num" aria-hidden="true">2</span>Accounting Fundamentals</a></li>
+          <li style="--i:3;--acc:var(--acc-plum)"><a class="toc-link" href="#meaning"><span class="toc-num" aria-hidden="true">3</span>Meaning of Allocation</a></li>
+          <li style="--i:4;--acc:var(--acc-amber)"><a class="toc-link" href="#hierarchy"><span class="toc-num" aria-hidden="true">4</span>Allocation Hierarchy</a></li>
+          <li style="--i:5;--acc:var(--acc-emerald)"><a class="toc-link" href="#drivers"><span class="toc-num" aria-hidden="true">5</span>Allocation Base</a></li>
+          <li style="--i:6;--acc:var(--acc-blue)"><a class="toc-link" href="#workflow"><span class="toc-num" aria-hidden="true">6</span>Monthly Workflow</a></li>
+          <li style="--i:7;--acc:var(--acc-cyan)"><a class="toc-link" href="#examples"><span class="toc-num" aria-hidden="true">7</span>Worked Examples</a></li>
+          <li style="--i:8;--acc:var(--acc-plum)"><a class="toc-link" href="#donors"><span class="toc-num" aria-hidden="true">8</span>Donor Compliance</a></li>
+          <li style="--i:9;--acc:var(--acc-amber)"><a class="toc-link" href="#systems"><span class="toc-num" aria-hidden="true">9</span>Accounting Systems</a></li>
+          <li style="--i:10;--acc:var(--acc-emerald)"><a class="toc-link" href="#controls"><span class="toc-num" aria-hidden="true">10</span>Internal Controls</a></li>
+          <li style="--i:11;--acc:var(--acc-red)"><a class="toc-link" href="#pitfalls"><span class="toc-num" aria-hidden="true">11</span>Common Pitfalls</a></li>
+          <li style="--i:12;--acc:var(--acc-blue)"><a class="toc-link" href="#policy"><span class="toc-num" aria-hidden="true">12</span>Sample Policy</a></li>
+          <li style="--i:13;--acc:var(--acc-cyan)"><a class="toc-link" href="#references"><span class="toc-num" aria-hidden="true">13</span>Key References</a></li>
+        </ul>
+      </nav>
+      <div class="toc-fade left" aria-hidden="true"></div>
+      <div class="toc-fade right" aria-hidden="true"></div>
+    </div>
+  </div>
+  <div class="toc-progress" aria-hidden="true"><span id="tocProgressFill"></span></div>
+</header>
+
+<main id="mainContent" lang="en">
+
+  <section class="hero" aria-labelledby="pageTitle">
+    <div class="hero-watermark" aria-hidden="true">§</div>
+    <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Tables Viewer v2.1 • Practical Guide</p>
+    <h1 id="pageTitle">Bank Charges Allocation</h1>
+    <p class="lead">A comprehensive guide to allocating bank charges across projects, grants, and cost centres — with worked journals, donor rules, system mechanics, and internal controls.</p>
+    <ul class="meta-badges">
+      <li><svg class="icon" aria-hidden="true"><use href="#i-cal"/></svg>Reference date: 5 December 2026</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Language: English</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-scope"/></svg>13 sections • 12 tables</li>
+    </ul>
+    <div class="hero-actions">
+      <button type="button" id="printBtn" class="btn-primary"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>Print / Save as PDF</button>
+      <button type="button" id="copyTextBtn"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy text</button>
+    </div>
+    <div class="hero-quicklinks">
+      <a href="#daftar-isi"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Daftar isi</a>
+      <a href="#references"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>References</a>
+    </div>
+    <div class="tenun-band" aria-hidden="true"></div>
+  </section>
+
+  <!-- 0 -->
+  <section class="doc-section" id="conversation" style="--sec-acc:var(--acc-blue)">
+    <header class="sec-head" data-ghost="00">
+      <h2><span class="h-glyph" aria-hidden="true"><svg class="icon"><use href="#i-chat"/></svg></span>Awal Percakapan</h2>
+      <button type="button" class="sec-anchor" data-anchor="conversation" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </header>
+    <div class="chat-log">
+      <div class="chat-row user">
+        <span class="chat-label">USER:</span>
+        <blockquote class="bubble"><p>Explain about Bank Charges allocation comprehensively.<br>Example of explanation: <a href="https://adiskurniawan.github.io/ChapterSummaries_2.0/summaries/Chat_0004.html" target="_blank" rel="noopener">https://adiskurniawan.github.io/ChapterSummaries_2.0/summaries/Chat_0004.html</a><br>Don't ask question at the end of the response.</p></blockquote>
+      </div>
+      <div class="chat-row assistant">
+        <span class="chat-label">ASSISTANT (opening):</span>
+        <blockquote class="bubble"><p><strong>Bank Charges Allocation — A Comprehensive Practical Guide</strong></p><p><em>Reference date: 5 December 2026 · Scope: companies, NGOs/yayasan, and grant-funded projects · Examples use Indonesian banking practice (IDR), but the principles are universal.</em></p></blockquote>
+      </div>
+    </div>
+    <p class="table-note">The response continues in sections 1–13 below; citation markers are rendered as hyperlinks to their sources.</p>
+  </section>
+
+  <!-- 1 -->
+  <section class="doc-section" id="charges" style="--sec-acc:var(--acc-blue)">
+    <header class="sec-head" data-ghost="01">
+      <h2><span class="h-num">1.</span> What Are Bank Charges?</h2>
+      <button type="button" class="sec-anchor" data-anchor="charges" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </header>
+    <p><strong>Bank charges (biaya administrasi bank / biaya transaksi bank)</strong> are fees a bank levies for maintaining accounts and executing transactions. They are <strong>not</strong> interest, and <strong>not</strong> exchange-rate differences — keep these three separate in the ledger.</p>
+    <figure class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-900" data-caption="Bank Charge Types and Indicative Costs" aria-label="Bank Charge Types and Indicative Costs">
+          <thead><tr><th scope="col">No.</th><th scope="col">Charge type</th><th scope="col">Typical trigger</th><th scope="col">Indicative cost (Indonesia)</th></tr></thead>
+          <tbody>
+            <tr><td class="idx">1</td><td>Account admin fee (biaya administrasi rekening)</td><td>Monthly, per account</td><td>Rp10,000–Rp50,000/month</td></tr>
+            <tr><td class="idx">2</td><td>BI-FAST transfer fee</td><td>Interbank transfer ≤ Rp250 juta</td><td>Max Rp2,500/transaction (participant-to-customer cap set by BI) <a class="cite" href="https://www.bi.go.id/id/publikasi/ruang-media/news-release/Documents/FAQ_BI-FAST-SP_2327021.pdf" target="_blank" rel="noopener" aria-label="Source 61: Bank Indonesia BI-FAST FAQ">[61]</a></td></tr>
+            <tr><td class="idx">3</td><td>SKNBI (clearing) fee</td><td>Interbank clearing transfer</td><td>Max Rp2,900/transaction <a class="cite" href="https://finansial.bisnis.com/read/20220105/90/1485683/ini-bank-yang-sudah-terapkan-bi-fast-biaya-transfer-antar-bank-rp2500" target="_blank" rel="noopener" aria-label="Source 65: Bisnis Finansial BI-Fast">[65]</a></td></tr>
+            <tr><td class="idx">4</td><td>Real-time online (RTOL) fee</td><td>Interbank via switching network</td><td>Commonly ~Rp6,500/transaction <a class="cite" href="https://www.instagram.com/p/CVU7kV4Namy/" target="_blank" rel="noopener" aria-label="Source 63: RTOL vs BI-FAST fee comparison">[63]</a></td></tr>
+            <tr><td class="idx">5</td><td>BI-RTGS fee</td><td>High-value/urgent transfer</td><td>Varies by bank, e.g., Rp30,000 at BRI <a class="cite" href="https://wise.com/id/blog/biaya-transfer-antar-bank" target="_blank" rel="noopener" aria-label="Source 62: Wise transfer fee comparison">[62]</a></td></tr>
+            <tr><td class="idx">6</td><td>SWIFT / outward remittance fee</td><td>International transfer</td><td>Rp50,000–Rp500,000+</td></tr>
+            <tr><td class="idx">7</td><td>Correspondent / intermediary bank charge</td><td>Cross-border chains, SHA/BEN coding</td><td>Deducted from transfer amount</td></tr>
+            <tr><td class="idx">8</td><td>Inward remittance fee</td><td>Receiving donor/customer funds</td><td>Per bank tariff</td></tr>
+            <tr><td class="idx">9</td><td>Cash deposit/withdrawal fee</td><td>Teller transactions, cash handling</td><td>Per tariff / % of amount</td></tr>
+            <tr><td class="idx">10</td><td>Minimum-balance / dormant account fee</td><td>Balance below threshold</td><td>Per tariff</td></tr>
+            <tr><td class="idx">11</td><td>Card, cheque book, bilyet giro fees</td><td>Issuance, annual fees</td><td>Per tariff</td></tr>
+            <tr><td class="idx">12</td><td>Standing order / auto-debit fee</td><td>Scheduled payments</td><td>Per transaction</td></tr>
+            <tr><td class="idx">13</td><td>MDR (merchant discount rate)</td><td>Card/QRIS settlements</td><td>% of sales, netted from settlement</td></tr>
+            <tr><td class="idx">14</td><td>Bank confirmation / statement fees</td><td>Audit confirmations, duplicates</td><td>Per request</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </figure>
+    <p><strong>Distinguish carefully:</strong></p>
+    <ul>
+      <li><strong>Interest expense</strong> (loan interest) → finance cost, not a bank charge.</li>
+      <li><strong>Deposit interest income</strong> → income subject to 20% final tax (PPh 4(2)) in Indonesia; never net it against charges.</li>
+      <li><strong>FX gain/loss</strong> → separate account; some donors treat it differently from bank charges (see §8).</li>
+      <li><strong>Loan provision/administration fees</strong> → under PSAK 71/IFRS 9 these are transaction costs amortized via the effective interest rate, not simple period expenses.</li>
+    </ul>
+  </section>
+
+  <!-- 2 -->
+  <section class="doc-section" id="accounting" style="--sec-acc:var(--acc-cyan)">
+    <header class="sec-head" data-ghost="02">
+      <h2><span class="h-num">2.</span> Accounting Fundamentals</h2>
+      <button type="button" class="sec-anchor" data-anchor="accounting" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </header>
+    <p><strong>Recognition.</strong> Bank charges are expensed when incurred (accrual basis), normally evidenced by the bank statement or debit advice.</p>
+    <p><strong>Basic journal:</strong></p>
+    <figure class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-520" data-caption="Basic Bank Charge Journal" aria-label="Basic Bank Charge Journal">
+          <thead><tr><th scope="col">Account</th><th scope="col">Debit</th><th scope="col">Credit</th></tr></thead>
+          <tbody>
+            <tr><td>Bank charges expense</td><td class="num">Rp XXX</td><td class="num">—</td></tr>
+            <tr><td>Cash at bank</td><td class="num">—</td><td class="num">Rp XXX</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </figure>
+    <p><strong>Presentation.</strong></p>
+    <ul>
+      <li>Companies: usually administrative/G&amp;A expense; some present within finance costs — apply one policy consistently.</li>
+      <li>NGOs: expense in the statement of activities (ISAK 35), then attributed to <strong>program vs. management/general vs. fundraising</strong> — this attribution is exactly what allocation achieves.</li>
+      <li>Record <strong>gross</strong>: never net charges against donation income, grant revenue, or sales. MDR is a classic trap — record revenue gross and MDR as expense.</li>
+    </ul>
+    <p><strong>Bank reconciliation.</strong> Charges are the classic "bank has recorded, books have not" item. The monthly reconciliation drives the book adjustment above — allocation happens either <strong>at posting (tag at source)</strong> or <strong>at month-end (pool and split)</strong>.</p>
+    <p><strong>Indonesian tax notes (verify current rules before applying):</strong></p>
+    <ul>
+      <li>Core financial services (fund raising, lending/placement of funds, financing, pawnbroking, guarantees) are <strong>VAT-exempt</strong> under Article 14 of PP 49/2022 <a class="cite" href="https://news.ddtc.co.id/berita/nasional/44251/jasa-keuangan-dan-asuransi-dapat-fasilitas-bebas-ppn-begini-aturannya" target="_blank" rel="noopener" aria-label="Source 56: DDTCNews PP 49/2022">[56]</a>.</li>
+      <li>However, certain <strong>payment-service fees are taxable</strong>: under PMK 69/2022, VAT applies to the <strong>service/administration fee</strong>, not the transferred principal <a class="cite" href="https://www.instagram.com/p/DfWPCMhC2pc/" target="_blank" rel="noopener" aria-label="Source 75: PPN on service fees only">[75]</a>.</li>
+      <li>Same-bank fund transfers to holders of giro, time deposits, or savings accounts are excluded from VAT collection <a class="cite" href="https://news.ddtc.co.id/berita/nasional/1823970/transfer-uang-di-bank-yang-sama-tidak-dikenai-ppn-begini-ketentuannya" target="_blank" rel="noopener" aria-label="Source 68: DDTCNews same-bank transfers">[68]</a>.</li>
+      <li>Practical rule: check the bank's fee advice/faktur pajak. If VAT is charged and the entity is a PKP with creditable input tax, record it as input VAT; otherwise expense it <strong>with the underlying fee</strong>, and allocate it to the same cost object.</li>
+      <li>Standard bank fees are not subject to PPh 23 withholding by the customer — the bank reports them as its own corporate income.</li>
+    </ul>
+  </section>
+
+  <!-- 3 -->
+  <section class="doc-section" id="meaning" style="--sec-acc:var(--acc-plum)">
+    <header class="sec-head" data-ghost="03">
+      <h2><span class="h-num">3.</span> What "Bank Charges Allocation" Means</h2>
+      <button type="button" class="sec-anchor" data-anchor="meaning" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </header>
+    <p><strong>Allocation = assigning each bank charge to the cost object that caused or benefited from it</strong>, instead of dumping everything into one overhead account. Cost allocation assigns a portion of shared or indirect costs to the cost centers — programs, departments, or locations — that they benefit <a class="cite" href="https://www.nonprofitaccountingbasics.org/cost-allocations-basics" target="_blank" rel="noopener" aria-label="Source 5: Nonprofit Accounting Basics">[5]</a>.</p>
+    <figure class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-620" data-caption="Cost Objects for Bank Charges" aria-label="Cost Objects for Bank Charges">
+          <thead><tr><th scope="col">Cost object</th><th scope="col">Typical question answered</th></tr></thead>
+          <tbody>
+            <tr><td>Project / grant / donor</td><td>"How much of our bank fees can we charge to Donor A?"</td></tr>
+            <tr><td>Department / cost center</td><td>"What is the true cost of running Operations vs. Programs?"</td></tr>
+            <tr><td>Fund (restricted vs. unrestricted)</td><td>"Should this fee hit restricted funds or our own reserves?"</td></tr>
+            <tr><td>Branch / entity</td><td>"Which branch bears the shared account fees?"</td></tr>
+            <tr><td>Program vs. G&amp;A vs. fundraising</td><td>"How do fees appear in the functional expense matrix?"</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </figure>
+    <p><strong>Why it matters:</strong> full cost recovery and honest program costs, donor compliance and audit defensibility, fair sharing between funders, and budget control — funders expect each award to pay only its fair share of indirect costs <a class="cite" href="https://www.nonprofitaccountingbasics.org/cost-allocations-basics" target="_blank" rel="noopener" aria-label="Source 5: Nonprofit Accounting Basics">[5]</a>.</p>
+  </section>
+
+  <!-- 4 -->
+  <section class="doc-section" id="hierarchy" style="--sec-acc:var(--acc-amber)">
+    <header class="sec-head" data-ghost="04">
+      <h2><span class="h-num">4.</span> The Allocation Hierarchy (Decision Rules)</h2>
+      <button type="button" class="sec-anchor" data-anchor="hierarchy" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </header>
+    <p>Apply in this order — this mirrors the standard <strong>proportional benefit</strong> and <strong>interrelationship</strong> rules: charge a cost entirely to one funding source if it solely benefits that source; otherwise split it in proportion to benefit, or on a reasonable basis if exact tracking is not cost-effective <a class="cite" href="https://finance.uw.edu/pafc/spending/cost-allocation" target="_blank" rel="noopener" aria-label="Source 29: University of Washington Cost Allocation">[29]</a>.</p>
+    <ol>
+      <li><strong>Direct identification.</strong> The charge is traceable to one project's transaction (e.g., transfer fee on a Project B supplier payment) → charge it 100% to Project B. This is a <em>direct cost</em>, not an allocation.</li>
+      <li><strong>Dedicated bank account.</strong> If a grant requires its own account, every charge on that statement is direct to that grant. No allocation needed.</li>
+      <li><strong>Shared charges → pool and allocate.</strong> Monthly admin fees on a shared operational account benefit all projects → accumulate in a pool, then split using a defensible driver (§5).</li>
+      <li><strong>Immaterial residue.</strong> Below an approved materiality threshold, charge to administration/unrestricted funds per written policy — don't spend Rp50,000 of staff time allocating Rp5,000.</li>
+    </ol>
+  </section>
+
+  <!-- 5 -->
+  <section class="doc-section" id="drivers" style="--sec-acc:var(--acc-emerald)">
+    <header class="sec-head" data-ghost="05">
+      <h2><span class="h-num">5.</span> Choosing an Allocation Base (Driver)</h2>
+      <button type="button" class="sec-anchor" data-anchor="drivers" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </header>
+    <p>Pick the driver that best reflects <strong>cause or benefit</strong>, document it, and apply it <strong>consistently</strong> across all programs and funders <a class="cite" href="https://www.nonprofitaccountingbasics.org/cost-allocations-basics" target="_blank" rel="noopener" aria-label="Source 5: Nonprofit Accounting Basics">[5]</a>.</p>
+    <figure class="table-shell">
+      <div class="table-container">
+        <table class="doc-table sticky-col tw-900" data-caption="Allocation Bases and Drivers" aria-label="Allocation Bases and Drivers">
+          <thead><tr><th scope="col">Base</th><th scope="col">How it works</th><th scope="col">Best for</th><th scope="col">Watch-outs</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><strong>Transaction count</strong></th><td>Pool × (project's payments ÷ total payments)</td><td>Transfer-fee pools</td><td>Count only fee-generating transactions</td></tr>
+            <tr><th scope="row"><strong>Transaction value</strong></th><td>Pool × (project's payment value ÷ total value)</td><td>Value-based fees (MDR, ad-valorem remittance fees)</td><td>One huge RTGS payment can distort</td></tr>
+            <tr><th scope="row"><strong>Expenditure ratio</strong></th><td>Pool × (project spend ÷ total spend)</td><td>Monthly account admin fees</td><td>Spend must be current-period, excl. internal transfers</td></tr>
+            <tr><th scope="row"><strong>Account count</strong></th><td>Split per account, then per project using it</td><td>Multi-account structures</td><td>Accounts used by one project → direct, not pooled</td></tr>
+            <tr><th scope="row"><strong>Budget/funding ratio</strong></th><td>Pool × approved budget share</td><td>Grants requiring budget-proportionate charging</td><td>Reassess when actuals deviate materially</td></tr>
+            <tr><th scope="row"><strong>Headcount/FTE</strong></th><td>Pool × staff share</td><td>Rarely appropriate for bank fees</td><td>Weak causal link — avoid unless justified</td></tr>
+            <tr><th scope="row"><strong>Equal split</strong></th><td>Pool ÷ n projects</td><td>Roughly equal benefit + immaterial amounts</td><td>Document why equal benefit is assumed</td></tr>
+            <tr><th scope="row"><strong>Source-tagging</strong></th><td>Fee follows the tagged payment</td><td>Real-time allocation at payment entry</td><td>Needs discipline in the payment workflow</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </figure>
+    <p>The logic parallels standard usage-based allocation: if 3 of 12 gallons benefit Award A, charge A 25% — if 24 of 60 transfers belong to Project A, charge A 40% of the transfer-fee pool <a class="cite" href="https://finance.uw.edu/pafc/spending/cost-allocation" target="_blank" rel="noopener" aria-label="Source 29: University of Washington Cost Allocation">[29]</a>.</p>
+  </section>
+
+  <!-- 6 -->
+  <section class="doc-section" id="workflow" style="--sec-acc:var(--acc-blue)">
+    <header class="sec-head" data-ghost="06">
+      <h2><span class="h-num">6.</span> Monthly Allocation Workflow</h2>
+      <button type="button" class="sec-anchor" data-anchor="workflow" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </header>
+    <ol>
+      <li><strong>Extract</strong> all charge lines from every bank statement (admin, transfer, SWIFT, VAT on fees).</li>
+      <li><strong>Classify</strong> by charge type and identify the underlying transaction.</li>
+      <li><strong>Tag direct charges</strong> to project/grant/department codes.</li>
+      <li><strong>Pool the residue</strong> in "Bank charges – shared, to be allocated."</li>
+      <li><strong>Compute driver statistics</strong> (transaction counts or expenditure per project) from the ledger — not from memory.</li>
+      <li><strong>Prepare the allocation schedule</strong>: pool total × each project's share; it must foot exactly to the statement charges.</li>
+      <li><strong>Post</strong> the reconciliation journal and the allocation journal (§7).</li>
+      <li><strong>Review</strong>: pool account balance = zero; totals agree with statements; maker–checker sign-off.</li>
+      <li><strong>Archive &amp; report</strong>: statements + schedule + journals retained for audit; totals flow into donor reports and the functional expense matrix.</li>
+    </ol>
+  </section>
+
+  <!-- 7 -->
+  <section class="doc-section" id="examples" style="--sec-acc:var(--acc-cyan)">
+    <header class="sec-head" data-ghost="07">
+      <h2><span class="h-num">7.</span> Worked Examples</h2>
+      <button type="button" class="sec-anchor" data-anchor="examples" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </header>
+    <h3>Example A — NGO, one shared IDR account, three projects + administration (November 2026)</h3>
+    <p><strong>Charges per statement:</strong></p>
+    <figure class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-680" data-caption="Example A — Charges per Statement" aria-label="Example A Charges per Statement">
+          <thead><tr><th scope="col">Charge</th><th scope="col">Amount</th><th scope="col">Treatment</th></tr></thead>
+          <tbody>
+            <tr><td>Monthly account admin fee</td><td class="num">Rp150,000</td><td>Shared pool</td></tr>
+            <tr><td>BI-FAST fees: 60 transfers × Rp2,500</td><td class="num">Rp150,000</td><td>Direct: A 24, B 18, C 12, Admin 6</td></tr>
+            <tr><td>RTGS fee, 1 payment for Project B supplier</td><td class="num">Rp30,000</td><td>Direct → B</td></tr>
+            <tr><td>Inward remittance charge on Donor B's installment</td><td class="num">Rp350,000</td><td>Direct → Grant B (check donor eligibility, §8)</td></tr>
+            <tr><td><strong>Total</strong></td><td class="num"><strong>Rp680,000</strong></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </figure>
+    <p><strong>Step 1 — Post charges (from reconciliation):</strong></p>
+    <figure class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-680" data-caption="Example A — Step 1 Posting Journal" aria-label="Example A Step 1 Posting Journal">
+          <thead><tr><th scope="col">Account (cost center)</th><th scope="col">Debit (Rp)</th><th scope="col">Credit (Rp)</th></tr></thead>
+          <tbody>
+            <tr><td>Bank charges – Project A</td><td class="num">60,000</td><td class="num">—</td></tr>
+            <tr><td>Bank charges – Project B (45,000 + 30,000)</td><td class="num">75,000</td><td class="num">—</td></tr>
+            <tr><td>Bank charges – Project C</td><td class="num">30,000</td><td class="num">—</td></tr>
+            <tr><td>Bank charges – Administration</td><td class="num">15,000</td><td class="num">—</td></tr>
+            <tr><td>Bank charges – Grant B inward remittance</td><td class="num">350,000</td><td class="num">—</td></tr>
+            <tr><td>Bank charges – shared pool</td><td class="num">150,000</td><td class="num">—</td></tr>
+            <tr><td>Bank – operational account</td><td class="num">—</td><td class="num">680,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </figure>
+    <p><strong>Step 2 — Allocate the pool by expenditure</strong> (A Rp500m, B Rp300m, C Rp150m, Admin Rp50m → 50/30/15/5%):</p>
+    <figure class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-680" data-caption="Example A — Step 2 Allocation Journal" aria-label="Example A Step 2 Allocation Journal">
+          <thead><tr><th scope="col">Account</th><th scope="col">Debit (Rp)</th><th scope="col">Credit (Rp)</th></tr></thead>
+          <tbody>
+            <tr><td>Bank charges – Project A (50%)</td><td class="num">75,000</td><td class="num">—</td></tr>
+            <tr><td>Bank charges – Project B (30%)</td><td class="num">45,000</td><td class="num">—</td></tr>
+            <tr><td>Bank charges – Project C (15%)</td><td class="num">22,500</td><td class="num">—</td></tr>
+            <tr><td>Bank charges – Administration (5%)</td><td class="num">7,500</td><td class="num">—</td></tr>
+            <tr><td>Bank charges – shared pool</td><td class="num">—</td><td class="num">150,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </figure>
+    <p><strong>Result (pool now zero):</strong></p>
+    <figure class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-680" data-caption="Example A — Allocation Result" aria-label="Example A Allocation Result">
+          <thead><tr><th scope="col">Cost object</th><th scope="col">Direct</th><th scope="col">Allocated</th><th scope="col">Total</th></tr></thead>
+          <tbody>
+            <tr><td>Project A</td><td class="num">60,000</td><td class="num">75,000</td><td class="num">135,000</td></tr>
+            <tr><td>Project B</td><td class="num">75,000</td><td class="num">45,000</td><td class="num">120,000</td></tr>
+            <tr><td>Project C</td><td class="num">30,000</td><td class="num">22,500</td><td class="num">52,500</td></tr>
+            <tr><td>Administration</td><td class="num">15,000</td><td class="num">7,500</td><td class="num">22,500</td></tr>
+            <tr><td>Grant B – inward charge</td><td class="num">350,000</td><td class="num">—</td><td class="num">350,000</td></tr>
+            <tr><td><strong>Total</strong></td><td class="num"><strong>530,000</strong></td><td class="num"><strong>150,000</strong></td><td class="num"><strong>680,000</strong> ✓</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </figure>
+    <h3>Example B — Dedicated grant account</h3>
+    <p>Donor X requires a separate account. Statement shows Rp85,000 of fees → <strong>Dr</strong> Bank charges – Grant X 85,000; <strong>Cr</strong> Bank – Grant X 85,000. Everything is direct; no driver needed. This is why donors and finance teams prefer dedicated accounts: the audit trail is the statement itself.</p>
+    <h3>Example C — Who bears the transfer fee: OUR / SHA / BEN</h3>
+    <figure class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-760" data-caption="SWIFT Charge Codes OUR SHA BEN" aria-label="SWIFT Charge Codes OUR SHA BEN">
+          <thead><tr><th scope="col">SWIFT code</th><th scope="col">Who pays</th><th scope="col">Effect</th></tr></thead>
+          <tbody>
+            <tr><td><strong>OUR</strong></td><td>Remitter pays all fees</td><td>Beneficiary receives full amount; fees are your expense, tagged to the paying project</td></tr>
+            <tr><td><strong>SHA</strong></td><td>Each side pays its own bank; correspondent fees deducted</td><td>Beneficiary receives less than instructed</td></tr>
+            <tr><td><strong>BEN</strong></td><td>Beneficiary pays all fees</td><td>Amount arrives net of all charges</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </figure>
+    <p><strong>Trap:</strong> with SHA/BEN a partner or supplier receives less than invoiced — your payable stays open. Either gross-up/top-up per contract, or obtain written acceptance of net settlement; never silently clear the shortfall to "bank charges." Some ERP flows formalize this: Oracle's Asia/Pacific payment feature lets you deduct bank charges from supplier payments, auto-generating entries through a discount-type account, with a manual entry when the charge hits the bank statement <a class="cite" href="https://docs.oracle.com/en/cloud/saas/financials/26d/fauap/how-bank-charges-are-accounted.html" target="_blank" rel="noopener" aria-label="Source 11: Oracle How Bank Charges Are Accounted">[11]</a>.</p>
+  </section>
+
+  <!-- 8 -->
+  <section class="doc-section" id="donors" style="--sec-acc:var(--acc-plum)">
+    <header class="sec-head" data-ghost="08">
+      <h2><span class="h-num">8.</span> Donor and Grant Compliance</h2>
+      <button type="button" class="sec-anchor" data-anchor="donors" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </header>
+    <p><strong>The grant agreement overrides your internal policy.</strong> Check eligibility before charging anything to a donor.</p>
+    <figure class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-760" data-caption="Donor Framework Rules of Thumb" aria-label="Donor Framework Rules of Thumb">
+          <thead><tr><th scope="col">Framework</th><th scope="col">Rule of thumb</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Horizon Europe</strong></td><td>Bank charges for transfers <em>from</em> the EU Commission are <strong>non-eligible</strong>, as are currency exchange losses <a class="cite" href="https://www.ffg.at/en/europe/heu/legal-financial/theme_eligible-costs" target="_blank" rel="noopener" aria-label="Source 33: FFG Horizon Europe eligible costs">[33]</a></td></tr>
+            <tr><td><strong>H2020 / EU external actions</strong></td><td>Charges for <em>distributing</em> EU funding to partners may be eligible for the coordinator if eligibility conditions are met <a class="cite" href="https://www.h2020.cz/files/hlavsova/Czech-FAQs-GENERAL-27-04-21-FINAL.pdf" target="_blank" rel="noopener" aria-label="Source 39: Czech H2020 FAQs">[39]</a></td></tr>
+            <tr><td><strong>IPA III</strong></td><td>Bank charges are explicitly listed among eligible financial-service costs in the financing agreement's general conditions <a class="cite" href="https://portal.mdt.gov.mk/post-body-files/ipaiii23-file-riY8.pdf" target="_blank" rel="noopener" aria-label="Source 36: IPA III Financing Agreement Annex II">[36]</a></td></tr>
+            <tr><td><strong>US 2 CFR 200 (Uniform Guidance)</strong></td><td>Every cost charged to an award must pass the allowability tests of §200.403 — necessary, reasonable, allocable, consistently treated <a class="cite" href="https://www.usewisecost.com/blog/uniform-guidance-compliance-nonprofits" target="_blank" rel="noopener" aria-label="Source 43: Uniform Guidance compliance overview">[43]</a></td></tr>
+            <tr><td><strong>Any donor</strong></td><td>Allocate shared costs so each funder pays only its fair share, using a consistent, documented method <a class="cite" href="https://www.nonprofitaccountingbasics.org/cost-allocations-basics" target="_blank" rel="noopener" aria-label="Source 5: Nonprofit Accounting Basics">[5]</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </figure>
+    <p><strong>Practical compliance rules:</strong></p>
+    <ul>
+      <li>Dedicated-account charges → direct cost to that grant (usually eligible; verify).</li>
+      <li>Inward transfer charges on donor installments → check who contractually bears them; under many EU instruments the Commission bears its own transfer costs, so charging them again to the grant is ineligible <a class="cite" href="https://www.ffg.at/en/europe/heu/legal-financial/theme_eligible-costs" target="_blank" rel="noopener" aria-label="Source 33: FFG Horizon Europe eligible costs">[33]</a>.</li>
+      <li><strong>No double charging</strong>: a fee charged directly to Grant A must not also sit in the indirect pool allocated to Grant A.</li>
+      <li>Disclose the allocation methodology in the cost allocation policy and audited financial statement notes — this is expected practice for nonprofits <a class="cite" href="https://www.nonprofitaccountingbasics.org/cost-allocations-basics" target="_blank" rel="noopener" aria-label="Source 5: Nonprofit Accounting Basics">[5]</a>.</li>
+      <li>Keep the monthly allocation schedule as the audit bridge between bank statements and donor reports.</li>
+    </ul>
+  </section>
+
+  <!-- 9 -->
+  <section class="doc-section" id="systems" style="--sec-acc:var(--acc-amber)">
+    <header class="sec-head" data-ghost="09">
+      <h2><span class="h-num">9.</span> Implementation in Accounting Systems</h2>
+      <button type="button" class="sec-anchor" data-anchor="systems" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </header>
+    <figure class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-760" data-caption="Accounting System Mechanisms" aria-label="Accounting System Mechanisms">
+          <thead><tr><th scope="col">System</th><th scope="col">Mechanism</th></tr></thead>
+          <tbody>
+            <tr><td><strong>ERPNext</strong></td><td><em>Cost Center Allocation</em>: post to one main cost center; the system splits the GL amount to receiving cost centers by submitted percentages totaling 100% (e.g., 50/30/20), effective from a "Valid From" date; the transaction total never changes, only the cost-center classification <a class="cite" href="https://docs.frappe.io/erpnext/cost_center_allocation" target="_blank" rel="noopener" aria-label="Source 9: ERPNext Cost Center Allocation">[9]</a></td></tr>
+            <tr><td><strong>Sage Intacct</strong></td><td>Transaction allocations applied to bills, invoices, or journal entries — e.g., distributing a cost across departments by a defined basis such as square footage <a class="cite" href="https://www.intacct.com/ia/docs/en_US/help_action/General_Ledger/Allocations/Transaction_allocations/transaction-allocations-run.htm" target="_blank" rel="noopener" aria-label="Source 20: Sage Intacct transaction allocations">[20]</a></td></tr>
+            <tr><td><strong>Oracle Fusion (Asia/Pacific)</strong></td><td>Bank charges deducted from payments with automatic accounting entries, plus manual recording of the statement charge <a class="cite" href="https://docs.oracle.com/en/cloud/saas/financials/26d/fauap/how-bank-charges-are-accounted.html" target="_blank" rel="noopener" aria-label="Source 11: Oracle How Bank Charges Are Accounted">[11]</a></td></tr>
+            <tr><td><strong>QuickBooks / Xero</strong></td><td>No built-in allocation engine → monthly allocation journal entry with classes/tracking categories per cost center <a class="cite" href="https://www.nonprofitaccountingbasics.org/cost-allocations-basics" target="_blank" rel="noopener" aria-label="Source 5: Nonprofit Accounting Basics">[5]</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </figure>
+    <p><strong>System design tips:</strong></p>
+    <ul>
+      <li>Use two GL accounts: <em>Bank charges – direct</em> and <em>Bank charges – shared (to allocate)</em>; the second must end every month at zero.</li>
+      <li>When the business basis changes, create a <strong>new allocation rule with a later effective date</strong> — never rewrite the meaning of already-posted transactions <a class="cite" href="https://docs.frappe.io/erpnext/cost_center_allocation" target="_blank" rel="noopener" aria-label="Source 9: ERPNext Cost Center Allocation">[9]</a>.</li>
+      <li>Line-by-line allocation (by natural expense account) is more labor-intensive but gives far better transparency than one lump "indirect allocation" line, and is preferred by funders <a class="cite" href="https://www.nonprofitaccountingbasics.org/cost-allocations-basics" target="_blank" rel="noopener" aria-label="Source 5: Nonprofit Accounting Basics">[5]</a>.</li>
+    </ul>
+  </section>
+
+  <!-- 10 -->
+  <section class="doc-section" id="controls" style="--sec-acc:var(--acc-emerald)">
+    <header class="sec-head" data-ghost="10">
+      <h2><span class="h-num">10.</span> Internal Control Checklist</h2>
+      <button type="button" class="sec-anchor" data-anchor="controls" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </header>
+    <ul>
+      <li>☐ Written allocation policy: hierarchy, drivers, materiality threshold, approval authority.</li>
+      <li>☐ Driver statistics taken from the ledger, reviewed monthly.</li>
+      <li>☐ Maker–checker: preparer ≠ approver of the allocation journal.</li>
+      <li>☐ Completeness: every charge line on every statement is posted (reconciliation tie-out).</li>
+      <li>☐ Shared pool account = zero after allocation.</li>
+      <li>☐ Donor eligibility checked <strong>before</strong> charging grants; no double charging.</li>
+      <li>☐ Same method applied across all funders and periods; changes documented prospectively.</li>
+      <li>☐ Anomaly review: fee spikes, unfamiliar charges, duplicate fees — query the bank.</li>
+      <li>☐ Cost minimization: use BI-FAST (max Rp2,500) instead of pricier channels where limits allow <a class="cite" href="https://www.bi.go.id/id/publikasi/ruang-media/news-release/Documents/FAQ_BI-FAST-SP_2327021.pdf" target="_blank" rel="noopener" aria-label="Source 61: Bank Indonesia BI-FAST FAQ">[61]</a>, batch payments, negotiate tariffs, close dormant accounts.</li>
+      <li>☐ Dedicated accounts where donors require them.</li>
+      <li>☐ Archive: statements, fee advices, driver data, schedule, journals, approvals.</li>
+    </ul>
+  </section>
+
+  <!-- 11 -->
+  <section class="doc-section" id="pitfalls" style="--sec-acc:var(--acc-red)">
+    <header class="sec-head" data-ghost="11">
+      <h2><span class="h-num">11.</span> Common Pitfalls</h2>
+      <button type="button" class="sec-anchor" data-anchor="pitfalls" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </header>
+    <figure class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-760" data-caption="Common Pitfalls and Consequences" aria-label="Common Pitfalls and Consequences">
+          <thead><tr><th scope="col">No.</th><th scope="col">Mistake</th><th scope="col">Consequence</th></tr></thead>
+          <tbody>
+            <tr><td class="idx">1</td><td>All fees dumped into admin overhead</td><td>Understated program costs; lost cost recovery</td></tr>
+            <tr><td class="idx">2</td><td>Shared fees charged 100% to one donor</td><td>Ineligible expenditure; audit finding</td></tr>
+            <tr><td class="idx">3</td><td>Same fee charged directly <em>and</em> via indirect pool</td><td>Double charging</td></tr>
+            <tr><td class="idx">4</td><td>Driver changed month-to-month without justification</td><td>Inconsistency; funder challenge <a class="cite" href="https://www.nonprofitaccountingbasics.org/cost-allocations-basics" target="_blank" rel="noopener" aria-label="Source 5: Nonprofit Accounting Basics">[5]</a></td></tr>
+            <tr><td class="idx">5</td><td>FX loss coded as "bank charges"</td><td>Misclassification; FX losses are non-eligible under some grants <a class="cite" href="https://www.ffg.at/en/europe/heu/legal-financial/theme_eligible-costs" target="_blank" rel="noopener" aria-label="Source 33: FFG Horizon Europe eligible costs">[33]</a></td></tr>
+            <tr><td class="idx">6</td><td>Fees netted against donations/revenue</td><td>Understated income and expense; gross principle violated</td></tr>
+            <tr><td class="idx">7</td><td>SHA/BEN shortfalls silently written off</td><td>Open payables, partner disputes, hidden costs</td></tr>
+            <tr><td class="idx">8</td><td>Budget-based split when actual usage differs wildly</td><td>Unfair allocation; violates proportional benefit <a class="cite" href="https://finance.uw.edu/pafc/spending/cost-allocation" target="_blank" rel="noopener" aria-label="Source 29: University of Washington Cost Allocation">[29]</a></td></tr>
+            <tr><td class="idx">9</td><td>Pool account left with a balance</td><td>Unallocated costs distort all reports</td></tr>
+            <tr><td class="idx">10</td><td>Charges posted only when noticed, not at reconciliation</td><td>Missing expenses, wrong period</td></tr>
+            <tr><td class="idx">11</td><td>ERP percentages edited retroactively</td><td>Historical reports silently rewritten <a class="cite" href="https://docs.frappe.io/erpnext/cost_center_allocation" target="_blank" rel="noopener" aria-label="Source 9: ERPNext Cost Center Allocation">[9]</a></td></tr>
+            <tr><td class="idx">12</td><td>VAT on fees ignored or misclassified</td><td>Input-tax errors; wrong allocation totals <a class="cite" href="https://www.instagram.com/p/DfWPCMhC2pc/" target="_blank" rel="noopener" aria-label="Source 75: PPN on service fees only">[75]</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </figure>
+  </section>
+
+  <!-- 12 -->
+  <section class="doc-section" id="policy" style="--sec-acc:var(--acc-blue)">
+    <header class="sec-head" data-ghost="12">
+      <h2><span class="h-num">12.</span> Sample Policy Wording (Template)</h2>
+      <button type="button" class="sec-anchor" data-anchor="policy" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </header>
+    <aside class="callout info">
+      <svg class="icon" aria-hidden="true"><use href="#i-quote"/></svg>
+      <p><em>Bank charges identifiable with a specific project's transactions, or arising on a dedicated project bank account, are charged directly to that project. Charges on shared accounts are accumulated monthly and allocated to benefiting projects in proportion to [transaction count / expenditure], based on ledger statistics for the month. Amounts below Rp[threshold] per month are charged to unrestricted administration. The allocation basis is applied consistently to all funders, reviewed annually, and changed only prospectively with Finance Manager approval. Charges are charged to a grant only where the grant agreement permits, and no charge is recovered twice.</em></p>
+    </aside>
+  </section>
+
+  <!-- 13 -->
+  <section class="doc-section" id="references" style="--sec-acc:var(--acc-cyan)">
+    <header class="sec-head" data-ghost="13">
+      <h2><span class="h-num">13.</span> Key References</h2>
+      <button type="button" class="sec-anchor" data-anchor="references" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </header>
+    <ol class="ref-list">
+      <li class="ref-card" id="ref-5"><a href="https://www.nonprofitaccountingbasics.org/cost-allocations-basics" target="_blank" rel="noopener">Nonprofit Accounting Basics — Cost Allocations: The Basics<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain" data-decor>nonprofitaccountingbasics.org</span><p>drivers, consistency, disclosure. Cited as [5].</p></li>
+      <li class="ref-card" id="ref-29"><a href="https://finance.uw.edu/pafc/spending/cost-allocation" target="_blank" rel="noopener">University of Washington Finance — Cost Allocation<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain" data-decor>finance.uw.edu</span><p>proportional benefit vs. interrelationship rule, usage-based examples. Cited as [29].</p></li>
+      <li class="ref-card" id="ref-9"><a href="https://docs.frappe.io/erpnext/cost_center_allocation" target="_blank" rel="noopener">ERPNext Docs — Cost Center Allocation<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain" data-decor>docs.frappe.io</span><p>percentage splits, effective dates, GL behavior. Cited as [9].</p></li>
+      <li class="ref-card" id="ref-11"><a href="https://docs.oracle.com/en/cloud/saas/financials/26d/fauap/how-bank-charges-are-accounted.html" target="_blank" rel="noopener">Oracle Financials for Asia/Pacific — How Bank Charges Are Accounted<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain" data-decor>docs.oracle.com</span><p>Cited as [11].</p></li>
+      <li class="ref-card" id="ref-20"><a href="https://www.intacct.com/ia/docs/en_US/help_action/General_Ledger/Allocations/Transaction_allocations/transaction-allocations-run.htm" target="_blank" rel="noopener">Sage Intacct — Apply a transaction allocation<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain" data-decor>intacct.com</span><p>Cited as [20].</p></li>
+      <li class="ref-card" id="ref-33"><a href="https://www.ffg.at/en/europe/heu/legal-financial/theme_eligible-costs" target="_blank" rel="noopener">FFG — Eligible costs in Horizon Europe<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain" data-decor>ffg.at</span><p>non-eligible bank charges and FX losses. Cited as [33].</p></li>
+      <li class="ref-card" id="ref-39"><a href="https://www.h2020.cz/files/hlavsova/Czech-FAQs-GENERAL-27-04-21-FINAL.pdf" target="_blank" rel="noopener">H2020 Czech FAQs — eligibility of distribution bank charges for coordinators<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain" data-decor>h2020.cz</span><p>Cited as [39].</p></li>
+      <li class="ref-card" id="ref-36"><a href="https://portal.mdt.gov.mk/post-body-files/ipaiii23-file-riY8.pdf" target="_blank" rel="noopener">IPA III Financing Agreement, Annex II — bank charges within eligible costs<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain" data-decor>portal.mdt.gov.mk</span><p>Cited as [36].</p></li>
+      <li class="ref-card" id="ref-43"><a href="https://www.usewisecost.com/blog/uniform-guidance-compliance-nonprofits" target="_blank" rel="noopener">Uniform Guidance compliance overview — 2 CFR 200.403 allowability tests<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain" data-decor>usewisecost.com</span><p>Cited as [43].</p></li>
+      <li class="ref-card" id="ref-56"><a href="https://news.ddtc.co.id/berita/nasional/44251/jasa-keuangan-dan-asuransi-dapat-fasilitas-bebas-ppn-begini-aturannya" target="_blank" rel="noopener">DDTCNews — PP 49/2022 Article 14, VAT exemption for financial services<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain" data-decor>news.ddtc.co.id</span><p>Cited as [56].</p></li>
+      <li class="ref-card" id="ref-68"><a href="https://news.ddtc.co.id/berita/nasional/1823970/transfer-uang-di-bank-yang-sama-tidak-dikenai-ppn-begini-ketentuannya" target="_blank" rel="noopener">DDTCNews — same-bank transfers excluded from VAT<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain" data-decor>news.ddtc.co.id</span><p>Cited as [68].</p></li>
+      <li class="ref-card" id="ref-77"><a href="https://keuangan.kontan.co.id/news/menkeu-tegaskan-transfer-antarbank-tak-kena-ppn-pajak-hanya-berlaku-atas-biaya-jasa" target="_blank" rel="noopener">Kontan — VAT applies to service fees, not transfer principal<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain" data-decor>keuangan.kontan.co.id</span><p>Cited as [77].</p></li>
+      <li class="ref-card" id="ref-61"><a href="https://www.bi.go.id/id/publikasi/ruang-media/news-release/Documents/FAQ_BI-FAST-SP_2327021.pdf" target="_blank" rel="noopener">Bank Indonesia — BI-FAST FAQ, maximum Rp2,500 customer fee<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain" data-decor>bi.go.id</span><p>Cited as [61].</p></li>
+      <li class="ref-card" id="ref-65"><a href="https://finansial.bisnis.com/read/20220105/90/1485683/ini-bank-yang-sudah-terapkan-bi-fast-biaya-transfer-antar-bank-rp2500" target="_blank" rel="noopener">Bisnis — SKNBI maximum Rp2,900 vs. BI-FAST<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain" data-decor>finansial.bisnis.com</span><p>Cited as [65].</p></li>
+      <li class="ref-card" id="ref-62"><a href="https://wise.com/id/blog/biaya-transfer-antar-bank" target="_blank" rel="noopener">Wise — Indonesian interbank transfer fee comparison<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain" data-decor>wise.com</span><p>Cited as [62].</p></li>
+      <li class="ref-card" id="ref-63"><a href="https://www.instagram.com/p/CVU7kV4Namy/" target="_blank" rel="noopener">Instagram — RTOL Rp6,500 vs BI-FAST Rp2,500 (post)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain" data-decor>instagram.com</span><p>Cited as [63].</p></li>
+      <li class="ref-card" id="ref-75"><a href="https://www.instagram.com/p/DfWPCMhC2pc/" target="_blank" rel="noopener">Instagram — PPN hanya pada biaya jasa (PMK 69/2022) (post)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain" data-decor>instagram.com</span><p>Cited as [75].</p></li>
+    </ol>
+    <div class="closing-panel">
+      <p><strong>Bottom line:</strong> identify first, allocate second. Trace every charge directly where possible; pool only the genuinely shared residue; split it with a causal, consistent, documented driver; respect donor eligibility; and let the monthly bank reconciliation and a zeroed-out pool account prove the allocation is complete.</p>
+    </div>
+    <a class="back-top-link" href="#top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg>Back to top ↑</a>
+  </section>
+
+</main>
+
+<footer lang="en">
+  HTML document • Bank Charges Allocation — A Comprehensive Practical Guide • Reference date 5 December 2026
+</footer>
+
+<button type="button" id="backToTop" aria-label="Back to top" title="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button>
+<div class="toast-root" id="toastRoot" role="status" aria-live="polite" aria-atomic="false"></div>
+</body>
+</html>
