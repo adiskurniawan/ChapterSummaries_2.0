@@ -1,3 +1,6 @@
+<!doctype html>
+<!DOCTYPE html>
+
 <!DOCTYPE html>
 
 <html lang="id">
@@ -11,7 +14,8 @@
 <style>
     /* Page-scoped layout update: collapsible header, fixed three-row sticky TOC, and viewer-compatible anchor offset. */
     :root { --tv-header-min-height: 0px; }
-    html { scroll-behavior: smooth; scroll-padding-top: 180px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 110px; }
+    #mainContent h2[id] { scroll-margin-top:110px; }
     body { margin: 0; min-width: 0; overflow-x: clip; background: var(--bg, #fff); color: var(--text, #111827); }
     .page-shell { width: min(100% - 32px, 1560px); margin: 0 auto; }
     #topHeader { margin: 18px 0 12px; border: 1px solid var(--border, #e5e7eb); border-radius: 12px; background: var(--panel, #f8fafc); overflow: hidden; }
@@ -27,15 +31,36 @@
     .header-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
     .header-actions button, .header-actions a { display:inline-flex; align-items:center; justify-content:center; min-height:36px; padding:6px 12px; border:1px solid var(--border, #d1d5db); border-radius:7px; background:var(--button-bg, #f3f4f6); color:var(--button-text, #111827); font:inherit; font-size:.9rem; text-decoration:none; cursor:pointer; white-space:nowrap; }
     .header-actions a.primary { background:var(--accent, #2563eb); color:#fff; border-color:var(--accent, #2563eb); }
-    #tocStickyStart { height:0; margin:0; padding:0; border:0; line-height:0; }
     #stickyMainHeader { position:sticky; top:0; z-index:1002; margin:0 0 16px; padding:8px 10px 10px; border:1px solid var(--border, #d1d5db); border-radius:10px; background:var(--bg, #fff); box-shadow:0 4px 14px rgba(15,23,42,.08); }
     #stickyMainHeader .toc-heading { margin:0 0 6px; font-size:.95rem; font-weight:700; }
-    #tocBar { display:block; width:100%; max-width:100%; overflow-x:auto; overflow-y:hidden; padding:0 0 4px; scrollbar-width:thin; }
-    #tocBar ul { display:grid; grid-template-columns:repeat(7, minmax(112px, 1fr)); grid-template-rows:repeat(3, auto); align-items:stretch; gap:6px; width:100%; min-width:820px; margin:0; padding:0; list-style:none; }
-    #tocBar li { min-width:0; margin:0; padding:0; }
-    #tocBar a { display:flex; align-items:center; min-height:34px; box-sizing:border-box; padding:6px 9px; border:1px solid transparent; border-radius:6px; color:var(--toc-link, #2563eb); text-decoration:none; font-size:.82rem; line-height:1.25; white-space:normal; overflow-wrap:anywhere; }
-    #tocBar a:hover, #tocBar a:focus-visible { background:var(--toc-link-hover-bg, #e0f2fe); color:var(--toc-link-hover-color, #1e40af); outline:2px solid var(--focus-ring, rgba(37,99,235,.25)); outline-offset:1px; }
-    #tocBar a.toc-active { background:var(--accent, #2563eb); color:#fff; font-weight:700; }
+    /* Match the horizontal, single-row TOC used by List_0024. */
+    #stickyMainHeader { position:sticky; top:0; z-index:1002; }
+    #tocBar {
+      display:flex; align-items:center; gap:12px; width:100%; max-width:100%;
+      overflow-x:auto; overflow-y:hidden; padding:6px 4px; background:transparent;
+      -webkit-overflow-scrolling:touch; scrollbar-width:thin;
+      overscroll-behavior-x:contain;
+    }
+    #tocBar ul {
+      display:flex; flex-flow:row nowrap; align-items:center; gap:8px;
+      width:max-content; min-width:max-content; margin:0; padding:0; list-style:none;
+    }
+    #tocBar li { flex:0 0 auto; margin:0; padding:0; white-space:nowrap; }
+    #tocBar a {
+      display:inline-block; white-space:nowrap; padding:6px 10px;
+      color:var(--toc-link); border-radius:6px; text-decoration:none;
+      line-height:1.25; -webkit-tap-highlight-color:transparent; touch-action:manipulation;
+    }
+    #tocBar a.toc-active {
+      background-color:var(--accent, #2563eb); color:#fff; font-weight:600;
+    }
+    @media (hover:hover) and (pointer:fine) {
+      #tocBar a:hover { background:var(--toc-link-hover-bg); color:var(--toc-link-hover-color); }
+      #tocBar a.toc-active:hover { background-color:var(--accent, #2563eb); }
+    }
+    #tocBar::-webkit-scrollbar { height:6px; }
+    #tocBar::-webkit-scrollbar-track { background:transparent; }
+    #tocBar::-webkit-scrollbar-thumb { background:var(--accent, #2563eb); border-radius:3px; }
     #mainContent { width:100%; max-width:none; margin:0; padding:0 0 30px; }
     #mainContent > p, #mainContent > h2, #mainContent > h3, #mainContent > ul, #mainContent > section { max-width:none; }
     #mainContent p { line-height:1.65; margin:0 0 14px; }
@@ -45,10 +70,9 @@
     #mainContent ul.source-list li { margin:0 0 6px; line-height:1.55; }
     .table-wrapper { width:100%; margin:4px 0 22px; padding:0; border:0; background:transparent; }
     .table-caption { display:block; width:100%; box-sizing:border-box; margin:0 0 6px; text-align:left; font-weight:700; color:var(--text, #111827); }
-    .table-header-wrapper { display:flex !important; align-items:center; justify-content:flex-start !important; gap:7px !important; flex-wrap:wrap !important; width:100%; box-sizing:border-box; margin:0 0 6px; padding:0; overflow:visible !important; }
-    .copy-buttons { display:flex !important; align-items:center; justify-content:flex-start !important; flex:0 1 auto !important; flex-wrap:wrap; gap:6px; width:auto !important; }
-    .table-header-wrapper button { display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto !important; width:auto !important; min-height:36px; max-width:100%; box-sizing:border-box; padding:6px 10px; border:1px solid var(--border, #d1d5db); border-radius:6px; background:var(--button-bg, #f3f4f6); color:var(--button-text, #111827); font:inherit; font-size:12px; line-height:1.15; white-space:nowrap; cursor:pointer; }
-    .table-container { width:100%; max-width:100%; overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch; border:1px solid var(--border, #e5e7eb); border-radius:8px; }
+    #mainContent .table-wrapper > h3.table-caption { margin:0 0 8px; padding:0; border:0; font-size:1rem; line-height:1.35; }
+    .table-header-wrapper { display:flex; align-items:center; justify-content:flex-start; gap:8px; flex-wrap:wrap; width:100%; margin:0 0 8px; }
+.table-container { width:100%; max-width:100%; overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch; border:1px solid var(--border, #e5e7eb); border-radius:8px; }
     .table-container table { width:100%; min-width:max-content; margin:0; table-layout:auto; border-collapse:collapse; }
     .table-container th, .table-container td { position:static !important; inset-inline-start:auto !important; left:auto !important; top:auto !important; z-index:auto !important; width:auto !important; min-width:64px; max-width:620px; padding:9px 11px; border:1px solid var(--border, #e5e7eb); vertical-align:top; text-align:left; white-space:normal; overflow-wrap:anywhere; word-break:normal; }
     .table-container th { background:var(--panel, #f8fafc); font-weight:700; overflow-wrap:normal; }
@@ -65,7 +89,7 @@
       #topHeader > summary { padding:13px; }
       .header-body { padding:0 13px 13px; }
       #stickyMainHeader { padding:7px 8px 8px; border-radius:8px; }
-      #tocBar ul { min-width:820px; grid-template-columns:repeat(7, minmax(112px, 1fr)); }
+      #tocBar ul { width:max-content; min-width:max-content; flex-flow:row nowrap; }
       #mainContent h2 { margin-top:23px; }
       #mainContent p { font-size:.96rem; }
       .table-header-wrapper button { min-height:34px; padding:5px 8px; font-size:11px; }
@@ -84,11 +108,7 @@
       a { color:inherit; text-decoration:none; }
     }
   </style>
-<style id="toc-navigation-final-fix">
-    html { scroll-padding-top: 190px !important; }
-    #stickyMainHeader { position: sticky !important; top: 0 !important; z-index: 1002 !important; }
-    #mainContent h2[id] { scroll-margin-top: 190px !important; }
-</style></head>
+</head>
 <body data-index-url="tables_index.json" data-worker-url="assets/worker.js">
 <div class="page-shell" id="top">
 <details id="topHeader" open="">
@@ -103,18 +123,11 @@
 <span>Bahasa: Indonesia</span>
 <span>Cakupan: NGO / yayasan / organisasi nirlaba</span>
 </div>
-<div class="header-actions">
-<button onclick="window.print()" type="button">Print / Save as PDF</button>
-<button onclick="copyDocumentText()" type="button">Copy text</button>
-<button id="toggleAllBtn" onclick="toggleAllTables()" type="button">Collapse All Tables</button>
-<a class="primary" href="#referensi">Lihat referensi</a>
-</div>
-</div>
+<div aria-label="Tables Viewer controls" id="tv-header" role="toolbar"><div><button id="modeBtn" onclick="toggleMode()" type="button">Theme</button><button id="toggleAllBtn" onclick="toggleAllTables()" type="button">Collapse All Tables</button></div><div><button onclick="copyAllTablesPlain()" type="button">Copy All Tables (Plain Text)</button><button onclick="copyAllTablesMarkdown()" type="button">Copy All Tables (Markdown)</button><button onclick="resetAllTables()" type="button">Reset All Tables</button></div></div><div class="header-actions"><button onclick="window.print()" type="button">Print / Save as PDF</button><a class="primary" href="#referensi">Lihat referensi</a></div></div>
 </details>
-<div id="tocStickyStart" aria-hidden="true"></div>
-<section aria-label="Table of contents" data-toc-sticky-header="true" id="stickyMainHeader">
+<header aria-label="Table of contents" class="viewer-sticky-header" data-toc-sticky-header="true" id="stickyMainHeader">
 <p class="toc-heading">Daftar isi</p>
-<nav aria-label="Daftar isi" id="tocBar">
+<nav aria-label="Daftar isi satu baris; geser horizontal untuk melihat semua bagian" id="tocBar" tabindex="0">
 <ul><li><a href="#section-1">Gambaran umum</a></li>
 <li><a href="#section-2">Konsultan perorangan</a></li>
 <li><a href="#section-3">Tenaga ahli</a></li>
@@ -135,23 +148,12 @@
 <li><a href="#section-18">Rekomendasi klasifikasi</a></li>
 <li><a href="#referensi">Referensi</a></li></ul>
 </nav>
-</section>
+</header>
 <main id="mainContent">
 <h2 class="section-heading" id="section-1" tabindex="-1">1. Mengenal berbagai bentuk kerja sama</h2>
 <p>Kerja sama antara NGO dan orang perseorangan tidak selalu berarti mempekerjakan orang tersebut sebagai karyawan. Bentuk hubungan harus dipilih berdasarkan substansi pekerjaan, tingkat kendali, tanggung jawab, tujuan pembayaran, serta ketentuan hukum dan donor.</p>
 <section class="table-wrapper" id="table-1">
-
-<div aria-label="Table actions" class="table-header-wrapper">
-<div class="copy-buttons">
-<button class="copy-plain-btn" onclick="copyPlain(this)" type="button">Copy Plain Table</button>
-<button class="copy-markdown-btn" onclick="copyMarkdown(this)" type="button">Copy Markdown Table</button>
-<button class="export-csv-btn" onclick="exportCsv(this)" type="button">Export CSV</button>
-<button class="export-json-btn" onclick="exportJson(this)" type="button">Export JSON</button>
-<button class="export-xlsx-btn" onclick="exportXlsx(this)" type="button">Export XLSX</button>
-<button class="export-pdf-btn" onclick="exportPdf(this)" type="button">Export PDF</button>
-</div>
-<button class="toggle-table-btn" onclick="toggleTable(this)" type="button">Collapse Table</button>
-</div>
+<div aria-label="Table actions" class="table-header-wrapper table-controls" role="toolbar"><div class="copy-buttons"><button class="copy-btn" onclick="copyTablePlain(this)" type="button">Copy Plain Table</button><button class="copy-btn" onclick="copyTableMarkdown(this)" type="button">Copy Markdown Table</button><button onclick="exportTableCSV(this)" type="button">Export CSV</button><button onclick="exportTableJSON(this)" type="button">Export JSON</button><button class="export-xlsx" onclick="exportTableXLSX(this)" type="button">Export XLSX</button><button onclick="exportTablePDF(this)" type="button">Export PDF</button><button onclick="exportTableMarkdown(this)" type="button">Export Markdown</button></div><button class="toggle-table-btn" onclick="toggleTable(this)" type="button">Collapse Table</button></div>
 <div class="table-container"><table><thead><tr>
 <th scope="col">No.</th>
 <th scope="col">Bentuk kerja sama</th>
@@ -186,20 +188,8 @@
 <li>Melakukan monitoring and evaluation (M&amp;E).</li>
 <li>Melakukan penelitian, analisis data, dan penyusunan laporan.</li>
 </ul>
-<h3>Jenis konsultan perorangan</h3>
-<section class="table-wrapper" id="table-2">
-<div class="table-caption">Jenis konsultan perorangan</div>
-<div aria-label="Table actions" class="table-header-wrapper">
-<div class="copy-buttons">
-<button class="copy-plain-btn" onclick="copyPlain(this)" type="button">Copy Plain Table</button>
-<button class="copy-markdown-btn" onclick="copyMarkdown(this)" type="button">Copy Markdown Table</button>
-<button class="export-csv-btn" onclick="exportCsv(this)" type="button">Export CSV</button>
-<button class="export-json-btn" onclick="exportJson(this)" type="button">Export JSON</button>
-<button class="export-xlsx-btn" onclick="exportXlsx(this)" type="button">Export XLSX</button>
-<button class="export-pdf-btn" onclick="exportPdf(this)" type="button">Export PDF</button>
-</div>
-<button class="toggle-table-btn" onclick="toggleTable(this)" type="button">Collapse Table</button>
-</div>
+<section class="table-wrapper" id="table-2"><h3 class="table-caption">Jenis konsultan perorangan</h3>
+<div aria-label="Table actions" class="table-header-wrapper table-controls" role="toolbar"><div class="copy-buttons"><button class="copy-btn" onclick="copyTablePlain(this)" type="button">Copy Plain Table</button><button class="copy-btn" onclick="copyTableMarkdown(this)" type="button">Copy Markdown Table</button><button onclick="exportTableCSV(this)" type="button">Export CSV</button><button onclick="exportTableJSON(this)" type="button">Export JSON</button><button class="export-xlsx" onclick="exportTableXLSX(this)" type="button">Export XLSX</button><button onclick="exportTablePDF(this)" type="button">Export PDF</button><button onclick="exportTableMarkdown(this)" type="button">Export Markdown</button></div><button class="toggle-table-btn" onclick="toggleTable(this)" type="button">Collapse Table</button></div>
 <div class="table-container"><table><thead><tr>
 <th scope="col">Jenis konsultan</th>
 <th scope="col">Contoh pekerjaan</th>
@@ -222,20 +212,8 @@
 </tbody></table></div></section>
 <h3>Kontrak dan TOR</h3>
 <p>Dokumen yang umum digunakan adalah Individual Consultancy Agreement atau Perjanjian Jasa Konsultansi Perorangan. Kontrak sebaiknya dilengkapi Terms of Reference (TOR), yang menjelaskan latar belakang, tujuan, ruang lingkup, deliverables, jadwal, dan kriteria penerimaan hasil.</p>
-<h3>Contoh paket konsultansi</h3>
-<section class="table-wrapper" id="table-3">
-<div class="table-caption">Contoh paket konsultansi</div>
-<div aria-label="Table actions" class="table-header-wrapper">
-<div class="copy-buttons">
-<button class="copy-plain-btn" onclick="copyPlain(this)" type="button">Copy Plain Table</button>
-<button class="copy-markdown-btn" onclick="copyMarkdown(this)" type="button">Copy Markdown Table</button>
-<button class="export-csv-btn" onclick="exportCsv(this)" type="button">Export CSV</button>
-<button class="export-json-btn" onclick="exportJson(this)" type="button">Export JSON</button>
-<button class="export-xlsx-btn" onclick="exportXlsx(this)" type="button">Export XLSX</button>
-<button class="export-pdf-btn" onclick="exportPdf(this)" type="button">Export PDF</button>
-</div>
-<button class="toggle-table-btn" onclick="toggleTable(this)" type="button">Collapse Table</button>
-</div>
+<section class="table-wrapper" id="table-3"><h3 class="table-caption">Contoh paket konsultansi</h3>
+<div aria-label="Table actions" class="table-header-wrapper table-controls" role="toolbar"><div class="copy-buttons"><button class="copy-btn" onclick="copyTablePlain(this)" type="button">Copy Plain Table</button><button class="copy-btn" onclick="copyTableMarkdown(this)" type="button">Copy Markdown Table</button><button onclick="exportTableCSV(this)" type="button">Export CSV</button><button onclick="exportTableJSON(this)" type="button">Export JSON</button><button class="export-xlsx" onclick="exportTableXLSX(this)" type="button">Export XLSX</button><button onclick="exportTablePDF(this)" type="button">Export PDF</button><button onclick="exportTableMarkdown(this)" type="button">Export Markdown</button></div><button class="toggle-table-btn" onclick="toggleTable(this)" type="button">Collapse Table</button></div>
 <div class="table-container"><table><thead><tr>
 <th scope="col">Komponen</th>
 <th scope="col">Contoh</th>
@@ -267,18 +245,7 @@
 <h2 class="section-heading" id="section-4" tabindex="-1">4. Professional Service Provider (Penyedia Jasa Perorangan)</h2>
 <p>Individu memberikan jasa profesional yang tidak selalu bersifat konsultansi atau pemberian nasihat. Contoh:</p>
 <section class="table-wrapper" id="table-4">
-
-<div aria-label="Table actions" class="table-header-wrapper">
-<div class="copy-buttons">
-<button class="copy-plain-btn" onclick="copyPlain(this)" type="button">Copy Plain Table</button>
-<button class="copy-markdown-btn" onclick="copyMarkdown(this)" type="button">Copy Markdown Table</button>
-<button class="export-csv-btn" onclick="exportCsv(this)" type="button">Export CSV</button>
-<button class="export-json-btn" onclick="exportJson(this)" type="button">Export JSON</button>
-<button class="export-xlsx-btn" onclick="exportXlsx(this)" type="button">Export XLSX</button>
-<button class="export-pdf-btn" onclick="exportPdf(this)" type="button">Export PDF</button>
-</div>
-<button class="toggle-table-btn" onclick="toggleTable(this)" type="button">Collapse Table</button>
-</div>
+<div aria-label="Table actions" class="table-header-wrapper table-controls" role="toolbar"><div class="copy-buttons"><button class="copy-btn" onclick="copyTablePlain(this)" type="button">Copy Plain Table</button><button class="copy-btn" onclick="copyTableMarkdown(this)" type="button">Copy Markdown Table</button><button onclick="exportTableCSV(this)" type="button">Export CSV</button><button onclick="exportTableJSON(this)" type="button">Export JSON</button><button class="export-xlsx" onclick="exportTableXLSX(this)" type="button">Export XLSX</button><button onclick="exportTablePDF(this)" type="button">Export PDF</button><button onclick="exportTableMarkdown(this)" type="button">Export Markdown</button></div><button class="toggle-table-btn" onclick="toggleTable(this)" type="button">Collapse Table</button></div>
 <div class="table-container"><table><thead><tr>
 <th scope="col">Penyedia jasa</th>
 <th scope="col">Jasa yang diberikan</th>
@@ -334,18 +301,7 @@
 <p>NGO dapat memberikan dukungan langsung kepada individu, misalnya Research Grant Recipient, Fellowship Recipient, Scholarship Recipient, Community Development Grant Recipient, atau Individual Beneficiary.</p>
 <p>Dokumen: Grant Agreement, Fellowship Agreement, Scholarship Agreement, atau Individual Funding Agreement.</p>
 <section class="table-wrapper" id="table-5">
-
-<div aria-label="Table actions" class="table-header-wrapper">
-<div class="copy-buttons">
-<button class="copy-plain-btn" onclick="copyPlain(this)" type="button">Copy Plain Table</button>
-<button class="copy-markdown-btn" onclick="copyMarkdown(this)" type="button">Copy Markdown Table</button>
-<button class="export-csv-btn" onclick="exportCsv(this)" type="button">Export CSV</button>
-<button class="export-json-btn" onclick="exportJson(this)" type="button">Export JSON</button>
-<button class="export-xlsx-btn" onclick="exportXlsx(this)" type="button">Export XLSX</button>
-<button class="export-pdf-btn" onclick="exportPdf(this)" type="button">Export PDF</button>
-</div>
-<button class="toggle-table-btn" onclick="toggleTable(this)" type="button">Collapse Table</button>
-</div>
+<div aria-label="Table actions" class="table-header-wrapper table-controls" role="toolbar"><div class="copy-buttons"><button class="copy-btn" onclick="copyTablePlain(this)" type="button">Copy Plain Table</button><button class="copy-btn" onclick="copyTableMarkdown(this)" type="button">Copy Markdown Table</button><button onclick="exportTableCSV(this)" type="button">Export CSV</button><button onclick="exportTableJSON(this)" type="button">Export JSON</button><button class="export-xlsx" onclick="exportTableXLSX(this)" type="button">Export XLSX</button><button onclick="exportTablePDF(this)" type="button">Export PDF</button><button onclick="exportTableMarkdown(this)" type="button">Export Markdown</button></div><button class="toggle-table-btn" onclick="toggleTable(this)" type="button">Collapse Table</button></div>
 <div class="table-container"><table><thead><tr>
 <th scope="col">Konsultan</th>
 <th scope="col">Penerima hibah / beasiswa</th>
@@ -373,18 +329,7 @@
 <p>Karyawan merupakan bagian dari struktur organisasi dan bekerja dalam hubungan kerja berdasarkan pengaturan yang berlaku.</p>
 <h2 class="section-heading" id="section-11" tabindex="-1">11. Perbandingan: Konsultan vs Karyawan vs Vendor vs Mitra</h2>
 <section class="table-wrapper" id="table-6">
-
-<div aria-label="Table actions" class="table-header-wrapper">
-<div class="copy-buttons">
-<button class="copy-plain-btn" onclick="copyPlain(this)" type="button">Copy Plain Table</button>
-<button class="copy-markdown-btn" onclick="copyMarkdown(this)" type="button">Copy Markdown Table</button>
-<button class="export-csv-btn" onclick="exportCsv(this)" type="button">Export CSV</button>
-<button class="export-json-btn" onclick="exportJson(this)" type="button">Export JSON</button>
-<button class="export-xlsx-btn" onclick="exportXlsx(this)" type="button">Export XLSX</button>
-<button class="export-pdf-btn" onclick="exportPdf(this)" type="button">Export PDF</button>
-</div>
-<button class="toggle-table-btn" onclick="toggleTable(this)" type="button">Collapse Table</button>
-</div>
+<div aria-label="Table actions" class="table-header-wrapper table-controls" role="toolbar"><div class="copy-buttons"><button class="copy-btn" onclick="copyTablePlain(this)" type="button">Copy Plain Table</button><button class="copy-btn" onclick="copyTableMarkdown(this)" type="button">Copy Markdown Table</button><button onclick="exportTableCSV(this)" type="button">Export CSV</button><button onclick="exportTableJSON(this)" type="button">Export JSON</button><button class="export-xlsx" onclick="exportTableXLSX(this)" type="button">Export XLSX</button><button onclick="exportTablePDF(this)" type="button">Export PDF</button><button onclick="exportTableMarkdown(this)" type="button">Export Markdown</button></div><button class="toggle-table-btn" onclick="toggleTable(this)" type="button">Collapse Table</button></div>
 <div class="table-container"><table><thead><tr>
 <th scope="col">Aspek</th>
 <th scope="col">Konsultan</th>
@@ -422,19 +367,8 @@
 <p>Kategori Bukan Pegawai dapat mencakup pemberi jasa profesional. Namun, NGO harus memeriksa kategori penerima, karakter penghasilan, status hubungan, komponen bruto, dan ketentuan terbaru sebelum memotong pajak.</p>
 <h3>Contoh ilustrasi</h3>
 <p>Konsultan menerima consultancy fee bruto Rp10.000.000. Dengan asumsi dasar pengenaan 50% dan tarif lapisan pertama 5% berlaku untuk seluruh dasar pengenaan dalam contoh sederhana ini:</p>
-<section class="table-wrapper" id="table-7">
-<div class="table-caption">Contoh ilustrasi</div>
-<div aria-label="Table actions" class="table-header-wrapper">
-<div class="copy-buttons">
-<button class="copy-plain-btn" onclick="copyPlain(this)" type="button">Copy Plain Table</button>
-<button class="copy-markdown-btn" onclick="copyMarkdown(this)" type="button">Copy Markdown Table</button>
-<button class="export-csv-btn" onclick="exportCsv(this)" type="button">Export CSV</button>
-<button class="export-json-btn" onclick="exportJson(this)" type="button">Export JSON</button>
-<button class="export-xlsx-btn" onclick="exportXlsx(this)" type="button">Export XLSX</button>
-<button class="export-pdf-btn" onclick="exportPdf(this)" type="button">Export PDF</button>
-</div>
-<button class="toggle-table-btn" onclick="toggleTable(this)" type="button">Collapse Table</button>
-</div>
+<section class="table-wrapper" id="table-7"><h3 class="table-caption">Contoh ilustrasi</h3>
+<div aria-label="Table actions" class="table-header-wrapper table-controls" role="toolbar"><div class="copy-buttons"><button class="copy-btn" onclick="copyTablePlain(this)" type="button">Copy Plain Table</button><button class="copy-btn" onclick="copyTableMarkdown(this)" type="button">Copy Markdown Table</button><button onclick="exportTableCSV(this)" type="button">Export CSV</button><button onclick="exportTableJSON(this)" type="button">Export JSON</button><button class="export-xlsx" onclick="exportTableXLSX(this)" type="button">Export XLSX</button><button onclick="exportTablePDF(this)" type="button">Export PDF</button><button onclick="exportTableMarkdown(this)" type="button">Export Markdown</button></div><button class="toggle-table-btn" onclick="toggleTable(this)" type="button">Collapse Table</button></div>
 <div class="table-container"><table><thead><tr>
 <th scope="col">Komponen</th>
 <th scope="col">Jumlah</th>
@@ -460,20 +394,8 @@
 <h3>13.3 Bagaimana dengan PPN?</h3>
 <p>Periksa status Pengusaha Kena Pajak (PKP), karakter transaksi, dan kewajiban perpajakan yang berlaku. Jangan otomatis menambahkan PPN pada semua pembayaran jasa kepada individu.</p>
 <h2 class="section-heading" id="section-14" tabindex="-1">14. Dokumen yang disiapkan NGO untuk konsultan perorangan</h2>
-<h3>A. Sebelum kontrak</h3>
-<section class="table-wrapper" id="table-8">
-<div class="table-caption">A. Sebelum kontrak</div>
-<div aria-label="Table actions" class="table-header-wrapper">
-<div class="copy-buttons">
-<button class="copy-plain-btn" onclick="copyPlain(this)" type="button">Copy Plain Table</button>
-<button class="copy-markdown-btn" onclick="copyMarkdown(this)" type="button">Copy Markdown Table</button>
-<button class="export-csv-btn" onclick="exportCsv(this)" type="button">Export CSV</button>
-<button class="export-json-btn" onclick="exportJson(this)" type="button">Export JSON</button>
-<button class="export-xlsx-btn" onclick="exportXlsx(this)" type="button">Export XLSX</button>
-<button class="export-pdf-btn" onclick="exportPdf(this)" type="button">Export PDF</button>
-</div>
-<button class="toggle-table-btn" onclick="toggleTable(this)" type="button">Collapse Table</button>
-</div>
+<section class="table-wrapper" id="table-8"><h3 class="table-caption">A. Sebelum kontrak</h3>
+<div aria-label="Table actions" class="table-header-wrapper table-controls" role="toolbar"><div class="copy-buttons"><button class="copy-btn" onclick="copyTablePlain(this)" type="button">Copy Plain Table</button><button class="copy-btn" onclick="copyTableMarkdown(this)" type="button">Copy Markdown Table</button><button onclick="exportTableCSV(this)" type="button">Export CSV</button><button onclick="exportTableJSON(this)" type="button">Export JSON</button><button class="export-xlsx" onclick="exportTableXLSX(this)" type="button">Export XLSX</button><button onclick="exportTablePDF(this)" type="button">Export PDF</button><button onclick="exportTableMarkdown(this)" type="button">Export Markdown</button></div><button class="toggle-table-btn" onclick="toggleTable(this)" type="button">Collapse Table</button></div>
 <div class="table-container"><table><thead><tr>
 <th scope="col">No.</th>
 <th scope="col">Dokumen</th>
@@ -489,20 +411,8 @@
 <tr><td>8</td><td>Procurement Approval</td><td>Persetujuan pengadaan.</td></tr>
 <tr><td>9</td><td>Donor Approval (if required)</td><td>Memenuhi persyaratan donor.</td></tr>
 </tbody></table></div></section>
-<h3>B. Pada saat penandatanganan kontrak</h3>
-<section class="table-wrapper" id="table-9">
-<div class="table-caption">B. Pada saat penandatanganan kontrak</div>
-<div aria-label="Table actions" class="table-header-wrapper">
-<div class="copy-buttons">
-<button class="copy-plain-btn" onclick="copyPlain(this)" type="button">Copy Plain Table</button>
-<button class="copy-markdown-btn" onclick="copyMarkdown(this)" type="button">Copy Markdown Table</button>
-<button class="export-csv-btn" onclick="exportCsv(this)" type="button">Export CSV</button>
-<button class="export-json-btn" onclick="exportJson(this)" type="button">Export JSON</button>
-<button class="export-xlsx-btn" onclick="exportXlsx(this)" type="button">Export XLSX</button>
-<button class="export-pdf-btn" onclick="exportPdf(this)" type="button">Export PDF</button>
-</div>
-<button class="toggle-table-btn" onclick="toggleTable(this)" type="button">Collapse Table</button>
-</div>
+<section class="table-wrapper" id="table-9"><h3 class="table-caption">B. Pada saat penandatanganan kontrak</h3>
+<div aria-label="Table actions" class="table-header-wrapper table-controls" role="toolbar"><div class="copy-buttons"><button class="copy-btn" onclick="copyTablePlain(this)" type="button">Copy Plain Table</button><button class="copy-btn" onclick="copyTableMarkdown(this)" type="button">Copy Markdown Table</button><button onclick="exportTableCSV(this)" type="button">Export CSV</button><button onclick="exportTableJSON(this)" type="button">Export JSON</button><button class="export-xlsx" onclick="exportTableXLSX(this)" type="button">Export XLSX</button><button onclick="exportTablePDF(this)" type="button">Export PDF</button><button onclick="exportTableMarkdown(this)" type="button">Export Markdown</button></div><button class="toggle-table-btn" onclick="toggleTable(this)" type="button">Collapse Table</button></div>
 <div class="table-container"><table><thead><tr>
 <th scope="col">No.</th>
 <th scope="col">Dokumen</th>
@@ -519,20 +429,8 @@
 <tr><td>9</td><td>Code of Conduct</td><td>Kepatuhan etika.</td></tr>
 <tr><td>10</td><td>Safeguarding Undertaking</td><td>Perlindungan peserta program.</td></tr>
 </tbody></table></div></section>
-<h3>C. Pada saat pembayaran</h3>
-<section class="table-wrapper" id="table-10">
-<div class="table-caption">C. Pada saat pembayaran</div>
-<div aria-label="Table actions" class="table-header-wrapper">
-<div class="copy-buttons">
-<button class="copy-plain-btn" onclick="copyPlain(this)" type="button">Copy Plain Table</button>
-<button class="copy-markdown-btn" onclick="copyMarkdown(this)" type="button">Copy Markdown Table</button>
-<button class="export-csv-btn" onclick="exportCsv(this)" type="button">Export CSV</button>
-<button class="export-json-btn" onclick="exportJson(this)" type="button">Export JSON</button>
-<button class="export-xlsx-btn" onclick="exportXlsx(this)" type="button">Export XLSX</button>
-<button class="export-pdf-btn" onclick="exportPdf(this)" type="button">Export PDF</button>
-</div>
-<button class="toggle-table-btn" onclick="toggleTable(this)" type="button">Collapse Table</button>
-</div>
+<section class="table-wrapper" id="table-10"><h3 class="table-caption">C. Pada saat pembayaran</h3>
+<div aria-label="Table actions" class="table-header-wrapper table-controls" role="toolbar"><div class="copy-buttons"><button class="copy-btn" onclick="copyTablePlain(this)" type="button">Copy Plain Table</button><button class="copy-btn" onclick="copyTableMarkdown(this)" type="button">Copy Markdown Table</button><button onclick="exportTableCSV(this)" type="button">Export CSV</button><button onclick="exportTableJSON(this)" type="button">Export JSON</button><button class="export-xlsx" onclick="exportTableXLSX(this)" type="button">Export XLSX</button><button onclick="exportTablePDF(this)" type="button">Export PDF</button><button onclick="exportTableMarkdown(this)" type="button">Export Markdown</button></div><button class="toggle-table-btn" onclick="toggleTable(this)" type="button">Collapse Table</button></div>
 <div class="table-container"><table><thead><tr>
 <th scope="col">No.</th>
 <th scope="col">Dokumen</th>
@@ -550,20 +448,8 @@
 <tr><td>10</td><td>Bank Transfer Evidence</td><td>Bukti pembayaran.</td></tr>
 <tr><td>11</td><td>Tax Withholding Certificate</td><td>Bukti pemotongan pajak.</td></tr>
 </tbody></table></div></section>
-<h3>D. Setelah pekerjaan selesai</h3>
-<section class="table-wrapper" id="table-11">
-<div class="table-caption">D. Setelah pekerjaan selesai</div>
-<div aria-label="Table actions" class="table-header-wrapper">
-<div class="copy-buttons">
-<button class="copy-plain-btn" onclick="copyPlain(this)" type="button">Copy Plain Table</button>
-<button class="copy-markdown-btn" onclick="copyMarkdown(this)" type="button">Copy Markdown Table</button>
-<button class="export-csv-btn" onclick="exportCsv(this)" type="button">Export CSV</button>
-<button class="export-json-btn" onclick="exportJson(this)" type="button">Export JSON</button>
-<button class="export-xlsx-btn" onclick="exportXlsx(this)" type="button">Export XLSX</button>
-<button class="export-pdf-btn" onclick="exportPdf(this)" type="button">Export PDF</button>
-</div>
-<button class="toggle-table-btn" onclick="toggleTable(this)" type="button">Collapse Table</button>
-</div>
+<section class="table-wrapper" id="table-11"><h3 class="table-caption">D. Setelah pekerjaan selesai</h3>
+<div aria-label="Table actions" class="table-header-wrapper table-controls" role="toolbar"><div class="copy-buttons"><button class="copy-btn" onclick="copyTablePlain(this)" type="button">Copy Plain Table</button><button class="copy-btn" onclick="copyTableMarkdown(this)" type="button">Copy Markdown Table</button><button onclick="exportTableCSV(this)" type="button">Export CSV</button><button onclick="exportTableJSON(this)" type="button">Export JSON</button><button class="export-xlsx" onclick="exportTableXLSX(this)" type="button">Export XLSX</button><button onclick="exportTablePDF(this)" type="button">Export PDF</button><button onclick="exportTableMarkdown(this)" type="button">Export Markdown</button></div><button class="toggle-table-btn" onclick="toggleTable(this)" type="button">Collapse Table</button></div>
 <div class="table-container"><table><thead><tr>
 <th scope="col">No.</th>
 <th scope="col">Dokumen</th>
@@ -580,18 +466,7 @@
 <h2 class="section-heading" id="section-15" tabindex="-1">15. Struktur Individual Consultancy Agreement</h2>
 <p>Struktur yang dapat digunakan sebagai kerangka awal:</p>
 <section class="table-wrapper" id="table-12">
-
-<div aria-label="Table actions" class="table-header-wrapper">
-<div class="copy-buttons">
-<button class="copy-plain-btn" onclick="copyPlain(this)" type="button">Copy Plain Table</button>
-<button class="copy-markdown-btn" onclick="copyMarkdown(this)" type="button">Copy Markdown Table</button>
-<button class="export-csv-btn" onclick="exportCsv(this)" type="button">Export CSV</button>
-<button class="export-json-btn" onclick="exportJson(this)" type="button">Export JSON</button>
-<button class="export-xlsx-btn" onclick="exportXlsx(this)" type="button">Export XLSX</button>
-<button class="export-pdf-btn" onclick="exportPdf(this)" type="button">Export PDF</button>
-</div>
-<button class="toggle-table-btn" onclick="toggleTable(this)" type="button">Collapse Table</button>
-</div>
+<div aria-label="Table actions" class="table-header-wrapper table-controls" role="toolbar"><div class="copy-buttons"><button class="copy-btn" onclick="copyTablePlain(this)" type="button">Copy Plain Table</button><button class="copy-btn" onclick="copyTableMarkdown(this)" type="button">Copy Markdown Table</button><button onclick="exportTableCSV(this)" type="button">Export CSV</button><button onclick="exportTableJSON(this)" type="button">Export JSON</button><button class="export-xlsx" onclick="exportTableXLSX(this)" type="button">Export XLSX</button><button onclick="exportTablePDF(this)" type="button">Export PDF</button><button onclick="exportTableMarkdown(this)" type="button">Export Markdown</button></div><button class="toggle-table-btn" onclick="toggleTable(this)" type="button">Collapse Table</button></div>
 <div class="table-container"><table><thead><tr>
 <th scope="col">Bagian</th>
 <th scope="col">Isi</th>
@@ -624,18 +499,7 @@
 <p>Pastikan hak cipta dan kepemilikan hasil pekerjaan jelas; konsultan tidak boleh menggunakan data penerima manfaat secara sembarangan; perubahan scope disetujui tertulis; pembayaran berhubungan dengan kewajiban kontrak; biaya tambahan disetujui; dan kontrak menjelaskan penyelesaian pembayaran jika pekerjaan dihentikan sebelum selesai.</p>
 <h2 class="section-heading" id="section-16" tabindex="-1">16. Risiko yang sering terjadi dalam NGO</h2>
 <section class="table-wrapper" id="table-13">
-
-<div aria-label="Table actions" class="table-header-wrapper">
-<div class="copy-buttons">
-<button class="copy-plain-btn" onclick="copyPlain(this)" type="button">Copy Plain Table</button>
-<button class="copy-markdown-btn" onclick="copyMarkdown(this)" type="button">Copy Markdown Table</button>
-<button class="export-csv-btn" onclick="exportCsv(this)" type="button">Export CSV</button>
-<button class="export-json-btn" onclick="exportJson(this)" type="button">Export JSON</button>
-<button class="export-xlsx-btn" onclick="exportXlsx(this)" type="button">Export XLSX</button>
-<button class="export-pdf-btn" onclick="exportPdf(this)" type="button">Export PDF</button>
-</div>
-<button class="toggle-table-btn" onclick="toggleTable(this)" type="button">Collapse Table</button>
-</div>
+<div aria-label="Table actions" class="table-header-wrapper table-controls" role="toolbar"><div class="copy-buttons"><button class="copy-btn" onclick="copyTablePlain(this)" type="button">Copy Plain Table</button><button class="copy-btn" onclick="copyTableMarkdown(this)" type="button">Copy Markdown Table</button><button onclick="exportTableCSV(this)" type="button">Export CSV</button><button onclick="exportTableJSON(this)" type="button">Export JSON</button><button class="export-xlsx" onclick="exportTableXLSX(this)" type="button">Export XLSX</button><button onclick="exportTablePDF(this)" type="button">Export PDF</button><button onclick="exportTableMarkdown(this)" type="button">Export Markdown</button></div><button class="toggle-table-btn" onclick="toggleTable(this)" type="button">Collapse Table</button></div>
 <div class="table-container"><table><thead><tr>
 <th scope="col">No.</th>
 <th scope="col">Kesalahan</th>
@@ -669,19 +533,8 @@
 </ul>
 <h3>Contoh jurnal ilustratif</h3>
 <p>Misalnya fee konsultan bruto Rp10.000.000, PPh 21 yang dipotong Rp250.000, dan nilai bersih dibayarkan Rp9.750.000. Jika pengakuan beban dilakukan saat jasa diterima dan kewajiban pajak diakui pada saat pemotongan, contoh pencatatannya:</p>
-<section class="table-wrapper" id="table-14">
-<div class="table-caption">Contoh jurnal ilustratif</div>
-<div aria-label="Table actions" class="table-header-wrapper">
-<div class="copy-buttons">
-<button class="copy-plain-btn" onclick="copyPlain(this)" type="button">Copy Plain Table</button>
-<button class="copy-markdown-btn" onclick="copyMarkdown(this)" type="button">Copy Markdown Table</button>
-<button class="export-csv-btn" onclick="exportCsv(this)" type="button">Export CSV</button>
-<button class="export-json-btn" onclick="exportJson(this)" type="button">Export JSON</button>
-<button class="export-xlsx-btn" onclick="exportXlsx(this)" type="button">Export XLSX</button>
-<button class="export-pdf-btn" onclick="exportPdf(this)" type="button">Export PDF</button>
-</div>
-<button class="toggle-table-btn" onclick="toggleTable(this)" type="button">Collapse Table</button>
-</div>
+<section class="table-wrapper" id="table-14"><h3 class="table-caption">Contoh jurnal ilustratif</h3>
+<div aria-label="Table actions" class="table-header-wrapper table-controls" role="toolbar"><div class="copy-buttons"><button class="copy-btn" onclick="copyTablePlain(this)" type="button">Copy Plain Table</button><button class="copy-btn" onclick="copyTableMarkdown(this)" type="button">Copy Markdown Table</button><button onclick="exportTableCSV(this)" type="button">Export CSV</button><button onclick="exportTableJSON(this)" type="button">Export JSON</button><button class="export-xlsx" onclick="exportTableXLSX(this)" type="button">Export XLSX</button><button onclick="exportTablePDF(this)" type="button">Export PDF</button><button onclick="exportTableMarkdown(this)" type="button">Export Markdown</button></div><button class="toggle-table-btn" onclick="toggleTable(this)" type="button">Collapse Table</button></div>
 <div class="table-container"><table><thead><tr>
 <th scope="col">Akun</th>
 <th scope="col">Debit (Rp)</th>
@@ -703,18 +556,7 @@
 </ul>
 <h2 class="section-heading" id="section-18" tabindex="-1">18. Rekomendasi klasifikasi untuk Finance Department NGO</h2>
 <section class="table-wrapper" id="table-15">
-
-<div aria-label="Table actions" class="table-header-wrapper">
-<div class="copy-buttons">
-<button class="copy-plain-btn" onclick="copyPlain(this)" type="button">Copy Plain Table</button>
-<button class="copy-markdown-btn" onclick="copyMarkdown(this)" type="button">Copy Markdown Table</button>
-<button class="export-csv-btn" onclick="exportCsv(this)" type="button">Export CSV</button>
-<button class="export-json-btn" onclick="exportJson(this)" type="button">Export JSON</button>
-<button class="export-xlsx-btn" onclick="exportXlsx(this)" type="button">Export XLSX</button>
-<button class="export-pdf-btn" onclick="exportPdf(this)" type="button">Export PDF</button>
-</div>
-<button class="toggle-table-btn" onclick="toggleTable(this)" type="button">Collapse Table</button>
-</div>
+<div aria-label="Table actions" class="table-header-wrapper table-controls" role="toolbar"><div class="copy-buttons"><button class="copy-btn" onclick="copyTablePlain(this)" type="button">Copy Plain Table</button><button class="copy-btn" onclick="copyTableMarkdown(this)" type="button">Copy Markdown Table</button><button onclick="exportTableCSV(this)" type="button">Export CSV</button><button onclick="exportTableJSON(this)" type="button">Export JSON</button><button class="export-xlsx" onclick="exportTableXLSX(this)" type="button">Export XLSX</button><button onclick="exportTablePDF(this)" type="button">Export PDF</button><button onclick="exportTableMarkdown(this)" type="button">Export Markdown</button></div><button class="toggle-table-btn" onclick="toggleTable(this)" type="button">Collapse Table</button></div>
 <div class="table-container"><table><thead><tr>
 <th scope="col">Kategori</th>
 <th scope="col">Contoh hubungan</th>
@@ -748,108 +590,5 @@
 <p class="source-footer">Dokumen HTML • Bentuk Kerja Sama NGO dengan Orang Perseorangan • Referensi per 4 Desember 2026</p>
 </main>
 </div>
-<script src="assets/xlsx.full.min.js"></script>
-<script>
-    function getTable(btn) { return btn.closest('.table-wrapper').querySelector('table'); }
-    function tableRows(table) { return Array.from(table.rows).map(row => Array.from(row.cells).map(cell => (cell.innerText || cell.textContent || '').trim())); }
-    function plainTable(table) { return tableRows(table).map(row => row.join('\t')).join('\n'); }
-    function markdownTable(table) { const rows=tableRows(table); if(!rows.length) return ''; const safe=rows.map(row=>row.map(x=>x.replace(/\|/g,'\\|')).join(' | ')); return '| '+safe[0]+' |\n| '+rows[0].map(()=> '---').join(' | ')+' |\n'+safe.slice(1).map(x=>'| '+x+' |').join('\n'); }
-    async function copyText(text) { try { await navigator.clipboard.writeText(text); } catch(e) { const t=document.createElement('textarea'); t.value=text; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); } }
-    function copyPlain(btn) { copyText(plainTable(getTable(btn))); }
-    function copyMarkdown(btn) { copyText(markdownTable(getTable(btn))); }
-    function downloadBlob(name, text, type) { const blob=new Blob([text],{type}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download=name; a.click(); URL.revokeObjectURL(url); }
-    function exportCsv(btn) { const rows=tableRows(getTable(btn)); const csv=rows.map(r=>r.map(x=>'"'+x.replace(/"/g,'""')+'"').join(',')).join('\r\n'); downloadBlob('table.csv','\ufeff'+csv,'text/csv;charset=utf-8'); }
-    function exportJson(btn) { const rows=tableRows(getTable(btn)); const keys=rows.shift()||[]; const data=rows.map(row=>Object.fromEntries(keys.map((k,i)=>[k,row[i]||'']))); downloadBlob('table.json',JSON.stringify(data,null,2),'application/json'); }
-    function exportXlsx(btn) { const table=getTable(btn); if(window.XLSX) { const wb=XLSX.utils.table_to_book(table,{sheet:'Table'}); XLSX.writeFile(wb,'table.xlsx'); } else { exportCsv(btn); } }
-    function exportPdf(btn) {
-      const wrapper=btn.closest('.table-wrapper');
-      const table=wrapper && wrapper.querySelector('table');
-      if(!table) return;
-      const title=(wrapper.querySelector('.table-caption')?.innerText || 'Table export').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-      const win=window.open('','_blank');
-      if(!win) { window.print(); return; }
-      win.document.write('<!doctype html><html><head><meta charset="utf-8"><title>'+title+'</title><style>body{font:12px Arial,sans-serif;padding:24px;color:#111}h1{font-size:16px;margin:0 0 16px}table{border-collapse:collapse;width:100%;font-size:11px}th,td{border:1px solid #999;padding:7px;text-align:left;vertical-align:top}th{background:#eee}@media print{body{padding:0}}</style></head><body><h1>'+title+'</h1>'+table.outerHTML+'</body></html>');
-      win.document.close(); win.focus(); setTimeout(()=>win.print(),300);
-    }
-    function toggleTable(btn) { const wrapper=btn.closest('.table-wrapper'); const collapsed=wrapper.classList.toggle('table-collapsed'); btn.textContent=collapsed?'Expand Table':'Collapse Table'; updateToggleAllText(); }
-    function toggleAllTables() { const wrappers=Array.from(document.querySelectorAll('.table-wrapper')); const shouldCollapse=wrappers.some(w=>!w.classList.contains('table-collapsed')); wrappers.forEach(w=>{w.classList.toggle('table-collapsed',shouldCollapse); const b=w.querySelector('.toggle-table-btn'); if(b)b.textContent=shouldCollapse?'Expand Table':'Collapse Table';}); updateToggleAllText(); }
-    function updateToggleAllText() { const b=document.getElementById('toggleAllBtn'); if(!b)return; const allCollapsed=Array.from(document.querySelectorAll('.table-wrapper')).every(w=>w.classList.contains('table-collapsed')); b.textContent=allCollapsed?'Expand All Tables':'Collapse All Tables'; }
-    function copyDocumentText() { const main=document.getElementById('mainContent'); copyText(main.innerText); }
-
-    // Robust page-level TOC navigation: land below the visible sticky navigator.
-    // This runs in capture phase and blocks the legacy bubble-phase handler, which
-    // assumes a different sticky header in its original viewer template.
-    (function installReliableTocNavigation() {
-      const doc = document;
-      function scrollTargetBelowToc(target, updateHash) {
-        if (!target) return false;
-        const toc = doc.getElementById('stickyMainHeader');
-        const rect = target.getBoundingClientRect();
-        let stickyTop = 0;
-        let tocHeight = 0;
-        let tocDocumentTop = 0;
-        const currentScroll = window.scrollY || window.pageYOffset || 0;
-        if (toc) {
-          const tocStyle = window.getComputedStyle(toc);
-          const parsedTop = parseFloat(tocStyle.top);
-          stickyTop = Number.isFinite(parsedTop) ? parsedTop : 0;
-          tocHeight = toc.getBoundingClientRect().height;
-          const marker = doc.getElementById('tocStickyStart');
-          tocDocumentTop = marker
-            ? currentScroll + marker.getBoundingClientRect().top
-            : currentScroll + toc.getBoundingClientRect().top;
-        }
-        const safeGap = 12;
-        const desiredTop = stickyTop + tocHeight + safeGap;
-        const targetDocumentTop = currentScroll + rect.top;
-        const requestedScroll = targetDocumentTop - desiredTop;
-        // Never stop above the TOC's sticky threshold: otherwise a near-top
-        // heading could be placed under the TOC before it pins to the viewport.
-        const stickyThreshold = Math.max(0, tocDocumentTop - stickyTop);
-        const destination = Math.max(0, stickyThreshold, requestedScroll);
-        const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        window.scrollTo({ top: destination, behavior: reducedMotion ? 'auto' : 'smooth' });
-        if (updateHash && target.id) {
-          try { history.replaceState(null, '', '#' + encodeURIComponent(target.id)); } catch (_) {}
-        }
-        return true;
-      }
-
-      doc.addEventListener('click', function(event) {
-        const link = event.target && event.target.closest
-          ? event.target.closest('#stickyMainHeader a[href^="#"], #topHeader a[href^="#"]')
-          : null;
-        if (!link) return;
-        const raw = link.getAttribute('href') || '';
-        if (!raw.startsWith('#') || raw === '#top') return;
-        let id;
-        try { id = decodeURIComponent(raw.slice(1)); } catch (_) { id = raw.slice(1); }
-        const target = doc.getElementById(id);
-        if (!target) return; // Preserve normal link behavior when the destination is absent.
-        event.preventDefault();
-        event.stopImmediatePropagation();
-        scrollTargetBelowToc(target, true);
-        try { link.blur(); } catch (_) {}
-      }, true);
-
-      function alignInitialHash() {
-        const raw = window.location.hash;
-        if (!raw || raw === '#top') return;
-        let id;
-        try { id = decodeURIComponent(raw.slice(1)); } catch (_) { id = raw.slice(1); }
-        const target = doc.getElementById(id);
-        if (target) scrollTargetBelowToc(target, false);
-      }
-      window.addEventListener('load', () => requestAnimationFrame(() => requestAnimationFrame(alignInitialHash)), { once: true });
-      window.addEventListener('hashchange', () => requestAnimationFrame(alignInitialHash));
-    })();
-
-    document.addEventListener('DOMContentLoaded',()=>{
-      const links=Array.from(document.querySelectorAll('#tocBar a'));
-      const sections=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
-      if('IntersectionObserver' in window) { const io=new IntersectionObserver(entries=>{ entries.forEach(entry=>{ if(entry.isIntersecting) { links.forEach(a=>a.classList.toggle('toc-active',a.hash==='#'+entry.target.id)); } }); },{rootMargin:'-18% 0px -70% 0px',threshold:0}); sections.forEach(s=>io.observe(s)); }
-    });
-  </script>
-<script src="assets/script.js"></script>
-</body>
+<script src="assets/xlsx.full.min.js"></script><script src="assets/script.js"></script></body>
 </html>
