@@ -646,6 +646,73 @@ body {
 }
 </style>
 
+<style id="chat-0003-mobile-table-buttons">
+/* Mobile-only override: show the per-table action buttons as one compact single-row
+   toolbar (same presentation as Docu_0317) instead of the 2-column grid.
+   Scoped to screen so print output is unaffected; desktop is unchanged. */
+@media screen and (max-width: 700px) {
+  #mainContent .content-card .table-header-wrapper {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 6px !important;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent, #2563eb) transparent;
+    padding-bottom: 3px;
+    margin-bottom: 8px;
+  }
+  #mainContent .content-card .copy-buttons {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    flex: 0 0 auto !important;
+    gap: 6px !important;
+    width: auto !important;
+    min-width: 0 !important;
+  }
+  #mainContent .content-card .copy-buttons button {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    min-height: 28px !important;
+    margin: 0 !important;
+    padding: 3px 8px !important;
+    border-radius: 6px !important;
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    overflow-wrap: normal !important;
+    text-align: center;
+    justify-content: center;
+  }
+  /* Keep the per-table collapse control out of the compact row, as in Docu_0317.
+     The global "Collapse All Tables" control in the header stays available. */
+  #mainContent .content-card .table-header-wrapper > .toggle-table-btn,
+  #mainContent .content-card .table-header-wrapper > .table-toggle-inline {
+    display: none !important;
+  }
+  #mainContent .content-card .table-header-wrapper::-webkit-scrollbar { height: 4px; }
+  #mainContent .content-card .table-header-wrapper::-webkit-scrollbar-track { background: transparent; }
+  #mainContent .content-card .table-header-wrapper::-webkit-scrollbar-thumb { background: var(--accent, #2563eb); border-radius: 2px; }
+}
+@media screen and (max-width: 420px) {
+  #mainContent .content-card .table-header-wrapper { gap: 5px !important; }
+  #mainContent .content-card .copy-buttons { gap: 5px !important; }
+  #mainContent .content-card .copy-buttons button {
+    min-height: 26px !important;
+    padding: 2px 6px !important;
+    font-size: 10px !important;
+  }
+}
+</style>
 </head>
 <body data-index-url="tables_index.json" data-worker-url="assets/worker.js">
 <div class="page-shell" id="top">
