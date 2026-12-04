@@ -1,9 +1,4 @@
 <!doctype html>
-<!DOCTYPE html>
-
-<!DOCTYPE html>
-
-<!DOCTYPE html>
 
 <html lang="id">
 <head>
@@ -288,7 +283,370 @@ html { scroll-padding-top: 76px; }
   #mainContent .intro-card,
   #mainContent .content-card { break-inside: auto; box-shadow: none; border: 1px solid #d5d5d5; }
 }
-</style></head>
+</style>
+
+
+
+<style id="chat-0003-mobile-fix">
+/* Mobile-first corrections: wider cards, contained controls, and a true horizontal TOC scroller. */
+html {
+  scroll-padding-top: 84px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+#mainContent > .content-card,
+#mainContent > .intro-card {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+}
+#stickyMainHeader,
+#tocBar,
+#tocBar ul,
+#tocBar li,
+#tocBar a { box-sizing: border-box; }
+#tocBar {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+  scrollbar-width: thin;
+}
+#tocBar ul {
+  display: flex;
+  flex-flow: row nowrap;
+  width: max-content;
+  min-width: max-content;
+  flex-wrap: nowrap;
+}
+#tocBar li { flex: 0 0 auto; white-space: nowrap; }
+#tocBar a { white-space: nowrap; touch-action: manipulation; }
+
+@media (max-width: 700px) {
+  .page-shell {
+    width: calc(100% - 16px) !important;
+    max-width: none !important;
+    margin-inline: auto !important;
+  }
+
+  #topHeader {
+    margin: 8px 0 8px !important;
+    border-radius: 14px !important;
+  }
+  #topHeader > summary { padding: 13px 14px !important; }
+  #topHeader h1 {
+    font-size: clamp(1.28rem, 5.2vw, 1.55rem) !important;
+    line-height: 1.25 !important;
+    overflow-wrap: anywhere;
+  }
+  #topHeader .header-body { padding: 0 14px 14px !important; }
+  #topHeader .subtitle { font-size: .94rem; line-height: 1.55; }
+  #topHeader .metadata { gap: 5px 10px; font-size: .78rem; }
+  #topHeader .header-actions { gap: 6px; }
+  #topHeader:not([open]) > summary::after {
+    content: "›  Buka untuk pencarian dan alat tabel" !important;
+    margin-top: 5px;
+    font-size: .76rem;
+  }
+  #topHeader[open] > summary::after {
+    content: "⌄  Tutup informasi dan alat tabel" !important;
+    margin-top: 5px;
+    font-size: .76rem;
+  }
+  #topHeader .header-actions button,
+  #topHeader .header-actions a {
+    min-height: 36px;
+    padding: 7px 9px;
+    font-size: .8rem;
+    white-space: normal;
+  }
+
+  /* Compact two-level viewer toolbar; no controls are silently hidden on narrow phones. */
+  #tv-header {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+  #tv-header > div:first-child {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 6px;
+  }
+  #tv-header > div:first-child button {
+    width: 100%;
+    min-width: 0;
+    white-space: normal;
+  }
+  /* Shared CSS hides every collapse control with !important. Restore these
+     controls explicitly here so mobile users can still operate the tables. */
+  #tv-header #toggleAllBtn {
+    display: inline-flex !important;
+    visibility: visible !important;
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    min-width: 0 !important;
+    min-height: 38px !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 7px 6px !important;
+    border: 1px solid var(--border, #e5e7eb) !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    overflow: visible !important;
+    clip: auto !important;
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+    z-index: auto !important;
+  }
+  #tv-header .viewer-actions,
+  #tv-header > div:last-child {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch !important;
+    justify-content: stretch !important;
+    width: 100%;
+    min-width: 0;
+    gap: 6px;
+    overflow: visible !important;
+  }
+  #tv-header #searchBox {
+    grid-column: 1 / -1;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: 38px;
+    margin: 0 !important;
+    font-size: 14px;
+  }
+  #tv-header > div.viewer-actions button,
+  #tv-header > div:last-child button:not(#modeBtn):not(#toggleAllBtn) {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    min-height: 38px;
+    padding: 7px 6px;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.2;
+    font-size: 11px;
+  }
+
+  /* TOC remains one line; only this strip scrolls sideways. */
+  #stickyMainHeader {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1002 !important;
+    width: 100%;
+    margin: 0 0 12px !important;
+    padding: 5px 6px 6px !important;
+    border-radius: 0 0 10px 10px !important;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, .08) !important;
+  }
+  #stickyMainHeader .toc-heading { display: none !important; }
+  #tocBar {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    padding: 4px 2px 7px !important;
+    margin: 0 !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scrollbar-width: thin;
+    scroll-behavior: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    touch-action: pan-x pan-y;
+  }
+  #tocBar ul {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center;
+    width: max-content !important;
+    min-width: max-content !important;
+    gap: 5px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  #tocBar li { flex: 0 0 auto !important; white-space: nowrap !important; }
+  #tocBar a {
+    display: inline-flex !important;
+    align-items: center;
+    min-height: 36px;
+    padding: 7px 10px !important;
+    border-radius: 7px !important;
+    font-size: 12px !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    touch-action: manipulation;
+  }
+
+  /* Restore full usable card width: the shared stylesheet's generic article rule
+     otherwise caps each card at 88vw and creates excessive side gutters. */
+  #mainContent {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 0 24px !important;
+  }
+  #mainContent > .intro-card,
+  #mainContent > .content-card {
+    display: block;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 18px 16px !important;
+    border-radius: 15px !important;
+    box-shadow: 0 1px 7px rgba(15, 23, 42, .04) !important;
+  }
+  #mainContent .context-label { font-size: .98rem !important; margin-bottom: 8px !important; }
+  #mainContent .context-quote {
+    padding: 12px 13px !important;
+    margin-bottom: 17px !important;
+    border-radius: 10px !important;
+    font-size: .96rem !important;
+    line-height: 1.62 !important;
+    overflow-wrap: anywhere;
+  }
+  #mainContent .context-summary {
+    font-size: .98rem !important;
+    line-height: 1.65 !important;
+  }
+  #mainContent .content-card > .section-heading {
+    margin: 0 0 14px !important;
+    font-size: clamp(1.17rem, 5vw, 1.34rem) !important;
+    line-height: 1.34 !important;
+    overflow-wrap: anywhere;
+    scroll-margin-top: 76px !important;
+  }
+  #mainContent .content-card p {
+    margin: 0 0 14px !important;
+    font-size: .98rem !important;
+    line-height: 1.66 !important;
+    overflow-wrap: anywhere;
+  }
+  #mainContent .content-card h3 {
+    margin: 18px 0 8px !important;
+    font-size: 1rem !important;
+    line-height: 1.38 !important;
+  }
+  #mainContent .content-card ul,
+  #mainContent .content-card ol {
+    padding-left: 1.25rem;
+    line-height: 1.62 !important;
+  }
+  #mainContent .content-card li { margin-bottom: 6px !important; }
+
+  /* Table actions wrap into two readable columns, never one clipped horizontal row. */
+  #mainContent .content-card .table-wrapper { margin: 15px 0 19px !important; }
+  #mainContent .content-card .table-caption { font-size: 1rem !important; margin-bottom: 9px !important; }
+  #mainContent .content-card .table-header-wrapper {
+    display: block !important;
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: 8px;
+  }
+  #mainContent .content-card .copy-buttons {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px !important;
+    width: 100%;
+    min-width: 0;
+  }
+  #mainContent .content-card .copy-buttons button,
+  #mainContent .content-card .table-header-wrapper > button {
+    box-sizing: border-box;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100%;
+    min-height: 36px !important;
+    margin: 0 !important;
+    padding: 7px 5px !important;
+    border-radius: 7px !important;
+    font-size: 10.5px !important;
+    line-height: 1.2 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    text-align: center;
+    justify-content: center;
+  }
+  #mainContent .content-card .table-header-wrapper > .toggle-table-btn {
+    display: inline-flex !important;
+    visibility: visible !important;
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    min-width: 0 !important;
+    min-height: 36px !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 6px 0 0 !important;
+    padding: 7px 6px !important;
+    border: 1px solid var(--border, #e5e7eb) !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    overflow: visible !important;
+    clip: auto !important;
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+    z-index: auto !important;
+  }
+  #mainContent .content-card .table-container {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
+  }
+  #mainContent .content-card .table-container table { min-width: max-content; }
+  #mainContent .content-card .table-container th,
+  #mainContent .content-card .table-container td {
+    max-width: 260px;
+    padding: 8px 9px !important;
+    font-size: 12px !important;
+    line-height: 1.45 !important;
+  }
+  #backToTop { right: 12px !important; bottom: 16px !important; }
+}
+
+@media (max-width: 380px) {
+  #mainContent > .intro-card,
+  #mainContent > .content-card { padding: 16px 14px !important; }
+  #mainContent .content-card .copy-buttons { gap: 5px !important; }
+  #mainContent .content-card .copy-buttons button { font-size: 10px !important; }
+  #tocBar a { padding-inline: 8px !important; font-size: 11.5px !important; }
+}
+</style>
+
+</head>
 <body data-index-url="tables_index.json" data-worker-url="assets/worker.js">
 <div class="page-shell" id="top">
 <details id="topHeader" open="">
@@ -639,5 +997,87 @@ html { scroll-padding-top: 76px; }
 <li>KUHPerdata, khususnya Pasal 1320 dan Pasal 1338, sebagai rujukan umum mengenai syarat sah perjanjian dan kekuatan mengikat perjanjian.</li>
 </ul><p>Catatan penggunaan: dokumen ini merupakan panduan operasional umum, bukan pendapat hukum atau pajak untuk transaksi tertentu. Sebelum menerapkan, periksa naskah undang-undang lengkap, peraturan pelaksana terbaru, bentuk hukum NGO, anggaran dasar, kebijakan procurement, donor agreement, dan fakta hubungan dengan individu.</p><h3>Ringkasan akhir</h3><p>Jika NGO membutuhkan keahlian profesional dengan hasil kerja yang jelas, bentuk yang sering sesuai adalah Individual Consultancy Agreement. Jika yang dibeli adalah jasa operasional tertentu, gunakan Service Agreement atau purchase order. Untuk narasumber atau trainer, gunakan Letter of Engagement atau Training Agreement. Untuk hubungan kemitraan atau pekerjaan tertentu, telaah apakah Pasal 102–103 UU 27/2026 relevan dan gunakan perjanjian yang sesuai. Untuk hibah, gunakan Grant Agreement hanya apabila substansinya benar-benar pemberian dukungan, bukan pembayaran jasa. Jika individu bekerja dalam hubungan kerja, gunakan PKWT atau PKWTT sesuai hukum.</p><p>Jangan tentukan status hanya berdasarkan nama kontrak. Pastikan klasifikasi, pengadaan, pajak, penerimaan hasil, pembayaran, dan pengarsipan saling konsisten.</p><p class="back-to-top"><a href="#top">Kembali ke atas ↑</a></p><p class="source-footer">Dokumen HTML • Bentuk Kerja Sama NGO dengan Orang Perseorangan • Referensi per 4 Desember 2026</p></article></main>
 </div>
-<script src="assets/xlsx.full.min.js"></script><script src="assets/script.js"></script></body>
+<script src="assets/xlsx.full.min.js"></script><script src="assets/script.js"></script>
+
+
+
+<script id="chat-0003-mobile-toc-fix">
+/* Replace the shared TOC behavior on this page only. The active-link scroll spy
+   is allowed to move the TOC strip horizontally, never the document viewport. */
+(function () {
+  'use strict';
+  var toc = document.getElementById('tocBar');
+  var sticky = document.getElementById('stickyMainHeader');
+  if (!toc || !sticky) return;
+
+  /* On phones, start with the bulky page-information panel closed. The title,
+     sticky TOC, and article remain visible; search and table-wide actions stay
+     one tap away inside the expandable header. */
+  var topHeader = document.getElementById('topHeader');
+  try {
+    if (topHeader && window.matchMedia && window.matchMedia('(max-width: 700px)').matches) {
+      topHeader.removeAttribute('open');
+    }
+  } catch (_) {}
+
+  var nativeScrollIntoView = Element.prototype.scrollIntoView;
+  Element.prototype.scrollIntoView = function (options) {
+    if (this && this.nodeType === 1 && this.closest && this.closest('#tocBar')) {
+      var bar = this.closest('#tocBar');
+      var itemRect = this.getBoundingClientRect();
+      var barRect = bar.getBoundingClientRect();
+      var margin = 8;
+      if (itemRect.left < barRect.left + margin || itemRect.right > barRect.right - margin) {
+        var centeredLeft = bar.scrollLeft + itemRect.left - barRect.left
+          - (bar.clientWidth - itemRect.width) / 2;
+        bar.scrollTo({
+          left: Math.max(0, centeredLeft),
+          behavior: (options && options.behavior === 'smooth') ? 'smooth' : 'auto'
+        });
+      }
+      return;
+    }
+    return nativeScrollIntoView.apply(this, arguments);
+  };
+
+  document.addEventListener('click', function (event) {
+    var anchor = event.target && event.target.closest
+      ? event.target.closest('#tocBar a[href^="#"]') : null;
+    if (!anchor) return;
+
+    var rawHash = anchor.getAttribute('href') || '';
+    var id;
+    try { id = decodeURIComponent(rawHash.slice(1)); }
+    catch (_) { id = rawHash.slice(1); }
+    var target = id ? document.getElementById(id) : null;
+    if (!target) return;
+
+    event.preventDefault();
+    event.stopImmediatePropagation();
+
+    var tocHeight = Math.ceil(sticky.getBoundingClientRect().height || sticky.offsetHeight || 0);
+    var targetTop = target.getBoundingClientRect().top + (window.pageYOffset || window.scrollY || 0);
+    var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({
+      top: Math.max(0, targetTop - tocHeight - 10),
+      behavior: reducedMotion ? 'auto' : 'smooth'
+    });
+
+    try { history.replaceState(null, '', '#' + encodeURIComponent(id)); } catch (_) {}
+    try { target.focus({ preventScroll: true }); } catch (_) { try { target.focus(); } catch (_) {} }
+    try { anchor.blur(); } catch (_) {}
+
+    toc.querySelectorAll('a[aria-current="location"]').forEach(function (link) {
+      link.removeAttribute('aria-current');
+    });
+    toc.querySelectorAll('a.toc-active').forEach(function (link) {
+      link.classList.remove('toc-active');
+    });
+    anchor.classList.add('toc-active');
+    anchor.setAttribute('aria-current', 'location');
+  }, true);
+})();
+</script>
+
+</body>
 </html>
