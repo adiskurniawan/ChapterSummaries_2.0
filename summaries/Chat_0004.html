@@ -1,4 +1,4 @@
-<!-- Chat_0001.html — rev3: removed "Collapse All Tables"; fixed mobile blank gap above table headers (sticky thead offset inside overflow container). Content below TOC unchanged. -->
+<!-- Chat_0001.html — rev5: per-table toolbar (Copy + Excel download), ported from assets/script.js (copyTablePlain / exportTableXLSX) with lazy-loaded SheetJS (assets/xlsx.full.min.js → CDN → .xls fallback). TOC behavior unchanged from rev4. -->
 <!doctype html>
 <html lang="id">
 <head>
@@ -120,7 +120,7 @@ img,svg{display:block;max-width:100%}
 #tocBar::-webkit-scrollbar-thumb:hover,.table-container::-webkit-scrollbar-thumb:hover{background:var(--acc-blue)}
 
 /* ============================================================
-   STICKY TOC — Tables Viewer v2.1 pattern
+   STICKY TOC — Tables Viewer v2.1 pattern (reference behavior)
    ============================================================ */
 #stickyMainHeader{
   position:sticky;top:0;z-index:1001;
@@ -271,10 +271,9 @@ main{max-width:920px;margin:0 auto;padding:0 24px}
 .doc-section.rv-in{opacity:1;transform:none;transition:opacity .55s var(--ease),transform .55s var(--ease)}
 
 /* ---------- Tables ----------
-   FIX (mobile): inside the horizontal scroll container the header cells
-   must NOT carry a sticky `top` offset — that pushed them down and left
-   a blank band above the header. Sticky-top is enabled only on desktop
-   where the container is overflow:visible. */
+   Mobile: header cells static inside the horizontal scroll container
+   (no sticky-top offset → no blank band above the header).
+   Desktop: container overflow visible → sticky headers work. */
 .table-shell{margin:18px 0}
 .table-container{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--cell-line);border-radius:12px;background:var(--surface)}
 .doc-table{width:100%;border-collapse:separate;border-spacing:0;table-layout:auto;font-size:14.5px;line-height:1.55;background:transparent}
@@ -299,7 +298,6 @@ main{max-width:920px;margin:0 auto;padding:0 24px}
 .doc-table tbody tr:hover :is(td,th){background:var(--row-hover)}
 .doc-table .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .doc-table .idx{color:var(--muted);font-family:var(--font-mono);font-size:12.5px;white-space:nowrap}
-/* Sticky first column (horizontal only — safe inside the scroll container) */
 .doc-table.sticky-col tbody :is(td,th):first-child{
   position:sticky;left:0;z-index:2;box-shadow:var(--sticky-shadow);min-width:148px;max-width:190px;
 }
@@ -307,7 +305,6 @@ main{max-width:920px;margin:0 auto;padding:0 24px}
 .doc-table.sticky-col tbody tr:nth-child(odd) :is(td,th):first-child{background:var(--row-odd)}
 .doc-table.sticky-col tbody tr:nth-child(even) :is(td,th):first-child{background:var(--row-even)}
 .doc-table.sticky-col tbody tr:hover :is(td,th):first-child{background:var(--row-hover)}
-/* Desktop: container no longer scrolls, so vertical sticky headers work */
 @media (min-width:900px){
   .table-container{overflow:visible}
   .doc-table thead th{position:sticky;top:var(--tv-header-h);z-index:3;scroll-margin-top:calc(var(--tv-header-h) + 8px)}
@@ -315,6 +312,29 @@ main{max-width:920px;margin:0 auto;padding:0 24px}
 }
 .tw-520{min-width:520px}.tw-560{min-width:560px}.tw-620{min-width:620px}.tw-680{min-width:680px}.tw-760{min-width:760px}.tw-900{min-width:900px}
 .table-note{margin:9px 2px 0;font-size:12.5px;color:var(--muted);font-style:italic}
+
+/* ---------- Per-table toolbar (Copy + Excel) ---------- */
+.table-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 8px}
+.table-toolbar-label{
+  font:600 11.5px/1.3 var(--font-mono);letter-spacing:.03em;color:var(--muted);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1 1 auto;
+}
+.table-toolbar-actions{display:flex;gap:6px;flex:0 0 auto}
+.table-toolbar button{padding:5px 11px;font-size:12.5px;font-weight:600;min-height:30px;border-radius:7px;gap:6px}
+.table-toolbar button .icon{width:14px;height:14px}
+.tbl-copy-btn .icon{color:var(--acc-blue)}
+.tbl-xlsx-btn .icon{color:var(--acc-emerald)}
+@media (hover:hover) and (pointer:fine){
+  .tbl-copy-btn:hover{border-color:var(--acc-blue-3)}
+  .tbl-xlsx-btn:hover{border-color:var(--acc-emerald)}
+}
+.table-toolbar button[disabled]{opacity:.55;cursor:progress;transform:none!important;box-shadow:none!important}
+.tbl-copy-btn.copied{border-color:var(--acc-emerald);color:var(--acc-emerald)}
+.tbl-copy-btn.copied .icon{color:var(--acc-emerald)}
+@media (max-width:560px){
+  .table-toolbar-label{font-size:10.5px}
+  .table-toolbar button{padding:5px 9px;font-size:12px}
+}
 
 /* ---------- Callouts ---------- */
 .callout{display:flex;gap:12px;align-items:flex-start;margin:18px 0;padding:14px 16px;border-radius:12px;
@@ -401,7 +421,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 24px 40px;t
   :root{color-scheme:light}
   body{background:#fff;color:#000;font-size:12px}
   .bg-mesh,.bg-grain,#stickyMainHeader,.hero-actions,.hero-quicklinks,.hero-watermark,.tenun-band,
-  #backToTop,.toast-root,.copy-modal,.sec-anchor,.skip-link{display:none!important}
+  #backToTop,.toast-root,.copy-modal,.sec-anchor,.skip-link,.table-toolbar{display:none!important}
   .doc-section{margin:22px 0;break-inside:auto}
   .sec-head::before,.sec-head::after{display:none}
   .table-container{overflow:visible!important;border-color:#999}
@@ -1187,7 +1207,12 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 24px 40px;t
 <div class="toast-root" id="toastRoot" role="status" aria-live="polite" aria-atomic="false"></div>
 
 <script>
-/* TOC engine + page utilities (ported from assets/script.js, Tables Viewer v2.1). */
+/* ============================================================
+   TOC engine — faithful port of the reference behavior
+   (Tables Viewer v2.1 script.js used by Docu_0317).
+   Per-table Copy + Excel export ported from script.js
+   (copyTablePlain / exportTableXLSX) using assets/xlsx.full.min.js.
+   ============================================================ */
 (function () {
 'use strict';
 
@@ -1205,8 +1230,8 @@ try { reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 var links = tocBar ? Array.prototype.slice.call(tocBar.querySelectorAll('a[href^="#"]')) : [];
 var targets = links.map(function (a) { return doc.getElementById(a.getAttribute('href').slice(1)); });
 var activeId = null, headerH = 58;
-var barSuppressUntil = 0, centerRaf = 0;
 
+/* ---------- header height sync ---------- */
 function syncHeader() {
   if (!header) return;
   headerH = header.offsetHeight || 58;
@@ -1217,38 +1242,21 @@ try {
 } catch (e) {}
 syncHeader();
 
+/* ---------- helpers ---------- */
 function scrollToY(top, smooth) {
   var opts = { top: Math.max(0, top), behavior: (smooth && !reduceMotion) ? 'smooth' : 'auto' };
   try { window.scrollTo(opts); } catch (e) { window.scrollTo(0, opts.top); }
 }
 function pageY() { return window.pageYOffset || root.scrollTop || 0; }
 
-function centerLink(link, instant) {
-  if (!tocBar || !link) return;
-  if (!instant && Date.now() < barSuppressUntil) return;
-  var max = tocBar.scrollWidth - tocBar.clientWidth;
-  if (max <= 0) return;
-  var target = Math.min(max, Math.max(0, link.offsetLeft - (tocBar.clientWidth - link.offsetWidth) / 2));
-  var from = tocBar.scrollLeft, delta = target - from;
-  if (Math.abs(delta) < 2) return;
-  if (instant || reduceMotion) { tocBar.scrollLeft = target; return; }
-  if (centerRaf) cancelAnimationFrame(centerRaf);
-  var t0 = null, DUR = 280;
-  function step(ts) {
-    if (t0 === null) t0 = ts;
-    var p = Math.min(1, (ts - t0) / DUR), e = 1 - Math.pow(1 - p, 3);
-    tocBar.scrollLeft = from + delta * e;
-    if (p < 1) centerRaf = requestAnimationFrame(step); else centerRaf = 0;
-  }
-  centerRaf = requestAnimationFrame(step);
+function updateFades() {
+  if (!tocBar || !fadeL || !fadeR) return;
+  var m = tocBar.scrollWidth - tocBar.clientWidth;
+  fadeL.style.opacity = tocBar.scrollLeft > 4 ? 1 : 0;
+  fadeR.style.opacity = (m > 0 && tocBar.scrollLeft < m - 4) ? 1 : 0;
 }
-['wheel', 'touchstart', 'pointerdown'].forEach(function (evt) {
-  if (tocBar) tocBar.addEventListener(evt, function () {
-    barSuppressUntil = Date.now() + 1400;
-    if (centerRaf) { cancelAnimationFrame(centerRaf); centerRaf = 0; }
-  }, { passive: true });
-});
 
+/* ---------- scroll spy (reference updateActiveTocItem) ---------- */
 function tick() {
   var y = pageY();
   if (header) header.classList.toggle('scrolled', y > 4);
@@ -1256,11 +1264,8 @@ function tick() {
   var max = root.scrollHeight - window.innerHeight;
   if (progressFill) progressFill.style.width = (max > 0 ? Math.min(100, (y / max) * 100) : 0) + '%';
   if (watermark && !reduceMotion) watermark.style.transform = 'translateY(' + (y * 0.12) + 'px) rotate(-8deg)';
-  if (tocBar && fadeL && fadeR) {
-    var m = tocBar.scrollWidth - tocBar.clientWidth;
-    fadeL.style.opacity = tocBar.scrollLeft > 4 ? 1 : 0;
-    fadeR.style.opacity = (m > 0 && tocBar.scrollLeft < m - 4) ? 1 : 0;
-  }
+  updateFades();
+
   if (!links.length) return;
   var line = y + headerH + 20, best = null, bestTop = -Infinity;
   for (var i = 0; i < links.length; i++) {
@@ -1272,8 +1277,6 @@ function tick() {
     var top = r.top + y;
     if (top <= line && top > bestTop) { bestTop = top; best = links[i]; }
   }
-  if (!best && y < 10) best = links[0];
-  if (window.innerHeight + y >= root.scrollHeight - 4) best = links[links.length - 1];
   var id = best ? best.getAttribute('href').slice(1) : null;
   if (id !== activeId) {
     activeId = id;
@@ -1282,7 +1285,17 @@ function tick() {
       a.classList.toggle('toc-active', on);
       if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
     });
-    if (best) centerLink(best, false);
+  }
+  /* Reference behavior: re-center the active pill on EVERY tick whenever
+     it sits outside the bar's visible horizontal range. */
+  if (best && tocBar.scrollWidth > tocBar.clientWidth) {
+    var lr = best.getBoundingClientRect();
+    var br = tocBar.getBoundingClientRect();
+    if (lr.left < br.left || lr.right > br.right) {
+      try {
+        best.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', inline: 'center', block: 'nearest' });
+      } catch (e) {}
+    }
   }
 }
 var ticking = false;
@@ -1293,8 +1306,10 @@ function requestTick() {
 }
 window.addEventListener('scroll', requestTick, { passive: true });
 window.addEventListener('resize', function () { syncHeader(); requestTick(); }, { passive: true });
-if (tocBar) tocBar.addEventListener('scroll', requestTick, { passive: true });
+/* Bar scrolling only refreshes the edge fades — it never fights the spy. */
+if (tocBar) tocBar.addEventListener('scroll', updateFades, { passive: true });
 
+/* ---------- delegated anchor clicks (reference offset + blur fix) ---------- */
 doc.addEventListener('click', function (e) {
   var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
   if (!a) return;
@@ -1313,13 +1328,14 @@ doc.addEventListener('click', function (e) {
     var target = doc.getElementById(id);
     if (!target) return;
     var top = target.getBoundingClientRect().top + pageY();
-    scrollToY(top - headerH - 10, true);
+    scrollToY(top - headerH - 5, true);
     try { target.setAttribute('tabindex', '-1'); target.focus({ preventScroll: true }); } catch (err) {}
   }
   try { history.replaceState(null, '', '#' + id); } catch (err) {}
   try { if (doc.activeElement === a) a.blur(); } catch (err) {}
 });
 
+/* ---------- keyboard navigation inside the TOC bar ---------- */
 if (tocBar) tocBar.addEventListener('keydown', function (e) {
   var idx = links.indexOf(doc.activeElement);
   if (idx === -1) return;
@@ -1328,9 +1344,13 @@ if (tocBar) tocBar.addEventListener('keydown', function (e) {
   else if (e.key === 'ArrowLeft') next = links[Math.max(0, idx - 1)];
   else if (e.key === 'Home') next = links[0];
   else if (e.key === 'End') next = links[links.length - 1];
-  if (next) { e.preventDefault(); next.focus(); centerLink(next, true); }
+  if (next) {
+    e.preventDefault(); next.focus();
+    try { next.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', inline: 'center', block: 'nearest' }); } catch (err) {}
+  }
 });
 
+/* ---------- toasts ---------- */
 var toastRoot = doc.getElementById('toastRoot');
 function toast(msg, type) {
   if (!toastRoot) return;
@@ -1353,6 +1373,7 @@ function toast(msg, type) {
   el.addEventListener('click', dismiss, { passive: true });
 }
 
+/* ---------- clipboard with legacy fallback ---------- */
 function copyText(text) {
   return new Promise(function (resolve, reject) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1410,9 +1431,193 @@ function showCopyModal(text, title) {
   ta.focus(); ta.select();
 }
 
+/* ============================================================
+   Per-table toolbar: Copy + Excel
+   (ported from assets/script.js: copyTablePlain, exportTableXLSX,
+   sanitizeFileName, downloadBlob; SheetJS = assets/xlsx.full.min.js)
+   ============================================================ */
+function sanitizeFileName(name) {
+  try {
+    if (!name) return 'tabel';
+    return String(name).trim().replace(/[\/\\:*?"<>|]/g, '').replace(/\s+/g, '_').slice(0, 120) || 'tabel';
+  } catch (e) { return 'tabel'; }
+}
+function downloadBlob(blob, filename) {
+  try {
+    var url = URL.createObjectURL(blob);
+    var a = doc.createElement('a');
+    a.href = url; a.download = sanitizeFileName(filename);
+    doc.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(url);
+    return true;
+  } catch (e) { return false; }
+}
+function getTableFromBtn(btn) {
+  var shell = btn && btn.closest ? btn.closest('.table-shell') : null;
+  return shell ? shell.querySelector('table') : null;
+}
+function tableTitle(table) {
+  var t = table.getAttribute('aria-label');
+  if (t && t.trim()) return t.trim();
+  var sec = table.closest('.doc-section');
+  var h = sec && sec.querySelector('h2');
+  return h ? h.textContent.replace(/\s+/g, ' ').trim() : 'Tabel';
+}
+function tableAOA(table) {
+  var aoa = [];
+  for (var r = 0; r < table.rows.length; r++) {
+    var row = [];
+    for (var c = 0; c < table.rows[r].cells.length; c++) {
+      row.push((table.rows[r].cells[c].textContent || '').replace(/\s+/g, ' ').trim());
+    }
+    aoa.push(row);
+  }
+  return aoa;
+}
+function flashCopied(btn) {
+  var span = btn.querySelector('span');
+  var use = btn.querySelector('use');
+  var oldLabel = span ? span.textContent : '';
+  btn.classList.add('copied');
+  if (span) span.textContent = 'Disalin';
+  if (use) use.setAttribute('href', '#i-check');
+  setTimeout(function () {
+    btn.classList.remove('copied');
+    if (span) span.textContent = oldLabel;
+    if (use) use.setAttribute('href', '#i-copy');
+  }, 1600);
+}
+function copyTable(btn) {
+  var table = getTableFromBtn(btn);
+  if (!table) { toast('Tabel tidak ditemukan', 'warn'); return; }
+  var title = tableTitle(table);
+  var text = title + '\n' + tableAOA(table).map(function (r) { return r.join('\t'); }).join('\n');
+  copyText(text).then(function () {
+    toast('Tabel disalin sebagai teks', 'success');
+    flashCopied(btn);
+  }, function () { showCopyModal(text, 'Salin tabel: ' + title); });
+}
+
+/* Lazy SheetJS loader: local assets first, then CDN (same pattern as extra.js) */
+var xlsxPromise = null;
+function loadScript(src) {
+  return new Promise(function (res, rej) {
+    var s = doc.createElement('script');
+    s.src = src; s.async = true;
+    var to = setTimeout(function () { s.onload = s.onerror = null; try { s.remove(); } catch (_) {} rej(new Error('timeout')); }, 7000);
+    s.onload = function () { clearTimeout(to); res(); };
+    s.onerror = function () { clearTimeout(to); try { s.remove(); } catch (_) {} rej(new Error('load failed')); };
+    (doc.head || doc.documentElement).appendChild(s);
+  });
+}
+function ensureXLSX() {
+  if (window.XLSX && window.XLSX.utils) return Promise.resolve(window.XLSX);
+  if (xlsxPromise) return xlsxPromise;
+  var candidates = [
+    'assets/xlsx.full.min.js',
+    '../assets/xlsx.full.min.js',
+    '../../assets/xlsx.full.min.js',
+    '/assets/xlsx.full.min.js',
+    'xlsx.full.min.js',
+    'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js',
+    'https://cdn.jsdelivr.net/npm/xlsx@0.20.3/dist/xlsx.full.min.js'
+  ];
+  xlsxPromise = new Promise(function (resolve) {
+    var i = 0;
+    function next() {
+      if (window.XLSX && window.XLSX.utils) { resolve(window.XLSX); return; }
+      if (i >= candidates.length) { resolve(null); return; }
+      loadScript(candidates[i++]).then(next, next);
+    }
+    next();
+  });
+  return xlsxPromise;
+}
+function xlsFallback(aoa, base) {
+  /* TSV saved as .xls — opens directly in Excel without any library */
+  var tsv = aoa.map(function (r) {
+    return r.map(function (v) { return String(v == null ? '' : v).replace(/\t/g, ' ').replace(/\r?\n/g, ' '); }).join('\t');
+  }).join('\r\n');
+  var ok = downloadBlob(new Blob(['\uFEFF', tsv], { type: 'application/vnd.ms-excel' }), base + '.xls');
+  toast(ok ? 'SheetJS tidak tersedia — diunduh sebagai .xls (fallback)' : 'Ekspor Excel gagal', ok ? 'warn' : 'warn');
+}
+function exportTableXLSX(btn) {
+  var table = getTableFromBtn(btn);
+  if (!table) { toast('Tabel tidak ditemukan', 'warn'); return; }
+  var aoa = tableAOA(table);
+  if (!aoa.length) { toast('Tabel kosong', 'warn'); return; }
+  var title = tableTitle(table);
+  var base = sanitizeFileName(title);
+  btn.disabled = true; btn.setAttribute('aria-busy', 'true');
+  ensureXLSX().then(function (X) {
+    if (X && X.utils) {
+      try {
+        var wb = X.utils.book_new();
+        var ws = X.utils.aoa_to_sheet(aoa);
+        var sheet = (title.replace(/[\/\\?*\[\]:]/g, '').trim().slice(0, 31)) || 'Sheet1';
+        X.utils.book_append_sheet(wb, ws, sheet);
+        if (typeof X.writeFile === 'function') {
+          X.writeFile(wb, base + '.xlsx');
+        } else {
+          var out = X.write(wb, { bookType: 'xlsx', type: 'array' });
+          downloadBlob(new Blob([out], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), base + '.xlsx');
+        }
+        toast('File Excel diunduh: ' + base + '.xlsx', 'success');
+        return;
+      } catch (err) { /* fall through to fallback */ }
+    }
+    xlsFallback(aoa, base);
+  }).catch(function () {
+    try { xlsFallback(aoa, base); } catch (e) { toast('Ekspor Excel gagal', 'warn'); }
+  }).then(function () {
+    btn.disabled = false; btn.removeAttribute('aria-busy');
+  });
+}
+function buildTableToolbars() {
+  var shells = doc.querySelectorAll('.table-shell');
+  Array.prototype.forEach.call(shells, function (shell) {
+    if (shell.querySelector('.table-toolbar')) return;
+    var table = shell.querySelector('table');
+    if (!table) return;
+    var bar = doc.createElement('div');
+    bar.className = 'table-toolbar';
+    var label = doc.createElement('span');
+    label.className = 'table-toolbar-label';
+    label.setAttribute('data-decor', '');
+    label.setAttribute('aria-hidden', 'true');
+    label.textContent = tableTitle(table);
+    var actions = doc.createElement('div');
+    actions.className = 'table-toolbar-actions';
+    var copyBtn = doc.createElement('button');
+    copyBtn.type = 'button';
+    copyBtn.className = 'tbl-copy-btn';
+    copyBtn.title = 'Salin tabel sebagai teks (TSV)';
+    copyBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span>';
+    var xlsxBtn = doc.createElement('button');
+    xlsxBtn.type = 'button';
+    xlsxBtn.className = 'tbl-xlsx-btn';
+    xlsxBtn.title = 'Unduh tabel sebagai file Excel (.xlsx)';
+    xlsxBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-dl"/></svg><span>Excel</span>';
+    actions.appendChild(copyBtn);
+    actions.appendChild(xlsxBtn);
+    bar.appendChild(label);
+    bar.appendChild(actions);
+    shell.insertBefore(bar, shell.firstChild);
+  });
+}
+doc.addEventListener('click', function (e) {
+  var t = e.target;
+  if (!t || !t.closest) return;
+  var c = t.closest('.tbl-copy-btn');
+  if (c) { copyTable(c); return; }
+  var x = t.closest('.tbl-xlsx-btn');
+  if (x && !x.disabled) exportTableXLSX(x);
+});
+
+/* ---------- structured plain-text export ---------- */
 function collectDocumentText() {
   var parts = [];
-  var SKIP = 'button,svg,nav,.hero-actions,.hero-quicklinks,.sec-anchor,[data-decor],.skip-link';
+  var SKIP = 'button,svg,nav,.hero-actions,.hero-quicklinks,.sec-anchor,[data-decor],.skip-link,.table-toolbar';
   function walk(node) {
     var kids = node.children || [];
     for (var i = 0; i < kids.length; i++) {
@@ -1450,6 +1655,7 @@ function collectDocumentText() {
   return parts.filter(Boolean).join('\n\n');
 }
 
+/* ---------- hero actions ---------- */
 var printBtn = doc.getElementById('printBtn');
 if (printBtn) printBtn.addEventListener('click', function () {
   try { window.print(); } catch (e) { toast('Print tidak tersedia di lingkungan ini', 'warn'); }
@@ -1462,6 +1668,7 @@ if (copyBtn) copyBtn.addEventListener('click', function () {
     function () { showCopyModal(text, 'Copy text dokumen'); });
 });
 
+/* ---------- per-section anchor copy ---------- */
 doc.addEventListener('click', function (e) {
   var btn = e.target && e.target.closest ? e.target.closest('.sec-anchor') : null;
   if (!btn) return;
@@ -1471,8 +1678,10 @@ doc.addEventListener('click', function (e) {
     function () { showCopyModal(url, 'Tautan bagian'); });
 });
 
+/* ---------- back to top ---------- */
 if (backToTop) backToTop.addEventListener('click', function () { scrollToY(0, true); });
 
+/* ---------- scroll reveal (progressive enhancement only) ---------- */
 try {
   if ('IntersectionObserver' in window && !reduceMotion) {
     var sections = doc.querySelectorAll('.doc-section');
@@ -1486,13 +1695,15 @@ try {
   }
 } catch (e) {}
 
+/* ---------- initial state ---------- */
 function init() {
   syncHeader();
+  buildTableToolbars();
   var hash = location.hash ? location.hash.slice(1) : '';
   if (hash && hash !== 'top' && hash !== 'daftar-isi') {
     var t = doc.getElementById(hash);
     if (t) setTimeout(function () {
-      scrollToY(t.getBoundingClientRect().top + pageY() - headerH - 10, false);
+      scrollToY(t.getBoundingClientRect().top + pageY() - headerH - 5, false);
       requestTick();
     }, 80);
   }
