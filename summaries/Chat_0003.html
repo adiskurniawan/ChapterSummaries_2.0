@@ -855,6 +855,25 @@ html { scroll-padding-top: calc(var(--tv-sticky-h, 96px) + 14px); }
   #stickyMainHeader { position: static !important; box-shadow: none !important; }
 }
 </style>
+<style id="chat-0003-black-content">
+/* Requested change only: content font color -> black (light mode). Dark mode untouched. */
+@media (prefers-color-scheme: light), (prefers-color-scheme: no-preference) {
+  html:not([data-theme="dark"]) { --text:#000000; --header-color:#000000; }
+  html:not([data-theme="dark"]) #mainContent,
+  html:not([data-theme="dark"]) #mainContent p,
+  html:not([data-theme="dark"]) #mainContent li,
+  html:not([data-theme="dark"]) #mainContent td,
+  html:not([data-theme="dark"]) #mainContent th,
+  html:not([data-theme="dark"]) #mainContent h2,
+  html:not([data-theme="dark"]) #mainContent h3,
+  html:not([data-theme="dark"]) #mainContent blockquote,
+  html:not([data-theme="dark"]) #mainContent .context-label,
+  html:not([data-theme="dark"]) #mainContent .context-quote,
+  html:not([data-theme="dark"]) #mainContent .context-summary,
+  html:not([data-theme="dark"]) #mainContent .section-heading,
+  html:not([data-theme="dark"]) #mainContent .table-caption { color:#000000; }
+}
+</style>
 </head>
 <body data-index-url="tables_index.json" data-worker-url="assets/worker.js">
 <div class="page-shell" id="top">
@@ -879,7 +898,6 @@ html { scroll-padding-top: calc(var(--tv-sticky-h, 96px) + 14px); }
 <button onclick="copyAllTablesMarkdown()" type="button">Copy All Tables (Markdown)</button>
 <button onclick="resetAllTables()" type="button">Reset All Tables</button>
 <button onclick="window.print()" type="button">Print / Save as PDF</button>
-<a class="primary" href="#referensi">Lihat referensi</a>
 </div></div>
 <nav aria-label="Daftar isi satu baris; geser horizontal untuk melihat semua bagian" id="tocBar" tabindex="0">
 <ul><li><a href="#section-1">Gambaran umum</a></li>
