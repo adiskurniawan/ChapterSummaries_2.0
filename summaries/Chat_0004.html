@@ -1,23 +1,22 @@
-<!-- Chat_0001.html — rev5: per-table toolbar (Copy + Excel download), ported from assets/script.js (copyTablePlain / exportTableXLSX) with lazy-loaded SheetJS (assets/xlsx.full.min.js → CDN → .xls fallback). TOC behavior unchanged from rev4. -->
+<!-- Chat_0001.html — rev7: interface chrome in English; search placeholder is plain "Search tables…" with the "/" shortcut shown as a proper keycap hint (hidden on touch/focus/typing). Document content unchanged. -->
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="Panduan praktis bentuk kerja sama NGO dengan orang perseorangan di Indonesia: kontrak, ketenagakerjaan, procurement, pembayaran, pajak, akuntansi, pengendalian internal, dan audit.">
 <title>Bentuk Kerja Sama NGO dengan Orang Perseorangan di Indonesia</title>
+<script>
+/* Pre-paint theme (same storage key as assets/script.js toggleMode) */
+(function(){try{var m=localStorage.getItem('uiMode');if(m==='dark')document.documentElement.setAttribute('data-theme','dark');else if(m==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();
+</script>
 <style>
-/* ============================================================
-   Design system — derived from the shared Tables Viewer assets
-   (style.css / overrides.css), elevated for this handbook.
-   ============================================================ */
 :root{
   color-scheme: light dark;
   --acc-blue:#1D4ED8;  --acc-blue-2:#2563EB; --acc-blue-3:#3B82F6;
   --acc-cyan:#0E7490;  --acc-plum:#6D28D9;
   --acc-amber:#B45309; --acc-red:#B91C1C;    --acc-emerald:#047857;
-  --blue-field:#2563EB;
   --paper:#F6F3EC; --surface:#FFFFFF; --surface-2:#FBFAF5; --overlay:#FFFFFF;
   --ink:#101B2D; --muted:#5B6472; --line:#E4E0D4; --line-2:#D6D2C4;
   --scrim:rgba(16,27,45,.45);
@@ -39,7 +38,7 @@
   --btn-bg:#FFFFFF; --btn-ink:#101B2D; --btn-line:#D6D2C4;
   --focus-ring:rgba(37,99,235,.30); --focus-bg:rgba(37,99,235,.06);
   --toast-bg:#101B2D; --toast-ink:#F6F3EC;
-  --tv-header-h:58px;
+  --tv-header-h:96px;
   --measure:74ch;
   --font-sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --font-serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
@@ -48,7 +47,8 @@
   --grain-op:.045; --tenun-op:.55; --ghost-op:.08;
 }
 @media (prefers-color-scheme: dark){
-  :root{
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
     --acc-blue:#60A5FA; --acc-blue-2:#3B82F6; --acc-blue-3:#93C5FD;
     --acc-cyan:#22D3EE; --acc-plum:#A78BFA;
     --acc-amber:#FBBF24; --acc-red:#F87171; --acc-emerald:#34D399;
@@ -76,6 +76,35 @@
     --grain-op:.06; --tenun-op:.38; --ghost-op:.13;
   }
 }
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --acc-blue:#60A5FA; --acc-blue-2:#3B82F6; --acc-blue-3:#93C5FD;
+  --acc-cyan:#22D3EE; --acc-plum:#A78BFA;
+  --acc-amber:#FBBF24; --acc-red:#F87171; --acc-emerald:#34D399;
+  --paper:#0B1220; --surface:#121A2B; --surface-2:#0F1626; --overlay:#141D30;
+  --ink:#E7ECF5; --muted:#9AA6BC; --line:#24304A; --line-2:#2E3B5C;
+  --scrim:rgba(2,6,16,.62);
+  --wash-blue:rgba(59,130,246,.16); --wash-amber:rgba(251,191,36,.07);
+  --wash-cyan:rgba(34,211,238,.08); --wash-plum:rgba(167,139,250,.08);
+  --toc-link:#93C5FD; --toc-hover-bg:#1B2A4A; --toc-hover-ink:#DBEAFE;
+  --chip-bg:#182238; --chip-line:#2A3757;
+  --header-bg:rgba(11,18,32,.84); --header-line:#24304A;
+  --header-shadow:0 10px 30px rgba(0,0,0,.45);
+  --th-bg:#1A2440; --th-ink:#E7ECF5;
+  --row-odd:#121A2B; --row-even:#161F33; --row-hover:rgba(96,165,250,.12);
+  --cell-line:#24304A; --sticky-shadow:2px 0 6px -2px rgba(0,0,0,.5);
+  --warn-bg:rgba(251,191,36,.09); --warn-line:#8A6A1F; --warn-title:#FCD34D; --warn-icon:#FBBF24;
+  --info-bg:rgba(96,165,250,.09); --info-line:#2C4A7C; --info-title:#BFDBFE; --info-icon:#60A5FA;
+  --legal-bg:rgba(167,139,250,.09); --legal-line:#4C3A78; --legal-title:#DDD6FE; --legal-icon:#A78BFA;
+  --danger-bg:rgba(248,113,113,.09); --danger-line:#7A3A34; --danger-title:#FECACA; --danger-icon:#F87171;
+  --success-bg:rgba(52,211,153,.09); --success-line:#2C5C48; --success-title:#A7F3D0; --success-icon:#34D399;
+  --note-bg:rgba(154,166,188,.08); --note-line:#33415E; --note-title:#C6CFDF; --note-icon:#9AA6BC;
+  --btn-bg:#182238; --btn-ink:#E7ECF5; --btn-line:#2E3B5C;
+  --focus-ring:rgba(96,165,250,.40); --focus-bg:rgba(96,165,250,.10);
+  --toast-bg:#E7ECF5; --toast-ink:#0B1220;
+  --grain-op:.06; --tenun-op:.38; --ghost-op:.13;
+}
+:root[data-theme="light"]{color-scheme:light}
 /* ---------- Base ---------- */
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -94,10 +123,7 @@ body{
     radial-gradient(560px 420px at 8% 82%,var(--wash-plum),transparent 70%);
   animation:meshDrift 46s ease-in-out infinite alternate;
 }
-@keyframes meshDrift{
-  0%{transform:translate3d(0,0,0) rotate(0deg)}
-  100%{transform:translate3d(2.5%,3%,0) rotate(1.2deg)}
-}
+@keyframes meshDrift{0%{transform:translate3d(0,0,0) rotate(0deg)}100%{transform:translate3d(2.5%,3%,0) rotate(1.2deg)}}
 .bg-grain{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:var(--grain-op);
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
 }
@@ -107,7 +133,7 @@ img,svg{display:block;max-width:100%}
 .icon{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
 ::selection{background:rgba(37,99,235,.25);color:var(--ink)}
 :focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px;border-radius:8px;background:var(--focus-bg)}
-.visually-hidden{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+mark{background:#FDE68A;color:#1F2937;padding:0 2px;border-radius:3px}
 .skip-link{position:fixed;top:-60px;left:14px;z-index:2000;background:var(--acc-blue-2);color:#fff;padding:8px 14px;border-radius:8px;font-weight:600;transition:top .2s var(--ease)}
 .skip-link:focus{top:12px}
 *{scrollbar-width:thin;scrollbar-color:var(--acc-blue-2) transparent}
@@ -117,11 +143,8 @@ img,svg{display:block;max-width:100%}
 ::-webkit-scrollbar-thumb:hover{background:var(--acc-blue)}
 #tocBar::-webkit-scrollbar,.table-container::-webkit-scrollbar{height:6px}
 #tocBar::-webkit-scrollbar-thumb,.table-container::-webkit-scrollbar-thumb{border:0;background:var(--acc-blue-2);border-radius:3px}
-#tocBar::-webkit-scrollbar-thumb:hover,.table-container::-webkit-scrollbar-thumb:hover{background:var(--acc-blue)}
 
-/* ============================================================
-   STICKY TOC — Tables Viewer v2.1 pattern (reference behavior)
-   ============================================================ */
+/* ---------- Sticky header: row1 = brand + search + theme, row2 = TOC ---------- */
 #stickyMainHeader{
   position:sticky;top:0;z-index:1001;
   background:var(--header-bg);
@@ -135,13 +158,42 @@ img,svg{display:block;max-width:100%}
 #stickyMainHeader.pulse{animation:tocPulse .95s var(--ease)}
 @keyframes tocPulse{0%{box-shadow:0 0 0 0 rgba(37,99,235,.45)}70%{box-shadow:0 0 0 14px rgba(37,99,235,0)}100%{box-shadow:0 0 0 0 rgba(37,99,235,0)}}
 .anchor-point{position:absolute;top:0;left:0;width:1px;height:1px}
-.toc-header-inner{display:flex;align-items:center;gap:12px;padding:8px 16px;max-width:1240px;margin:0 auto}
+.toc-header-inner{display:flex;flex-direction:column;gap:6px;padding:8px 16px;max-width:1240px;margin:0 auto}
+.toc-toprow{display:flex;align-items:center;gap:10px;width:100%}
 .toc-brand{display:flex;align-items:center;gap:9px;flex:0 0 auto;color:var(--ink)}
 .toc-brand .icon{width:20px;height:20px;color:var(--acc-blue-2)}
 .toc-brand-text{display:flex;flex-direction:column;line-height:1.15}
 .toc-brand-text strong{font-size:13px;font-weight:700;letter-spacing:.01em}
 .toc-brand-text span{font-size:10.5px;color:var(--muted);font-family:var(--font-mono)}
-.toc-scroll-wrap{position:relative;flex:1 1 auto;min-width:0}
+/* Search */
+.tv-search-wrap{position:relative;flex:1 1 auto;min-width:0;display:flex;align-items:center}
+.tv-search-wrap>.icon{position:absolute;left:10px;width:15px;height:15px;color:var(--muted);pointer-events:none}
+#searchBox{
+  width:100%;height:34px;padding:6px 78px 6px 32px;font-size:13.5px;font-family:inherit;
+  border:1px solid var(--btn-line);border-radius:8px;background:var(--btn-bg);color:var(--ink);
+  transition:border-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease);
+}
+#searchBox::placeholder{color:var(--muted)}
+#searchBox:focus{outline:none;border-color:var(--acc-blue-2);box-shadow:0 0 0 3px var(--focus-ring)}
+#searchBox::-webkit-search-cancel-button{display:none}
+.search-count{position:absolute;right:36px;font:600 10.5px/1 var(--font-mono);color:var(--acc-cyan);
+  background:var(--chip-bg);border:1px solid var(--chip-line);padding:4px 7px;border-radius:999px;pointer-events:none;white-space:nowrap}
+#searchClear{position:absolute;right:5px;width:26px;height:26px;padding:0;border-radius:6px;border:0;background:transparent;color:var(--muted);min-height:0}
+#searchClear:hover{background:var(--focus-bg);color:var(--ink);transform:none;box-shadow:none}
+#searchClear .icon{width:13px;height:13px}
+/* "/" keyboard hint — a real keycap, not text inside the placeholder */
+.search-kbd{
+  position:absolute;right:9px;pointer-events:none;
+  font:600 11px/1 var(--font-mono);color:var(--muted);
+  background:var(--chip-bg);border:1px solid var(--chip-line);border-bottom-width:2px;
+  padding:4px 8px;border-radius:5px;transition:opacity .15s ease;
+}
+.tv-search-wrap:focus-within .search-kbd,.tv-search-wrap.typing .search-kbd{opacity:0}
+@media (hover:none),(pointer:coarse){.search-kbd{display:none}}
+.theme-btn{flex:0 0 auto;min-height:34px;padding:6px 11px;font-size:12.5px;font-weight:600}
+.theme-btn .icon{width:15px;height:15px;color:var(--acc-amber)}
+/* TOC row */
+.toc-scroll-wrap{position:relative;flex:1 1 auto;min-width:0;width:100%}
 #tocBar{display:flex;align-items:center;gap:12px;width:100%;overflow-x:auto;padding:4px 2px 6px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
 #tocBar ul{display:flex;gap:7px;list-style:none;margin:0;padding:0;align-items:center}
 #tocBar li{animation:pillIn .5s var(--ease) both;animation-delay:calc(var(--i)*22ms)}
@@ -179,8 +231,13 @@ img,svg{display:block;max-width:100%}
   background:linear-gradient(90deg,#2563EB,#0891B2,#059669,#F59E0B);
   transition:width .12s linear;border-radius:0 2px 2px 0}
 @media (max-width:760px){
-  .toc-header-inner{padding:6px 10px;gap:8px}
+  .toc-header-inner{padding:6px 10px;gap:5px}
+  .toc-toprow{gap:8px}
   .toc-brand-text{display:none}
+  .theme-btn span{display:none}
+  .theme-btn{width:34px;padding:0;justify-content:center}
+  #searchBox{font-size:16px;height:34px;padding-right:70px} /* 16px prevents iOS zoom */
+  .search-count{right:34px;font-size:10px}
   .toc-link{font-size:12px;padding:5px 9px;gap:6px}
   .toc-num{font-size:10px;min-width:19px;padding:2.5px 4px}
 }
@@ -201,17 +258,15 @@ button:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px;back
 
 /* ---------- Hero ---------- */
 main{max-width:920px;margin:0 auto;padding:0 24px}
-.hero{position:relative;padding:64px 0 34px}
+.hero{position:relative;padding:56px 0 34px}
 .hero>*{position:relative;z-index:1}
 .eyebrow{display:inline-flex;align-items:center;gap:9px;margin:0 0 14px;
   font:600 12px/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--acc-blue);
   animation:fadeUp .6s var(--ease) both .05s}
 .eyebrow-dot{width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,#2563EB,#0891B2);box-shadow:0 0 0 4px rgba(37,99,235,.14)}
-.hero h1{
-  font-family:var(--font-serif);font-weight:700;letter-spacing:-.012em;
+.hero h1{font-family:var(--font-serif);font-weight:700;letter-spacing:-.012em;
   font-size:clamp(30px,4.6vw,52px);line-height:1.12;margin:0 0 16px;max-width:20ch;
-  animation:fadeUp .6s var(--ease) both .12s;
-}
+  animation:fadeUp .6s var(--ease) both .12s}
 .hero .lead{font-size:17px;color:var(--muted);max-width:64ch;margin:0 0 22px;animation:fadeUp .6s var(--ease) both .2s}
 .meta-badges{display:flex;flex-wrap:wrap;gap:9px;list-style:none;margin:0 0 24px;padding:0;animation:fadeUp .6s var(--ease) both .28s}
 .meta-badges li{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:500;
@@ -237,7 +292,7 @@ main{max-width:920px;margin:0 auto;padding:0 24px}
   animation:fadeUp .7s var(--ease) both .5s}
 @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @media (max-width:900px){.hero-watermark{display:none}}
-@media (max-width:600px){.hero{padding:40px 0 24px}main{padding:0 16px}.hero .lead{font-size:15.5px}}
+@media (max-width:600px){.hero{padding:36px 0 24px}main{padding:0 16px}.hero .lead{font-size:15.5px}}
 
 /* ---------- Sections ---------- */
 .doc-section{position:relative;margin:54px 0;scroll-margin-top:calc(var(--tv-header-h) + 14px)}
@@ -270,10 +325,7 @@ main{max-width:920px;margin:0 auto;padding:0 24px}
 .doc-section.rv{opacity:0;transform:translateY(16px)}
 .doc-section.rv-in{opacity:1;transform:none;transition:opacity .55s var(--ease),transform .55s var(--ease)}
 
-/* ---------- Tables ----------
-   Mobile: header cells static inside the horizontal scroll container
-   (no sticky-top offset → no blank band above the header).
-   Desktop: container overflow visible → sticky headers work. */
+/* ---------- Tables ---------- */
 .table-shell{margin:18px 0}
 .table-container{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--cell-line);border-radius:12px;background:var(--surface)}
 .doc-table{width:100%;border-collapse:separate;border-spacing:0;table-layout:auto;font-size:14.5px;line-height:1.55;background:transparent}
@@ -313,12 +365,14 @@ main{max-width:920px;margin:0 auto;padding:0 24px}
 .tw-520{min-width:520px}.tw-560{min-width:560px}.tw-620{min-width:620px}.tw-680{min-width:680px}.tw-760{min-width:760px}.tw-900{min-width:900px}
 .table-note{margin:9px 2px 0;font-size:12.5px;color:var(--muted);font-style:italic}
 
-/* ---------- Per-table toolbar (Copy + Excel) ---------- */
+/* ---------- Per-table toolbar ---------- */
 .table-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 8px}
+.table-toolbar-meta{display:flex;align-items:baseline;gap:8px;min-width:0;flex:1 1 auto}
 .table-toolbar-label{
   font:600 11.5px/1.3 var(--font-mono);letter-spacing:.03em;color:var(--muted);
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1 1 auto;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;
 }
+.row-count{font:500 10.5px/1.3 var(--font-mono);color:var(--acc-cyan);white-space:nowrap;flex:0 0 auto}
 .table-toolbar-actions{display:flex;gap:6px;flex:0 0 auto}
 .table-toolbar button{padding:5px 11px;font-size:12.5px;font-weight:600;min-height:30px;border-radius:7px;gap:6px}
 .table-toolbar button .icon{width:14px;height:14px}
@@ -333,6 +387,7 @@ main{max-width:920px;margin:0 auto;padding:0 24px}
 .tbl-copy-btn.copied .icon{color:var(--acc-emerald)}
 @media (max-width:560px){
   .table-toolbar-label{font-size:10.5px}
+  .row-count{display:none}
   .table-toolbar button{padding:5px 9px;font-size:12px}
 }
 
@@ -427,7 +482,9 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 24px 40px;t
   .table-container{overflow:visible!important;border-color:#999}
   .doc-table thead th{position:static!important;background:#eee!important;color:#000!important}
   .doc-table tbody :is(td,th){position:static!important;background:#fff!important;color:#000!important;box-shadow:none!important;border-color:#999!important}
+  .doc-table tbody tr{display:table-row!important}
   .doc-table{min-width:0!important}
+  mark{background:transparent!important;color:inherit!important}
   .table-shell,.callout,.ref-card,.closing-panel{break-inside:avoid}
   .callout,.ref-card,.closing-panel,.bubble{background:#fff!important;border-color:#999!important}
   .callout p,.callout strong,.principle,.ref-card p{color:#000!important}
@@ -436,7 +493,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 24px 40px;t
   .doc-section.rv{opacity:1!important;transform:none!important}
 }
 </style>
-<noscript><style>.hero-actions,#backToTop,.sec-anchor{display:none!important}</style></noscript>
+<noscript><style>.hero-actions,#backToTop,.sec-anchor,.tv-search-wrap,.theme-btn{display:none!important}</style></noscript>
 </head>
 <body id="top">
 
@@ -458,22 +515,37 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 24px 40px;t
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
   <symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
 </svg>
 
-<a class="skip-link" href="#conversation">Lewati ke isi dokumen</a>
+<a class="skip-link" href="#conversation">Skip to content</a>
 <div class="bg-mesh" aria-hidden="true"></div>
 <div class="bg-grain" aria-hidden="true"></div>
 
-<!-- STICKY TOC -->
+<!-- STICKY HEADER -->
 <header id="stickyMainHeader">
   <span id="daftar-isi" class="anchor-point" aria-hidden="true"></span>
   <div class="toc-header-inner">
-    <div class="toc-brand">
-      <svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>
-      <div class="toc-brand-text"><strong>Daftar isi</strong><span>20 bagian</span></div>
+    <div class="toc-toprow">
+      <div class="toc-brand">
+        <svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>
+        <div class="toc-brand-text"><strong>Contents</strong><span>20 sections</span></div>
+      </div>
+      <div class="tv-search-wrap" id="searchWrap">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="searchBox" type="search" placeholder="Search tables…" aria-label="Search all tables" autocomplete="off" spellcheck="false">
+        <span id="searchCount" class="search-count" role="status" aria-live="polite" hidden></span>
+        <button type="button" id="searchClear" aria-label="Clear search" hidden><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+        <kbd class="search-kbd" id="searchKbd" aria-hidden="true" title="Press / to focus search">/</kbd>
+      </div>
+      <button type="button" id="modeBtn" class="theme-btn" aria-pressed="false" title="Toggle light / dark theme">
+        <svg class="icon" aria-hidden="true"><use id="modeIcon" href="#i-moon"/></svg><span>Theme</span>
+      </button>
     </div>
     <div class="toc-scroll-wrap">
-      <nav id="tocBar" aria-label="Daftar isi dokumen">
+      <nav id="tocBar" lang="id" aria-label="Daftar isi dokumen">
         <ul>
           <li style="--i:0;--acc:var(--acc-blue)"><a class="toc-link" href="#conversation"><span class="toc-num" aria-hidden="true">•</span>Awal percakapan</a></li>
           <li style="--i:1;--acc:var(--acc-blue)"><a class="toc-link" href="#overview"><span class="toc-num" aria-hidden="true">1</span>Gambaran umum</a></li>
@@ -504,7 +576,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 24px 40px;t
   <div class="toc-progress" aria-hidden="true"><span id="tocProgressFill"></span></div>
 </header>
 
-<main id="mainContent">
+<main id="mainContent" lang="id">
 
   <!-- Hero -->
   <section class="hero" aria-labelledby="pageTitle">
@@ -532,7 +604,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 24px 40px;t
   <section class="doc-section" id="conversation" style="--sec-acc:var(--acc-blue)">
     <header class="sec-head" data-ghost="00">
       <h2><span class="h-glyph" aria-hidden="true"><svg class="icon"><use href="#i-chat"/></svg></span>Awal percakapan</h2>
-      <button type="button" class="sec-anchor" data-anchor="conversation" aria-label="Salin tautan bagian Awal percakapan"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+      <button type="button" class="sec-anchor" data-anchor="conversation" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
     </header>
     <div class="chat-log">
       <div class="chat-row user">
@@ -555,7 +627,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 24px 40px;t
   <section class="doc-section" id="overview" style="--sec-acc:var(--acc-blue)">
     <header class="sec-head" data-ghost="01">
       <h2><span class="h-num">1.</span> Mengenal berbagai bentuk kerja sama</h2>
-      <button type="button" class="sec-anchor" data-anchor="overview" aria-label="Salin tautan bagian 1"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+      <button type="button" class="sec-anchor" data-anchor="overview" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
     </header>
     <p>Kerja sama antara NGO dan orang perseorangan tidak selalu berarti mempekerjakan orang tersebut sebagai karyawan. Bentuk hubungan harus dipilih berdasarkan substansi pekerjaan, tingkat kendali, tanggung jawab, tujuan pembayaran, serta ketentuan hukum dan donor.</p>
     <figure class="table-shell">
@@ -588,7 +660,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 24px 40px;t
   <section class="doc-section" id="consultant" style="--sec-acc:var(--acc-blue)">
     <header class="sec-head" data-ghost="02">
       <h2><span class="h-num">2.</span> Individual Consultant (Konsultan Perorangan)</h2>
-      <button type="button" class="sec-anchor" data-anchor="consultant" aria-label="Salin tautan bagian 2"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+      <button type="button" class="sec-anchor" data-anchor="consultant" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
     </header>
     <p><strong>Pengertian.</strong> Individual Consultant adalah seseorang yang mempunyai keahlian, pengetahuan, pengalaman, atau kompetensi profesional tertentu dan memberikan jasa konsultansi kepada NGO berdasarkan kontrak. Statusnya tidak otomatis menjadi karyawan NGO.</p>
     <h3>Contoh kebutuhan konsultan</h3>
@@ -668,7 +740,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 24px 40px;t
   <section class="doc-section" id="expert" style="--sec-acc:var(--acc-blue)">
     <header class="sec-head" data-ghost="03">
       <h2><span class="h-num">3.</span> Individual Expert (Tenaga Ahli Perorangan)</h2>
-      <button type="button" class="sec-anchor" data-anchor="expert" aria-label="Salin tautan bagian 3"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+      <button type="button" class="sec-anchor" data-anchor="expert" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
     </header>
     <p>Individual Expert mempunyai kemiripan dengan konsultan, tetapi fokusnya pada kompetensi teknis atau profesional tertentu yang dibutuhkan NGO.</p>
     <p>Contoh: epidemiologist, clinical research expert, public health specialist, statistician, data scientist, laboratory expert, environmental specialist, gender specialist, dan governance expert.</p>
@@ -680,7 +752,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 24px 40px;t
   <section class="doc-section" id="service" style="--sec-acc:var(--acc-cyan)">
     <header class="sec-head" data-ghost="04">
       <h2><span class="h-num">4.</span> Professional Service Provider (Penyedia Jasa Perorangan)</h2>
-      <button type="button" class="sec-anchor" data-anchor="service" aria-label="Salin tautan bagian 4"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+      <button type="button" class="sec-anchor" data-anchor="service" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
     </header>
     <p>Individu memberikan jasa profesional yang tidak selalu bersifat konsultansi atau pemberian nasihat. Contoh:</p>
     <figure class="table-shell">
@@ -710,7 +782,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 24px 40px;t
   <section class="doc-section" id="speaker" style="--sec-acc:var(--acc-blue)">
     <header class="sec-head" data-ghost="05">
       <h2><span class="h-num">5.</span> Resource Person / Speaker / Trainer</h2>
-      <button type="button" class="sec-anchor" data-anchor="speaker" aria-label="Salin tautan bagian 5"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+      <button type="button" class="sec-anchor" data-anchor="speaker" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
     </header>
     <p>Bentuk kerja sama ini umum untuk kegiatan NGO yang bersifat singkat atau berbasis acara.</p>
     <ul>
@@ -733,7 +805,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 24px 40px;t
   <section class="doc-section" id="research" style="--sec-acc:var(--acc-cyan)">
     <header class="sec-head" data-ghost="06">
       <h2><span class="h-num">6.</span> Researcher / Evaluator / Field Research Consultant</h2>
-      <button type="button" class="sec-anchor" data-anchor="research" aria-label="Salin tautan bagian 6"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+      <button type="button" class="sec-anchor" data-anchor="research" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
     </header>
     <p>Bentuk ini umum pada NGO yang bergerak dalam penelitian, kesehatan, pendidikan, dan pembangunan masyarakat.</p>
     <p>Contoh: Individual Researcher, Survey Consultant, Research Analyst, Independent Evaluator, Field Assessment Consultant, Monitoring Consultant, dan Data Analyst.</p>
@@ -745,7 +817,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 24px 40px;t
   <section class="doc-section" id="partner" style="--sec-acc:var(--acc-plum)">
     <header class="sec-head" data-ghost="07">
       <h2><span class="h-num">7.</span> Independent Implementing Partner (Mitra Pelaksana Perorangan)</h2>
-      <button type="button" class="sec-anchor" data-anchor="partner" aria-label="Salin tautan bagian 7"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+      <button type="button" class="sec-anchor" data-anchor="partner" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
     </header>
     <p>Dalam program NGO, individu mungkin tidak hanya memberikan jasa profesional, tetapi juga membantu melaksanakan kegiatan di lapangan.</p>
     <p>Contoh: Community Mobilizer, Independent Project Implementer, Local Development Facilitator, Community Coordinator, atau Individual Field Partner.</p>
@@ -770,7 +842,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 24px 40px;t
   <section class="doc-section" id="volunteer" style="--sec-acc:var(--acc-emerald)">
     <header class="sec-head" data-ghost="08">
       <h2><span class="h-num">8.</span> Volunteer (Relawan)</h2>
-      <button type="button" class="sec-anchor" data-anchor="volunteer" aria-label="Salin tautan bagian 8"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+      <button type="button" class="sec-anchor" data-anchor="volunteer" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
     </header>
     <p>Volunteer adalah individu yang memberikan kontribusi secara sukarela. Contoh: Community Volunteer, Event Volunteer, Health Campaign Volunteer, Research Volunteer, dan Administrative Volunteer.</p>
     <p>Dokumen: Volunteer Agreement atau Volunteer Commitment Form.</p>
@@ -781,7 +853,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 24px 40px;t
   <section class="doc-section" id="grant" style="--sec-acc:var(--acc-emerald)">
     <header class="sec-head" data-ghost="09">
       <h2><span class="h-num">9.</span> Grant Recipient / Fellowship Recipient</h2>
-      <button type="button" class="sec-anchor" data-anchor="grant" aria-label="Salin tautan bagian 9"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+      <button type="button" class="sec-anchor" data-anchor="grant" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
     </header>
     <p>NGO dapat memberikan dukungan langsung kepada individu, misalnya Research Grant Recipient, Fellowship Recipient, Scholarship Recipient, Community Development Grant Recipient, atau Individual Beneficiary.</p>
     <p>Dokumen: Grant Agreement, Fellowship Agreement, Scholarship Agreement, atau Individual Funding Agreement.</p>
@@ -805,7 +877,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 24px 40px;t
   <section class="doc-section" id="employment" style="--sec-acc:var(--acc-plum)">
     <header class="sec-head" data-ghost="10">
       <h2><span class="h-num">10.</span> Hubungan Pekerjaan Tertentu dan Hubungan Kerja</h2>
-      <button type="button" class="sec-anchor" data-anchor="employment" aria-label="Salin tautan bagian 10"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+      <button type="button" class="sec-anchor" data-anchor="employment" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
     </header>
     <h3>A. Hubungan Pekerjaan Tertentu (Pasal 102–103 UU 27/2026)</h3>
     <p>UU Nomor 27 Tahun 2026 memperkenalkan bab khusus mengenai Hubungan Pekerjaan Tertentu. Hubungan ini bersifat fleksibel berdasarkan kesepakatan untuk melaksanakan suatu pekerjaan dan dilaksanakan melalui:</p>
@@ -827,7 +899,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 24px 40px;t
   <section class="doc-section" id="comparison" style="--sec-acc:var(--acc-blue)">
     <header class="sec-head" data-ghost="11">
       <h2><span class="h-num">11.</span> Perbandingan: Konsultan vs Karyawan vs Vendor vs Mitra</h2>
-      <button type="button" class="sec-anchor" data-anchor="comparison" aria-label="Salin tautan bagian 11"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+      <button type="button" class="sec-anchor" data-anchor="comparison" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
     </header>
     <figure class="table-shell">
       <div class="table-container">
@@ -856,7 +928,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 24px 40px;t
   <section class="doc-section" id="law" style="--sec-acc:var(--acc-plum)">
     <header class="sec-head" data-ghost="12">
       <h2><span class="h-num">12.</span> Legal Framework di Indonesia</h2>
-      <button type="button" class="sec-anchor" data-anchor="law" aria-label="Salin tautan bagian 12"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+      <button type="button" class="sec-anchor" data-anchor="law" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
     </header>
     <h3>12.1 UU Nomor 27 Tahun 2026 tentang Pelindungan Ketenagakerjaan</h3>
     <p>Per 4 Desember 2026, UU Nomor 27 Tahun 2026 tentang Pelindungan Ketenagakerjaan tercatat berlaku sejak 28 Oktober 2026. JDIH Kementerian Ketenagakerjaan dan JDIH BPK mencatat undang-undang ini mencabut UU Nomor 13 Tahun 2003 dan mencabut sebagian ketentuan klaster ketenagakerjaan dalam UU Nomor 6 Tahun 2023.</p>
@@ -874,7 +946,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 24px 40px;t
   <section class="doc-section" id="tax" style="--sec-acc:var(--acc-amber)">
     <header class="sec-head" data-ghost="13">
       <h2><span class="h-num">13.</span> Perpajakan: Konsultan Perorangan</h2>
-      <button type="button" class="sec-anchor" data-anchor="tax" aria-label="Salin tautan bagian 13"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+      <button type="button" class="sec-anchor" data-anchor="tax" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
     </header>
     <h3>13.1 PPh Pasal 21</h3>
     <p>Konsultan individu yang menerima penghasilan atas jasa dapat termasuk kategori Bukan Pegawai, sepanjang sesuai dengan definisi dan substansi transaksi. PMK Nomor 168 Tahun 2023 mengatur bahwa dasar pengenaan dan pemotongan PPh 21 untuk Bukan Pegawai pada umumnya sebesar 50% dari jumlah penghasilan bruto yang relevan, kemudian dikenakan tarif Pasal 17 UU PPh.</p>
@@ -918,7 +990,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 24px 40px;t
   <section class="doc-section" id="documents" style="--sec-acc:var(--acc-amber)">
     <header class="sec-head" data-ghost="14">
       <h2><span class="h-num">14.</span> Dokumen yang disiapkan NGO untuk konsultan perorangan</h2>
-      <button type="button" class="sec-anchor" data-anchor="documents" aria-label="Salin tautan bagian 14"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+      <button type="button" class="sec-anchor" data-anchor="documents" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
     </header>
     <h3>A. Sebelum kontrak</h3>
     <figure class="table-shell">
@@ -1003,7 +1075,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 24px 40px;t
   <section class="doc-section" id="agreement" style="--sec-acc:var(--acc-plum)">
     <header class="sec-head" data-ghost="15">
       <h2><span class="h-num">15.</span> Struktur Individual Consultancy Agreement</h2>
-      <button type="button" class="sec-anchor" data-anchor="agreement" aria-label="Salin tautan bagian 15"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+      <button type="button" class="sec-anchor" data-anchor="agreement" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
     </header>
     <p>Struktur yang dapat digunakan sebagai kerangka awal:</p>
     <figure class="table-shell">
@@ -1046,7 +1118,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 24px 40px;t
   <section class="doc-section" id="risks" style="--sec-acc:var(--acc-red)">
     <header class="sec-head" data-ghost="16">
       <h2><span class="h-num">16.</span> Risiko yang sering terjadi dalam NGO</h2>
-      <button type="button" class="sec-anchor" data-anchor="risks" aria-label="Salin tautan bagian 16"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+      <button type="button" class="sec-anchor" data-anchor="risks" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
     </header>
     <figure class="table-shell">
       <div class="table-container">
@@ -1075,7 +1147,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 24px 40px;t
   <section class="doc-section" id="accounting" style="--sec-acc:var(--acc-cyan)">
     <header class="sec-head" data-ghost="17">
       <h2><span class="h-num">17.</span> Perspektif Accounting, Procurement, dan Internal Control</h2>
-      <button type="button" class="sec-anchor" data-anchor="accounting" aria-label="Salin tautan bagian 17"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+      <button type="button" class="sec-anchor" data-anchor="accounting" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
     </header>
     <p>Untuk pengendalian keuangan, NGO sebaiknya memiliki alur yang memisahkan pemilihan konsultan, persetujuan kontrak, penerimaan deliverables, penghitungan pajak, dan pembayaran.</p>
     <h3>Alur kontrol pembayaran konsultansi</h3>
@@ -1119,7 +1191,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 24px 40px;t
   <section class="doc-section" id="recommendation" style="--sec-acc:var(--acc-emerald)">
     <header class="sec-head" data-ghost="18">
       <h2><span class="h-num">18.</span> Rekomendasi klasifikasi untuk Finance Department NGO</h2>
-      <button type="button" class="sec-anchor" data-anchor="recommendation" aria-label="Salin tautan bagian 18"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+      <button type="button" class="sec-anchor" data-anchor="recommendation" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
     </header>
     <figure class="table-shell">
       <div class="table-container">
@@ -1147,7 +1219,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 24px 40px;t
   <section class="doc-section" id="references" style="--sec-acc:var(--acc-blue)">
     <header class="sec-head" data-ghost="19">
       <h2><span class="h-num">19.</span> Referensi hukum dan perpajakan</h2>
-      <button type="button" class="sec-anchor" data-anchor="references" aria-label="Salin tautan bagian 19"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+      <button type="button" class="sec-anchor" data-anchor="references" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
     </header>
     <p>Daftar berikut mengarah ke sumber resmi atau sumber pemerintah yang relevan. Status peraturan dicatat berdasarkan informasi yang tersedia per 4 Desember 2026; lakukan pemeriksaan ulang sebelum mengadopsinya ke dalam kontrak atau SOP.</p>
     <ol class="ref-list">
@@ -1188,7 +1260,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 24px 40px;t
   <section class="doc-section" id="summary" style="--sec-acc:var(--acc-emerald)">
     <header class="sec-head" data-ghost="✦">
       <h2><span class="h-glyph" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>Ringkasan akhir</h2>
-      <button type="button" class="sec-anchor" data-anchor="summary" aria-label="Salin tautan bagian Ringkasan akhir"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+      <button type="button" class="sec-anchor" data-anchor="summary" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
     </header>
     <div class="closing-panel">
       <p>Jika NGO membutuhkan keahlian profesional dengan hasil kerja yang jelas, bentuk yang sering sesuai adalah Individual Consultancy Agreement. Jika yang dibeli adalah jasa operasional tertentu, gunakan Service Agreement atau purchase order. Untuk narasumber atau trainer, gunakan Letter of Engagement atau Training Agreement. Untuk hubungan kemitraan atau pekerjaan tertentu, telaah apakah Pasal 102–103 UU 27/2026 relevan dan gunakan perjanjian yang sesuai. Untuk hibah, gunakan Grant Agreement hanya apabila substansinya benar-benar pemberian dukungan, bukan pembayaran jasa. Jika individu bekerja dalam hubungan kerja, gunakan PKWT atau PKWTT sesuai hukum.</p>
@@ -1199,20 +1271,16 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 24px 40px;t
 
 </main>
 
-<footer>
+<footer lang="id">
   Dokumen HTML • Bentuk Kerja Sama NGO dengan Orang Perseorangan • Referensi per 4 Desember 2026
 </footer>
 
-<button type="button" id="backToTop" aria-label="Kembali ke atas" title="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button>
+<button type="button" id="backToTop" aria-label="Back to top" title="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button>
 <div class="toast-root" id="toastRoot" role="status" aria-live="polite" aria-atomic="false"></div>
 
 <script>
-/* ============================================================
-   TOC engine — faithful port of the reference behavior
-   (Tables Viewer v2.1 script.js used by Docu_0317).
-   Per-table Copy + Excel export ported from script.js
-   (copyTablePlain / exportTableXLSX) using assets/xlsx.full.min.js.
-   ============================================================ */
+/* TOC engine (reference behavior) + Theme + table search + per-table Copy/Excel.
+   Interface strings are English; document content remains Indonesian. */
 (function () {
 'use strict';
 
@@ -1224,17 +1292,22 @@ var backToTop = doc.getElementById('backToTop');
 var fadeL = doc.querySelector('.toc-fade.left');
 var fadeR = doc.querySelector('.toc-fade.right');
 var watermark = doc.querySelector('.hero-watermark');
+var searchBox = doc.getElementById('searchBox');
+var searchWrap = doc.getElementById('searchWrap');
+var searchCount = doc.getElementById('searchCount');
+var searchClear = doc.getElementById('searchClear');
+var modeBtn = doc.getElementById('modeBtn');
+var modeIcon = doc.getElementById('modeIcon');
 var reduceMotion = false;
 try { reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
 
 var links = tocBar ? Array.prototype.slice.call(tocBar.querySelectorAll('a[href^="#"]')) : [];
 var targets = links.map(function (a) { return doc.getElementById(a.getAttribute('href').slice(1)); });
-var activeId = null, headerH = 58;
+var activeId = null, headerH = 96;
 
-/* ---------- header height sync ---------- */
 function syncHeader() {
   if (!header) return;
-  headerH = header.offsetHeight || 58;
+  headerH = header.offsetHeight || 96;
   root.style.setProperty('--tv-header-h', headerH + 'px');
 }
 try {
@@ -1242,7 +1315,6 @@ try {
 } catch (e) {}
 syncHeader();
 
-/* ---------- helpers ---------- */
 function scrollToY(top, smooth) {
   var opts = { top: Math.max(0, top), behavior: (smooth && !reduceMotion) ? 'smooth' : 'auto' };
   try { window.scrollTo(opts); } catch (e) { window.scrollTo(0, opts.top); }
@@ -1256,7 +1328,7 @@ function updateFades() {
   fadeR.style.opacity = (m > 0 && tocBar.scrollLeft < m - 4) ? 1 : 0;
 }
 
-/* ---------- scroll spy (reference updateActiveTocItem) ---------- */
+/* ---------- scroll spy ---------- */
 function tick() {
   var y = pageY();
   if (header) header.classList.toggle('scrolled', y > 4);
@@ -1286,15 +1358,11 @@ function tick() {
       if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
     });
   }
-  /* Reference behavior: re-center the active pill on EVERY tick whenever
-     it sits outside the bar's visible horizontal range. */
   if (best && tocBar.scrollWidth > tocBar.clientWidth) {
     var lr = best.getBoundingClientRect();
     var br = tocBar.getBoundingClientRect();
     if (lr.left < br.left || lr.right > br.right) {
-      try {
-        best.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', inline: 'center', block: 'nearest' });
-      } catch (e) {}
+      try { best.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', inline: 'center', block: 'nearest' }); } catch (e) {}
     }
   }
 }
@@ -1306,10 +1374,9 @@ function requestTick() {
 }
 window.addEventListener('scroll', requestTick, { passive: true });
 window.addEventListener('resize', function () { syncHeader(); requestTick(); }, { passive: true });
-/* Bar scrolling only refreshes the edge fades — it never fights the spy. */
 if (tocBar) tocBar.addEventListener('scroll', updateFades, { passive: true });
 
-/* ---------- delegated anchor clicks (reference offset + blur fix) ---------- */
+/* ---------- delegated anchor clicks ---------- */
 doc.addEventListener('click', function (e) {
   var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
   if (!a) return;
@@ -1335,7 +1402,7 @@ doc.addEventListener('click', function (e) {
   try { if (doc.activeElement === a) a.blur(); } catch (err) {}
 });
 
-/* ---------- keyboard navigation inside the TOC bar ---------- */
+/* ---------- TOC keyboard nav ---------- */
 if (tocBar) tocBar.addEventListener('keydown', function (e) {
   var idx = links.indexOf(doc.activeElement);
   if (idx === -1) return;
@@ -1349,6 +1416,36 @@ if (tocBar) tocBar.addEventListener('keydown', function (e) {
     try { next.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', inline: 'center', block: 'nearest' }); } catch (err) {}
   }
 });
+
+/* ---------- Theme ---------- */
+function systemDark() {
+  try { return window.matchMedia('(prefers-color-scheme: dark)').matches; } catch (e) { return false; }
+}
+function isDark() {
+  var attr = root.getAttribute('data-theme');
+  if (attr === 'dark') return true;
+  if (attr === 'light') return false;
+  return systemDark();
+}
+function syncThemeUI() {
+  var dark = isDark();
+  if (modeBtn) modeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+  if (modeIcon) modeIcon.setAttribute('href', dark ? '#i-sun' : '#i-moon');
+  if (modeBtn) modeBtn.title = dark ? 'Switch to light theme' : 'Switch to dark theme';
+}
+if (modeBtn) modeBtn.addEventListener('click', function () {
+  var dark = !isDark();
+  root.setAttribute('data-theme', dark ? 'dark' : 'light');
+  try { localStorage.setItem('uiMode', dark ? 'dark' : 'light'); } catch (e) {}
+  syncThemeUI();
+  toast(dark ? 'Dark theme enabled' : 'Light theme enabled', 'info');
+});
+try {
+  var mq = window.matchMedia('(prefers-color-scheme: dark)');
+  var onSys = function () { if (!root.getAttribute('data-theme')) syncThemeUI(); };
+  if (mq.addEventListener) mq.addEventListener('change', onSys); else if (mq.addListener) mq.addListener(onSys);
+} catch (e) {}
+syncThemeUI();
 
 /* ---------- toasts ---------- */
 var toastRoot = doc.getElementById('toastRoot');
@@ -1373,7 +1470,7 @@ function toast(msg, type) {
   el.addEventListener('click', dismiss, { passive: true });
 }
 
-/* ---------- clipboard with legacy fallback ---------- */
+/* ---------- clipboard + modal ---------- */
 function copyText(text) {
   return new Promise(function (resolve, reject) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1401,17 +1498,17 @@ function showCopyModal(text, title) {
   var head = doc.createElement('header');
   var strong = doc.createElement('strong'); strong.textContent = title || 'Copy text';
   var close = doc.createElement('button'); close.type = 'button';
-  close.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>Tutup';
+  close.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>Close';
   close.addEventListener('click', function () { overlay.remove(); });
   head.appendChild(strong); head.appendChild(close);
-  var ta = doc.createElement('textarea'); ta.value = text; ta.setAttribute('aria-label', 'Teks untuk disalin');
+  var ta = doc.createElement('textarea'); ta.value = text; ta.setAttribute('aria-label', 'Text to copy');
   var row = doc.createElement('div'); row.className = 'row';
   var sel = doc.createElement('button'); sel.type = 'button'; sel.textContent = 'Select All';
   sel.addEventListener('click', function () { ta.focus(); ta.select(); });
   var cp = doc.createElement('button'); cp.type = 'button'; cp.className = 'btn-primary'; cp.textContent = 'Copy';
   cp.addEventListener('click', function () {
-    copyText(ta.value).then(function () { toast('Disalin ke clipboard', 'success'); overlay.remove(); },
-      function () { toast('Copy gagal — salin manual dari kotak teks', 'warn'); });
+    copyText(ta.value).then(function () { toast('Copied to clipboard', 'success'); overlay.remove(); },
+      function () { toast('Copy failed — copy manually from the text box', 'warn'); });
   });
   var dl = doc.createElement('button'); dl.type = 'button';
   dl.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-dl"/></svg>Download';
@@ -1421,8 +1518,8 @@ function showCopyModal(text, title) {
       var url = URL.createObjectURL(blob);
       var a = doc.createElement('a'); a.href = url; a.download = 'ngo-kerja-sama-perseorangan.txt';
       doc.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
-      toast('File teks diunduh', 'success');
-    } catch (err) { toast('Download gagal', 'warn'); }
+      toast('Text file downloaded', 'success');
+    } catch (err) { toast('Download failed', 'warn'); }
   });
   row.appendChild(sel); row.appendChild(cp); row.appendChild(dl);
   panel.appendChild(head); panel.appendChild(ta); panel.appendChild(row);
@@ -1431,16 +1528,12 @@ function showCopyModal(text, title) {
   ta.focus(); ta.select();
 }
 
-/* ============================================================
-   Per-table toolbar: Copy + Excel
-   (ported from assets/script.js: copyTablePlain, exportTableXLSX,
-   sanitizeFileName, downloadBlob; SheetJS = assets/xlsx.full.min.js)
-   ============================================================ */
+/* ---------- per-table toolbar: Copy + Excel ---------- */
 function sanitizeFileName(name) {
   try {
-    if (!name) return 'tabel';
-    return String(name).trim().replace(/[\/\\:*?"<>|]/g, '').replace(/\s+/g, '_').slice(0, 120) || 'tabel';
-  } catch (e) { return 'tabel'; }
+    if (!name) return 'table';
+    return String(name).trim().replace(/[\/\\:*?"<>|]/g, '').replace(/\s+/g, '_').slice(0, 120) || 'table';
+  } catch (e) { return 'table'; }
 }
 function downloadBlob(blob, filename) {
   try {
@@ -1461,7 +1554,7 @@ function tableTitle(table) {
   if (t && t.trim()) return t.trim();
   var sec = table.closest('.doc-section');
   var h = sec && sec.querySelector('h2');
-  return h ? h.textContent.replace(/\s+/g, ' ').trim() : 'Tabel';
+  return h ? h.textContent.replace(/\s+/g, ' ').trim() : 'Table';
 }
 function tableAOA(table) {
   var aoa = [];
@@ -1479,7 +1572,7 @@ function flashCopied(btn) {
   var use = btn.querySelector('use');
   var oldLabel = span ? span.textContent : '';
   btn.classList.add('copied');
-  if (span) span.textContent = 'Disalin';
+  if (span) span.textContent = 'Copied';
   if (use) use.setAttribute('href', '#i-check');
   setTimeout(function () {
     btn.classList.remove('copied');
@@ -1489,16 +1582,14 @@ function flashCopied(btn) {
 }
 function copyTable(btn) {
   var table = getTableFromBtn(btn);
-  if (!table) { toast('Tabel tidak ditemukan', 'warn'); return; }
+  if (!table) { toast('Table not found', 'warn'); return; }
   var title = tableTitle(table);
   var text = title + '\n' + tableAOA(table).map(function (r) { return r.join('\t'); }).join('\n');
   copyText(text).then(function () {
-    toast('Tabel disalin sebagai teks', 'success');
+    toast('Table copied as text', 'success');
     flashCopied(btn);
-  }, function () { showCopyModal(text, 'Salin tabel: ' + title); });
+  }, function () { showCopyModal(text, 'Copy table: ' + title); });
 }
-
-/* Lazy SheetJS loader: local assets first, then CDN (same pattern as extra.js) */
 var xlsxPromise = null;
 function loadScript(src) {
   return new Promise(function (res, rej) {
@@ -1534,18 +1625,17 @@ function ensureXLSX() {
   return xlsxPromise;
 }
 function xlsFallback(aoa, base) {
-  /* TSV saved as .xls — opens directly in Excel without any library */
   var tsv = aoa.map(function (r) {
     return r.map(function (v) { return String(v == null ? '' : v).replace(/\t/g, ' ').replace(/\r?\n/g, ' '); }).join('\t');
   }).join('\r\n');
   var ok = downloadBlob(new Blob(['\uFEFF', tsv], { type: 'application/vnd.ms-excel' }), base + '.xls');
-  toast(ok ? 'SheetJS tidak tersedia — diunduh sebagai .xls (fallback)' : 'Ekspor Excel gagal', ok ? 'warn' : 'warn');
+  toast(ok ? 'SheetJS unavailable — downloaded as .xls (fallback)' : 'Excel export failed', 'warn');
 }
 function exportTableXLSX(btn) {
   var table = getTableFromBtn(btn);
-  if (!table) { toast('Tabel tidak ditemukan', 'warn'); return; }
+  if (!table) { toast('Table not found', 'warn'); return; }
   var aoa = tableAOA(table);
-  if (!aoa.length) { toast('Tabel kosong', 'warn'); return; }
+  if (!aoa.length) { toast('Table is empty', 'warn'); return; }
   var title = tableTitle(table);
   var base = sanitizeFileName(title);
   btn.disabled = true; btn.setAttribute('aria-busy', 'true');
@@ -1562,16 +1652,20 @@ function exportTableXLSX(btn) {
           var out = X.write(wb, { bookType: 'xlsx', type: 'array' });
           downloadBlob(new Blob([out], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), base + '.xlsx');
         }
-        toast('File Excel diunduh: ' + base + '.xlsx', 'success');
+        toast('Excel file downloaded: ' + base + '.xlsx', 'success');
         return;
-      } catch (err) { /* fall through to fallback */ }
+      } catch (err) { /* fall through */ }
     }
     xlsFallback(aoa, base);
   }).catch(function () {
-    try { xlsFallback(aoa, base); } catch (e) { toast('Ekspor Excel gagal', 'warn'); }
+    try { xlsFallback(aoa, base); } catch (e) { toast('Excel export failed', 'warn'); }
   }).then(function () {
     btn.disabled = false; btn.removeAttribute('aria-busy');
   });
+}
+function bodyRowCount(table) {
+  var tb = table.tBodies && table.tBodies[0];
+  return tb ? tb.rows.length : 0;
 }
 function buildTableToolbars() {
   var shells = doc.querySelectorAll('.table-shell');
@@ -1581,26 +1675,33 @@ function buildTableToolbars() {
     if (!table) return;
     var bar = doc.createElement('div');
     bar.className = 'table-toolbar';
+    var meta = doc.createElement('div');
+    meta.className = 'table-toolbar-meta';
     var label = doc.createElement('span');
     label.className = 'table-toolbar-label';
     label.setAttribute('data-decor', '');
     label.setAttribute('aria-hidden', 'true');
     label.textContent = tableTitle(table);
+    var count = doc.createElement('span');
+    count.className = 'row-count';
+    count.setAttribute('data-decor', '');
+    count.textContent = bodyRowCount(table) + ' rows';
+    meta.appendChild(label); meta.appendChild(count);
     var actions = doc.createElement('div');
     actions.className = 'table-toolbar-actions';
     var copyBtn = doc.createElement('button');
     copyBtn.type = 'button';
     copyBtn.className = 'tbl-copy-btn';
-    copyBtn.title = 'Salin tabel sebagai teks (TSV)';
+    copyBtn.title = 'Copy table as text (TSV)';
     copyBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span>';
     var xlsxBtn = doc.createElement('button');
     xlsxBtn.type = 'button';
     xlsxBtn.className = 'tbl-xlsx-btn';
-    xlsxBtn.title = 'Unduh tabel sebagai file Excel (.xlsx)';
+    xlsxBtn.title = 'Download table as Excel (.xlsx)';
     xlsxBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-dl"/></svg><span>Excel</span>';
     actions.appendChild(copyBtn);
     actions.appendChild(xlsxBtn);
-    bar.appendChild(label);
+    bar.appendChild(meta);
     bar.appendChild(actions);
     shell.insertBefore(bar, shell.firstChild);
   });
@@ -1612,6 +1713,224 @@ doc.addEventListener('click', function (e) {
   if (c) { copyTable(c); return; }
   var x = t.closest('.tbl-xlsx-btn');
   if (x && !x.disabled) exportTableXLSX(x);
+});
+
+/* ---------- table search ---------- */
+function normalizeForSearchLocal(s) {
+  try {
+    return (s || '').toLowerCase().normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^\p{L}\p{N}\s]/gu, '')
+      .replace(/\s+/g, ' ').trim();
+  } catch (e) {
+    return (s || '').toLowerCase().normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^\w\s]/g, '')
+      .replace(/\s+/g, ' ').trim();
+  }
+}
+function debounce(fn, wait) {
+  var t;
+  return function () {
+    var args = arguments, self = this;
+    clearTimeout(t);
+    t = setTimeout(function () { try { fn.apply(self, args); } catch (e) {} }, wait);
+  };
+}
+function clearHighlights(cell) {
+  if (!cell) return;
+  if (cell.dataset && cell.dataset.origHtml) { cell.innerHTML = cell.dataset.origHtml; return; }
+  var marks = Array.prototype.slice.call(cell.querySelectorAll('mark'));
+  marks.forEach(function (m) {
+    var tn = doc.createTextNode(m.textContent);
+    if (m.parentNode) m.parentNode.replaceChild(tn, m);
+  });
+}
+function buildNormalizedMapForCell(cell) {
+  var nodes = [];
+  var walker = doc.createTreeWalker(cell, NodeFilter.SHOW_TEXT, null, false);
+  while (walker.nextNode()) {
+    var tn = walker.currentNode;
+    if (!tn.nodeValue || tn.nodeValue.length === 0) continue;
+    if (tn.nodeValue.trim() === '') continue;
+    nodes.push(tn);
+  }
+  var normStr = '', map = [];
+  for (var ni = 0; ni < nodes.length; ni++) {
+    var raw = nodes[ni].nodeValue;
+    for (var i = 0; i < raw.length;) {
+      var cp = raw.codePointAt(i);
+      var ch = String.fromCodePoint(cp);
+      var charLen = cp > 0xFFFF ? 2 : 1;
+      var decomposed = ch.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      var filtered;
+      try { filtered = decomposed.replace(/[^\p{L}\p{N}\s]/gu, ''); }
+      catch (e) { filtered = decomposed.replace(/[^\w\s]/g, ''); }
+      if (filtered.length > 0) {
+        for (var k = 0; k < filtered.length; k++) {
+          normStr += filtered[k];
+          map.push({ nodeIndex: ni, offsetInNode: i });
+        }
+      }
+      i += charLen;
+    }
+  }
+  return { normStr: normStr, map: map, nodes: nodes };
+}
+function highlightMatches(cell, filterNorm) {
+  if (!cell || !filterNorm) return;
+  if (cell.dataset && cell.dataset.origHtml) cell.innerHTML = cell.dataset.origHtml;
+  var built;
+  try { built = buildNormalizedMapForCell(cell); } catch (e) { return; }
+  var normStr = built.normStr.toLowerCase();
+  if (!normStr) return;
+  var map = built.map, nodes = built.nodes;
+  var needle = filterNorm.toLowerCase();
+  var matches = [], pos = 0;
+  while (true) {
+    var idx = normStr.indexOf(needle, pos);
+    if (idx === -1) break;
+    matches.push(idx);
+    pos = idx + needle.length;
+  }
+  for (var mi = matches.length - 1; mi >= 0; mi--) {
+    var startNorm = matches[mi];
+    var endNormExclusive = startNorm + needle.length;
+    var startMap = map[startNorm], endMap = map[endNormExclusive - 1];
+    if (!startMap || !endMap) continue;
+    var sNi = startMap.nodeIndex, eNi = endMap.nodeIndex;
+    var sOff = Math.max(0, Math.min(startMap.offsetInNode, nodes[sNi].nodeValue.length));
+    var eOff = Math.max(0, Math.min(endMap.offsetInNode, nodes[eNi].nodeValue.length));
+    try {
+      var endRaw = nodes[eNi].nodeValue;
+      var cp2 = endRaw.codePointAt(eOff);
+      eOff = Math.min(eOff + (cp2 > 0xFFFF ? 2 : 1), endRaw.length);
+    } catch (e) { eOff = Math.min(eOff + 1, nodes[eNi].nodeValue.length); }
+    try {
+      if (sNi === eNi) {
+        var tn = nodes[sNi];
+        var rawLen = tn.nodeValue.length;
+        var s = Math.max(0, Math.min(sOff, rawLen));
+        var e2 = Math.max(0, Math.min(eOff, rawLen));
+        if (s >= e2) continue;
+        tn.splitText(e2);
+        var middle = tn.splitText(s);
+        var mark = doc.createElement('mark');
+        mark.appendChild(doc.createTextNode(middle.data));
+        middle.parentNode.replaceChild(mark, middle);
+      } else {
+        var startNode = nodes[sNi], endNode = nodes[eNi];
+        var s2 = Math.max(0, Math.min(sOff, startNode.nodeValue.length));
+        var e3 = Math.max(0, Math.min(eOff, endNode.nodeValue.length));
+        endNode.splitText(e3);
+        var middleStart = startNode.splitText(s2);
+        var wrapNodes = [], cur = middleStart;
+        while (cur) {
+          wrapNodes.push(cur);
+          if (cur === endNode) break;
+          cur = cur.nextSibling;
+          if (!cur) break;
+        }
+        if (!wrapNodes.length) continue;
+        var parent = wrapNodes[0].parentNode;
+        if (!parent) continue;
+        var mark2 = doc.createElement('mark');
+        parent.insertBefore(mark2, wrapNodes[0]);
+        wrapNodes.forEach(function (n) { try { mark2.appendChild(n); } catch (e) {} });
+      }
+    } catch (e) { continue; }
+  }
+}
+function updateRowCount(shell, visible, total, filtered) {
+  var rc = shell && shell.querySelector('.row-count');
+  if (!rc) return;
+  rc.textContent = filtered ? ('Showing ' + visible + ' of ' + total) : (total + ' rows');
+}
+function syncSearchAffordances() {
+  if (!searchBox) return;
+  var raw = searchBox.value || '';
+  if (searchWrap) searchWrap.classList.toggle('typing', !!raw);
+  if (searchClear) searchClear.hidden = !raw;
+}
+function searchTable() {
+  if (!searchBox) return;
+  var raw = searchBox.value || '';
+  var norm = normalizeForSearchLocal(raw);
+  var totalMatches = 0, firstMatch = null;
+  var shells = doc.querySelectorAll('.table-shell');
+  Array.prototype.forEach.call(shells, function (shell) {
+    var table = shell.querySelector('table');
+    if (!table) return;
+    var tbody = table.tBodies && table.tBodies[0];
+    if (!tbody) return;
+    var total = tbody.rows.length, visible = 0;
+    Array.prototype.forEach.call(tbody.rows, function (row) {
+      var cells = Array.prototype.slice.call(row.cells);
+      cells.forEach(clearHighlights);
+      var rowMatches = false;
+      if (norm) {
+        for (var i = 0; i < cells.length; i++) {
+          if (normalizeForSearchLocal(cells[i].textContent || '').indexOf(norm) !== -1) { rowMatches = true; break; }
+        }
+      }
+      row.style.display = (!norm || rowMatches) ? '' : 'none';
+      if (!norm || rowMatches) visible++;
+      if (norm && rowMatches) {
+        cells.forEach(function (c) { highlightMatches(c, norm); });
+        totalMatches++;
+        if (!firstMatch) firstMatch = row;
+      }
+    });
+    updateRowCount(shell, visible, total, !!norm);
+  });
+  if (searchCount) {
+    if (norm) {
+      searchCount.hidden = false;
+      searchCount.textContent = totalMatches === 0 ? 'No results' : (totalMatches + (totalMatches === 1 ? ' result' : ' results'));
+    } else searchCount.hidden = true;
+  }
+  syncSearchAffordances();
+  if (norm && firstMatch) {
+    var rect = firstMatch.getBoundingClientRect();
+    scrollToY(pageY() + rect.top - headerH - 5, true);
+  }
+  requestTick();
+}
+if (searchBox) {
+  var debSearch = debounce(searchTable, 150);
+  searchBox.addEventListener('input', function () { syncSearchAffordances(); debSearch(); });
+  searchBox.addEventListener('focus', syncSearchAffordances);
+  searchBox.addEventListener('blur', syncSearchAffordances);
+  searchBox.addEventListener('keyup', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); searchTable(); }
+    if (e.key === 'Escape') {
+      if (searchBox.value) { searchBox.value = ''; searchTable(); }
+      else searchBox.blur();
+    }
+  });
+}
+if (searchClear) searchClear.addEventListener('click', function () {
+  if (!searchBox) return;
+  searchBox.value = '';
+  searchTable();
+  searchBox.focus();
+});
+/* "/" focuses search; Escape clears or goes top */
+doc.addEventListener('keydown', function (e) {
+  try {
+    var active = doc.activeElement;
+    var tag = active && (active.tagName || '').toLowerCase();
+    if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      if (tag === 'input' || tag === 'textarea' || (active && active.isContentEditable)) return;
+      e.preventDefault();
+      if (searchBox) { searchBox.focus(); searchBox.select(); }
+      return;
+    }
+    if (e.key === 'Escape' && active !== searchBox) {
+      if (searchBox && searchBox.value) { searchBox.value = ''; searchTable(); return; }
+      scrollToY(0, true);
+    }
+  } catch (err) {}
 });
 
 /* ---------- structured plain-text export ---------- */
@@ -1658,14 +1977,14 @@ function collectDocumentText() {
 /* ---------- hero actions ---------- */
 var printBtn = doc.getElementById('printBtn');
 if (printBtn) printBtn.addEventListener('click', function () {
-  try { window.print(); } catch (e) { toast('Print tidak tersedia di lingkungan ini', 'warn'); }
+  try { window.print(); } catch (e) { toast('Print is not available in this environment', 'warn'); }
 });
 var copyBtn = doc.getElementById('copyTextBtn');
 if (copyBtn) copyBtn.addEventListener('click', function () {
   var text = collectDocumentText();
-  if (!text) { toast('Tidak ada teks untuk disalin', 'warn'); return; }
-  copyText(text).then(function () { toast('Teks dokumen disalin', 'success'); },
-    function () { showCopyModal(text, 'Copy text dokumen'); });
+  if (!text) { toast('No text to copy', 'warn'); return; }
+  copyText(text).then(function () { toast('Document text copied', 'success'); },
+    function () { showCopyModal(text, 'Copy document text'); });
 });
 
 /* ---------- per-section anchor copy ---------- */
@@ -1674,14 +1993,14 @@ doc.addEventListener('click', function (e) {
   if (!btn) return;
   var id = btn.getAttribute('data-anchor');
   var url = location.href.split('#')[0] + '#' + id;
-  copyText(url).then(function () { toast('Tautan bagian disalin', 'success'); },
-    function () { showCopyModal(url, 'Tautan bagian'); });
+  copyText(url).then(function () { toast('Section link copied', 'success'); },
+    function () { showCopyModal(url, 'Section link'); });
 });
 
 /* ---------- back to top ---------- */
 if (backToTop) backToTop.addEventListener('click', function () { scrollToY(0, true); });
 
-/* ---------- scroll reveal (progressive enhancement only) ---------- */
+/* ---------- scroll reveal ---------- */
 try {
   if ('IntersectionObserver' in window && !reduceMotion) {
     var sections = doc.querySelectorAll('.doc-section');
@@ -1699,6 +2018,12 @@ try {
 function init() {
   syncHeader();
   buildTableToolbars();
+  Array.prototype.forEach.call(doc.querySelectorAll('.doc-table tbody tr'), function (row) {
+    Array.prototype.forEach.call(row.cells, function (c) {
+      if (!c.dataset.origHtml) c.dataset.origHtml = c.innerHTML;
+    });
+  });
+  syncSearchAffordances();
   var hash = location.hash ? location.hash.slice(1) : '';
   if (hash && hash !== 'top' && hash !== 'daftar-isi') {
     var t = doc.getElementById(hash);
