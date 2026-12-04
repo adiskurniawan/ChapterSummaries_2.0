@@ -433,6 +433,46 @@
       }
     }
 
+
+
+    /* Full-width conversation layout: match the TOC/page content width.
+       The shared Tables Viewer stylesheet constrains #mainContent to a
+       narrow reading measure; this document intentionally uses the full
+       .doc-shell content width for all conversation sections. */
+    #mainContent {
+      display: block;
+      width: 100%;
+      max-width: none;
+      min-width: 0;
+      margin-left: 0;
+      margin-right: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    #mainContent > .conversation-card,
+    #mainContent > .section,
+    #mainContent > .source-card {
+      display: block;
+      width: 100%;
+      max-width: none;
+      margin-left: 0;
+      margin-right: 0;
+      box-sizing: border-box;
+    }
+
+    @media (max-width: 700px) {
+      #mainContent {
+        width: 100%;
+        max-width: none;
+        padding: 0;
+      }
+      #mainContent > .conversation-card,
+      #mainContent > .section,
+      #mainContent > .source-card {
+        width: 100%;
+        max-width: none;
+      }
+    }
   </style>
 </head>
 <body>
