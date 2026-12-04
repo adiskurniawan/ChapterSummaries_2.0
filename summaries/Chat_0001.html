@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Panduan bentuk kerja sama NGO dengan orang perseorangan di Indonesia: konsultan, tenaga ahli, penyedia jasa, narasumber, mitra, relawan, penerima hibah, dan karyawan." />
+  <meta name="author" content="OpenAI" />
+  <meta name="date" content="2026-12-04" />
+  <meta name="theme-color" content="#f5f7fb" />
+  <title>Bentuk Kerja Sama NGO dengan Orang Perseorangan di Indonesia</title>
+
+  <!-- Existing Tables Viewer v2.1 assets. Keep this HTML beside the /assets folder. -->
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/overrides.css">
+
+  <style>
+    :root {
+      color-scheme: light dark;
+      --doc-bg: #f5f7fb;
+      --doc-surface: #ffffff;
+      --doc-text: #172033;
+      --doc-muted: #5b6576;
+      --doc-line: #dce2eb;
+      --doc-accent: #2459a6;
+      --doc-accent-soft: #eaf1fb;
+      --doc-warn: #fff6df;
+      --doc-warn-line: #e9c66e;
+      --doc-shadow: 0 14px 34px rgba(26, 43, 70, .08);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--doc-bg);
+      color: var(--doc-text);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.62;
+    }
+    a { color: var(--doc-accent); }
+    .doc-shell { max-width: 1160px; margin: 0 auto; padding: 24px 22px 64px; }
+    .hero {
+      padding: clamp(24px, 4vw, 46px);
+      border: 1px solid var(--doc-line);
+      border-radius: 22px;
+      background: linear-gradient(135deg, #fff 0%, #edf3fc 100%);
+      box-shadow: var(--doc-shadow);
+      margin-bottom: 22px;
+    }
+    .eyebrow { display: inline-block; padding: 5px 11px; border-radius: 999px; background: var(--doc-accent-soft); color: #1c4b90; font-size: .78rem; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; }
+    h1 { font-size: clamp(2rem, 4.2vw, 3.25rem); line-height: 1.12; letter-spacing: -.035em; margin: 16px 0 12px; max-width: 900px; }
+    .hero p { color: #485468; font-size: 1.08rem; max-width: 870px; margin: 0; }
+    .meta { display: flex; flex-wrap: wrap; gap: 9px 18px; margin-top: 20px; color: #657086; font-size: .88rem; }
+    .toolbar { display:flex; gap:8px; flex-wrap:wrap; margin-top:22px; }
+    .toolbar button, .toolbar a {
+      border: 1px solid var(--doc-line); border-radius: 9px; background: #fff; color: #24324a;
+      padding: 8px 12px; font: inherit; font-size: .9rem; text-decoration: none; cursor: pointer;
+    }
+    .toolbar button:hover, .toolbar a:hover { border-color: #9db5d8; background: #f7faff; }
+    /* Full-width table of contents sits at the top of the document, above all content. */
+    .layout { display: block; }
+    .toc {
+      position: static;
+      width: auto;
+      margin: 0 0 22px;
+      padding: 20px 22px;
+      border: 1px solid var(--doc-line);
+      border-radius: 16px;
+      background: var(--doc-surface);
+      box-shadow: var(--doc-shadow);
+      max-height: none;
+      overflow: visible;
+    }
+    .toc h2 { font-size: 1.05rem; margin: 0 0 12px; }
+    .toc ol {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 5px 24px;
+      margin: 0;
+      padding-left: 23px;
+    }
+    .toc li { margin: 3px 0; font-size: .9rem; break-inside: avoid; }
+    .toc a { color: var(--doc-muted); text-decoration: none; }
+    .toc a:hover { color: var(--doc-accent); text-decoration: underline; }
+    main { min-width: 0; }
+    .section, .conversation-card, .source-card {
+      background: var(--doc-surface); border: 1px solid var(--doc-line); border-radius: 16px;
+      padding: clamp(18px, 2.6vw, 28px); margin-bottom: 18px; box-shadow: var(--doc-shadow);
+    }
+    h2 { font-size: clamp(1.35rem, 2.6vw, 1.8rem); line-height: 1.25; margin: 0 0 14px; letter-spacing: -.02em; }
+    h3 { font-size: 1.12rem; margin: 22px 0 8px; line-height: 1.35; }
+    h4 { font-size: 1rem; margin: 17px 0 6px; }
+    p { margin: 9px 0 13px; }
+    ul, ol { padding-left: 23px; }
+    li { margin: 4px 0; }
+    .lede { font-size: 1.06rem; color: var(--doc-muted); }
+    .callout { border-left: 4px solid var(--doc-accent); background: var(--doc-accent-soft); padding: 13px 16px; border-radius: 8px; margin: 15px 0; }
+    .warning { border-left-color: #c78c16; background: var(--doc-warn); }
+    .tag { display:inline-block; padding: 3px 9px; font-size: .76rem; line-height: 1.5; border-radius: 999px; background: #e6f5ec; color: #17623a; font-weight: 700; margin-bottom: 10px; }
+    .table-wrap { width:100%; overflow-x:auto; margin: 12px 0 18px; border: 1px solid var(--doc-line); border-radius: 10px; }
+    /* Once the viewer adds its inner scroll container, avoid nested scrollbars. */
+    .table-wrap.table-wrapper { overflow: visible !important; border: 0 !important; border-radius: 0 !important; }
+    .table-wrap.table-wrapper > .table-container {
+      width: 100% !important; max-width: 100% !important; overflow-x: auto !important; overflow-y: hidden !important;
+      border: 1px solid var(--doc-line) !important; border-radius: 10px !important;
+      -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
+    }
+    table { width:100%; border-collapse:collapse; min-width: 620px; font-size: .92rem; background: transparent; }
+    th, td { text-align:left; vertical-align:top; border: 1px solid var(--doc-line); padding: 10px 12px; }
+    th { background:#edf2f8; color:#22314a; font-weight:750; }
+    tbody tr:nth-child(even) { background: rgba(90,110,145,.045); }
+    .small { color: var(--doc-muted); font-size: .88rem; }
+    .conversation-card blockquote { border-left: 3px solid #9db5d8; margin: 10px 0; padding: 7px 14px; color: var(--doc-muted); background: #f7f9fc; }
+    .source-list li { margin-bottom: 8px; overflow-wrap: anywhere; }
+    .footer { text-align:center; color:var(--doc-muted); font-size:.85rem; padding:16px 0 0; }
+    .back-top { display:inline-block; margin-top:14px; font-size:.9rem; }
+    @media (max-width: 900px) {
+      .toc ol { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .toc ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 18px; }
+    }
+    @media (max-width: 560px) {
+      .doc-shell { padding: 12px 10px 42px; }
+      .hero, .section, .conversation-card, .source-card { border-radius: 12px; }
+      .toc { padding: 16px 14px; }
+      .toc ol { grid-template-columns: 1fr; }
+      .toolbar button, .toolbar a { flex: 1 1 auto; text-align:center; }
+    }
+    @media print {
+      body { background:#fff; color:#000; }
+      .doc-shell { max-width:none; padding:0; }
+      .hero, .section, .conversation-card, .source-card, .toc { box-shadow:none; break-inside:avoid; }
+      .layout { display:block; }
+      .toc { position:static; max-height:none; overflow:visible; margin-bottom:16px; }
+      .toc ol { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .toolbar, .back-top { display:none !important; }
+      a { color:inherit; text-decoration:underline; }
+      .section { break-inside:auto; }
+      table { min-width:0; font-size:9pt; }
+      th, td { padding:5px 6px; }
+    }
+  
+
+    /* ---------------------------------------------------------
+       Mobile refinement: compact navigation, readable cards,
+       touch-friendly controls, and no forced page-width overflow.
+       --------------------------------------------------------- */
+    html { scroll-padding-top: 14px; }
+    img, video, iframe { max-width: 100%; }
+    /* Allow prose and links to wrap aggressively, but do not let table-cell
+       min-content sizing collapse header columns into narrow fragments. */
+    a, p, li { overflow-wrap: anywhere; }
+    td { overflow-wrap: break-word; word-break: normal; }
+    th { overflow-wrap: break-word; word-break: normal; hyphens: manual; }
+    button, input, select, textarea { font: inherit; }
+    :focus-visible { outline: 3px solid #5b91d6; outline-offset: 2px; }
+
+    .toc-details > summary { cursor: pointer; }
+    .toc-details > summary::-webkit-details-marker { display: none; }
+    .toc-details > summary::marker { content: ""; }
+    .toc-details > summary .toc-summary-meta { display: none; }
+    .toc-details > summary::after { content: "⌄"; margin-left: auto; font-size: 1.15rem; font-weight: 800; color: var(--doc-accent); }
+    .toc-details[open] > summary::after { content: "⌃"; }
+
+    @media (max-width: 700px) {
+      html, body { width: 100%; max-width: 100%; overflow-x: clip; }
+      body { font-size: 16px; -webkit-text-size-adjust: 100%; }
+      .doc-shell {
+        width: auto; max-width: 100%; min-width: 0; box-sizing: border-box;
+        margin: 0; padding: 12px 12px calc(34px + env(safe-area-inset-bottom));
+      }
+      .hero {
+        padding: 22px 17px 18px; margin-bottom: 14px;
+        border-radius: 17px; box-shadow: 0 7px 22px rgba(26,43,70,.07);
+      }
+      .eyebrow { font-size: .7rem; padding: 5px 9px; }
+      h1 { font-size: clamp(1.75rem, 8.1vw, 2.35rem); line-height: 1.08; letter-spacing: -.04em; margin: 13px 0 11px; }
+      .hero p { font-size: .98rem; line-height: 1.55; }
+      .meta { display: grid; grid-template-columns: 1fr; gap: 5px; margin-top: 14px; font-size: .82rem; }
+      .toolbar {
+        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px; margin-top: 17px;
+      }
+      .toolbar > button, .toolbar > a, .toolbar > input {
+        box-sizing: border-box; width: 100%; min-width: 0 !important;
+        min-height: 42px; margin: 0; padding: 9px 8px;
+        border-radius: 10px; font-size: .82rem; line-height: 1.2;
+      }
+      .toolbar > a { display: flex; align-items: center; justify-content: center; text-align: center; }
+      .toolbar > input#searchBox { grid-column: 1 / -1; min-height: 44px; font-size: 16px; }
+
+      .toc {
+        padding: 0; margin: 0 0 14px; border-radius: 14px;
+        overflow: hidden; box-shadow: 0 5px 17px rgba(26,43,70,.06);
+      }
+      .toc-details > summary {
+        display: flex; align-items: center; gap: 10px;
+        min-height: 58px; box-sizing: border-box; padding: 13px 15px;
+        background: var(--doc-surface); list-style: none;
+      }
+      .toc-details > summary .toc-summary-title { font-size: 1.03rem; font-weight: 800; }
+      .toc-details > summary .toc-summary-meta {
+        display: inline; margin-left: auto; color: var(--doc-muted);
+        font-size: .72rem; line-height: 1.25; text-align: right; max-width: 48%;
+      }
+      .toc-details > ol {
+        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px 12px; padding: 12px 15px 17px 34px; margin: 0;
+        border-top: 1px solid var(--doc-line); background: var(--doc-surface);
+      }
+      .toc li { min-width: 0; margin: 1px 0; padding-right: 2px; font-size: .82rem; line-height: 1.35; }
+      .toc a { display: inline-block; padding: 2px 0; }
+
+      .section, .conversation-card, .source-card {
+        padding: 19px 15px; margin-bottom: 13px; border-radius: 14px;
+        box-shadow: 0 5px 17px rgba(26,43,70,.055);
+      }
+      h2 { font-size: 1.34rem; line-height: 1.22; margin-bottom: 12px; }
+      h3 { font-size: 1.04rem; line-height: 1.35; margin: 19px 0 7px; }
+      h4 { font-size: .96rem; margin: 15px 0 6px; }
+      p, li { font-size: .96rem; line-height: 1.62; }
+      ul, ol { padding-left: 21px; }
+      .lede { font-size: 1rem; }
+      .callout { padding: 12px 13px; margin: 13px 0; }
+      .tag { font-size: .72rem; }
+      .source-list { padding-left: 20px; }
+      .source-list li { margin-bottom: 10px; }
+      .footer { padding: 18px 6px 0; line-height: 1.5; }
+
+      /* Keep genuine table semantics on phones: readable headers and cells,
+         with a single horizontal scroll area for wide tables. */
+      .table-wrap { width: 100% !important; max-width: 100% !important; min-width: 0 !important;
+        overflow-x: auto !important; overflow-y: hidden !important; margin: 10px 0 16px !important;
+        border: 1px solid var(--doc-line) !important; border-radius: 10px !important;
+        -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+      .table-wrap.table-wrapper { overflow: visible !important; border: 0 !important;
+        border-radius: 0 !important; }
+      .table-wrap.table-wrapper > .table-container { width: 100% !important; max-width: 100% !important;
+        overflow-x: auto !important; overflow-y: hidden !important; border: 1px solid var(--doc-line) !important;
+        border-radius: 10px !important; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+      .table-header-wrapper { display: flex !important; flex-direction: column !important;
+        align-items: stretch !important; gap: 8px !important; width: 100% !important; margin: 0 0 9px !important; }
+      .table-title { margin: 0 !important; font-size: .91rem !important; line-height: 1.3 !important; }
+      .table-controls { display: flex !important; flex-direction: column !important; align-items: stretch !important;
+        gap: 7px !important; width: 100% !important; min-width: 0 !important; }
+      .copy-buttons { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 7px !important; width: 100% !important; min-width: 0 !important; }
+      .table-controls button, .copy-buttons button, .table-controls a { box-sizing: border-box !important;
+        width: 100% !important; min-width: 0 !important; min-height: 38px !important; height: auto !important;
+        margin: 0 !important; padding: 7px 8px !important; border-radius: 8px !important;
+        font-size: .76rem !important; line-height: 1.25 !important; white-space: normal !important;
+        overflow-wrap: anywhere !important; }
+      .table-container table, .table-wrap table, .table-wrapper table { display: table !important;
+        width: auto !important; max-width: none !important; table-layout: auto !important;
+        border-collapse: collapse !important; border-spacing: 0 !important; margin: 0 !important;
+        background: transparent !important; font-size: .86rem !important; }
+      .table-container table[data-column-count="1"], .table-wrap table[data-column-count="1"] { min-width: 420px !important; }
+      .table-container table[data-column-count="2"], .table-wrap table[data-column-count="2"] { min-width: 520px !important; }
+      .table-container table[data-column-count="3"], .table-wrap table[data-column-count="3"] { min-width: 680px !important; }
+      .table-container table[data-column-count="4"], .table-wrap table[data-column-count="4"],
+      .table-container table[data-column-count="5"], .table-wrap table[data-column-count="5"],
+      .table-container table[data-column-count="6"], .table-wrap table[data-column-count="6"] { min-width: 820px !important; }
+      .table-container table thead, .table-wrap table thead, .table-wrapper table thead { position: static !important;
+        width: auto !important; height: auto !important; overflow: visible !important; clip: auto !important;
+        white-space: normal !important; margin: 0 !important; }
+      .table-container table tbody, .table-wrap table tbody, .table-wrapper table tbody { display: table-row-group !important;
+        width: auto !important; }
+      .table-container table tbody tr, .table-wrap table tbody tr, .table-wrapper table tbody tr { display: table-row !important;
+        width: auto !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+        background: transparent !important; }
+      .table-container table th, .table-container table td, .table-wrap table th, .table-wrap table td,
+      .table-wrapper table th, .table-wrapper table td { display: table-cell !important; width: auto !important;
+        min-width: 0 !important; max-width: none !important; padding: 9px 10px !important;
+        border: 1px solid var(--doc-line) !important; font-size: .84rem !important; line-height: 1.45 !important;
+        vertical-align: top !important; white-space: normal !important; overflow-wrap: anywhere !important; }
+      .table-container table tbody td::before, .table-wrap table tbody td::before, .table-wrapper table tbody td::before { content: none !important; }
+      .table-container table tbody tr:nth-child(odd) td, .table-wrap table tbody tr:nth-child(odd) td,
+      .table-wrapper table tbody tr:nth-child(odd) td { background: var(--row-odd-bg, #fff) !important; }
+      .table-container table tbody tr:nth-child(even) td, .table-wrap table tbody tr:nth-child(even) td,
+      .table-wrapper table tbody tr:nth-child(even) td { background: var(--row-even-bg, #fbfbfb) !important; }
+      .table-container table thead th, .table-wrap table thead th, .table-wrapper table thead th { position: static !important;
+        top: auto !important; z-index: auto !important; background: var(--header-bg, #edf2f8) !important;
+        color: var(--header-color, #22314a) !important; }
+      .table-wrapper.table-collapsed .table-container table tbody { display: none !important; }
+      .back-top { display: inline-block; padding: 8px 0; }
+      #backToTop { right: 12px !important; bottom: calc(12px + env(safe-area-inset-bottom)) !important; }
+    }
+
+    @media (max-width: 390px) {
+      .doc-shell { padding-left: 9px; padding-right: 9px; }
+      .hero { padding-left: 14px; padding-right: 14px; }
+      .section, .conversation-card, .source-card { padding-left: 12px; padding-right: 12px; }
+      .toc-details > ol { grid-template-columns: minmax(0, 1fr); gap: 5px; }
+      .table-container table th, .table-container table td, .table-wrap table th, .table-wrap table td,
+      .table-wrapper table th, .table-wrapper table td { padding: 8px 9px !important; font-size: .81rem !important; }
+      .copy-buttons { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+
+
+
+    /* ---------------------------------------------------------
+       Table layout refinement.
+       - No frozen first column (horizontal or vertical).
+       - Natural column sizing; no legacy 28.57% / 71.43% split.
+       - Header labels wrap at sensible word boundaries instead of
+         breaking every word into narrow fragments.
+       --------------------------------------------------------- */
+    .table-container table, .table-wrap table, .table-wrapper table {
+      width: 100% !important;
+      table-layout: auto !important;
+      border-collapse: collapse !important;
+      border-spacing: 0 !important;
+    }
+
+    .table-container table thead th,
+    .table-wrap table thead th,
+    .table-wrapper table thead th,
+    table thead th {
+      /* Keep the actual header row in normal table flow.
+         A sticky top offset leaves a visible blank band above the labels
+         when the page is scrolled, so table headers are deliberately static. */
+      position: static !important;
+      top: auto !important;
+      inset-block-start: auto !important;
+      inset-inline-start: auto !important;
+      inset-inline-end: auto !important;
+      left: auto !important;
+      right: auto !important;
+      z-index: auto !important;
+      min-width: 105px;
+      width: auto !important;
+      padding: 11px 12px !important;
+      vertical-align: middle !important;
+      text-align: left !important;
+      background: #edf2f8 !important;
+      color: #22314a !important;
+      border: 1px solid var(--doc-line) !important;
+      border-bottom: 2px solid #cbd6e4 !important;
+      font-size: .88rem !important;
+      font-weight: 750 !important;
+      line-height: 1.35 !important;
+      letter-spacing: 0 !important;
+      white-space: normal !important;
+      overflow-wrap: break-word !important;
+      word-break: normal !important;
+      hyphens: manual !important;
+    }
+
+    /* Narrow ordinal columns should stay compact rather than consuming a
+       full header-column minimum. */
+    .table-container table thead th:first-child,
+    .table-wrap table thead th:first-child,
+    .table-wrapper table thead th:first-child,
+    table thead th:first-child {
+      min-width: 58px;
+      box-shadow: none !important;
+    }
+
+    .table-container table thead th .th-with-sort,
+    .table-wrap table thead th .th-with-sort,
+    .table-wrapper table thead th .th-with-sort {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+    .table-container table thead th .th-label,
+    .table-wrap table thead th .th-label,
+    .table-wrapper table thead th .th-label {
+      min-width: 0;
+      overflow-wrap: break-word !important;
+      word-break: normal !important;
+      white-space: normal !important;
+      line-height: 1.35;
+    }
+
+    .table-container table tbody td,
+    .table-wrap table tbody td,
+    .table-wrapper table tbody td {
+      position: static !important;
+      inset-inline-start: auto !important;
+      inset-inline-end: auto !important;
+      left: auto !important;
+      right: auto !important;
+      z-index: auto !important;
+      min-width: 0 !important;
+      width: auto !important;
+      box-shadow: none !important;
+      vertical-align: top !important;
+      overflow-wrap: break-word !important;
+      word-break: normal !important;
+    }
+
+    .table-container table tbody tr:nth-child(odd) td,
+    .table-wrap table tbody tr:nth-child(odd) td,
+    .table-wrapper table tbody tr:nth-child(odd) td {
+      background-color: var(--row-odd-bg, #fff) !important;
+    }
+    .table-container table tbody tr:nth-child(even) td,
+    .table-wrap table tbody tr:nth-child(even) td,
+    .table-wrapper table tbody tr:nth-child(even) td {
+      background-color: var(--row-even-bg, #fbfbfb) !important;
+    }
+    .table-container table tbody tr:hover td,
+    .table-wrap table tbody tr:hover td,
+    .table-wrapper table tbody tr:hover td {
+      background-color: var(--row-hover-bg, rgba(0,0,0,.04)) !important;
+    }
+
+    /* Keep ordinal cells narrow while allowing their contents to wrap. */
+    .table-container table tbody td:first-child,
+    .table-wrap table tbody td:first-child,
+    .table-wrapper table tbody td:first-child {
+      min-width: 58px !important;
+    }
+
+    @media (max-width: 700px) {
+      .table-container table thead th,
+      .table-wrap table thead th,
+      .table-wrapper table thead th {
+        min-width: 105px;
+        padding: 9px 10px !important;
+        font-size: .82rem !important;
+      }
+      .table-container table thead th:first-child,
+      .table-wrap table thead th:first-child,
+      .table-wrapper table thead th:first-child {
+        min-width: 48px;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="doc-shell" id="top">
+    <header class="hero" id="tv-header">
+      <span class="eyebrow">Panduan NGO • Indonesia</span>
+      <h1>Bentuk Kerja Sama NGO dengan Orang Perseorangan</h1>
+      <p>Panduan praktis mengenai konsultan perorangan dan bentuk hubungan lain antara NGO dengan individu, dilihat dari aspek kontrak, ketenagakerjaan, procurement, pembayaran, pajak, akuntansi, pengendalian internal, dan audit.</p>
+      <div class="meta">
+        <span><strong>Tanggal referensi:</strong> 4 Desember 2026</span>
+        <span><strong>Bahasa:</strong> Indonesia</span>
+        <span><strong>Cakupan:</strong> NGO / yayasan / organisasi nirlaba</span>
+      </div>
+      <div class="toolbar" aria-label="Document actions">
+        <button type="button" onclick="window.print()">Print / Save as PDF</button>
+        <button type="button" onclick="copyPageText()">Copy text</button>
+        <button type="button" id="toggleAllBtn" onclick="toggleAllDocumentTables()">Collapse All Tables</button>
+        <input id="searchBox" type="search" placeholder="Cari dalam tabel…" aria-label="Cari dalam tabel" style="min-width:190px;border:1px solid var(--doc-line);border-radius:9px;padding:8px 11px;font:inherit;background:#fff;color:#24324a">
+        <a href="#daftar-isi">Daftar isi</a>
+        <a href="#references">Lihat referensi</a>
+      </div>
+    </header>
+
+    <nav class="toc" id="daftar-isi" aria-label="Daftar isi">
+      <details class="toc-details" open>
+        <summary>
+          <span class="toc-summary-title">Daftar isi</span>
+          <span class="toc-summary-meta">20 bagian · Ketuk untuk membuka atau menutup</span>
+        </summary>
+        <ol>
+          <li><a href="#conversation">Awal percakapan</a></li>
+          <li><a href="#overview">Gambaran umum</a></li>
+          <li><a href="#consultant">Konsultan perorangan</a></li>
+          <li><a href="#expert">Tenaga ahli</a></li>
+          <li><a href="#service">Penyedia jasa</a></li>
+          <li><a href="#speaker">Narasumber / trainer</a></li>
+          <li><a href="#research">Peneliti / evaluator</a></li>
+          <li><a href="#partner">Mitra pelaksana</a></li>
+          <li><a href="#volunteer">Relawan</a></li>
+          <li><a href="#grant">Penerima hibah / fellow</a></li>
+          <li><a href="#employment">Karyawan</a></li>
+          <li><a href="#comparison">Perbandingan bentuk</a></li>
+          <li><a href="#law">Kerangka hukum</a></li>
+          <li><a href="#tax">Pajak</a></li>
+          <li><a href="#documents">Dokumen pendukung</a></li>
+          <li><a href="#agreement">Struktur kontrak</a></li>
+          <li><a href="#risks">Risiko audit</a></li>
+          <li><a href="#accounting">Akuntansi dan kontrol</a></li>
+          <li><a href="#recommendation">Rekomendasi klasifikasi</a></li>
+          <li><a href="#references">Referensi</a></li>
+        </ol>
+      </details>
+    </nav>
+
+    <main id="mainContent">
+        <section class="conversation-card" id="conversation">
+          <h2>Awal percakapan</h2>
+          <p><strong>Pertanyaan pertama:</strong></p>
+          <blockquote>ngo kerjasama dengan prorangan</blockquote>
+          <p><strong>Klarifikasi:</strong></p>
+          <blockquote>Apakah yang ingin dibahas adalah kerja sama antara NGO dan individu/perorangan, khususnya dari sisi perjanjian kerja sama, pembayaran, pajak, atau dokumen pertanggungjawaban?</blockquote>
+          <p><strong>Pertanyaan lanjutan:</strong></p>
+          <blockquote>apa bentuknya, konsultan, jelaskan sebanyak kamu tau</blockquote>
+          <p>Isi berikut merangkum dan menyusun jawaban terperinci atas pertanyaan tersebut agar dapat digunakan sebagai bahan referensi kerja NGO.</p>
+        </section>
+
+        <section class="section" id="overview">
+          <h2>1. Mengenal berbagai bentuk kerja sama</h2>
+          <p class="lede">Kerja sama antara NGO dan orang perseorangan tidak selalu berarti mempekerjakan orang tersebut sebagai karyawan. Bentuk hubungan harus dipilih berdasarkan substansi pekerjaan, tingkat kendali, tanggung jawab, tujuan pembayaran, serta ketentuan hukum dan donor.</p>
+          <div class="table-wrap"><table><thead><tr><th>No.</th><th>Bentuk kerja sama</th><th>Dokumen utama</th><th>Karakteristik</th></tr></thead><tbody>
+            <tr><td>1</td><td>Individual Consultant</td><td>Consultancy Agreement</td><td>Individu memberikan keahlian profesional.</td></tr>
+            <tr><td>2</td><td>Individual Expert</td><td>Individual Expert Agreement</td><td>Individu memberikan keahlian khusus.</td></tr>
+            <tr><td>3</td><td>Professional Service Provider</td><td>Service Agreement</td><td>Individu menyediakan jasa profesional.</td></tr>
+            <tr><td>4</td><td>Resource Person / Speaker</td><td>Letter of Engagement</td><td>Individu menjadi narasumber.</td></tr>
+            <tr><td>5</td><td>Trainer / Facilitator</td><td>Training Agreement</td><td>Individu memberikan pelatihan atau fasilitasi.</td></tr>
+            <tr><td>6</td><td>Researcher / Evaluator</td><td>Research Consultancy Agreement</td><td>Individu melakukan penelitian atau evaluasi.</td></tr>
+            <tr><td>7</td><td>Project-based Individual</td><td>Individual Service Contract</td><td>Individu menyelesaikan pekerjaan tertentu.</td></tr>
+            <tr><td>8</td><td>Independent Implementing Partner</td><td>Partnership Agreement</td><td>Individu menjadi mitra pelaksana kegiatan.</td></tr>
+            <tr><td>9</td><td>Volunteer</td><td>Volunteer Agreement</td><td>Individu memberikan kontribusi sukarela.</td></tr>
+            <tr><td>10</td><td>Grant Recipient / Fellow</td><td>Grant / Fellowship Agreement</td><td>Individu menerima dukungan dana atau beasiswa.</td></tr>
+            <tr><td>11</td><td>Hubungan Pekerjaan Tertentu</td><td>Perjanjian Kemitraan atau perjanjian lain untuk melaksanakan pekerjaan</td><td>Hubungan yang fleksibel berdasarkan kesepakatan sebagaimana diatur Pasal 102 UU 27/2026.</td></tr>
+            <tr><td>12</td><td>Contract Employee</td><td>PKWT</td><td>Individu bekerja dalam hubungan kerja untuk waktu tertentu.</td></tr>
+            <tr><td>13</td><td>Permanent Employee</td><td>PKWTT</td><td>Individu bekerja dalam hubungan kerja untuk waktu tidak tertentu.</td></tr>
+          </tbody></table></div>
+          <p>Setiap bentuk mempunyai konsekuensi berbeda terhadap pengadaan, kontrak, pembayaran, perpajakan, dan pencatatan keuangan.</p>
+        </section>
+
+        <section class="section" id="consultant">
+          <span class="tag">Bentuk umum untuk jasa konsultansi</span>
+          <h2>2. Individual Consultant (Konsultan Perorangan)</h2>
+          <p><strong>Pengertian.</strong> Individual Consultant adalah seseorang yang mempunyai keahlian, pengetahuan, pengalaman, atau kompetensi profesional tertentu dan memberikan jasa konsultansi kepada NGO berdasarkan kontrak. Statusnya tidak otomatis menjadi karyawan NGO.</p>
+          <h3>Contoh kebutuhan konsultan</h3>
+          <ul>
+            <li>Menyusun Financial Management Manual.</li>
+            <li>Melakukan financial audit readiness assessment.</li>
+            <li>Melakukan evaluasi proyek penelitian.</li>
+            <li>Menyusun SOP Procurement atau Accounting.</li>
+            <li>Membangun sistem keuangan atau sistem informasi.</li>
+            <li>Melakukan monitoring and evaluation (M&amp;E).</li>
+            <li>Melakukan penelitian, analisis data, dan penyusunan laporan.</li>
+          </ul>
+          <h3>Jenis konsultan perorangan</h3>
+          <div class="table-wrap"><table><thead><tr><th>Jenis konsultan</th><th>Contoh pekerjaan</th></tr></thead><tbody>
+            <tr><td>Financial Consultant</td><td>Analisis keuangan dan perbaikan sistem keuangan.</td></tr>
+            <tr><td>Accounting Consultant</td><td>Penyusunan SOP accounting dan accounting manual.</td></tr>
+            <tr><td>Tax Consultant</td><td>Konsultasi perpajakan.</td></tr>
+            <tr><td>Legal Consultant</td><td>Legal review perjanjian dan kepatuhan hukum.</td></tr>
+            <tr><td>Procurement Consultant</td><td>Penyusunan procurement policy dan penguatan proses pengadaan.</td></tr>
+            <tr><td>HR Consultant</td><td>HR assessment dan pengembangan kebijakan SDM.</td></tr>
+            <tr><td>Internal Control Consultant</td><td>Penilaian dan perbaikan pengendalian internal.</td></tr>
+            <tr><td>IT Consultant</td><td>Pengembangan sistem informasi.</td></tr>
+            <tr><td>Research Consultant</td><td>Penelitian dan analisis data.</td></tr>
+            <tr><td>Monitoring and Evaluation Consultant</td><td>Evaluasi program dan pengukuran dampak.</td></tr>
+            <tr><td>Communication Consultant</td><td>Strategi komunikasi dan publikasi.</td></tr>
+            <tr><td>Grant Management Consultant</td><td>Pengelolaan dan pengendalian hibah.</td></tr>
+            <tr><td>Safeguarding Consultant</td><td>Penilaian kebijakan perlindungan.</td></tr>
+            <tr><td>Environmental Consultant</td><td>Kajian lingkungan.</td></tr>
+            <tr><td>Medical / Public Health Consultant</td><td>Keahlian medis atau kesehatan masyarakat.</td></tr>
+          </tbody></table></div>
+          <h3>Kontrak dan TOR</h3>
+          <p>Dokumen yang umum digunakan adalah <strong>Individual Consultancy Agreement</strong> atau <strong>Perjanjian Jasa Konsultansi Perorangan</strong>. Kontrak sebaiknya dilengkapi Terms of Reference (TOR), yang menjelaskan latar belakang, tujuan, ruang lingkup, deliverables, jadwal, dan kriteria penerimaan hasil.</p>
+          <h3>Contoh paket konsultansi</h3>
+          <div class="table-wrap"><table><thead><tr><th>Komponen</th><th>Contoh</th></tr></thead><tbody>
+            <tr><td>Consultant</td><td>Individual Financial Consultant</td></tr>
+            <tr><td>Project</td><td>Financial Governance Improvement</td></tr>
+            <tr><td>Duration</td><td>2 bulan</td></tr>
+            <tr><td>Objective</td><td>Review financial management system</td></tr>
+            <tr><td>Deliverable 1</td><td>Financial management assessment report</td></tr>
+            <tr><td>Deliverable 2</td><td>Gap analysis</td></tr>
+            <tr><td>Deliverable 3</td><td>Revised financial procedures</td></tr>
+            <tr><td>Deliverable 4</td><td>Final presentation</td></tr>
+            <tr><td>Contract fee</td><td>Rp40.000.000</td></tr>
+            <tr><td>Payment</td><td>30% + 40% + 30%, sesuai milestone dan penerimaan hasil</td></tr>
+          </tbody></table></div>
+          <h3>Model pembayaran konsultan</h3>
+          <h4>A. Lump-sum contract</h4><p>Jumlah tetap dibayarkan untuk menyelesaikan seluruh pekerjaan. Cocok jika scope dan hasil akhir sudah jelas. Contoh: Rp40 juta untuk penyusunan Financial Management Manual.</p>
+          <h4>B. Time-based contract</h4><p>Pembayaran berdasarkan waktu yang digunakan. Contoh: daily rate Rp2.000.000 untuk maksimum 20 hari, dengan nilai kontrak maksimum Rp40.000.000. Cocok untuk penugasan yang memerlukan fleksibilitas dan pencatatan waktu.</p>
+          <h4>C. Retainer agreement</h4><p>Pembayaran berkala untuk ketersediaan jasa konsultansi. Contoh: Rp8.000.000 per bulan selama enam bulan, untuk konsultasi sesuai ruang lingkup yang disepakati. Retainer tidak otomatis berarti hubungan kerja, tetapi perlu diuji berdasarkan praktiknya.</p>
+          <h3>Hak dan kewajiban konsultan</h3>
+          <p><strong>Hak:</strong> menerima pembayaran sesuai kontrak; memperoleh informasi yang diperlukan; mendapatkan persetujuan biaya perjalanan yang disepakati; dan memperoleh perlindungan atas informasi serta hak kekayaan intelektual sesuai kontrak.</p>
+          <p><strong>Kewajiban:</strong> menyelesaikan pekerjaan sesuai TOR; menyerahkan laporan dan deliverables; menjaga kerahasiaan; mematuhi ketentuan anti-fraud, anti-corruption, safeguarding dan data protection yang relevan; mengungkapkan konflik kepentingan; serta menyerahkan hasil pekerjaan sesuai kontrak.</p>
+          <div class="callout warning"><strong>Perhatian mengenai status konsultan.</strong> Judul Consultancy Agreement tidak otomatis menentukan status hukum. Jika kenyataan hubungan menunjukkan adanya pekerjaan, upah, dan perintah, hubungan tersebut dapat dinilai sebagai hubungan kerja. Uji substansi hubungan, bukan hanya nama kontrak.</div>
+        </section>
+
+        <section class="section" id="expert">
+          <h2>3. Individual Expert (Tenaga Ahli Perorangan)</h2>
+          <p>Individual Expert mempunyai kemiripan dengan konsultan, tetapi fokusnya pada kompetensi teknis atau profesional tertentu yang dibutuhkan NGO.</p>
+          <p>Contoh: epidemiologist, clinical research expert, public health specialist, statistician, data scientist, laboratory expert, environmental specialist, gender specialist, dan governance expert.</p>
+          <p>Konsultan biasanya diminta memberikan solusi atau menghasilkan pekerjaan konsultansi. Tenaga ahli dapat diminta memberikan keahlian teknis, technical review, pendapat profesional, atau kontribusi khusus.</p>
+          <p><strong>Dokumen yang dapat digunakan:</strong> Individual Expert Agreement, Expert Services Agreement, Letter of Appointment, TOR, atau Technical Assignment. Pembayaran dapat berupa professional fee, honorarium, daily rate, atau lump-sum fee sesuai kontrak.</p>
+        </section>
+
+        <section class="section" id="service">
+          <h2>4. Professional Service Provider (Penyedia Jasa Perorangan)</h2>
+          <p>Individu memberikan jasa profesional yang tidak selalu bersifat konsultansi atau pemberian nasihat. Contoh:</p>
+          <div class="table-wrap"><table><thead><tr><th>Penyedia jasa</th><th>Jasa yang diberikan</th></tr></thead><tbody>
+            <tr><td>Individual Translator</td><td>Penerjemahan dokumen.</td></tr><tr><td>Graphic Designer</td><td>Desain publikasi.</td></tr><tr><td>Photographer</td><td>Dokumentasi kegiatan.</td></tr><tr><td>Videographer</td><td>Produksi video.</td></tr><tr><td>Software Developer</td><td>Pembuatan aplikasi.</td></tr><tr><td>Web Developer</td><td>Pengembangan website.</td></tr><tr><td>Editor</td><td>Penyuntingan dokumen.</td></tr><tr><td>Interpreter</td><td>Penerjemahan lisan.</td></tr><tr><td>Copywriter</td><td>Penulisan materi komunikasi.</td></tr><tr><td>Data Entry Provider</td><td>Penginputan data.</td></tr>
+          </tbody></table></div>
+          <p><strong>Dokumen:</strong> Service Agreement, Professional Services Agreement, Purchase Order (PO), Work Order, dan Service Delivery Acceptance Form. Untuk pekerjaan sederhana, dokumennya dapat lebih ringkas, tetapi tetap harus menjelaskan ruang lingkup, harga, hak cipta, dan penerimaan hasil.</p>
+          <p><strong>Contoh:</strong> NGO menunjuk graphic designer untuk membuat 20 materi publikasi kampanye kesehatan. Pembayaran dilakukan berdasarkan hasil pekerjaan yang telah memenuhi spesifikasi dan diterima.</p>
+        </section>
+
+        <section class="section" id="speaker">
+          <h2>5. Resource Person / Speaker / Trainer</h2>
+          <p>Bentuk kerja sama ini umum untuk kegiatan NGO yang bersifat singkat atau berbasis acara.</p>
+          <ul><li>Narasumber seminar.</li><li>Pembicara konferensi.</li><li>Moderator diskusi.</li><li>Trainer pelatihan.</li><li>Facilitator workshop.</li><li>Guest lecturer atau panelist.</li></ul>
+          <p><strong>Dokumen:</strong> Letter of Engagement, Speaker Agreement, Training Agreement, Surat Penugasan Narasumber, atau Honorarium Approval Form.</p>
+          <p><strong>Contoh:</strong> NGO mengundang akuntan profesional untuk memberikan pelatihan pengelolaan keuangan selama dua hari. Honorarium Rp3.000.000 dan biaya perjalanan/akomodasi dibayarkan sesuai kebijakan dan persetujuan NGO.</p>
+          <div class="callout"><strong>Bedakan honorarium dan reimbursement.</strong> Honorarium adalah imbalan atas jasa atau kegiatan. Reimbursement adalah penggantian biaya yang benar-benar dikeluarkan, didukung bukti, dan sesuai kebijakan. Keduanya sebaiknya dipisahkan dalam kontrak, klaim, dan pencatatan.</div>
+        </section>
+
+        <section class="section" id="research">
+          <h2>6. Researcher / Evaluator / Field Research Consultant</h2>
+          <p>Bentuk ini umum pada NGO yang bergerak dalam penelitian, kesehatan, pendidikan, dan pembangunan masyarakat.</p>
+          <p>Contoh: Individual Researcher, Survey Consultant, Research Analyst, Independent Evaluator, Field Assessment Consultant, Monitoring Consultant, dan Data Analyst.</p>
+          <p>Kontrak dapat menggunakan pendekatan deliverables seperti inception report, metodologi survei, data collection, analysis report, dan final research report. Alternatifnya, pembayaran dapat berdasarkan waktu/aktivitas seperti daily rate enumerator, fee wawancara, analisis data, atau penyusunan laporan.</p>
+          <p>Enumerator atau peneliti lapangan yang diatur dan diawasi langsung seperti karyawan dapat menimbulkan persoalan klasifikasi hubungan kerja. Status harus dinilai dari praktik sebenarnya.</p>
+        </section>
+
+        <section class="section" id="partner">
+          <h2>7. Independent Implementing Partner (Mitra Pelaksana Perorangan)</h2>
+          <p>Dalam program NGO, individu mungkin tidak hanya memberikan jasa profesional, tetapi juga membantu melaksanakan kegiatan di lapangan.</p>
+          <p>Contoh: Community Mobilizer, Independent Project Implementer, Local Development Facilitator, Community Coordinator, atau Individual Field Partner.</p>
+          <p>Ruang lingkup dapat mencakup mengorganisasi kegiatan, menghubungkan NGO dengan masyarakat, mengoordinasikan peserta, membantu pelaksanaan kegiatan, dan menyusun laporan.</p>
+          <p><strong>Catatan perkembangan hukum:</strong> Pasal 102 UU Nomor 27 Tahun 2026 mengatur kategori tersendiri bernama <em>Hubungan Pekerjaan Tertentu</em>, yang bersifat fleksibel berdasarkan kesepakatan untuk melaksanakan suatu pekerjaan. Pelaksanaannya dapat menggunakan perjanjian kemitraan atau perjanjian lain untuk melaksanakan pekerjaan. Pihak yang terlibat berhak atas penghasilan yang layak, pelindungan K3, jaminan sosial, dan hak lain yang diatur dalam kesepakatan. Kategori ini tidak boleh langsung dianggap sama dengan semua kontrak konsultan atau semua kemitraan; ruang lingkup pasal dan peraturan pelaksananya perlu diperiksa untuk kasus konkret.</p>
+          <p><strong>Dokumen yang mungkin digunakan:</strong> Partnership Agreement / Perjanjian Kerja Sama atau perjanjian lain untuk melaksanakan pekerjaan, sepanjang sesuai dengan karakter hubungan dan ketentuan yang berlaku. Namun, klasifikasikan dengan benar:</p>
+          <ol><li>Individu benar-benar merupakan mitra dengan kontribusi dan tanggung jawab bersama.</li><li>Individu sebenarnya memberikan jasa kepada NGO.</li><li>Individu sebenarnya bekerja sebagai staf NGO di lapangan.</li></ol>
+          <div class="callout warning">Jangan menggunakan Partnership Agreement untuk menyamarkan hubungan kerja atau pembelian jasa. Jika NGO memberikan dana untuk pelaksanaan kegiatan dengan persyaratan penggunaan dan pelaporan tertentu, pertimbangkan Grant Agreement, sepanjang sesuai dengan desain program dan aturan donor.</div>
+        </section>
+
+        <section class="section" id="volunteer">
+          <h2>8. Volunteer (Relawan)</h2>
+          <p>Volunteer adalah individu yang memberikan kontribusi secara sukarela. Contoh: Community Volunteer, Event Volunteer, Health Campaign Volunteer, Research Volunteer, dan Administrative Volunteer.</p>
+          <p><strong>Dokumen:</strong> Volunteer Agreement atau Volunteer Commitment Form.</p>
+          <p>Dalam pengaturan relawan, peran dan tanggung jawab harus jelas; biaya yang dapat diganti perlu diatur; serta ketentuan keselamatan, perlindungan, kode etik, dan safeguarding perlu diterapkan. Label volunteer tidak otomatis menghilangkan risiko hubungan kerja apabila praktik hubungan menunjukkan unsur pekerjaan, upah, dan perintah.</p>
+        </section>
+
+        <section class="section" id="grant">
+          <h2>9. Grant Recipient / Fellowship Recipient</h2>
+          <p>NGO dapat memberikan dukungan langsung kepada individu, misalnya Research Grant Recipient, Fellowship Recipient, Scholarship Recipient, Community Development Grant Recipient, atau Individual Beneficiary.</p>
+          <p><strong>Dokumen:</strong> Grant Agreement, Fellowship Agreement, Scholarship Agreement, atau Individual Funding Agreement.</p>
+          <div class="table-wrap"><table><thead><tr><th>Konsultan</th><th>Penerima hibah / beasiswa</th></tr></thead><tbody>
+            <tr><td>Memberikan jasa kepada NGO.</td><td>Menerima dukungan dari NGO.</td></tr>
+            <tr><td>Ada kewajiban deliverables jasa.</td><td>Ada kewajiban menggunakan dana sesuai tujuan hibah.</td></tr>
+            <tr><td>Fee dibayarkan sebagai imbalan jasa.</td><td>Dana diberikan berdasarkan persyaratan program.</td></tr>
+            <tr><td>Ada ruang lingkup jasa.</td><td>Ada tujuan, kriteria penerima, dan persyaratan bantuan.</td></tr>
+          </tbody></table></div>
+          <p>Pastikan dana benar-benar merupakan hibah, bukan pembayaran jasa yang diberi label hibah. Periksa juga apakah donor mengizinkan pemberian hibah langsung kepada individu dan bagaimana pertanggungjawabannya.</p>
+        </section>
+
+        <section class="section" id="employment">
+          <h2>10. Hubungan Pekerjaan Tertentu dan Hubungan Kerja</h2>
+          <h3>A. Hubungan Pekerjaan Tertentu (Pasal 102–103 UU 27/2026)</h3>
+          <p>UU Nomor 27 Tahun 2026 memperkenalkan bab khusus mengenai <strong>Hubungan Pekerjaan Tertentu</strong>. Hubungan ini bersifat fleksibel berdasarkan kesepakatan untuk melaksanakan suatu pekerjaan dan dilaksanakan melalui:</p>
+          <ol><li>Perjanjian kemitraan; atau</li><li>Perjanjian lainnya untuk melaksanakan pekerjaan.</li></ol>
+          <p>Pihak yang melaksanakan hubungan tersebut berhak atas penghasilan yang layak, perlindungan keselamatan dan kesehatan kerja (K3), jaminan sosial, serta hak lain yang ditentukan dalam kesepakatan. Pasal 103 menyebut ketentuan lebih lanjut untuk hubungan berdasarkan perjanjian kemitraan diatur dengan undang-undang, sedangkan perjanjian lain diatur dengan Peraturan Menteri.</p>
+          <div class="callout warning"><strong>Jangan menyamakan semua kontrak jasa dengan kategori ini.</strong> Hubungan pekerjaan tertentu merupakan kategori hukum tersendiri dalam UU 27/2026. Penerapannya pada engagement NGO harus ditelaah berdasarkan fakta, tujuan hubungan, isi kesepakatan, dan aturan pelaksana yang relevan. Kategori ini juga tidak boleh digunakan untuk menghindari kewajiban hubungan kerja apabila faktanya merupakan hubungan kerja.</div>
+          <h3>B. PKWT (Perjanjian Kerja Waktu Tertentu)</h3>
+          <p>PKWT adalah hubungan kerja untuk pekerjaan yang memenuhi kriteria tertentu atau bersifat sementara sesuai peraturan ketenagakerjaan. Contoh posisi dapat berupa Project Finance Assistant untuk pekerjaan sementara atau Project Administrator untuk proyek terbatas, sepanjang memenuhi kriteria hukum.</p>
+          <p>Menurut Pasal 82 UU 27/2026, PKWT dapat didasarkan pada jangka waktu atau selesainya pekerjaan tertentu. Jangka waktunya paling lama dua tahun dan hanya dapat diperpanjang dua kali, masing-masing paling lama satu tahun. Periksa keseluruhan syarat, jenis pekerjaan yang diperbolehkan, bentuk tertulis, pencatatan, kompensasi, dan peraturan pelaksana sebelum menyusun kontrak.</p>
+          <h3>C. PKWTT (Perjanjian Kerja Waktu Tidak Tertentu)</h3>
+          <p>Digunakan untuk hubungan kerja yang tidak dibatasi jangka waktu tertentu. Contoh jabatan: Finance Manager, HR Manager, Procurement Officer, Accountant, atau Programme Manager.</p>
+          <p>Karyawan merupakan bagian dari struktur organisasi dan bekerja dalam hubungan kerja berdasarkan pengaturan yang berlaku.</p>
+        </section>
+
+        <section class="section" id="comparison">
+          <h2>11. Perbandingan: Konsultan vs Karyawan vs Vendor vs Mitra</h2>
+          <div class="table-wrap"><table><thead><tr><th>Aspek</th><th>Konsultan</th><th>Karyawan</th><th>Vendor perorangan</th><th>Mitra</th></tr></thead><tbody>
+            <tr><td>Hubungan</td><td>Jasa profesional</td><td>Hubungan kerja</td><td>Penyedia jasa</td><td>Kemitraan</td></tr>
+            <tr><td>Dokumen</td><td>Consultancy Agreement</td><td>PKWT / PKWTT</td><td>Service Agreement / PO</td><td>Partnership Agreement</td></tr>
+            <tr><td>Pekerjaan</td><td>Berdasarkan TOR</td><td>Berdasarkan jabatan dan instruksi kerja</td><td>Berdasarkan pesanan/spesifikasi</td><td>Berdasarkan kontribusi bersama</td></tr>
+            <tr><td>Pengawasan</td><td>Fokus pada hasil dan kesepakatan</td><td>Pengawasan manajemen</td><td>Fokus pada spesifikasi jasa</td><td>Koordinasi dan kesepakatan</td></tr>
+            <tr><td>Pembayaran</td><td>Consultancy fee</td><td>Salary / wages</td><td>Service fee</td><td>Sesuai perjanjian</td></tr>
+            <tr><td>Timesheet</td><td>Jika diperlukan kontrak</td><td>Mengikuti sistem waktu kerja</td><td>Jika disyaratkan</td><td>Sesuai kebutuhan</td></tr>
+            <tr><td>Deliverables</td><td>Umumnya ada</td><td>Tidak selalu berupa dokumen</td><td>Biasanya ada hasil jasa</td><td>Hasil kegiatan bersama</td></tr>
+            <tr><td>Hubungan Pekerjaan Tertentu</td><td>Tidak otomatis; analisis berdasarkan Pasal 102–103 UU 27/2026</td><td>Bukan klasifikasi hubungan kerja</td><td>Dapat relevan tergantung substansi dan kesepakatan</td><td>Dapat menggunakan perjanjian kemitraan atau perjanjian lain sesuai Pasal 102</td></tr>
+            <tr><td>Cuti karyawan</td><td>Tidak otomatis</td><td>Berlaku sesuai ketentuan</td><td>Tidak otomatis</td><td>Tidak otomatis</td></tr>
+            <tr><td>Pajak</td><td>Umumnya perlu menguji PPh 21 Bukan Pegawai</td><td>PPh 21 pegawai</td><td>Bergantung status dan jenis transaksi</td><td>Bergantung substansi transaksi</td></tr>
+            <tr><td>Bukti penyelesaian</td><td>Deliverable acceptance</td><td>Bukti pelaksanaan kerja</td><td>Service acceptance</td><td>Laporan kegiatan / bukti kontribusi</td></tr>
+          </tbody></table></div>
+          <p class="small">Tabel ini adalah panduan operasional. Klasifikasi hukum, pajak, dan akuntansi tetap harus ditentukan berdasarkan fakta transaksi, kontrak, peraturan, dan kebijakan organisasi.</p>
+        </section>
+
+        <section class="section" id="law">
+          <h2>12. Legal Framework di Indonesia</h2>
+          <h3>12.1 UU Nomor 27 Tahun 2026 tentang Pelindungan Ketenagakerjaan</h3>
+          <p>Per 4 Desember 2026, UU Nomor 27 Tahun 2026 tentang Pelindungan Ketenagakerjaan tercatat berlaku sejak 28 Oktober 2026. JDIH Kementerian Ketenagakerjaan dan JDIH BPK mencatat undang-undang ini mencabut UU Nomor 13 Tahun 2003 dan mencabut sebagian ketentuan klaster ketenagakerjaan dalam UU Nomor 6 Tahun 2023.</p>
+          <p>Undang-undang ini merupakan kerangka ketenagakerjaan yang perlu menjadi rujukan untuk menentukan apakah hubungan dengan individu merupakan hubungan kerja serta untuk memeriksa syarat PKWT, PKWTT, hak pekerja, dan kewajiban pemberi kerja. Peraturan pelaksana harus diperiksa karena undang-undang memberi tenggat pembentukan peraturan pelaksana paling lama satu tahun sejak pengundangan.</p>
+          <div class="callout"><strong>Implikasi untuk NGO:</strong> organisasi nirlaba atau yayasan tidak otomatis dikecualikan dari kewajiban ketenagakerjaan jika pada kenyataannya mempekerjakan orang dalam hubungan kerja.</div>
+          <h3>12.2 Hubungan Pekerjaan Tertentu (Pasal 102–103 UU 27/2026)</h3>
+          <p>Pasal 102 mengatur hubungan pekerjaan tertentu sebagai hubungan fleksibel berdasarkan kesepakatan untuk melaksanakan suatu pekerjaan, melalui perjanjian kemitraan atau perjanjian lainnya. Pasal tersebut juga menyebut hak atas penghasilan yang layak, pelindungan K3, jaminan sosial, dan hak lain sesuai kesepakatan. Pasal 103 mengatur bahwa rincian lebih lanjut untuk perjanjian kemitraan ditetapkan dengan undang-undang, sedangkan perjanjian lainnya diatur dengan Peraturan Menteri. Karena ini merupakan kategori khusus, NGO perlu memeriksa peraturan pelaksana dan tidak menganggap setiap kontrak konsultansi otomatis termasuk ke dalam kategori tersebut.</p>
+          <h3>12.3 KUHPerdata</h3>
+          <p>Untuk kontrak jasa dan kerja sama perdata, rujukan penting adalah KUHPerdata. Pasal 1320 mengatur empat syarat sah perjanjian: kesepakatan, kecakapan, objek tertentu, dan sebab yang tidak terlarang. Pasal 1338 mengatur bahwa perjanjian yang dibuat secara sah mengikat para pihak dan harus dilaksanakan dengan itikad baik.</p>
+          <h3>12.4 Undang-Undang Yayasan</h3>
+          <p>Apabila NGO berbentuk yayasan, perhatikan UU Nomor 16 Tahun 2001 tentang Yayasan sebagaimana diubah dengan UU Nomor 28 Tahun 2004. Pastikan pihak yang menandatangani kontrak mempunyai kewenangan mewakili yayasan menurut anggaran dasar, keputusan organ yayasan, dan kebijakan internal.</p>
+        </section>
+
+        <section class="section" id="tax">
+          <h2>13. Perpajakan: Konsultan Perorangan</h2>
+          <h3>13.1 PPh Pasal 21</h3>
+          <p>Konsultan individu yang menerima penghasilan atas jasa dapat termasuk kategori <strong>Bukan Pegawai</strong>, sepanjang sesuai dengan definisi dan substansi transaksi. PMK Nomor 168 Tahun 2023 mengatur bahwa dasar pengenaan dan pemotongan PPh 21 untuk Bukan Pegawai pada umumnya sebesar 50% dari jumlah penghasilan bruto yang relevan, kemudian dikenakan tarif Pasal 17 UU PPh.</p>
+          <p>Kategori Bukan Pegawai dapat mencakup pemberi jasa profesional. Namun, NGO harus memeriksa kategori penerima, karakter penghasilan, status hubungan, komponen bruto, dan ketentuan terbaru sebelum memotong pajak.</p>
+          <h3>Contoh ilustrasi</h3>
+          <p>Konsultan menerima consultancy fee bruto Rp10.000.000. Dengan asumsi dasar pengenaan 50% dan tarif lapisan pertama 5% berlaku untuk seluruh dasar pengenaan dalam contoh sederhana ini:</p>
+          <div class="table-wrap"><table><thead><tr><th>Komponen</th><th>Jumlah</th></tr></thead><tbody>
+            <tr><td>Consultancy fee bruto</td><td>Rp10.000.000</td></tr>
+            <tr><td>Dasar pengenaan (50%)</td><td>Rp5.000.000</td></tr>
+            <tr><td>Tarif ilustratif</td><td>5%</td></tr>
+            <tr><td>PPh 21 ilustratif</td><td>Rp250.000</td></tr>
+            <tr><td>Pembayaran bersih</td><td>Rp9.750.000</td></tr>
+          </tbody></table></div>
+          <p class="small">Contoh ini bukan kalkulator pajak. Perhitungan sebenarnya dapat dipengaruhi penghasilan kumulatif, tarif progresif, kategori penerima, komponen penghasilan bruto yang dikecualikan menurut aturan, dan ketentuan pada saat pembayaran.</p>
+          <p><strong>50% merupakan dasar pengenaan pajak dalam skema Bukan Pegawai, bukan tarif pajak 50%.</strong></p>
+          <h3>Kontrol pajak yang disarankan</h3>
+          <ol><li>Identifikasi status dan kategori penerima.</li><li>Tentukan jumlah penghasilan bruto sesuai ketentuan.</li><li>Hitung dan potong PPh 21 pada saat terutang.</li><li>Setor dan laporkan sesuai batas waktu.</li><li>Terbitkan bukti potong kepada konsultan dan simpan perhitungan.</li></ol>
+          <h3>13.2 Bagaimana dengan PPh 23?</h3>
+          <p>Jangan otomatis menggunakan PPh 23 hanya karena pembayaran diberi nama professional fee. Pembayaran kepada individu yang termasuk Bukan Pegawai pada umumnya perlu diuji berdasarkan PPh 21. Jika penyedia jasa adalah badan usaha, klasifikasi dan ketentuan pajaknya dapat berbeda.</p>
+          <h3>13.3 Bagaimana dengan PPN?</h3>
+          <p>Periksa status Pengusaha Kena Pajak (PKP), karakter transaksi, dan kewajiban perpajakan yang berlaku. Jangan otomatis menambahkan PPN pada semua pembayaran jasa kepada individu.</p>
+        </section>
+
+        <section class="section" id="documents">
+          <h2>14. Dokumen yang disiapkan NGO untuk konsultan perorangan</h2>
+          <h3>A. Sebelum kontrak</h3>
+          <div class="table-wrap"><table><thead><tr><th>No.</th><th>Dokumen</th><th>Tujuan</th></tr></thead><tbody>
+            <tr><td>1</td><td>Approved Budget</td><td>Memastikan anggaran tersedia.</td></tr><tr><td>2</td><td>Terms of Reference</td><td>Menentukan kebutuhan dan ruang lingkup jasa.</td></tr><tr><td>3</td><td>Consultant CV</td><td>Menilai pengalaman.</td></tr><tr><td>4</td><td>Portfolio</td><td>Memeriksa hasil pekerjaan sebelumnya.</td></tr><tr><td>5</td><td>Consultant Selection Evaluation</td><td>Bukti proses pemilihan.</td></tr><tr><td>6</td><td>Fee Comparison / Fee Justification</td><td>Mendukung kewajaran harga.</td></tr><tr><td>7</td><td>Conflict of Interest Declaration</td><td>Mengidentifikasi konflik kepentingan.</td></tr><tr><td>8</td><td>Procurement Approval</td><td>Persetujuan pengadaan.</td></tr><tr><td>9</td><td>Donor Approval (if required)</td><td>Memenuhi persyaratan donor.</td></tr>
+          </tbody></table></div>
+          <h3>B. Pada saat penandatanganan kontrak</h3>
+          <div class="table-wrap"><table><thead><tr><th>No.</th><th>Dokumen</th><th>Tujuan</th></tr></thead><tbody>
+            <tr><td>1</td><td>Consultancy Agreement</td><td>Dasar hukum transaksi.</td></tr><tr><td>2</td><td>TOR Attachment</td><td>Ruang lingkup jasa.</td></tr><tr><td>3</td><td>Workplan</td><td>Jadwal pekerjaan.</td></tr><tr><td>4</td><td>Fee Schedule</td><td>Nilai dan tahapan pembayaran.</td></tr><tr><td>5</td><td>KTP / Identification</td><td>Identifikasi penerima.</td></tr><tr><td>6</td><td>NPWP / Tax Information</td><td>Administrasi perpajakan.</td></tr><tr><td>7</td><td>Bank Account Information</td><td>Verifikasi rekening.</td></tr><tr><td>8</td><td>Confidentiality Agreement</td><td>Perlindungan informasi.</td></tr><tr><td>9</td><td>Code of Conduct</td><td>Kepatuhan etika.</td></tr><tr><td>10</td><td>Safeguarding Undertaking</td><td>Perlindungan peserta program.</td></tr>
+          </tbody></table></div>
+          <h3>C. Pada saat pembayaran</h3>
+          <div class="table-wrap"><table><thead><tr><th>No.</th><th>Dokumen</th><th>Tujuan</th></tr></thead><tbody>
+            <tr><td>1</td><td>Consultant Invoice / Payment Claim</td><td>Permintaan pembayaran.</td></tr><tr><td>2</td><td>Progress Report</td><td>Bukti kemajuan.</td></tr><tr><td>3</td><td>Deliverable</td><td>Bukti hasil pekerjaan.</td></tr><tr><td>4</td><td>Deliverable Acceptance Form</td><td>Bukti penerimaan hasil.</td></tr><tr><td>5</td><td>Approved Timesheet (if applicable)</td><td>Bukti penggunaan waktu.</td></tr><tr><td>6</td><td>Approved Expense Claim</td><td>Klaim penggantian biaya.</td></tr><tr><td>7</td><td>Supporting Receipts</td><td>Bukti biaya aktual.</td></tr><tr><td>8</td><td>PPh 21 Calculation</td><td>Perhitungan pajak.</td></tr><tr><td>9</td><td>Payment Approval</td><td>Persetujuan pembayaran.</td></tr><tr><td>10</td><td>Bank Transfer Evidence</td><td>Bukti pembayaran.</td></tr><tr><td>11</td><td>Tax Withholding Certificate</td><td>Bukti pemotongan pajak.</td></tr>
+          </tbody></table></div>
+          <h3>D. Setelah pekerjaan selesai</h3>
+          <div class="table-wrap"><table><thead><tr><th>No.</th><th>Dokumen</th><th>Tujuan</th></tr></thead><tbody>
+            <tr><td>1</td><td>Final Report</td><td>Hasil akhir.</td></tr><tr><td>2</td><td>Final Deliverable Acceptance</td><td>Persetujuan penyelesaian.</td></tr><tr><td>3</td><td>Consultant Performance Evaluation</td><td>Evaluasi kinerja.</td></tr><tr><td>4</td><td>Contract Completion Record</td><td>Dokumentasi akhir.</td></tr><tr><td>5</td><td>Asset / Information Handover</td><td>Pengembalian aset dan informasi.</td></tr><tr><td>6</td><td>Contract Variation (if applicable)</td><td>Dokumentasi perubahan kontrak.</td></tr>
+          </tbody></table></div>
+          <p class="small">Dokumentasi disesuaikan dengan nilai kontrak, risiko, jenis jasa, kebijakan procurement NGO, dan persyaratan donor.</p>
+        </section>
+
+        <section class="section" id="agreement">
+          <h2>15. Struktur Individual Consultancy Agreement</h2>
+          <p>Struktur yang dapat digunakan sebagai kerangka awal:</p>
+          <div class="table-wrap"><table><thead><tr><th>Bagian</th><th>Isi</th></tr></thead><tbody>
+            <tr><td>1. Parties</td><td>Identitas NGO dan konsultan.</td></tr><tr><td>2. Background</td><td>Latar belakang pekerjaan.</td></tr><tr><td>3. Objective</td><td>Tujuan konsultansi.</td></tr><tr><td>4. Scope of Services</td><td>Ruang lingkup jasa.</td></tr><tr><td>5. Deliverables</td><td>Hasil pekerjaan.</td></tr><tr><td>6. Timeline</td><td>Jadwal pekerjaan.</td></tr><tr><td>7. Consultant Responsibilities</td><td>Kewajiban konsultan.</td></tr><tr><td>8. NGO Responsibilities</td><td>Kewajiban NGO.</td></tr><tr><td>9. Consultancy Fee</td><td>Nilai kontrak.</td></tr><tr><td>10. Payment Schedule</td><td>Jadwal pembayaran.</td></tr><tr><td>11. Taxes</td><td>Ketentuan perpajakan.</td></tr><tr><td>12. Reimbursable Expenses</td><td>Penggantian biaya.</td></tr><tr><td>13. Independence</td><td>Pengaturan hubungan jasa independen, sesuai fakta dan hukum.</td></tr><tr><td>14. Confidentiality</td><td>Kerahasiaan.</td></tr><tr><td>15. Intellectual Property</td><td>Hak atas hasil pekerjaan.</td></tr><tr><td>16. Data Protection</td><td>Perlindungan data.</td></tr><tr><td>17. Conflict of Interest</td><td>Konflik kepentingan.</td></tr><tr><td>18. Anti-Fraud and Anti-Corruption</td><td>Pencegahan kecurangan dan korupsi.</td></tr><tr><td>19. Safeguarding</td><td>Perlindungan dan kode etik.</td></tr><tr><td>20. Termination</td><td>Pengakhiran kontrak.</td></tr><tr><td>21. Liability</td><td>Tanggung jawab.</td></tr><tr><td>22. Dispute Resolution</td><td>Penyelesaian sengketa.</td></tr><tr><td>23. Governing Law</td><td>Hukum yang berlaku.</td></tr><tr><td>24. Signatures</td><td>Tanda tangan para pihak.</td></tr>
+          </tbody></table></div>
+          <p>Pastikan hak cipta dan kepemilikan hasil pekerjaan jelas; konsultan tidak boleh menggunakan data penerima manfaat secara sembarangan; perubahan scope disetujui tertulis; pembayaran berhubungan dengan kewajiban kontrak; biaya tambahan disetujui; dan kontrak menjelaskan penyelesaian pembayaran jika pekerjaan dihentikan sebelum selesai.</p>
+        </section>
+
+        <section class="section" id="risks">
+          <h2>16. Risiko yang sering terjadi dalam NGO</h2>
+          <div class="table-wrap"><table><thead><tr><th>No.</th><th>Kesalahan</th><th>Risiko</th></tr></thead><tbody>
+            <tr><td>1</td><td>Semua individu diberi status konsultan.</td><td>Salah klasifikasi hubungan kerja.</td></tr><tr><td>2</td><td>Tidak mempunyai TOR.</td><td>Tujuan dan tanggung jawab tidak jelas.</td></tr><tr><td>3</td><td>Kontrak dibuat setelah pekerjaan selesai.</td><td>Risiko ketidakpatuhan dan lemahnya audit trail.</td></tr><tr><td>4</td><td>Tidak ada bukti hasil pekerjaan.</td><td>Pembayaran sulit dipertanggungjawabkan.</td></tr><tr><td>5</td><td>Consultancy fee dibayar tanpa persetujuan.</td><td>Unauthorized expenditure.</td></tr><tr><td>6</td><td>Tidak melakukan pemotongan pajak.</td><td>Risiko pajak dan sanksi administrasi.</td></tr><tr><td>7</td><td>Reimbursement dicampur dengan professional fee.</td><td>Risiko salah klasifikasi dan perpajakan.</td></tr><tr><td>8</td><td>Hubungan keluarga/afiliasi dengan pengambil keputusan tidak diungkapkan.</td><td>Conflict of interest.</td></tr><tr><td>9</td><td>Biaya yang sama dibebankan ke dua sumber dana.</td><td>Double charging.</td></tr><tr><td>10</td><td>Pengeluaran donor tanpa persetujuan yang diwajibkan.</td><td>Ineligible expenditure.</td></tr><tr><td>11</td><td>Tidak mengatur kepemilikan hasil pekerjaan.</td><td>Sengketa intellectual property.</td></tr><tr><td>12</td><td>Konsultan digunakan sebagai staf tetap tanpa struktur hubungan kerja yang benar.</td><td>Risiko ketenagakerjaan.</td></tr>
+          </tbody></table></div>
+        </section>
+
+        <section class="section" id="accounting">
+          <h2>17. Perspektif Accounting, Procurement, dan Internal Control</h2>
+          <p>Untuk pengendalian keuangan, NGO sebaiknya memiliki alur yang memisahkan pemilihan konsultan, persetujuan kontrak, penerimaan deliverables, penghitungan pajak, dan pembayaran.</p>
+          <h3>Alur kontrol pembayaran konsultansi</h3>
+          <ol>
+            <li><strong>Budget check:</strong> pastikan anggaran dan donor eligibility.</li>
+            <li><strong>Procurement / selection:</strong> lakukan seleksi sesuai threshold dan kebijakan pengadaan; dokumentasikan quotation, evaluasi, single-source justification bila relevan, dan conflict of interest.</li>
+            <li><strong>Contract approval:</strong> review TOR, nilai, milestone, kewenangan penandatangan, dan klausul wajib.</li>
+            <li><strong>Service delivery:</strong> konsultan menyerahkan deliverables, laporan kemajuan, dan bukti waktu jika disyaratkan.</li>
+            <li><strong>Acceptance:</strong> pemilik anggaran/technical reviewer mengonfirmasi hasil sesuai kontrak.</li>
+            <li><strong>Tax review:</strong> Finance menguji status pajak, menghitung PPh 21 atau pajak lain yang relevan, dan memisahkan reimbursement yang memenuhi syarat.</li>
+            <li><strong>Payment approval:</strong> maker-checker memastikan klaim, kontrak, acceptance, pajak, rekening, dan approval lengkap.</li>
+            <li><strong>Posting and archive:</strong> catat biaya pada project/cost centre/grant yang benar dan arsipkan seluruh dokumen.</li>
+          </ol>
+          <h3>Contoh jurnal ilustratif</h3>
+          <p>Misalnya fee konsultan bruto Rp10.000.000, PPh 21 yang dipotong Rp250.000, dan nilai bersih dibayarkan Rp9.750.000. Jika pengakuan beban dilakukan saat jasa diterima dan kewajiban pajak diakui pada saat pemotongan, contoh pencatatannya:</p>
+          <div class="table-wrap"><table><thead><tr><th>Akun</th><th>Debit (Rp)</th><th>Kredit (Rp)</th></tr></thead><tbody>
+            <tr><td>Consultancy expense / professional fee</td><td>10.000.000</td><td>—</td></tr>
+            <tr><td>Bank</td><td>—</td><td>9.750.000</td></tr>
+            <tr><td>PPh 21 payable</td><td>—</td><td>250.000</td></tr>
+          </tbody></table></div>
+          <p>Pada saat penyetoran pajak: Debit PPh 21 payable Rp250.000 dan Kredit Bank Rp250.000. Ini contoh sederhana; waktu pengakuan, akun, mata uang, dan pengelompokan biaya harus mengikuti kebijakan akuntansi, chart of accounts, sistem ERP, dan persyaratan donor organisasi.</p>
+          <h3>Kontrol tambahan yang disarankan</h3>
+          <ul><li>Contract register dengan nomor kontrak, nama konsultan, project, tanggal, nilai, masa berlaku, dan status deliverables.</li><li>Payment checklist khusus konsultan, terpisah dari supplier, staff reimbursement, dan staff advance.</li><li>Validasi rekening bank dan perubahan detail vendor/penerima melalui mekanisme independen.</li><li>Pemisahan tugas antara requestor, evaluator, approver, accounts payable, dan payment releaser.</li><li>Kontrol duplikasi pembayaran/invoice dan double charging lintas grant.</li><li>Dokumentasi perubahan kontrak, perpanjangan, additional fee, dan contract closure.</li></ul>
+        </section>
+
+        <section class="section" id="recommendation">
+          <h2>18. Rekomendasi klasifikasi untuk Finance Department NGO</h2>
+          <div class="table-wrap"><table><thead><tr><th>Kategori</th><th>Contoh hubungan</th><th>Dokumen utama</th></tr></thead><tbody>
+            <tr><td>A. Professional Consultancy</td><td>Individual Consultant, Financial Consultant, Legal Consultant, Research Consultant, Technical Expert.</td><td>Consultancy Agreement + TOR + Deliverables.</td></tr>
+            <tr><td>B. Individual Service Procurement</td><td>Translator, Graphic Designer, Photographer, Developer, Editor.</td><td>Service Agreement / PO + Service Acceptance.</td></tr>
+            <tr><td>C. Event-based Engagement</td><td>Speaker, Trainer, Moderator, Facilitator.</td><td>Letter of Engagement + Attendance / Activity Evidence.</td></tr>
+            <tr><td>D. Partnership / Grant</td><td>Individual Implementing Partner, Grant Recipient, Fellow.</td><td>Partnership Agreement / Grant Agreement; uji juga Pasal 102–103 UU 27/2026 bila hubungan pekerjaan tertentu relevan.</td></tr>
+            <tr><td>E. Employment</td><td>Project Staff, Finance Staff, Research Assistant, Project Officer.</td><td>PKWT / PKWTT.</td></tr>
+            <tr><td>F. Volunteer</td><td>Community Volunteer, Event Volunteer, Social Volunteer.</td><td>Volunteer Agreement.</td></tr>
+          </tbody></table></div>
+          <p>Dengan klasifikasi tersebut, NGO dapat mengembangkan procurement procedures, consultant management procedures, individual payment checklist, contract register, consultant performance evaluation, tax withholding control, payment approval matrix, dan donor expenditure reporting.</p>
+          <div class="callout"><strong>Prinsip utama:</strong> jangan menggunakan satu jenis perjanjian untuk semua orang perseorangan. Pilih bentuk berdasarkan substansi pekerjaan, hak dan kewajiban, mekanisme pembayaran, tanggung jawab hukum, dan ketentuan donor.</div>
+        </section>
+
+        <section class="section" id="references">
+          <h2>19. Referensi hukum dan perpajakan</h2>
+          <p>Daftar berikut mengarah ke sumber resmi atau sumber pemerintah yang relevan. Status peraturan dicatat berdasarkan informasi yang tersedia per 4 Desember 2026; lakukan pemeriksaan ulang sebelum mengadopsinya ke dalam kontrak atau SOP.</p>
+          <ol class="source-list">
+            <li><a href="https://jdih.kemnaker.go.id/peraturan/detail/3126/undang-undang-nomor-27-tahun-2026" target="_blank" rel="noopener">JDIH Kementerian Ketenagakerjaan — UU Nomor 27 Tahun 2026 tentang Pelindungan Ketenagakerjaan</a>, termasuk naskah digital untuk Pasal 1, Pasal 82, dan Pasal 102–103.</li>
+            <li><a href="https://peraturan.bpk.go.id/Details/359755/uu-no-27-tahun-2026-pelindungan-ketenagakerjaan" target="_blank" rel="noopener">JDIH BPK — UU Nomor 27 Tahun 2026</a>, termasuk tanggal berlaku dan status pencabutan/pengubahan.</li>
+            <li><a href="https://www.peraturan.go.id/id/uu-no-6-tahun-2023" target="_blank" rel="noopener">Peraturan.go.id — UU Nomor 6 Tahun 2023 tentang Penetapan Perppu Cipta Kerja menjadi Undang-Undang</a>.</li>
+            <li><a href="https://www.pajak.go.id/id/peraturan/wj1rkowdL2-168-tahun-2023" target="_blank" rel="noopener">Direktorat Jenderal Pajak — PMK Nomor 168 Tahun 2023</a>, petunjuk pelaksanaan pemotongan PPh atas penghasilan sehubungan dengan pekerjaan, jasa, atau kegiatan orang pribadi.</li>
+            <li><a href="https://jdih.kemenkeu.go.id/dok/pmk-168-tahun-2023/summary" target="_blank" rel="noopener">JDIH Kementerian Keuangan — Ringkasan PMK Nomor 168 Tahun 2023</a>.</li>
+            <li><a href="https://peraturan.bpk.go.id/Details/44893/uu-no-16-tahun-2001" target="_blank" rel="noopener">JDIH BPK — UU Nomor 16 Tahun 2001 tentang Yayasan</a>; peraturan ini diubah dengan UU Nomor 28 Tahun 2004.</li>
+            <li>KUHPerdata, khususnya Pasal 1320 dan Pasal 1338, sebagai rujukan umum mengenai syarat sah perjanjian dan kekuatan mengikat perjanjian.</li>
+          </ol>
+          <div class="callout warning"><strong>Catatan penggunaan:</strong> dokumen ini merupakan panduan operasional umum, bukan pendapat hukum atau pajak untuk transaksi tertentu. Sebelum menerapkan, periksa naskah undang-undang lengkap, peraturan pelaksana terbaru, bentuk hukum NGO, anggaran dasar, kebijakan procurement, donor agreement, dan fakta hubungan dengan individu.</div>
+        </section>
+
+        <section class="section">
+          <h2>Ringkasan akhir</h2>
+          <p>Jika NGO membutuhkan keahlian profesional dengan hasil kerja yang jelas, bentuk yang sering sesuai adalah <strong>Individual Consultancy Agreement</strong>. Jika yang dibeli adalah jasa operasional tertentu, gunakan <strong>Service Agreement</strong> atau purchase order. Untuk narasumber atau trainer, gunakan <strong>Letter of Engagement</strong> atau <strong>Training Agreement</strong>. Untuk hubungan kemitraan atau pekerjaan tertentu, telaah apakah Pasal 102–103 UU 27/2026 relevan dan gunakan perjanjian yang sesuai. Untuk hibah, gunakan <strong>Grant Agreement</strong> hanya apabila substansinya benar-benar pemberian dukungan, bukan pembayaran jasa. Jika individu bekerja dalam hubungan kerja, gunakan <strong>PKWT</strong> atau <strong>PKWTT</strong> sesuai hukum.</p>
+          <p>Jangan tentukan status hanya berdasarkan nama kontrak. Pastikan klasifikasi, pengadaan, pajak, penerimaan hasil, pembayaran, dan pengarsipan saling konsisten.</p>
+          <a class="back-top" href="#top">Kembali ke atas ↑</a>
+        </section>
+    </main>
+    <footer class="footer">Dokumen HTML • Bentuk Kerja Sama NGO dengan Orang Perseorangan • Referensi per 4 Desember 2026</footer>
+  </div>
+
+  <script>
+    // Prepare the existing Tables Viewer v2.1 scripts for the document tables.
+    // The source CSS/JS files remain unchanged in the user's assets directory.
+    (function setupTablesViewer() {
+      const wrappers = Array.from(document.querySelectorAll('.table-wrap'));
+      wrappers.forEach((wrapper, index) => {
+        const table = wrapper.querySelector('table');
+        if (!table) return;
+        // Preserve header labels as accessible metadata and record table width needs.
+        const headers = Array.from(table.querySelectorAll('thead th')).map(th => th.textContent.trim());
+        table.dataset.columnCount = String(headers.length || (table.rows[0] ? table.rows[0].cells.length : 1));
+        table.querySelectorAll('tbody tr').forEach(row => {
+          Array.from(row.cells).forEach((cell, cellIndex) => {
+            if (headers[cellIndex] && !cell.hasAttribute('data-label')) cell.setAttribute('data-label', headers[cellIndex]);
+          });
+        });
+        wrapper.classList.add('table-wrapper');
+        if (wrapper.querySelector('.table-header-wrapper')) return;
+        const prior = wrapper.previousElementSibling;
+        const title = prior && /^(H2|H3|H4)$/.test(prior.tagName) ? prior.textContent.trim() : `Data Table ${index + 1}`;
+        const header = document.createElement('div');
+        header.className = 'table-header-wrapper';
+        const heading = document.createElement('h3');
+        heading.className = 'table-title';
+        heading.textContent = `Table ${index + 1} — ${title}`;
+        const controls = document.createElement('div');
+        controls.className = 'table-controls';
+        const copyGroup = document.createElement('div');
+        copyGroup.className = 'copy-buttons';
+        const actions = [
+          ['Copy Plain Table', 'copy-plain-btn'],
+          ['Copy Markdown Table', 'copy-markdown-btn'],
+          ['Export CSV', 'export-csv-btn'],
+          ['Export JSON', 'export-json-btn'],
+          ['Export XLSX', 'export-xlsx-btn'],
+          ['Export PDF', 'export-pdf-btn']
+        ];
+        actions.forEach(([label, cls]) => {
+          const button = document.createElement('button');
+          button.type = 'button'; button.className = cls; button.textContent = label;
+          copyGroup.appendChild(button);
+        });
+        const toggle = document.createElement('button');
+        toggle.type = 'button'; toggle.className = 'toggle-table-btn'; toggle.textContent = 'Collapse Table';
+        controls.append(copyGroup, toggle);
+        header.append(heading, controls);
+        wrapper.insertBefore(header, wrapper.firstChild);
+      });
+    })();
+
+    function toggleAllDocumentTables() {
+      const wrappers = Array.from(document.querySelectorAll('.table-wrapper'));
+      const shouldCollapse = wrappers.some(w => !w.classList.contains('table-collapsed'));
+      wrappers.forEach(w => {
+        w.classList.toggle('table-collapsed', shouldCollapse);
+        const btn = w.querySelector('.toggle-table-btn');
+        if (btn) btn.textContent = shouldCollapse ? 'Expand Table' : 'Collapse Table';
+      });
+      const global = document.getElementById('toggleAllBtn');
+      if (global) global.textContent = shouldCollapse ? 'Expand All Tables' : 'Collapse All Tables';
+    }
+
+    function copyPageText() {
+      const root = document.getElementById('mainContent');
+      const text = root ? root.innerText : document.body.innerText;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => alert('Teks berhasil disalin.')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+    function fallbackCopy(text) {
+      const area = document.createElement('textarea');
+      area.value = text; area.style.position = 'fixed'; area.style.opacity = '0';
+      document.body.appendChild(area); area.select();
+      try { document.execCommand('copy'); alert('Teks berhasil disalin.'); }
+      catch (e) { alert('Penyalinan otomatis tidak tersedia pada browser ini.'); }
+      area.remove();
+    }
+
+    // Open the TOC on larger screens; collapse it by default on phones.
+    (function setupResponsiveToc() {
+      const toc = document.querySelector('.toc-details');
+      if (!toc || !window.matchMedia) return;
+      const media = window.matchMedia('(max-width: 700px)');
+      const apply = () => { toc.open = !media.matches; };
+      apply();
+      if (media.addEventListener) media.addEventListener('change', apply);
+      else if (media.addListener) media.addListener(apply);
+      toc.querySelectorAll('a[href^="#"]').forEach(link => {
+        link.addEventListener('click', () => { if (media.matches) toc.open = false; });
+      });
+    })();
+  </script>
+  <!-- Existing viewer scripts. These remain external in the assets folder. -->
+  <script src="assets/xlsx.full.min.js"></script>
+  <script src="assets/script.js" defer></script>
+  <script src="assets/extra.js" defer></script>
+</body>
+</html>
