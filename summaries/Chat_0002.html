@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/overrides.css">
   <style>
-    /* Page-scoped layout update: collapsible header, fixed three-row TOC, responsive article. */
+    /* Page-scoped layout update: collapsible header, fixed three-row sticky TOC, and viewer-compatible anchor offset. */
     :root { --tv-header-min-height: 0px; }
     html { scroll-behavior: smooth; scroll-padding-top: 180px; }
     body { margin: 0; min-width: 0; overflow-x: hidden; background: var(--bg, #fff); color: var(--text, #111827); }
@@ -26,8 +26,8 @@
     .header-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
     .header-actions button, .header-actions a { display:inline-flex; align-items:center; justify-content:center; min-height:36px; padding:6px 12px; border:1px solid var(--border, #d1d5db); border-radius:7px; background:var(--button-bg, #f3f4f6); color:var(--button-text, #111827); font:inherit; font-size:.9rem; text-decoration:none; cursor:pointer; white-space:nowrap; }
     .header-actions a.primary { background:var(--accent, #2563eb); color:#fff; border-color:var(--accent, #2563eb); }
-    #tocSticky { position:sticky; top:0; z-index:1002; margin:0 0 16px; padding:8px 10px 10px; border:1px solid var(--border, #d1d5db); border-radius:10px; background:var(--bg, #fff); box-shadow:0 4px 14px rgba(15,23,42,.08); }
-    #tocSticky .toc-heading { margin:0 0 6px; font-size:.95rem; font-weight:700; }
+    #stickyMainHeader { position:sticky; top:0; z-index:1002; margin:0 0 16px; padding:8px 10px 10px; border:1px solid var(--border, #d1d5db); border-radius:10px; background:var(--bg, #fff); box-shadow:0 4px 14px rgba(15,23,42,.08); }
+    #stickyMainHeader .toc-heading { margin:0 0 6px; font-size:.95rem; font-weight:700; }
     #tocBar { display:block; width:100%; max-width:100%; overflow-x:auto; overflow-y:hidden; padding:0 0 4px; scrollbar-width:thin; }
     #tocBar ul { display:grid; grid-template-columns:repeat(7, minmax(112px, 1fr)); grid-template-rows:repeat(3, auto); align-items:stretch; gap:6px; width:100%; min-width:820px; margin:0; padding:0; list-style:none; }
     #tocBar li { min-width:0; margin:0; padding:0; }
@@ -62,7 +62,7 @@
       #topHeader { margin-top:10px; }
       #topHeader > summary { padding:13px; }
       .header-body { padding:0 13px 13px; }
-      #tocSticky { padding:7px 8px 8px; border-radius:8px; }
+      #stickyMainHeader { padding:7px 8px 8px; border-radius:8px; }
       #tocBar ul { min-width:820px; grid-template-columns:repeat(7, minmax(112px, 1fr)); }
       #mainContent h2 { margin-top:23px; }
       #mainContent p { font-size:.96rem; }
@@ -71,7 +71,7 @@
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } *, *::before, *::after { transition:none !important; animation:none !important; } }
     @media print {
-      #tocSticky { position:static; box-shadow:none; }
+      #stickyMainHeader { position:static; box-shadow:none; }
       #topHeader { border:0; }
       #topHeader:not([open]) .header-body { display:block; }
       #topHeader > summary::after, .header-actions, .table-header-wrapper { display:none !important; }
@@ -106,7 +106,7 @@
       </div>
     </details>
 
-    <section id="tocSticky" aria-label="Table of contents">
+    <section id="stickyMainHeader" aria-label="Table of contents">
       <p class="toc-heading">Daftar isi</p>
       <nav id="tocBar" aria-label="Daftar isi">
         <ul><li><a href="#section-1">Gambaran umum</a></li>
