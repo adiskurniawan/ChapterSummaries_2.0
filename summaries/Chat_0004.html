@@ -1,4 +1,4 @@
-<!-- Chat_0001.html — TOC revised to the Tables Viewer v2.1 pattern (sticky #tocBar + scroll spy, ported from script.js / style.css). Content below the TOC is unchanged. -->
+<!-- Chat_0001.html — rev3: removed "Collapse All Tables"; fixed mobile blank gap above table headers (sticky thead offset inside overflow container). Content below TOC unchanged. -->
 <!doctype html>
 <html lang="id">
 <head>
@@ -14,35 +14,28 @@
    ============================================================ */
 :root{
   color-scheme: light dark;
-  /* Subject palette: governance blue dominant + semantic accents */
   --acc-blue:#1D4ED8;  --acc-blue-2:#2563EB; --acc-blue-3:#3B82F6;
   --acc-cyan:#0E7490;  --acc-plum:#6D28D9;
   --acc-amber:#B45309; --acc-red:#B91C1C;    --acc-emerald:#047857;
   --blue-field:#2563EB;
-  /* Warm + cool neutrals */
   --paper:#F6F3EC; --surface:#FFFFFF; --surface-2:#FBFAF5; --overlay:#FFFFFF;
   --ink:#101B2D; --muted:#5B6472; --line:#E4E0D4; --line-2:#D6D2C4;
   --scrim:rgba(16,27,45,.45);
-  /* Washes (mesh background) */
   --wash-blue:rgba(37,99,235,.13); --wash-amber:rgba(245,158,11,.11);
   --wash-cyan:rgba(8,145,178,.10); --wash-plum:rgba(124,58,237,.07);
-  /* TOC */
   --toc-link:#1D4ED8; --toc-hover-bg:#E3ECFD; --toc-hover-ink:#1E3A8A;
   --chip-bg:#F1EFE7; --chip-line:#E0DCCE;
   --header-bg:rgba(252,251,247,.86); --header-line:#E4E0D4;
   --header-shadow:0 8px 28px rgba(16,27,45,.10);
-  /* Tables (ported zebra / sticky sync) */
   --th-bg:#EDEFF7; --th-ink:#101B2D;
   --row-odd:#FFFFFF; --row-even:#F8F6F0; --row-hover:rgba(37,99,235,.07);
   --cell-line:#E7E3D7; --sticky-shadow:2px 0 6px -2px rgba(16,27,45,.14);
-  /* Callouts */
   --warn-bg:#FBF3E1; --warn-line:#E9B84C; --warn-title:#92400E; --warn-icon:#B45309;
   --info-bg:#E9F2FB; --info-line:#6FB1E8; --info-title:#1E40AF; --info-icon:#1D4ED8;
   --legal-bg:#F1ECFB; --legal-line:#B79CE8; --legal-title:#5B21B6; --legal-icon:#6D28D9;
   --danger-bg:#FBEAE7; --danger-line:#E89A8C; --danger-title:#991B1B; --danger-icon:#B91C1C;
   --success-bg:#E7F4EC; --success-line:#7CC9A0; --success-title:#065F46; --success-icon:#047857;
   --note-bg:#F1EFE8; --note-line:#CFC9B8; --note-title:#3F4756; --note-icon:#5B6472;
-  /* UI */
   --btn-bg:#FFFFFF; --btn-ink:#101B2D; --btn-line:#D6D2C4;
   --focus-ring:rgba(37,99,235,.30); --focus-bg:rgba(37,99,235,.06);
   --toast-bg:#101B2D; --toast-ink:#F6F3EC;
@@ -93,7 +86,6 @@ body{
   -webkit-text-size-adjust:100%;overflow-x:clip;min-height:100vh;
   transition:background-color var(--dur) var(--ease),color var(--dur) var(--ease);
 }
-/* Layered ambient background: multi-hue mesh + drifting light + grain */
 .bg-mesh{position:fixed;inset:-22%;z-index:0;pointer-events:none;
   background:
     radial-gradient(720px 480px at 12% 6%,var(--wash-blue),transparent 68%),
@@ -118,7 +110,6 @@ img,svg{display:block;max-width:100%}
 .visually-hidden{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .skip-link{position:fixed;top:-60px;left:14px;z-index:2000;background:var(--acc-blue-2);color:#fff;padding:8px 14px;border-radius:8px;font-weight:600;transition:top .2s var(--ease)}
 .skip-link:focus{top:12px}
-/* Custom scrollbars in the artifact's own language */
 *{scrollbar-width:thin;scrollbar-color:var(--acc-blue-2) transparent}
 ::-webkit-scrollbar{width:10px;height:8px}
 ::-webkit-scrollbar-track{background:transparent}
@@ -129,8 +120,7 @@ img,svg{display:block;max-width:100%}
 #tocBar::-webkit-scrollbar-thumb:hover,.table-container::-webkit-scrollbar-thumb:hover{background:var(--acc-blue)}
 
 /* ============================================================
-   STICKY TOC — ported from Tables Viewer v2.1
-   (#stickyMainHeader / #tocBar / .toc-active + scroll spy)
+   STICKY TOC — Tables Viewer v2.1 pattern
    ============================================================ */
 #stickyMainHeader{
   position:sticky;top:0;z-index:1001;
@@ -172,7 +162,6 @@ img,svg{display:block;max-width:100%}
   .toc-link:hover{background:var(--toc-hover-bg);color:var(--toc-hover-ink)}
   .toc-link.toc-active:hover{filter:brightness(.94)}
 }
-/* Ported fix: no click/focus background — highlight is scroll-spy driven */
 .toc-link:not(.toc-active):focus,.toc-link:not(.toc-active):focus-visible,.toc-link:not(.toc-active):active{
   background:transparent!important;outline:none!important;box-shadow:none!important;
 }
@@ -196,7 +185,7 @@ img,svg{display:block;max-width:100%}
   .toc-num{font-size:10px;min-width:19px;padding:2.5px 4px}
 }
 
-/* ---------- Buttons (ported base) ---------- */
+/* ---------- Buttons ---------- */
 button{
   font-family:inherit;background:var(--btn-bg);color:var(--btn-ink);
   border:1px solid var(--btn-line);padding:8px 14px;border-radius:8px;cursor:pointer;
@@ -278,21 +267,22 @@ main{max-width:920px;margin:0 auto;padding:0 24px}
 .doc-section li::marker{color:var(--sec-acc,var(--acc-blue));font-weight:600}
 .doc-section strong{font-weight:650}
 .doc-section a:not(.toc-link){text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:.08em}
-/* Scroll reveal (JS-gated; content visible without JS) */
 .doc-section.rv{opacity:0;transform:translateY(16px)}
 .doc-section.rv-in{opacity:1;transform:none;transition:opacity .55s var(--ease),transform .55s var(--ease)}
 
-/* ---------- Tables (ported sticky/zebra system) ---------- */
+/* ---------- Tables ----------
+   FIX (mobile): inside the horizontal scroll container the header cells
+   must NOT carry a sticky `top` offset — that pushed them down and left
+   a blank band above the header. Sticky-top is enabled only on desktop
+   where the container is overflow:visible. */
 .table-shell{margin:18px 0}
 .table-container{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--cell-line);border-radius:12px;background:var(--surface)}
-@media (min-width:900px){.table-container{overflow:visible}}
 .doc-table{width:100%;border-collapse:separate;border-spacing:0;table-layout:auto;font-size:14.5px;line-height:1.55;background:transparent}
 .doc-table thead th{
-  position:sticky;top:var(--tv-header-h);z-index:3;
+  position:static;
   background:var(--th-bg);color:var(--th-ink);text-align:left;vertical-align:middle;
   font-weight:700;font-size:13px;letter-spacing:.02em;padding:11px 14px;
   border-bottom:2px solid var(--line-2);border-right:1px solid var(--cell-line);
-  scroll-margin-top:calc(var(--tv-header-h) + 8px);
 }
 .doc-table thead th:last-child{border-right:0}
 .doc-table thead th:first-child{border-top-left-radius:11px}
@@ -309,17 +299,22 @@ main{max-width:920px;margin:0 auto;padding:0 24px}
 .doc-table tbody tr:hover :is(td,th){background:var(--row-hover)}
 .doc-table .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .doc-table .idx{color:var(--muted);font-family:var(--font-mono);font-size:12.5px;white-space:nowrap}
-/* Sticky first column with zebra sync (ported from overrides.css) */
+/* Sticky first column (horizontal only — safe inside the scroll container) */
 .doc-table.sticky-col tbody :is(td,th):first-child{
   position:sticky;left:0;z-index:2;box-shadow:var(--sticky-shadow);min-width:148px;max-width:190px;
 }
-.doc-table.sticky-col thead th:first-child{position:sticky;left:0;z-index:4;background:var(--th-bg)}
+.doc-table.sticky-col thead th:first-child{position:sticky;left:0;top:0;z-index:4;background:var(--th-bg)}
 .doc-table.sticky-col tbody tr:nth-child(odd) :is(td,th):first-child{background:var(--row-odd)}
 .doc-table.sticky-col tbody tr:nth-child(even) :is(td,th):first-child{background:var(--row-even)}
 .doc-table.sticky-col tbody tr:hover :is(td,th):first-child{background:var(--row-hover)}
+/* Desktop: container no longer scrolls, so vertical sticky headers work */
+@media (min-width:900px){
+  .table-container{overflow:visible}
+  .doc-table thead th{position:sticky;top:var(--tv-header-h);z-index:3;scroll-margin-top:calc(var(--tv-header-h) + 8px)}
+  .doc-table.sticky-col thead th:first-child{top:var(--tv-header-h)}
+}
 .tw-520{min-width:520px}.tw-560{min-width:560px}.tw-620{min-width:620px}.tw-680{min-width:680px}.tw-760{min-width:760px}.tw-900{min-width:900px}
 .table-note{margin:9px 2px 0;font-size:12.5px;color:var(--muted);font-style:italic}
-body.tables-collapsed .table-shell{display:none}
 
 /* ---------- Callouts ---------- */
 .callout{display:flex;gap:12px;align-items:flex-start;margin:18px 0;padding:14px 16px;border-radius:12px;
@@ -367,7 +362,7 @@ body.tables-collapsed .table-shell{display:none}
 .back-top-link{display:inline-flex;align-items:center;gap:7px;margin:26px 0 8px;font-weight:600;font-size:14px}
 footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 24px 40px;text-align:center;color:var(--muted);font-size:13px}
 
-/* ---------- Floating back-to-top (ported) ---------- */
+/* ---------- Floating back-to-top ---------- */
 #backToTop{position:fixed;bottom:24px;right:24px;z-index:1100;width:46px;height:46px;padding:0;border-radius:50%;
   background:linear-gradient(135deg,var(--acc-blue-2),var(--acc-blue));color:#fff;border:0;
   box-shadow:0 8px 24px rgba(37,99,235,.4);opacity:0;pointer-events:none;transform:translateY(10px);
@@ -376,7 +371,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 24px 40px;t
 #backToTop:hover{transform:translateY(-3px)}
 #backToTop .icon{width:20px;height:20px}
 
-/* ---------- Toasts (ported, trimmed) ---------- */
+/* ---------- Toasts ---------- */
 .toast-root{position:fixed;bottom:24px;right:84px;z-index:1300;display:flex;flex-direction:column;gap:8px;align-items:flex-end;pointer-events:none;max-width:min(360px,calc(100vw - 110px))}
 .toast{display:flex;align-items:center;gap:9px;pointer-events:auto;cursor:pointer;
   background:var(--toast-bg);color:var(--toast-ink);padding:10px 14px;border-radius:10px;font-size:13.5px;font-weight:500;
@@ -386,7 +381,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 24px 40px;t
 .toast.success .icon{color:#34D399}.toast.warn .icon{color:#FBBF24}.toast.info .icon{color:#93C5FD}
 @media (max-width:600px){.toast-root{right:16px;bottom:82px}}
 
-/* ---------- Copy fallback modal (ported) ---------- */
+/* ---------- Copy fallback modal ---------- */
 .copy-modal{position:fixed;inset:0;z-index:1400;background:var(--scrim);display:flex;align-items:center;justify-content:center;padding:20px}
 .copy-panel{background:var(--overlay);color:var(--ink);border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.35);
   width:min(92vw,860px);max-height:82vh;display:flex;flex-direction:column;gap:10px;padding:16px}
@@ -407,7 +402,6 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 24px 40px;t
   body{background:#fff;color:#000;font-size:12px}
   .bg-mesh,.bg-grain,#stickyMainHeader,.hero-actions,.hero-quicklinks,.hero-watermark,.tenun-band,
   #backToTop,.toast-root,.copy-modal,.sec-anchor,.skip-link{display:none!important}
-  .table-shell{display:block!important}
   .doc-section{margin:22px 0;break-inside:auto}
   .sec-head::before,.sec-head::after{display:none}
   .table-container{overflow:visible!important;border-color:#999}
@@ -433,7 +427,6 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 24px 40px;t
   <symbol id="i-scope" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></symbol>
   <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
-  <symbol id="i-fold" viewBox="0 0 24 24"><path d="M7 4l5 5 5-5"/><path d="M7 20l5-5 5 5"/></symbol>
   <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
   <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></symbol>
   <symbol id="i-ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></symbol>
@@ -451,11 +444,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 24px 40px;t
 <div class="bg-mesh" aria-hidden="true"></div>
 <div class="bg-grain" aria-hidden="true"></div>
 
-<!-- ==========================================================
-     REVISED TOC — Tables Viewer v2.1 pattern:
-     sticky header + horizontal #tocBar + scroll-spy highlight.
-     Replaces the old collapsible "Daftar isi" block.
-     ========================================================== -->
+<!-- STICKY TOC -->
 <header id="stickyMainHeader">
   <span id="daftar-isi" class="anchor-point" aria-hidden="true"></span>
   <div class="toc-header-inner">
@@ -511,7 +500,6 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 24px 40px;t
     <div class="hero-actions">
       <button type="button" id="printBtn" class="btn-primary"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>Print / Save as PDF</button>
       <button type="button" id="copyTextBtn"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy text</button>
-      <button type="button" id="toggleTablesBtn" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-fold"/></svg><span id="toggleTablesLabel">Collapse All Tables</span></button>
     </div>
     <div class="hero-quicklinks">
       <a href="#daftar-isi"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Daftar isi</a>
@@ -1199,12 +1187,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 24px 40px;t
 <div class="toast-root" id="toastRoot" role="status" aria-live="polite" aria-atomic="false"></div>
 
 <script>
-/* ============================================================
-   TOC engine + page utilities.
-   Scroll spy, offset anchor scrolling, active auto-centering and
-   tap-highlight fixes are ported from the shared assets/script.js
-   (Tables Viewer v2.1) and adapted to this section-based document.
-   ============================================================ */
+/* TOC engine + page utilities (ported from assets/script.js, Tables Viewer v2.1). */
 (function () {
 'use strict';
 
@@ -1224,7 +1207,6 @@ var targets = links.map(function (a) { return doc.getElementById(a.getAttribute(
 var activeId = null, headerH = 58;
 var barSuppressUntil = 0, centerRaf = 0;
 
-/* ---------- header height sync ---------- */
 function syncHeader() {
   if (!header) return;
   headerH = header.offsetHeight || 58;
@@ -1235,14 +1217,12 @@ try {
 } catch (e) {}
 syncHeader();
 
-/* ---------- smooth scrolling helpers ---------- */
 function scrollToY(top, smooth) {
   var opts = { top: Math.max(0, top), behavior: (smooth && !reduceMotion) ? 'smooth' : 'auto' };
   try { window.scrollTo(opts); } catch (e) { window.scrollTo(0, opts.top); }
 }
 function pageY() { return window.pageYOffset || root.scrollTop || 0; }
 
-/* ---------- active pill auto-centering (horizontal only) ---------- */
 function centerLink(link, instant) {
   if (!tocBar || !link) return;
   if (!instant && Date.now() < barSuppressUntil) return;
@@ -1269,23 +1249,18 @@ function centerLink(link, instant) {
   }, { passive: true });
 });
 
-/* ---------- scroll spy (ported updateActiveTocItem) ---------- */
 function tick() {
   var y = pageY();
   if (header) header.classList.toggle('scrolled', y > 4);
   if (backToTop) backToTop.classList.toggle('show', y > 200);
-  /* progress hairline */
   var max = root.scrollHeight - window.innerHeight;
   if (progressFill) progressFill.style.width = (max > 0 ? Math.min(100, (y / max) * 100) : 0) + '%';
-  /* hero parallax */
   if (watermark && !reduceMotion) watermark.style.transform = 'translateY(' + (y * 0.12) + 'px) rotate(-8deg)';
-  /* edge fades */
   if (tocBar && fadeL && fadeR) {
     var m = tocBar.scrollWidth - tocBar.clientWidth;
     fadeL.style.opacity = tocBar.scrollLeft > 4 ? 1 : 0;
     fadeR.style.opacity = (m > 0 && tocBar.scrollLeft < m - 4) ? 1 : 0;
   }
-  /* active section */
   if (!links.length) return;
   var line = y + headerH + 20, best = null, bestTop = -Infinity;
   for (var i = 0; i < links.length; i++) {
@@ -1320,7 +1295,6 @@ window.addEventListener('scroll', requestTick, { passive: true });
 window.addEventListener('resize', function () { syncHeader(); requestTick(); }, { passive: true });
 if (tocBar) tocBar.addEventListener('scroll', requestTick, { passive: true });
 
-/* ---------- delegated anchor clicks (ported offset + blur fix) ---------- */
 doc.addEventListener('click', function (e) {
   var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
   if (!a) return;
@@ -1346,7 +1320,6 @@ doc.addEventListener('click', function (e) {
   try { if (doc.activeElement === a) a.blur(); } catch (err) {}
 });
 
-/* ---------- keyboard navigation inside the TOC bar ---------- */
 if (tocBar) tocBar.addEventListener('keydown', function (e) {
   var idx = links.indexOf(doc.activeElement);
   if (idx === -1) return;
@@ -1358,7 +1331,6 @@ if (tocBar) tocBar.addEventListener('keydown', function (e) {
   if (next) { e.preventDefault(); next.focus(); centerLink(next, true); }
 });
 
-/* ---------- toasts (ported, trimmed) ---------- */
 var toastRoot = doc.getElementById('toastRoot');
 function toast(msg, type) {
   if (!toastRoot) return;
@@ -1381,7 +1353,6 @@ function toast(msg, type) {
   el.addEventListener('click', dismiss, { passive: true });
 }
 
-/* ---------- clipboard (ported with legacy fallback) ---------- */
 function copyText(text) {
   return new Promise(function (resolve, reject) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1439,7 +1410,6 @@ function showCopyModal(text, title) {
   ta.focus(); ta.select();
 }
 
-/* ---------- structured plain-text export of the document ---------- */
 function collectDocumentText() {
   var parts = [];
   var SKIP = 'button,svg,nav,.hero-actions,.hero-quicklinks,.sec-anchor,[data-decor],.skip-link';
@@ -1480,7 +1450,6 @@ function collectDocumentText() {
   return parts.filter(Boolean).join('\n\n');
 }
 
-/* ---------- hero actions ---------- */
 var printBtn = doc.getElementById('printBtn');
 if (printBtn) printBtn.addEventListener('click', function () {
   try { window.print(); } catch (e) { toast('Print tidak tersedia di lingkungan ini', 'warn'); }
@@ -1492,17 +1461,7 @@ if (copyBtn) copyBtn.addEventListener('click', function () {
   copyText(text).then(function () { toast('Teks dokumen disalin', 'success'); },
     function () { showCopyModal(text, 'Copy text dokumen'); });
 });
-var toggleBtn = doc.getElementById('toggleTablesBtn');
-var toggleLabel = doc.getElementById('toggleTablesLabel');
-if (toggleBtn) toggleBtn.addEventListener('click', function () {
-  var collapsed = doc.body.classList.toggle('tables-collapsed');
-  toggleBtn.setAttribute('aria-pressed', collapsed ? 'true' : 'false');
-  if (toggleLabel) toggleLabel.textContent = collapsed ? 'Expand All Tables' : 'Collapse All Tables';
-  toast(collapsed ? 'Semua tabel diciutkan' : 'Semua tabel diperluas', 'info');
-  requestAnimationFrame(function () { syncHeader(); requestTick(); });
-});
 
-/* ---------- per-section anchor copy ---------- */
 doc.addEventListener('click', function (e) {
   var btn = e.target && e.target.closest ? e.target.closest('.sec-anchor') : null;
   if (!btn) return;
@@ -1512,10 +1471,8 @@ doc.addEventListener('click', function (e) {
     function () { showCopyModal(url, 'Tautan bagian'); });
 });
 
-/* ---------- back to top ---------- */
 if (backToTop) backToTop.addEventListener('click', function () { scrollToY(0, true); });
 
-/* ---------- scroll reveal (progressive enhancement only) ---------- */
 try {
   if ('IntersectionObserver' in window && !reduceMotion) {
     var sections = doc.querySelectorAll('.doc-section');
@@ -1529,7 +1486,6 @@ try {
   }
 } catch (e) {}
 
-/* ---------- initial state ---------- */
 function init() {
   syncHeader();
   var hash = location.hash ? location.hash.slice(1) : '';
