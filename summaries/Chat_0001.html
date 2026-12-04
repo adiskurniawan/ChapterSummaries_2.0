@@ -479,7 +479,95 @@
         max-width: none;
       }
     }
-  </style>
+  
+
+    /* TABLE CAPTION + ACTIONS: consistent full-width stacked header
+       The Tables Viewer script moves the controls group before the caption and
+       applies justify-content: space-between inline. Reorder visually here so
+       every table caption stays on its own left-aligned line above the actions. */
+    .table-wrapper .table-header-wrapper.table-controls {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: stretch !important;
+      justify-content: flex-start !important;
+      gap: 7px !important;
+      width: 100% !important;
+      min-width: 0 !important;
+      margin: 0 0 10px !important;
+      padding: 0 !important;
+      overflow: visible !important;
+      box-sizing: border-box !important;
+    }
+    .table-wrapper .table-header-wrapper .table-title {
+      order: -1 !important;
+      display: block !important;
+      align-self: stretch !important;
+      width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      text-align: left !important;
+      line-height: 1.3 !important;
+    }
+    .table-wrapper .table-header-wrapper > .table-controls {
+      order: 1 !important;
+      display: flex !important;
+      flex-direction: row !important;
+      flex-wrap: wrap !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      align-self: stretch !important;
+      width: 100% !important;
+      min-width: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      gap: 8px !important;
+      overflow: visible !important;
+      box-sizing: border-box !important;
+    }
+    .table-wrapper .table-header-wrapper .copy-buttons {
+      display: flex !important;
+      flex: 0 1 auto !important;
+      flex-direction: row !important;
+      flex-wrap: wrap !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      gap: 6px !important;
+      width: auto !important;
+      min-width: 0 !important;
+      margin: 0 !important;
+    }
+    .table-wrapper .table-header-wrapper .copy-buttons button {
+      flex: 0 0 auto !important;
+      width: auto !important;
+      min-width: 36px !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      white-space: nowrap !important;
+      overflow-wrap: normal !important;
+    }
+    .table-wrapper .table-header-wrapper .table-toggle-inline,
+    .table-wrapper .table-header-wrapper .toggle-table-btn {
+      flex: 0 0 auto !important;
+      width: auto !important;
+      margin: 0 !important;
+    }
+    @media (max-width: 700px) {
+      .table-wrapper .table-header-wrapper.table-controls {
+        align-items: stretch !important;
+        gap: 6px !important;
+        margin-bottom: 8px !important;
+      }
+      .table-wrapper .table-header-wrapper .table-title {
+        font-size: .91rem !important;
+      }
+      .table-wrapper .table-header-wrapper > .table-controls {
+        gap: 6px !important;
+      }
+      .table-wrapper .table-header-wrapper .copy-buttons {
+        gap: 6px !important;
+      }
+    }
+</style>
 </head>
 <body>
   <div class="doc-shell" id="top">
