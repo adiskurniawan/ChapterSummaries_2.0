@@ -855,24 +855,50 @@ html { scroll-padding-top: calc(var(--tv-sticky-h, 96px) + 14px); }
   #stickyMainHeader { position: static !important; box-shadow: none !important; }
 }
 </style>
-<style id="chat-0003-black-content">
-/* Requested change only: content font color -> black (light mode). Dark mode untouched. */
+<style id="chat-0003-requested-fixes">
+/* REQUEST 1 — content font color black. Light mode only; dark mode keeps its own values. */
 @media (prefers-color-scheme: light), (prefers-color-scheme: no-preference) {
-  html:not([data-theme="dark"]) { --text:#000000; --header-color:#000000; }
+  html:not([data-theme="dark"]) { --text: #000000; --header-color: #000000; }
   html:not([data-theme="dark"]) #mainContent,
-  html:not([data-theme="dark"]) #mainContent p,
-  html:not([data-theme="dark"]) #mainContent li,
-  html:not([data-theme="dark"]) #mainContent td,
-  html:not([data-theme="dark"]) #mainContent th,
-  html:not([data-theme="dark"]) #mainContent h2,
-  html:not([data-theme="dark"]) #mainContent h3,
-  html:not([data-theme="dark"]) #mainContent blockquote,
+  html:not([data-theme="dark"]) #mainContent .intro-card,
+  html:not([data-theme="dark"]) #mainContent .content-card,
   html:not([data-theme="dark"]) #mainContent .context-label,
   html:not([data-theme="dark"]) #mainContent .context-quote,
   html:not([data-theme="dark"]) #mainContent .context-summary,
-  html:not([data-theme="dark"]) #mainContent .section-heading,
-  html:not([data-theme="dark"]) #mainContent .table-caption { color:#000000; }
+  html:not([data-theme="dark"]) #mainContent .content-card > .section-heading,
+  html:not([data-theme="dark"]) #mainContent .content-card p,
+  html:not([data-theme="dark"]) #mainContent .content-card h3,
+  html:not([data-theme="dark"]) #mainContent .content-card li,
+  html:not([data-theme="dark"]) #mainContent .content-card .table-caption,
+  html:not([data-theme="dark"]) #mainContent .content-card .table-container th,
+  html:not([data-theme="dark"]) #mainContent .content-card .table-container td,
+  html:not([data-theme="dark"]) #mainContent .section-kicker,
+  html:not([data-theme="dark"]) #topHeader h1,
+  html:not([data-theme="dark"]) #topHeader .subtitle { color: #000000; }
 }
+
+/* REQUEST 2 — "Reset All Tables" removed on mobile.
+   Specificity (5,1,1) outranks the mobile restore rule (3,1,2) in chat-0003-mobile-fix. */
+@media screen and (max-width: 700px) {
+  #top #stickyMainHeader #tv-header button[onclick*="resetAllTables"]:not(#modeBtn):not(#toggleAllBtn),
+  #top #stickyMainHeader #tv-header #resetAllBtn:not(#modeBtn):not(#toggleAllBtn) {
+    display: none !important;
+    visibility: hidden !important;
+    width: 0 !important;
+    min-width: 0 !important;
+    max-width: 0 !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    max-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    overflow: hidden !important;
+    pointer-events: none !important;
+  }
+}
+
+/* REQUEST 3 — "Lihat referensi" anchor deleted from the toolbar markup below (mobile + desktop). */
 </style>
 </head>
 <body data-index-url="tables_index.json" data-worker-url="assets/worker.js">
