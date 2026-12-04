@@ -1,316 +1,781 @@
-<!--
-  Chat_0001.html — page-scoped TOC revision
-  Insert this complete fragment immediately before </body> in Chat_0001.html.
-  It does not modify any shared Tables Viewer asset.
--->
-<style id="chat-0001-toc-revision-style">
-  /* Page-specific TOC presentation: pinned, always open, no more than 3 rows. */
-  .chat-0001-toc-revision {
-    position: sticky !important;
-    top: var(--chat-0001-toc-top, 0px) !important;
-    z-index: 1000 !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    box-sizing: border-box !important;
-    background: var(--bg, #fff) !important;
-    border: 1px solid var(--border, #e5e7eb) !important;
-    border-radius: 10px !important;
-    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.08) !important;
-  }
-
-  .chat-0001-toc-revision-list {
-    display: grid !important;
-    grid-template-rows: repeat(3, minmax(30px, auto)) !important;
-    grid-auto-flow: column !important;
-    grid-auto-columns: max-content !important;
-    align-items: center !important;
-    gap: 4px 8px !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    max-height: 112px !important;
-    overflow-x: auto !important;
-    overflow-y: hidden !important;
-    overscroll-behavior-x: contain !important;
-    -webkit-overflow-scrolling: touch !important;
-    box-sizing: border-box !important;
-    list-style: none !important;
-    margin: 0 !important;
-    padding: 6px 8px !important;
-    scrollbar-width: thin;
-  }
-
-  .chat-0001-toc-revision-list > li {
-    min-width: 0 !important;
-    margin: 0 !important;
-    padding: 0 !important;
-  }
-
-  .chat-0001-toc-revision-list a {
-    display: inline-block !important;
-    white-space: nowrap !important;
-    max-width: none !important;
-    padding: 6px 10px !important;
-    border-radius: 6px !important;
-    color: var(--toc-link, #2563eb) !important;
-    text-decoration: none !important;
-    line-height: 1.25 !important;
-    -webkit-tap-highlight-color: transparent;
-    touch-action: manipulation;
-  }
-
-  .chat-0001-toc-revision-list a:hover,
-  .chat-0001-toc-revision-list a:focus-visible {
-    background: var(--toc-link-hover-bg, #e0f2fe) !important;
-    color: var(--toc-link-hover-color, #1e40af) !important;
-    outline-offset: 2px;
-  }
-
-  .chat-0001-toc-revision summary {
-    cursor: default !important;
-    list-style: none !important;
-  }
-
-  .chat-0001-toc-revision summary::-webkit-details-marker {
-    display: none !important;
-  }
-
-  .chat-0001-toc-revision [data-toc-collapse-control],
-  .chat-0001-toc-revision button[aria-expanded="false"] {
-    display: none !important;
-  }
-
-  @media (max-width: 600px) {
-    .chat-0001-toc-revision-list {
-      grid-template-rows: repeat(3, minmax(30px, auto)) !important;
-      gap: 3px 6px !important;
-      padding: 5px 6px !important;
-      max-height: 108px !important;
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Panduan praktis bentuk kerja sama NGO dengan orang perseorangan di Indonesia.">
+  <title>Bentuk Kerja Sama NGO dengan Orang Perseorangan</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/overrides.css">
+  <style>
+    /* Page-scoped layout update: collapsible header, fixed three-row TOC, responsive article. */
+    :root { --tv-header-min-height: 0px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 180px; }
+    body { margin: 0; min-width: 0; overflow-x: hidden; background: var(--bg, #fff); color: var(--text, #111827); }
+    .page-shell { width: min(100% - 32px, 1560px); margin: 0 auto; }
+    #topHeader { margin: 18px 0 12px; border: 1px solid var(--border, #e5e7eb); border-radius: 12px; background: var(--panel, #f8fafc); overflow: hidden; }
+    #topHeader > summary { cursor: pointer; list-style: none; padding: 16px 18px; display: block; }
+    #topHeader > summary::-webkit-details-marker { display:none; }
+    #topHeader > summary::after { content: "⌄  Tampilkan / sembunyikan informasi halaman"; display: block; margin-top: 8px; color: var(--muted, #64748b); font-size: .82rem; }
+    #topHeader:not([open]) > summary::after { content: "›  Tampilkan informasi halaman"; }
+    .eyebrow { margin: 0 0 5px; color: var(--toc-link, #2563eb); font-weight: 700; font-size: .82rem; letter-spacing: .04em; text-transform: uppercase; }
+    #topHeader h1 { margin: 0; font-size: clamp(1.45rem, 2.3vw, 2.1rem); line-height: 1.2; }
+    .header-body { padding: 0 18px 16px; }
+    .subtitle { margin: 0 0 12px; max-width: none; line-height: 1.6; }
+    .metadata { display:flex; flex-wrap:wrap; gap:7px 16px; color:var(--muted, #64748b); font-size:.9rem; }
+    .header-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+    .header-actions button, .header-actions a { display:inline-flex; align-items:center; justify-content:center; min-height:36px; padding:6px 12px; border:1px solid var(--border, #d1d5db); border-radius:7px; background:var(--button-bg, #f3f4f6); color:var(--button-text, #111827); font:inherit; font-size:.9rem; text-decoration:none; cursor:pointer; white-space:nowrap; }
+    .header-actions a.primary { background:var(--accent, #2563eb); color:#fff; border-color:var(--accent, #2563eb); }
+    #tocSticky { position:sticky; top:0; z-index:1002; margin:0 0 16px; padding:8px 10px 10px; border:1px solid var(--border, #d1d5db); border-radius:10px; background:var(--bg, #fff); box-shadow:0 4px 14px rgba(15,23,42,.08); }
+    #tocSticky .toc-heading { margin:0 0 6px; font-size:.95rem; font-weight:700; }
+    #tocBar { display:block; width:100%; max-width:100%; overflow-x:auto; overflow-y:hidden; padding:0 0 4px; scrollbar-width:thin; }
+    #tocBar ul { display:grid; grid-template-columns:repeat(7, minmax(112px, 1fr)); grid-template-rows:repeat(3, auto); align-items:stretch; gap:6px; width:100%; min-width:820px; margin:0; padding:0; list-style:none; }
+    #tocBar li { min-width:0; margin:0; padding:0; }
+    #tocBar a { display:flex; align-items:center; min-height:34px; box-sizing:border-box; padding:6px 9px; border:1px solid transparent; border-radius:6px; color:var(--toc-link, #2563eb); text-decoration:none; font-size:.82rem; line-height:1.25; white-space:normal; overflow-wrap:anywhere; }
+    #tocBar a:hover, #tocBar a:focus-visible { background:var(--toc-link-hover-bg, #e0f2fe); color:var(--toc-link-hover-color, #1e40af); outline:2px solid var(--focus-ring, rgba(37,99,235,.25)); outline-offset:1px; }
+    #tocBar a.toc-active { background:var(--accent, #2563eb); color:#fff; font-weight:700; }
+    #mainContent { width:100%; max-width:none; margin:0; padding:0 0 30px; }
+    #mainContent > p, #mainContent > h2, #mainContent > h3, #mainContent > ul, #mainContent > section { max-width:none; }
+    #mainContent p { line-height:1.65; margin:0 0 14px; }
+    #mainContent h2 { margin:28px 0 12px; padding-bottom:8px; border-bottom:1px solid var(--border, #e5e7eb); font-size:clamp(1.2rem, 1.7vw, 1.55rem); line-height:1.3; scroll-margin-top:170px; }
+    #mainContent h3 { margin:20px 0 8px; font-size:1.04rem; line-height:1.35; scroll-margin-top:170px; }
+    #mainContent ul.source-list { margin:0 0 16px; padding-left:1.5rem; }
+    #mainContent ul.source-list li { margin:0 0 6px; line-height:1.55; }
+    .table-wrapper { width:100%; margin:4px 0 22px; padding:0; border:0; background:transparent; }
+    .table-caption { display:block; width:100%; box-sizing:border-box; margin:0 0 6px; text-align:left; font-weight:700; color:var(--text, #111827); }
+    .table-header-wrapper { display:flex !important; align-items:center; justify-content:flex-start !important; gap:7px !important; flex-wrap:wrap !important; width:100%; box-sizing:border-box; margin:0 0 6px; padding:0; overflow:visible !important; }
+    .copy-buttons { display:flex !important; align-items:center; justify-content:flex-start !important; flex:0 1 auto !important; flex-wrap:wrap; gap:6px; width:auto !important; }
+    .table-header-wrapper button { display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto !important; width:auto !important; min-height:36px; max-width:100%; box-sizing:border-box; padding:6px 10px; border:1px solid var(--border, #d1d5db); border-radius:6px; background:var(--button-bg, #f3f4f6); color:var(--button-text, #111827); font:inherit; font-size:12px; line-height:1.15; white-space:nowrap; cursor:pointer; }
+    .table-container { width:100%; max-width:100%; overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch; border:1px solid var(--border, #e5e7eb); border-radius:8px; }
+    .table-container table { width:100%; min-width:max-content; margin:0; table-layout:auto; border-collapse:collapse; }
+    .table-container th, .table-container td { position:static !important; inset-inline-start:auto !important; left:auto !important; top:auto !important; z-index:auto !important; width:auto !important; min-width:64px; max-width:620px; padding:9px 11px; border:1px solid var(--border, #e5e7eb); vertical-align:top; text-align:left; white-space:normal; overflow-wrap:anywhere; word-break:normal; }
+    .table-container th { background:var(--panel, #f8fafc); font-weight:700; overflow-wrap:normal; }
+    .table-container tbody tr:nth-child(even) td { background:rgba(148,163,184,.07); }
+    .table-container tbody tr:hover td { background:var(--row-hover, #f0f9ff); }
+    .table-wrapper.table-collapsed .table-container { display:none; }
+    .back-to-top { margin:22px 0; }
+    .back-to-top a { color:var(--toc-link, #2563eb); }
+    .source-footer { margin-top:22px !important; padding-top:12px; border-top:1px solid var(--border, #e5e7eb); color:var(--muted, #64748b); font-size:.86rem; }
+    :target { scroll-margin-top:170px; }
+    @media (max-width:700px) {
+      .page-shell { width:calc(100% - 20px); }
+      #topHeader { margin-top:10px; }
+      #topHeader > summary { padding:13px; }
+      .header-body { padding:0 13px 13px; }
+      #tocSticky { padding:7px 8px 8px; border-radius:8px; }
+      #tocBar ul { min-width:820px; grid-template-columns:repeat(7, minmax(112px, 1fr)); }
+      #mainContent h2 { margin-top:23px; }
+      #mainContent p { font-size:.96rem; }
+      .table-header-wrapper button { min-height:34px; padding:5px 8px; font-size:11px; }
+      .table-container th, .table-container td { padding:8px 9px; }
     }
-
-    .chat-0001-toc-revision-list a {
-      padding: 5px 8px !important;
-      font-size: 13px !important;
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } *, *::before, *::after { transition:none !important; animation:none !important; } }
+    @media print {
+      #tocSticky { position:static; box-shadow:none; }
+      #topHeader { border:0; }
+      #topHeader:not([open]) .header-body { display:block; }
+      #topHeader > summary::after, .header-actions, .table-header-wrapper { display:none !important; }
+      .table-container { overflow:visible; border:0; }
+      .table-container table { min-width:0; width:100%; font-size:9pt; }
+      .table-container th, .table-container td { max-width:none; }
+      .table-wrapper.table-collapsed .table-container { display:block; }
+      a { color:inherit; text-decoration:none; }
     }
-  }
-</style>
+  </style>
+</head>
+<body data-worker-url="assets/worker.js" data-index-url="tables_index.json">
+  <div class="page-shell" id="top">
+    <details id="topHeader" open>
+      <summary>
+        <p class="eyebrow">Panduan NGO • Indonesia</p>
+        <h1>Bentuk Kerja Sama NGO dengan Orang Perseorangan</h1>
+      </summary>
+      <div class="header-body">
+        <p class="subtitle">Panduan praktis mengenai konsultan perorangan dan bentuk hubungan lain antara NGO dengan individu, dilihat dari aspek kontrak, ketenagakerjaan, procurement, pembayaran, pajak, akuntansi, pengendalian internal, dan audit.</p>
+        <div class="metadata">
+          <span>Tanggal referensi: 4 Desember 2026</span>
+          <span>Bahasa: Indonesia</span>
+          <span>Cakupan: NGO / yayasan / organisasi nirlaba</span>
+        </div>
+        <div class="header-actions">
+          <button type="button" onclick="window.print()">Print / Save as PDF</button>
+          <button type="button" onclick="copyDocumentText()">Copy text</button>
+          <button type="button" id="toggleAllBtn" onclick="toggleAllTables()">Collapse All Tables</button>
+          <a class="primary" href="#referensi">Lihat referensi</a>
+        </div>
+      </div>
+    </details>
 
-<script>
-(function () {
-  'use strict';
+    <section id="tocSticky" aria-label="Table of contents">
+      <p class="toc-heading">Daftar isi</p>
+      <nav id="tocBar" aria-label="Daftar isi">
+        <ul><li><a href="#section-1">Gambaran umum</a></li>
+<li><a href="#section-2">Konsultan perorangan</a></li>
+<li><a href="#section-3">Tenaga ahli</a></li>
+<li><a href="#section-4">Penyedia jasa</a></li>
+<li><a href="#section-5">Narasumber / trainer</a></li>
+<li><a href="#section-6">Peneliti / evaluator</a></li>
+<li><a href="#section-7">Mitra pelaksana</a></li>
+<li><a href="#section-8">Relawan</a></li>
+<li><a href="#section-9">Penerima hibah / fellow</a></li>
+<li><a href="#section-10">Karyawan</a></li>
+<li><a href="#section-11">Perbandingan bentuk</a></li>
+<li><a href="#section-12">Kerangka hukum</a></li>
+<li><a href="#section-13">Pajak</a></li>
+<li><a href="#section-14">Dokumen pendukung</a></li>
+<li><a href="#section-15">Struktur kontrak</a></li>
+<li><a href="#section-16">Risiko audit</a></li>
+<li><a href="#section-17">Akuntansi dan kontrol</a></li>
+<li><a href="#section-18">Rekomendasi klasifikasi</a></li>
+<li><a href="#referensi">Referensi</a></li></ul>
+      </nav>
+    </section>
 
-  if (window.__chat0001TocRevisionApplied) return;
-  window.__chat0001TocRevisionApplied = true;
-
-  const normalise = (value) => (value || '')
-    .replace(/\s+/g, ' ')
-    .trim()
-    .toLocaleLowerCase('id');
-
-  const isAwalLabel = (value) => normalise(value).replace(/[.:]+$/, '') === 'awal percakapan';
-  const isHeading = (el) => !!el && /^H[1-6]$/.test(el.tagName);
-
-  function findTocRoot(doc) {
-    const candidates = Array.from(doc.querySelectorAll('details, nav, aside, section, div'));
-    const scored = candidates.map((el) => {
-      const text = normalise(el.textContent);
-      const links = el.querySelectorAll('a[href^="#"]');
-      const hasTocLabel = text.includes('daftar isi');
-      const hasToggleHint = text.includes('ketuk untuk membuka atau menutup');
-      const hasSectionCount = /\b\d+\s+bagian\b/.test(text);
-      return { el, links: links.length, score: (hasTocLabel ? 3 : 0) + (hasToggleHint ? 3 : 0) + (hasSectionCount ? 2 : 0) };
-    }).filter((x) => x.links >= 3 && x.score > 0);
-
-    if (scored.length) {
-      scored.sort((a, b) => {
-        if (a.el.contains(b.el)) return 1;
-        if (b.el.contains(a.el)) return -1;
-        return a.el.textContent.length - b.el.textContent.length;
-      });
-      return scored[0].el;
+    <main id="mainContent">
+      <h2 id="section-1" class="section-heading">1. Mengenal berbagai bentuk kerja sama</h2>
+<p>Kerja sama antara NGO dan orang perseorangan tidak selalu berarti mempekerjakan orang tersebut sebagai karyawan. Bentuk hubungan harus dipilih berdasarkan substansi pekerjaan, tingkat kendali, tanggung jawab, tujuan pembayaran, serta ketentuan hukum dan donor.</p>
+<section class="table-wrapper" id="table-1">
+  <div class="table-caption">1. Mengenal berbagai bentuk kerja sama</div>
+  <div class="table-header-wrapper" aria-label="Table actions">
+    <div class="copy-buttons">
+      <button type="button" class="copy-plain-btn" onclick="copyPlain(this)">Copy Plain Table</button>
+      <button type="button" class="copy-markdown-btn" onclick="copyMarkdown(this)">Copy Markdown Table</button>
+      <button type="button" class="export-csv-btn" onclick="exportCsv(this)">Export CSV</button>
+      <button type="button" class="export-json-btn" onclick="exportJson(this)">Export JSON</button>
+      <button type="button" class="export-xlsx-btn" onclick="exportXlsx(this)">Export XLSX</button>
+      <button type="button" class="export-pdf-btn" onclick="exportPdf(this)">Export PDF</button>
+    </div>
+    <button type="button" class="toggle-table-btn" onclick="toggleTable(this)">Collapse Table</button>
+  </div>
+  <div class="table-container"><table><thead><tr>
+<th scope="col">No.</th>
+<th scope="col">Bentuk kerja sama</th>
+<th scope="col">Dokumen utama</th>
+<th scope="col">Karakteristik</th>
+</tr></thead><tbody>
+<tr><td>1</td><td>Individual Consultant</td><td>Consultancy Agreement</td><td>Individu memberikan keahlian profesional.</td></tr>
+<tr><td>2</td><td>Individual Expert</td><td>Individual Expert Agreement</td><td>Individu memberikan keahlian khusus.</td></tr>
+<tr><td>3</td><td>Professional Service Provider</td><td>Service Agreement</td><td>Individu menyediakan jasa profesional.</td></tr>
+<tr><td>4</td><td>Resource Person / Speaker</td><td>Letter of Engagement</td><td>Individu menjadi narasumber.</td></tr>
+<tr><td>5</td><td>Trainer / Facilitator</td><td>Training Agreement</td><td>Individu memberikan pelatihan atau fasilitasi.</td></tr>
+<tr><td>6</td><td>Researcher / Evaluator</td><td>Research Consultancy Agreement</td><td>Individu melakukan penelitian atau evaluasi.</td></tr>
+<tr><td>7</td><td>Project-based Individual</td><td>Individual Service Contract</td><td>Individu menyelesaikan pekerjaan tertentu.</td></tr>
+<tr><td>8</td><td>Independent Implementing Partner</td><td>Partnership Agreement</td><td>Individu menjadi mitra pelaksana kegiatan.</td></tr>
+<tr><td>9</td><td>Volunteer</td><td>Volunteer Agreement</td><td>Individu memberikan kontribusi sukarela.</td></tr>
+<tr><td>10</td><td>Grant Recipient / Fellow</td><td>Grant / Fellowship Agreement</td><td>Individu menerima dukungan dana atau beasiswa.</td></tr>
+<tr><td>11</td><td>Hubungan Pekerjaan Tertentu</td><td>Perjanjian Kemitraan atau perjanjian lain untuk melaksanakan pekerjaan</td><td>Hubungan yang fleksibel berdasarkan kesepakatan sebagaimana diatur Pasal 102 UU 27/2026.</td></tr>
+<tr><td>12</td><td>Contract Employee</td><td>PKWT</td><td>Individu bekerja dalam hubungan kerja untuk waktu tertentu.</td></tr>
+<tr><td>13</td><td>Permanent Employee</td><td>PKWTT</td><td>Individu bekerja dalam hubungan kerja untuk waktu tidak tertentu.</td></tr>
+</tbody></table></div></section>
+<p>Setiap bentuk mempunyai konsekuensi berbeda terhadap pengadaan, kontrak, pembayaran, perpajakan, dan pencatatan keuangan.</p>
+<p class="section-kicker">Bentuk umum untuk jasa konsultansi</p>
+<h2 id="section-2" class="section-heading">2. Individual Consultant (Konsultan Perorangan)</h2>
+<p>Pengertian. Individual Consultant adalah seseorang yang mempunyai keahlian, pengetahuan, pengalaman, atau kompetensi profesional tertentu dan memberikan jasa konsultansi kepada NGO berdasarkan kontrak. Statusnya tidak otomatis menjadi karyawan NGO.</p>
+<h3>Contoh kebutuhan konsultan</h3>
+<ul class="source-list">
+<li>Menyusun Financial Management Manual.</li>
+<li>Melakukan financial audit readiness assessment.</li>
+<li>Melakukan evaluasi proyek penelitian.</li>
+<li>Menyusun SOP Procurement atau Accounting.</li>
+<li>Membangun sistem keuangan atau sistem informasi.</li>
+<li>Melakukan monitoring and evaluation (M&amp;E).</li>
+<li>Melakukan penelitian, analisis data, dan penyusunan laporan.</li>
+</ul>
+<h3>Jenis konsultan perorangan</h3>
+<section class="table-wrapper" id="table-2">
+  <div class="table-caption">Jenis konsultan perorangan</div>
+  <div class="table-header-wrapper" aria-label="Table actions">
+    <div class="copy-buttons">
+      <button type="button" class="copy-plain-btn" onclick="copyPlain(this)">Copy Plain Table</button>
+      <button type="button" class="copy-markdown-btn" onclick="copyMarkdown(this)">Copy Markdown Table</button>
+      <button type="button" class="export-csv-btn" onclick="exportCsv(this)">Export CSV</button>
+      <button type="button" class="export-json-btn" onclick="exportJson(this)">Export JSON</button>
+      <button type="button" class="export-xlsx-btn" onclick="exportXlsx(this)">Export XLSX</button>
+      <button type="button" class="export-pdf-btn" onclick="exportPdf(this)">Export PDF</button>
+    </div>
+    <button type="button" class="toggle-table-btn" onclick="toggleTable(this)">Collapse Table</button>
+  </div>
+  <div class="table-container"><table><thead><tr>
+<th scope="col">Jenis konsultan</th>
+<th scope="col">Contoh pekerjaan</th>
+</tr></thead><tbody>
+<tr><td>Financial Consultant</td><td>Analisis keuangan dan perbaikan sistem keuangan.</td></tr>
+<tr><td>Accounting Consultant</td><td>Penyusunan SOP accounting dan accounting manual.</td></tr>
+<tr><td>Tax Consultant</td><td>Konsultasi perpajakan.</td></tr>
+<tr><td>Legal Consultant</td><td>Legal review perjanjian dan kepatuhan hukum.</td></tr>
+<tr><td>Procurement Consultant</td><td>Penyusunan procurement policy dan penguatan proses pengadaan.</td></tr>
+<tr><td>HR Consultant</td><td>HR assessment dan pengembangan kebijakan SDM.</td></tr>
+<tr><td>Internal Control Consultant</td><td>Penilaian dan perbaikan pengendalian internal.</td></tr>
+<tr><td>IT Consultant</td><td>Pengembangan sistem informasi.</td></tr>
+<tr><td>Research Consultant</td><td>Penelitian dan analisis data.</td></tr>
+<tr><td>Monitoring and Evaluation Consultant</td><td>Evaluasi program dan pengukuran dampak.</td></tr>
+<tr><td>Communication Consultant</td><td>Strategi komunikasi dan publikasi.</td></tr>
+<tr><td>Grant Management Consultant</td><td>Pengelolaan dan pengendalian hibah.</td></tr>
+<tr><td>Safeguarding Consultant</td><td>Penilaian kebijakan perlindungan.</td></tr>
+<tr><td>Environmental Consultant</td><td>Kajian lingkungan.</td></tr>
+<tr><td>Medical / Public Health Consultant</td><td>Keahlian medis atau kesehatan masyarakat.</td></tr>
+</tbody></table></div></section>
+<h3>Kontrak dan TOR</h3>
+<p>Dokumen yang umum digunakan adalah Individual Consultancy Agreement atau Perjanjian Jasa Konsultansi Perorangan. Kontrak sebaiknya dilengkapi Terms of Reference (TOR), yang menjelaskan latar belakang, tujuan, ruang lingkup, deliverables, jadwal, dan kriteria penerimaan hasil.</p>
+<h3>Contoh paket konsultansi</h3>
+<section class="table-wrapper" id="table-3">
+  <div class="table-caption">Contoh paket konsultansi</div>
+  <div class="table-header-wrapper" aria-label="Table actions">
+    <div class="copy-buttons">
+      <button type="button" class="copy-plain-btn" onclick="copyPlain(this)">Copy Plain Table</button>
+      <button type="button" class="copy-markdown-btn" onclick="copyMarkdown(this)">Copy Markdown Table</button>
+      <button type="button" class="export-csv-btn" onclick="exportCsv(this)">Export CSV</button>
+      <button type="button" class="export-json-btn" onclick="exportJson(this)">Export JSON</button>
+      <button type="button" class="export-xlsx-btn" onclick="exportXlsx(this)">Export XLSX</button>
+      <button type="button" class="export-pdf-btn" onclick="exportPdf(this)">Export PDF</button>
+    </div>
+    <button type="button" class="toggle-table-btn" onclick="toggleTable(this)">Collapse Table</button>
+  </div>
+  <div class="table-container"><table><thead><tr>
+<th scope="col">Komponen</th>
+<th scope="col">Contoh</th>
+</tr></thead><tbody>
+<tr><td>Consultant</td><td>Individual Financial Consultant</td></tr>
+<tr><td>Project</td><td>Financial Governance Improvement</td></tr>
+<tr><td>Duration</td><td>2 bulan</td></tr>
+<tr><td>Objective</td><td>Review financial management system</td></tr>
+<tr><td>Deliverable 1</td><td>Financial management assessment report</td></tr>
+<tr><td>Deliverable 2</td><td>Gap analysis</td></tr>
+<tr><td>Deliverable 3</td><td>Revised financial procedures</td></tr>
+<tr><td>Deliverable 4</td><td>Final presentation</td></tr>
+<tr><td>Contract fee</td><td>Rp40.000.000</td></tr>
+<tr><td>Payment</td><td>30% + 40% + 30%, sesuai milestone dan penerimaan hasil</td></tr>
+</tbody></table></div></section>
+<h3>Model pembayaran konsultan</h3>
+<h3>A. Lump-sum contract Jumlah tetap dibayarkan untuk menyelesaikan seluruh pekerjaan. Cocok jika scope dan hasil akhir sudah jelas. Contoh: Rp40 juta untuk penyusunan Financial Management Manual.</h3>
+<h3>B. Time-based contract Pembayaran berdasarkan waktu yang digunakan. Contoh: daily rate Rp2.000.000 untuk maksimum 20 hari, dengan nilai kontrak maksimum Rp40.000.000. Cocok untuk penugasan yang memerlukan fleksibilitas dan pencatatan waktu.</h3>
+<h3>C. Retainer agreement Pembayaran berkala untuk ketersediaan jasa konsultansi. Contoh: Rp8.000.000 per bulan selama enam bulan, untuk konsultasi sesuai ruang lingkup yang disepakati. Retainer tidak otomatis berarti hubungan kerja, tetapi perlu diuji berdasarkan praktiknya.</h3>
+<h3>Hak dan kewajiban konsultan</h3>
+<p>Hak: menerima pembayaran sesuai kontrak; memperoleh informasi yang diperlukan; mendapatkan persetujuan biaya perjalanan yang disepakati; dan memperoleh perlindungan atas informasi serta hak kekayaan intelektual sesuai kontrak.</p>
+<p>Kewajiban: menyelesaikan pekerjaan sesuai TOR; menyerahkan laporan dan deliverables; menjaga kerahasiaan; mematuhi ketentuan anti-fraud, anti-corruption, safeguarding dan data protection yang relevan; mengungkapkan konflik kepentingan; serta menyerahkan hasil pekerjaan sesuai kontrak.</p>
+<p>Perhatian mengenai status konsultan. Judul Consultancy Agreement tidak otomatis menentukan status hukum. Jika kenyataan hubungan menunjukkan adanya pekerjaan, upah, dan perintah, hubungan tersebut dapat dinilai sebagai hubungan kerja. Uji substansi hubungan, bukan hanya nama kontrak.</p>
+<h2 id="section-3" class="section-heading">3. Individual Expert (Tenaga Ahli Perorangan)</h2>
+<p>Individual Expert mempunyai kemiripan dengan konsultan, tetapi fokusnya pada kompetensi teknis atau profesional tertentu yang dibutuhkan NGO.</p>
+<p>Contoh: epidemiologist, clinical research expert, public health specialist, statistician, data scientist, laboratory expert, environmental specialist, gender specialist, dan governance expert.</p>
+<p>Konsultan biasanya diminta memberikan solusi atau menghasilkan pekerjaan konsultansi. Tenaga ahli dapat diminta memberikan keahlian teknis, technical review, pendapat profesional, atau kontribusi khusus.</p>
+<p>Dokumen yang dapat digunakan: Individual Expert Agreement, Expert Services Agreement, Letter of Appointment, TOR, atau Technical Assignment. Pembayaran dapat berupa professional fee, honorarium, daily rate, atau lump-sum fee sesuai kontrak.</p>
+<h2 id="section-4" class="section-heading">4. Professional Service Provider (Penyedia Jasa Perorangan)</h2>
+<p>Individu memberikan jasa profesional yang tidak selalu bersifat konsultansi atau pemberian nasihat. Contoh:</p>
+<section class="table-wrapper" id="table-4">
+  <div class="table-caption">4. Professional Service Provider (Penyedia Jasa Perorangan)</div>
+  <div class="table-header-wrapper" aria-label="Table actions">
+    <div class="copy-buttons">
+      <button type="button" class="copy-plain-btn" onclick="copyPlain(this)">Copy Plain Table</button>
+      <button type="button" class="copy-markdown-btn" onclick="copyMarkdown(this)">Copy Markdown Table</button>
+      <button type="button" class="export-csv-btn" onclick="exportCsv(this)">Export CSV</button>
+      <button type="button" class="export-json-btn" onclick="exportJson(this)">Export JSON</button>
+      <button type="button" class="export-xlsx-btn" onclick="exportXlsx(this)">Export XLSX</button>
+      <button type="button" class="export-pdf-btn" onclick="exportPdf(this)">Export PDF</button>
+    </div>
+    <button type="button" class="toggle-table-btn" onclick="toggleTable(this)">Collapse Table</button>
+  </div>
+  <div class="table-container"><table><thead><tr>
+<th scope="col">Penyedia jasa</th>
+<th scope="col">Jasa yang diberikan</th>
+</tr></thead><tbody>
+<tr><td>Individual Translator</td><td>Penerjemahan dokumen.</td></tr>
+<tr><td>Graphic Designer</td><td>Desain publikasi.</td></tr>
+<tr><td>Photographer</td><td>Dokumentasi kegiatan.</td></tr>
+<tr><td>Videographer</td><td>Produksi video.</td></tr>
+<tr><td>Software Developer</td><td>Pembuatan aplikasi.</td></tr>
+<tr><td>Web Developer</td><td>Pengembangan website.</td></tr>
+<tr><td>Editor</td><td>Penyuntingan dokumen.</td></tr>
+<tr><td>Interpreter</td><td>Penerjemahan lisan.</td></tr>
+<tr><td>Copywriter</td><td>Penulisan materi komunikasi.</td></tr>
+<tr><td>Data Entry Provider</td><td>Penginputan data.</td></tr>
+</tbody></table></div></section>
+<p>Dokumen: Service Agreement, Professional Services Agreement, Purchase Order (PO), Work Order, dan Service Delivery Acceptance Form. Untuk pekerjaan sederhana, dokumennya dapat lebih ringkas, tetapi tetap harus menjelaskan ruang lingkup, harga, hak cipta, dan penerimaan hasil.</p>
+<p>Contoh: NGO menunjuk graphic designer untuk membuat 20 materi publikasi kampanye kesehatan. Pembayaran dilakukan berdasarkan hasil pekerjaan yang telah memenuhi spesifikasi dan diterima.</p>
+<h2 id="section-5" class="section-heading">5. Resource Person / Speaker / Trainer</h2>
+<p>Bentuk kerja sama ini umum untuk kegiatan NGO yang bersifat singkat atau berbasis acara.</p>
+<ul class="source-list">
+<li>Narasumber seminar.</li>
+<li>Pembicara konferensi.</li>
+<li>Moderator diskusi.</li>
+<li>Trainer pelatihan.</li>
+<li>Facilitator workshop.</li>
+<li>Guest lecturer atau panelist.</li>
+</ul>
+<p>Dokumen: Letter of Engagement, Speaker Agreement, Training Agreement, Surat Penugasan Narasumber, atau Honorarium Approval Form.</p>
+<p>Contoh: NGO mengundang akuntan profesional untuk memberikan pelatihan pengelolaan keuangan selama dua hari. Honorarium Rp3.000.000 dan biaya perjalanan/akomodasi dibayarkan sesuai kebijakan dan persetujuan NGO.</p>
+<p>Bedakan honorarium dan reimbursement. Honorarium adalah imbalan atas jasa atau kegiatan. Reimbursement adalah penggantian biaya yang benar-benar dikeluarkan, didukung bukti, dan sesuai kebijakan. Keduanya sebaiknya dipisahkan dalam kontrak, klaim, dan pencatatan.</p>
+<h2 id="section-6" class="section-heading">6. Researcher / Evaluator / Field Research Consultant</h2>
+<p>Bentuk ini umum pada NGO yang bergerak dalam penelitian, kesehatan, pendidikan, dan pembangunan masyarakat.</p>
+<p>Contoh: Individual Researcher, Survey Consultant, Research Analyst, Independent Evaluator, Field Assessment Consultant, Monitoring Consultant, dan Data Analyst.</p>
+<p>Kontrak dapat menggunakan pendekatan deliverables seperti inception report, metodologi survei, data collection, analysis report, dan final research report. Alternatifnya, pembayaran dapat berdasarkan waktu/aktivitas seperti daily rate enumerator, fee wawancara, analisis data, atau penyusunan laporan.</p>
+<p>Enumerator atau peneliti lapangan yang diatur dan diawasi langsung seperti karyawan dapat menimbulkan persoalan klasifikasi hubungan kerja. Status harus dinilai dari praktik sebenarnya.</p>
+<h2 id="section-7" class="section-heading">7. Independent Implementing Partner (Mitra Pelaksana Perorangan)</h2>
+<p>Dalam program NGO, individu mungkin tidak hanya memberikan jasa profesional, tetapi juga membantu melaksanakan kegiatan di lapangan.</p>
+<p>Contoh: Community Mobilizer, Independent Project Implementer, Local Development Facilitator, Community Coordinator, atau Individual Field Partner.</p>
+<p>Ruang lingkup dapat mencakup mengorganisasi kegiatan, menghubungkan NGO dengan masyarakat, mengoordinasikan peserta, membantu pelaksanaan kegiatan, dan menyusun laporan.</p>
+<p>Catatan perkembangan hukum: Pasal 102 UU Nomor 27 Tahun 2026 mengatur kategori tersendiri bernama Hubungan Pekerjaan Tertentu, yang bersifat fleksibel berdasarkan kesepakatan untuk melaksanakan suatu pekerjaan. Pelaksanaannya dapat menggunakan perjanjian kemitraan atau perjanjian lain untuk melaksanakan pekerjaan. Pihak yang terlibat berhak atas penghasilan yang layak, pelindungan K3, jaminan sosial, dan hak lain yang diatur dalam kesepakatan. Kategori ini tidak boleh langsung dianggap sama dengan semua kontrak konsultan atau semua kemitraan; ruang lingkup pasal dan peraturan pelaksananya perlu diperiksa untuk kasus konkret.</p>
+<p>Dokumen yang mungkin digunakan: Partnership Agreement / Perjanjian Kerja Sama atau perjanjian lain untuk melaksanakan pekerjaan, sepanjang sesuai dengan karakter hubungan dan ketentuan yang berlaku. Namun, klasifikasikan dengan benar:</p>
+<ul class="source-list">
+<li>Individu benar-benar merupakan mitra dengan kontribusi dan tanggung jawab bersama.</li>
+<li>Individu sebenarnya memberikan jasa kepada NGO.</li>
+<li>Individu sebenarnya bekerja sebagai staf NGO di lapangan.</li>
+</ul>
+<p>Jangan menggunakan Partnership Agreement untuk menyamarkan hubungan kerja atau pembelian jasa. Jika NGO memberikan dana untuk pelaksanaan kegiatan dengan persyaratan penggunaan dan pelaporan tertentu, pertimbangkan Grant Agreement, sepanjang sesuai dengan desain program dan aturan donor.</p>
+<h2 id="section-8" class="section-heading">8. Volunteer (Relawan)</h2>
+<p>Volunteer adalah individu yang memberikan kontribusi secara sukarela. Contoh: Community Volunteer, Event Volunteer, Health Campaign Volunteer, Research Volunteer, dan Administrative Volunteer.</p>
+<p>Dokumen: Volunteer Agreement atau Volunteer Commitment Form.</p>
+<p>Dalam pengaturan relawan, peran dan tanggung jawab harus jelas; biaya yang dapat diganti perlu diatur; serta ketentuan keselamatan, perlindungan, kode etik, dan safeguarding perlu diterapkan. Label volunteer tidak otomatis menghilangkan risiko hubungan kerja apabila praktik hubungan menunjukkan unsur pekerjaan, upah, dan perintah.</p>
+<h2 id="section-9" class="section-heading">9. Grant Recipient / Fellowship Recipient</h2>
+<p>NGO dapat memberikan dukungan langsung kepada individu, misalnya Research Grant Recipient, Fellowship Recipient, Scholarship Recipient, Community Development Grant Recipient, atau Individual Beneficiary.</p>
+<p>Dokumen: Grant Agreement, Fellowship Agreement, Scholarship Agreement, atau Individual Funding Agreement.</p>
+<section class="table-wrapper" id="table-5">
+  <div class="table-caption">9. Grant Recipient / Fellowship Recipient</div>
+  <div class="table-header-wrapper" aria-label="Table actions">
+    <div class="copy-buttons">
+      <button type="button" class="copy-plain-btn" onclick="copyPlain(this)">Copy Plain Table</button>
+      <button type="button" class="copy-markdown-btn" onclick="copyMarkdown(this)">Copy Markdown Table</button>
+      <button type="button" class="export-csv-btn" onclick="exportCsv(this)">Export CSV</button>
+      <button type="button" class="export-json-btn" onclick="exportJson(this)">Export JSON</button>
+      <button type="button" class="export-xlsx-btn" onclick="exportXlsx(this)">Export XLSX</button>
+      <button type="button" class="export-pdf-btn" onclick="exportPdf(this)">Export PDF</button>
+    </div>
+    <button type="button" class="toggle-table-btn" onclick="toggleTable(this)">Collapse Table</button>
+  </div>
+  <div class="table-container"><table><thead><tr>
+<th scope="col">Konsultan</th>
+<th scope="col">Penerima hibah / beasiswa</th>
+</tr></thead><tbody>
+<tr><td>Memberikan jasa kepada NGO.</td><td>Menerima dukungan dari NGO.</td></tr>
+<tr><td>Ada kewajiban deliverables jasa.</td><td>Ada kewajiban menggunakan dana sesuai tujuan hibah.</td></tr>
+<tr><td>Fee dibayarkan sebagai imbalan jasa.</td><td>Dana diberikan berdasarkan persyaratan program.</td></tr>
+<tr><td>Ada ruang lingkup jasa.</td><td>Ada tujuan, kriteria penerima, dan persyaratan bantuan.</td></tr>
+</tbody></table></div></section>
+<p>Pastikan dana benar-benar merupakan hibah, bukan pembayaran jasa yang diberi label hibah. Periksa juga apakah donor mengizinkan pemberian hibah langsung kepada individu dan bagaimana pertanggungjawabannya.</p>
+<h2 id="section-10" class="section-heading">10. Hubungan Pekerjaan Tertentu dan Hubungan Kerja</h2>
+<h3>A. Hubungan Pekerjaan Tertentu (Pasal 102–103 UU 27/2026)</h3>
+<p>UU Nomor 27 Tahun 2026 memperkenalkan bab khusus mengenai Hubungan Pekerjaan Tertentu. Hubungan ini bersifat fleksibel berdasarkan kesepakatan untuk melaksanakan suatu pekerjaan dan dilaksanakan melalui:</p>
+<ul class="source-list">
+<li>Perjanjian kemitraan; atau</li>
+<li>Perjanjian lainnya untuk melaksanakan pekerjaan.</li>
+</ul>
+<p>Pihak yang melaksanakan hubungan tersebut berhak atas penghasilan yang layak, perlindungan keselamatan dan kesehatan kerja (K3), jaminan sosial, serta hak lain yang ditentukan dalam kesepakatan. Pasal 103 menyebut ketentuan lebih lanjut untuk hubungan berdasarkan perjanjian kemitraan diatur dengan undang-undang, sedangkan perjanjian lain diatur dengan Peraturan Menteri.</p>
+<p>Jangan menyamakan semua kontrak jasa dengan kategori ini. Hubungan pekerjaan tertentu merupakan kategori hukum tersendiri dalam UU 27/2026. Penerapannya pada engagement NGO harus ditelaah berdasarkan fakta, tujuan hubungan, isi kesepakatan, dan aturan pelaksana yang relevan. Kategori ini juga tidak boleh digunakan untuk menghindari kewajiban hubungan kerja apabila faktanya merupakan hubungan kerja.</p>
+<h3>B. PKWT (Perjanjian Kerja Waktu Tertentu)</h3>
+<p>PKWT adalah hubungan kerja untuk pekerjaan yang memenuhi kriteria tertentu atau bersifat sementara sesuai peraturan ketenagakerjaan. Contoh posisi dapat berupa Project Finance Assistant untuk pekerjaan sementara atau Project Administrator untuk proyek terbatas, sepanjang memenuhi kriteria hukum.</p>
+<p>Menurut Pasal 82 UU 27/2026, PKWT dapat didasarkan pada jangka waktu atau selesainya pekerjaan tertentu. Jangka waktunya paling lama dua tahun dan hanya dapat diperpanjang dua kali, masing-masing paling lama satu tahun. Periksa keseluruhan syarat, jenis pekerjaan yang diperbolehkan, bentuk tertulis, pencatatan, kompensasi, dan peraturan pelaksana sebelum menyusun kontrak.</p>
+<h3>C. PKWTT (Perjanjian Kerja Waktu Tidak Tertentu)</h3>
+<p>Digunakan untuk hubungan kerja yang tidak dibatasi jangka waktu tertentu. Contoh jabatan: Finance Manager, HR Manager, Procurement Officer, Accountant, atau Programme Manager.</p>
+<p>Karyawan merupakan bagian dari struktur organisasi dan bekerja dalam hubungan kerja berdasarkan pengaturan yang berlaku.</p>
+<h2 id="section-11" class="section-heading">11. Perbandingan: Konsultan vs Karyawan vs Vendor vs Mitra</h2>
+<section class="table-wrapper" id="table-6">
+  <div class="table-caption">11. Perbandingan: Konsultan vs Karyawan vs Vendor vs Mitra</div>
+  <div class="table-header-wrapper" aria-label="Table actions">
+    <div class="copy-buttons">
+      <button type="button" class="copy-plain-btn" onclick="copyPlain(this)">Copy Plain Table</button>
+      <button type="button" class="copy-markdown-btn" onclick="copyMarkdown(this)">Copy Markdown Table</button>
+      <button type="button" class="export-csv-btn" onclick="exportCsv(this)">Export CSV</button>
+      <button type="button" class="export-json-btn" onclick="exportJson(this)">Export JSON</button>
+      <button type="button" class="export-xlsx-btn" onclick="exportXlsx(this)">Export XLSX</button>
+      <button type="button" class="export-pdf-btn" onclick="exportPdf(this)">Export PDF</button>
+    </div>
+    <button type="button" class="toggle-table-btn" onclick="toggleTable(this)">Collapse Table</button>
+  </div>
+  <div class="table-container"><table><thead><tr>
+<th scope="col">Aspek</th>
+<th scope="col">Konsultan</th>
+<th scope="col">Karyawan</th>
+<th scope="col">Vendor perorangan</th>
+<th scope="col">Mitra</th>
+</tr></thead><tbody>
+<tr><td>Hubungan</td><td>Jasa profesional</td><td>Hubungan kerja</td><td>Penyedia jasa</td><td>Kemitraan</td></tr>
+<tr><td>Dokumen</td><td>Consultancy Agreement</td><td>PKWT / PKWTT</td><td>Service Agreement / PO</td><td>Partnership Agreement</td></tr>
+<tr><td>Pekerjaan</td><td>Berdasarkan TOR</td><td>Berdasarkan jabatan dan instruksi kerja</td><td>Berdasarkan pesanan/spesifikasi</td><td>Berdasarkan kontribusi bersama</td></tr>
+<tr><td>Pengawasan</td><td>Fokus pada hasil dan kesepakatan</td><td>Pengawasan manajemen</td><td>Fokus pada spesifikasi jasa</td><td>Koordinasi dan kesepakatan</td></tr>
+<tr><td>Pembayaran</td><td>Consultancy fee</td><td>Salary / wages</td><td>Service fee</td><td>Sesuai perjanjian</td></tr>
+<tr><td>Timesheet</td><td>Jika diperlukan kontrak</td><td>Mengikuti sistem waktu kerja</td><td>Jika disyaratkan</td><td>Sesuai kebutuhan</td></tr>
+<tr><td>Deliverables</td><td>Umumnya ada</td><td>Tidak selalu berupa dokumen</td><td>Biasanya ada hasil jasa</td><td>Hasil kegiatan bersama</td></tr>
+<tr><td>Hubungan Pekerjaan Tertentu</td><td>Tidak otomatis; analisis berdasarkan Pasal 102–103 UU 27/2026</td><td>Bukan klasifikasi hubungan kerja</td><td>Dapat relevan tergantung substansi dan kesepakatan</td><td>Dapat menggunakan perjanjian kemitraan atau perjanjian lain sesuai Pasal 102</td></tr>
+<tr><td>Cuti karyawan</td><td>Tidak otomatis</td><td>Berlaku sesuai ketentuan</td><td>Tidak otomatis</td><td>Tidak otomatis</td></tr>
+<tr><td>Pajak</td><td>Umumnya perlu menguji PPh 21 Bukan Pegawai</td><td>PPh 21 pegawai</td><td>Bergantung status dan jenis transaksi</td><td>Bergantung substansi transaksi</td></tr>
+<tr><td>Bukti penyelesaian</td><td>Deliverable acceptance</td><td>Bukti pelaksanaan kerja</td><td>Service acceptance</td><td>Laporan kegiatan / bukti kontribusi</td></tr>
+</tbody></table></div></section>
+<p>Tabel ini adalah panduan operasional. Klasifikasi hukum, pajak, dan akuntansi tetap harus ditentukan berdasarkan fakta transaksi, kontrak, peraturan, dan kebijakan organisasi.</p>
+<h2 id="section-12" class="section-heading">12. Legal Framework di Indonesia</h2>
+<h3>12.1 UU Nomor 27 Tahun 2026 tentang Pelindungan Ketenagakerjaan</h3>
+<p>Per 4 Desember 2026, UU Nomor 27 Tahun 2026 tentang Pelindungan Ketenagakerjaan tercatat berlaku sejak 28 Oktober 2026. JDIH Kementerian Ketenagakerjaan dan JDIH BPK mencatat undang-undang ini mencabut UU Nomor 13 Tahun 2003 dan mencabut sebagian ketentuan klaster ketenagakerjaan dalam UU Nomor 6 Tahun 2023.</p>
+<p>Undang-undang ini merupakan kerangka ketenagakerjaan yang perlu menjadi rujukan untuk menentukan apakah hubungan dengan individu merupakan hubungan kerja serta untuk memeriksa syarat PKWT, PKWTT, hak pekerja, dan kewajiban pemberi kerja. Peraturan pelaksana harus diperiksa karena undang-undang memberi tenggat pembentukan peraturan pelaksana paling lama satu tahun sejak pengundangan.</p>
+<p>Implikasi untuk NGO: organisasi nirlaba atau yayasan tidak otomatis dikecualikan dari kewajiban ketenagakerjaan jika pada kenyataannya mempekerjakan orang dalam hubungan kerja.</p>
+<h3>12.2 Hubungan Pekerjaan Tertentu (Pasal 102–103 UU 27/2026)</h3>
+<p>Pasal 102 mengatur hubungan pekerjaan tertentu sebagai hubungan fleksibel berdasarkan kesepakatan untuk melaksanakan suatu pekerjaan, melalui perjanjian kemitraan atau perjanjian lainnya. Pasal tersebut juga menyebut hak atas penghasilan yang layak, pelindungan K3, jaminan sosial, dan hak lain sesuai kesepakatan. Pasal 103 mengatur bahwa rincian lebih lanjut untuk perjanjian kemitraan ditetapkan dengan undang-undang, sedangkan perjanjian lainnya diatur dengan Peraturan Menteri. Karena ini merupakan kategori khusus, NGO perlu memeriksa peraturan pelaksana dan tidak menganggap setiap kontrak konsultansi otomatis termasuk ke dalam kategori tersebut.</p>
+<h3>12.3 KUHPerdata</h3>
+<p>Untuk kontrak jasa dan kerja sama perdata, rujukan penting adalah KUHPerdata. Pasal 1320 mengatur empat syarat sah perjanjian: kesepakatan, kecakapan, objek tertentu, dan sebab yang tidak terlarang. Pasal 1338 mengatur bahwa perjanjian yang dibuat secara sah mengikat para pihak dan harus dilaksanakan dengan itikad baik.</p>
+<h3>12.4 Undang-Undang Yayasan</h3>
+<p>Apabila NGO berbentuk yayasan, perhatikan UU Nomor 16 Tahun 2001 tentang Yayasan sebagaimana diubah dengan UU Nomor 28 Tahun 2004. Pastikan pihak yang menandatangani kontrak mempunyai kewenangan mewakili yayasan menurut anggaran dasar, keputusan organ yayasan, dan kebijakan internal.</p>
+<h2 id="section-13" class="section-heading">13. Perpajakan: Konsultan Perorangan</h2>
+<h3>13.1 PPh Pasal 21</h3>
+<p>Konsultan individu yang menerima penghasilan atas jasa dapat termasuk kategori Bukan Pegawai, sepanjang sesuai dengan definisi dan substansi transaksi. PMK Nomor 168 Tahun 2023 mengatur bahwa dasar pengenaan dan pemotongan PPh 21 untuk Bukan Pegawai pada umumnya sebesar 50% dari jumlah penghasilan bruto yang relevan, kemudian dikenakan tarif Pasal 17 UU PPh.</p>
+<p>Kategori Bukan Pegawai dapat mencakup pemberi jasa profesional. Namun, NGO harus memeriksa kategori penerima, karakter penghasilan, status hubungan, komponen bruto, dan ketentuan terbaru sebelum memotong pajak.</p>
+<h3>Contoh ilustrasi</h3>
+<p>Konsultan menerima consultancy fee bruto Rp10.000.000. Dengan asumsi dasar pengenaan 50% dan tarif lapisan pertama 5% berlaku untuk seluruh dasar pengenaan dalam contoh sederhana ini:</p>
+<section class="table-wrapper" id="table-7">
+  <div class="table-caption">Contoh ilustrasi</div>
+  <div class="table-header-wrapper" aria-label="Table actions">
+    <div class="copy-buttons">
+      <button type="button" class="copy-plain-btn" onclick="copyPlain(this)">Copy Plain Table</button>
+      <button type="button" class="copy-markdown-btn" onclick="copyMarkdown(this)">Copy Markdown Table</button>
+      <button type="button" class="export-csv-btn" onclick="exportCsv(this)">Export CSV</button>
+      <button type="button" class="export-json-btn" onclick="exportJson(this)">Export JSON</button>
+      <button type="button" class="export-xlsx-btn" onclick="exportXlsx(this)">Export XLSX</button>
+      <button type="button" class="export-pdf-btn" onclick="exportPdf(this)">Export PDF</button>
+    </div>
+    <button type="button" class="toggle-table-btn" onclick="toggleTable(this)">Collapse Table</button>
+  </div>
+  <div class="table-container"><table><thead><tr>
+<th scope="col">Komponen</th>
+<th scope="col">Jumlah</th>
+</tr></thead><tbody>
+<tr><td>Consultancy fee bruto</td><td>Rp10.000.000</td></tr>
+<tr><td>Dasar pengenaan (50%)</td><td>Rp5.000.000</td></tr>
+<tr><td>Tarif ilustratif</td><td>5%</td></tr>
+<tr><td>PPh 21 ilustratif</td><td>Rp250.000</td></tr>
+<tr><td>Pembayaran bersih</td><td>Rp9.750.000</td></tr>
+</tbody></table></div></section>
+<p>Contoh ini bukan kalkulator pajak. Perhitungan sebenarnya dapat dipengaruhi penghasilan kumulatif, tarif progresif, kategori penerima, komponen penghasilan bruto yang dikecualikan menurut aturan, dan ketentuan pada saat pembayaran.</p>
+<p>50% merupakan dasar pengenaan pajak dalam skema Bukan Pegawai, bukan tarif pajak 50%.</p>
+<h3>Kontrol pajak yang disarankan</h3>
+<ul class="source-list">
+<li>Identifikasi status dan kategori penerima.</li>
+<li>Tentukan jumlah penghasilan bruto sesuai ketentuan.</li>
+<li>Hitung dan potong PPh 21 pada saat terutang.</li>
+<li>Setor dan laporkan sesuai batas waktu.</li>
+<li>Terbitkan bukti potong kepada konsultan dan simpan perhitungan.</li>
+</ul>
+<h3>13.2 Bagaimana dengan PPh 23?</h3>
+<p>Jangan otomatis menggunakan PPh 23 hanya karena pembayaran diberi nama professional fee. Pembayaran kepada individu yang termasuk Bukan Pegawai pada umumnya perlu diuji berdasarkan PPh 21. Jika penyedia jasa adalah badan usaha, klasifikasi dan ketentuan pajaknya dapat berbeda.</p>
+<h3>13.3 Bagaimana dengan PPN?</h3>
+<p>Periksa status Pengusaha Kena Pajak (PKP), karakter transaksi, dan kewajiban perpajakan yang berlaku. Jangan otomatis menambahkan PPN pada semua pembayaran jasa kepada individu.</p>
+<h2 id="section-14" class="section-heading">14. Dokumen yang disiapkan NGO untuk konsultan perorangan</h2>
+<h3>A. Sebelum kontrak</h3>
+<section class="table-wrapper" id="table-8">
+  <div class="table-caption">A. Sebelum kontrak</div>
+  <div class="table-header-wrapper" aria-label="Table actions">
+    <div class="copy-buttons">
+      <button type="button" class="copy-plain-btn" onclick="copyPlain(this)">Copy Plain Table</button>
+      <button type="button" class="copy-markdown-btn" onclick="copyMarkdown(this)">Copy Markdown Table</button>
+      <button type="button" class="export-csv-btn" onclick="exportCsv(this)">Export CSV</button>
+      <button type="button" class="export-json-btn" onclick="exportJson(this)">Export JSON</button>
+      <button type="button" class="export-xlsx-btn" onclick="exportXlsx(this)">Export XLSX</button>
+      <button type="button" class="export-pdf-btn" onclick="exportPdf(this)">Export PDF</button>
+    </div>
+    <button type="button" class="toggle-table-btn" onclick="toggleTable(this)">Collapse Table</button>
+  </div>
+  <div class="table-container"><table><thead><tr>
+<th scope="col">No.</th>
+<th scope="col">Dokumen</th>
+<th scope="col">Tujuan</th>
+</tr></thead><tbody>
+<tr><td>1</td><td>Approved Budget</td><td>Memastikan anggaran tersedia.</td></tr>
+<tr><td>2</td><td>Terms of Reference</td><td>Menentukan kebutuhan dan ruang lingkup jasa.</td></tr>
+<tr><td>3</td><td>Consultant CV</td><td>Menilai pengalaman.</td></tr>
+<tr><td>4</td><td>Portfolio</td><td>Memeriksa hasil pekerjaan sebelumnya.</td></tr>
+<tr><td>5</td><td>Consultant Selection Evaluation</td><td>Bukti proses pemilihan.</td></tr>
+<tr><td>6</td><td>Fee Comparison / Fee Justification</td><td>Mendukung kewajaran harga.</td></tr>
+<tr><td>7</td><td>Conflict of Interest Declaration</td><td>Mengidentifikasi konflik kepentingan.</td></tr>
+<tr><td>8</td><td>Procurement Approval</td><td>Persetujuan pengadaan.</td></tr>
+<tr><td>9</td><td>Donor Approval (if required)</td><td>Memenuhi persyaratan donor.</td></tr>
+</tbody></table></div></section>
+<h3>B. Pada saat penandatanganan kontrak</h3>
+<section class="table-wrapper" id="table-9">
+  <div class="table-caption">B. Pada saat penandatanganan kontrak</div>
+  <div class="table-header-wrapper" aria-label="Table actions">
+    <div class="copy-buttons">
+      <button type="button" class="copy-plain-btn" onclick="copyPlain(this)">Copy Plain Table</button>
+      <button type="button" class="copy-markdown-btn" onclick="copyMarkdown(this)">Copy Markdown Table</button>
+      <button type="button" class="export-csv-btn" onclick="exportCsv(this)">Export CSV</button>
+      <button type="button" class="export-json-btn" onclick="exportJson(this)">Export JSON</button>
+      <button type="button" class="export-xlsx-btn" onclick="exportXlsx(this)">Export XLSX</button>
+      <button type="button" class="export-pdf-btn" onclick="exportPdf(this)">Export PDF</button>
+    </div>
+    <button type="button" class="toggle-table-btn" onclick="toggleTable(this)">Collapse Table</button>
+  </div>
+  <div class="table-container"><table><thead><tr>
+<th scope="col">No.</th>
+<th scope="col">Dokumen</th>
+<th scope="col">Tujuan</th>
+</tr></thead><tbody>
+<tr><td>1</td><td>Consultancy Agreement</td><td>Dasar hukum transaksi.</td></tr>
+<tr><td>2</td><td>TOR Attachment</td><td>Ruang lingkup jasa.</td></tr>
+<tr><td>3</td><td>Workplan</td><td>Jadwal pekerjaan.</td></tr>
+<tr><td>4</td><td>Fee Schedule</td><td>Nilai dan tahapan pembayaran.</td></tr>
+<tr><td>5</td><td>KTP / Identification</td><td>Identifikasi penerima.</td></tr>
+<tr><td>6</td><td>NPWP / Tax Information</td><td>Administrasi perpajakan.</td></tr>
+<tr><td>7</td><td>Bank Account Information</td><td>Verifikasi rekening.</td></tr>
+<tr><td>8</td><td>Confidentiality Agreement</td><td>Perlindungan informasi.</td></tr>
+<tr><td>9</td><td>Code of Conduct</td><td>Kepatuhan etika.</td></tr>
+<tr><td>10</td><td>Safeguarding Undertaking</td><td>Perlindungan peserta program.</td></tr>
+</tbody></table></div></section>
+<h3>C. Pada saat pembayaran</h3>
+<section class="table-wrapper" id="table-10">
+  <div class="table-caption">C. Pada saat pembayaran</div>
+  <div class="table-header-wrapper" aria-label="Table actions">
+    <div class="copy-buttons">
+      <button type="button" class="copy-plain-btn" onclick="copyPlain(this)">Copy Plain Table</button>
+      <button type="button" class="copy-markdown-btn" onclick="copyMarkdown(this)">Copy Markdown Table</button>
+      <button type="button" class="export-csv-btn" onclick="exportCsv(this)">Export CSV</button>
+      <button type="button" class="export-json-btn" onclick="exportJson(this)">Export JSON</button>
+      <button type="button" class="export-xlsx-btn" onclick="exportXlsx(this)">Export XLSX</button>
+      <button type="button" class="export-pdf-btn" onclick="exportPdf(this)">Export PDF</button>
+    </div>
+    <button type="button" class="toggle-table-btn" onclick="toggleTable(this)">Collapse Table</button>
+  </div>
+  <div class="table-container"><table><thead><tr>
+<th scope="col">No.</th>
+<th scope="col">Dokumen</th>
+<th scope="col">Tujuan</th>
+</tr></thead><tbody>
+<tr><td>1</td><td>Consultant Invoice / Payment Claim</td><td>Permintaan pembayaran.</td></tr>
+<tr><td>2</td><td>Progress Report</td><td>Bukti kemajuan.</td></tr>
+<tr><td>3</td><td>Deliverable</td><td>Bukti hasil pekerjaan.</td></tr>
+<tr><td>4</td><td>Deliverable Acceptance Form</td><td>Bukti penerimaan hasil.</td></tr>
+<tr><td>5</td><td>Approved Timesheet (if applicable)</td><td>Bukti penggunaan waktu.</td></tr>
+<tr><td>6</td><td>Approved Expense Claim</td><td>Klaim penggantian biaya.</td></tr>
+<tr><td>7</td><td>Supporting Receipts</td><td>Bukti biaya aktual.</td></tr>
+<tr><td>8</td><td>PPh 21 Calculation</td><td>Perhitungan pajak.</td></tr>
+<tr><td>9</td><td>Payment Approval</td><td>Persetujuan pembayaran.</td></tr>
+<tr><td>10</td><td>Bank Transfer Evidence</td><td>Bukti pembayaran.</td></tr>
+<tr><td>11</td><td>Tax Withholding Certificate</td><td>Bukti pemotongan pajak.</td></tr>
+</tbody></table></div></section>
+<h3>D. Setelah pekerjaan selesai</h3>
+<section class="table-wrapper" id="table-11">
+  <div class="table-caption">D. Setelah pekerjaan selesai</div>
+  <div class="table-header-wrapper" aria-label="Table actions">
+    <div class="copy-buttons">
+      <button type="button" class="copy-plain-btn" onclick="copyPlain(this)">Copy Plain Table</button>
+      <button type="button" class="copy-markdown-btn" onclick="copyMarkdown(this)">Copy Markdown Table</button>
+      <button type="button" class="export-csv-btn" onclick="exportCsv(this)">Export CSV</button>
+      <button type="button" class="export-json-btn" onclick="exportJson(this)">Export JSON</button>
+      <button type="button" class="export-xlsx-btn" onclick="exportXlsx(this)">Export XLSX</button>
+      <button type="button" class="export-pdf-btn" onclick="exportPdf(this)">Export PDF</button>
+    </div>
+    <button type="button" class="toggle-table-btn" onclick="toggleTable(this)">Collapse Table</button>
+  </div>
+  <div class="table-container"><table><thead><tr>
+<th scope="col">No.</th>
+<th scope="col">Dokumen</th>
+<th scope="col">Tujuan</th>
+</tr></thead><tbody>
+<tr><td>1</td><td>Final Report</td><td>Hasil akhir.</td></tr>
+<tr><td>2</td><td>Final Deliverable Acceptance</td><td>Persetujuan penyelesaian.</td></tr>
+<tr><td>3</td><td>Consultant Performance Evaluation</td><td>Evaluasi kinerja.</td></tr>
+<tr><td>4</td><td>Contract Completion Record</td><td>Dokumentasi akhir.</td></tr>
+<tr><td>5</td><td>Asset / Information Handover</td><td>Pengembalian aset dan informasi.</td></tr>
+<tr><td>6</td><td>Contract Variation (if applicable)</td><td>Dokumentasi perubahan kontrak.</td></tr>
+</tbody></table></div></section>
+<p>Dokumentasi disesuaikan dengan nilai kontrak, risiko, jenis jasa, kebijakan procurement NGO, dan persyaratan donor.</p>
+<h2 id="section-15" class="section-heading">15. Struktur Individual Consultancy Agreement</h2>
+<p>Struktur yang dapat digunakan sebagai kerangka awal:</p>
+<section class="table-wrapper" id="table-12">
+  <div class="table-caption">15. Struktur Individual Consultancy Agreement</div>
+  <div class="table-header-wrapper" aria-label="Table actions">
+    <div class="copy-buttons">
+      <button type="button" class="copy-plain-btn" onclick="copyPlain(this)">Copy Plain Table</button>
+      <button type="button" class="copy-markdown-btn" onclick="copyMarkdown(this)">Copy Markdown Table</button>
+      <button type="button" class="export-csv-btn" onclick="exportCsv(this)">Export CSV</button>
+      <button type="button" class="export-json-btn" onclick="exportJson(this)">Export JSON</button>
+      <button type="button" class="export-xlsx-btn" onclick="exportXlsx(this)">Export XLSX</button>
+      <button type="button" class="export-pdf-btn" onclick="exportPdf(this)">Export PDF</button>
+    </div>
+    <button type="button" class="toggle-table-btn" onclick="toggleTable(this)">Collapse Table</button>
+  </div>
+  <div class="table-container"><table><thead><tr>
+<th scope="col">Bagian</th>
+<th scope="col">Isi</th>
+</tr></thead><tbody>
+<tr><td>1. Parties</td><td>Identitas NGO dan konsultan.</td></tr>
+<tr><td>2. Background</td><td>Latar belakang pekerjaan.</td></tr>
+<tr><td>3. Objective</td><td>Tujuan konsultansi.</td></tr>
+<tr><td>4. Scope of Services</td><td>Ruang lingkup jasa.</td></tr>
+<tr><td>5. Deliverables</td><td>Hasil pekerjaan.</td></tr>
+<tr><td>6. Timeline</td><td>Jadwal pekerjaan.</td></tr>
+<tr><td>7. Consultant Responsibilities</td><td>Kewajiban konsultan.</td></tr>
+<tr><td>8. NGO Responsibilities</td><td>Kewajiban NGO.</td></tr>
+<tr><td>9. Consultancy Fee</td><td>Nilai kontrak.</td></tr>
+<tr><td>10. Payment Schedule</td><td>Jadwal pembayaran.</td></tr>
+<tr><td>11. Taxes</td><td>Ketentuan perpajakan.</td></tr>
+<tr><td>12. Reimbursable Expenses</td><td>Penggantian biaya.</td></tr>
+<tr><td>13. Independence</td><td>Pengaturan hubungan jasa independen, sesuai fakta dan hukum.</td></tr>
+<tr><td>14. Confidentiality</td><td>Kerahasiaan.</td></tr>
+<tr><td>15. Intellectual Property</td><td>Hak atas hasil pekerjaan.</td></tr>
+<tr><td>16. Data Protection</td><td>Perlindungan data.</td></tr>
+<tr><td>17. Conflict of Interest</td><td>Konflik kepentingan.</td></tr>
+<tr><td>18. Anti-Fraud and Anti-Corruption</td><td>Pencegahan kecurangan dan korupsi.</td></tr>
+<tr><td>19. Safeguarding</td><td>Perlindungan dan kode etik.</td></tr>
+<tr><td>20. Termination</td><td>Pengakhiran kontrak.</td></tr>
+<tr><td>21. Liability</td><td>Tanggung jawab.</td></tr>
+<tr><td>22. Dispute Resolution</td><td>Penyelesaian sengketa.</td></tr>
+<tr><td>23. Governing Law</td><td>Hukum yang berlaku.</td></tr>
+<tr><td>24. Signatures</td><td>Tanda tangan para pihak.</td></tr>
+</tbody></table></div></section>
+<p>Pastikan hak cipta dan kepemilikan hasil pekerjaan jelas; konsultan tidak boleh menggunakan data penerima manfaat secara sembarangan; perubahan scope disetujui tertulis; pembayaran berhubungan dengan kewajiban kontrak; biaya tambahan disetujui; dan kontrak menjelaskan penyelesaian pembayaran jika pekerjaan dihentikan sebelum selesai.</p>
+<h2 id="section-16" class="section-heading">16. Risiko yang sering terjadi dalam NGO</h2>
+<section class="table-wrapper" id="table-13">
+  <div class="table-caption">16. Risiko yang sering terjadi dalam NGO</div>
+  <div class="table-header-wrapper" aria-label="Table actions">
+    <div class="copy-buttons">
+      <button type="button" class="copy-plain-btn" onclick="copyPlain(this)">Copy Plain Table</button>
+      <button type="button" class="copy-markdown-btn" onclick="copyMarkdown(this)">Copy Markdown Table</button>
+      <button type="button" class="export-csv-btn" onclick="exportCsv(this)">Export CSV</button>
+      <button type="button" class="export-json-btn" onclick="exportJson(this)">Export JSON</button>
+      <button type="button" class="export-xlsx-btn" onclick="exportXlsx(this)">Export XLSX</button>
+      <button type="button" class="export-pdf-btn" onclick="exportPdf(this)">Export PDF</button>
+    </div>
+    <button type="button" class="toggle-table-btn" onclick="toggleTable(this)">Collapse Table</button>
+  </div>
+  <div class="table-container"><table><thead><tr>
+<th scope="col">No.</th>
+<th scope="col">Kesalahan</th>
+<th scope="col">Risiko</th>
+</tr></thead><tbody>
+<tr><td>1</td><td>Semua individu diberi status konsultan.</td><td>Salah klasifikasi hubungan kerja.</td></tr>
+<tr><td>2</td><td>Tidak mempunyai TOR.</td><td>Tujuan dan tanggung jawab tidak jelas.</td></tr>
+<tr><td>3</td><td>Kontrak dibuat setelah pekerjaan selesai.</td><td>Risiko ketidakpatuhan dan lemahnya audit trail.</td></tr>
+<tr><td>4</td><td>Tidak ada bukti hasil pekerjaan.</td><td>Pembayaran sulit dipertanggungjawabkan.</td></tr>
+<tr><td>5</td><td>Consultancy fee dibayar tanpa persetujuan.</td><td>Unauthorized expenditure.</td></tr>
+<tr><td>6</td><td>Tidak melakukan pemotongan pajak.</td><td>Risiko pajak dan sanksi administrasi.</td></tr>
+<tr><td>7</td><td>Reimbursement dicampur dengan professional fee.</td><td>Risiko salah klasifikasi dan perpajakan.</td></tr>
+<tr><td>8</td><td>Hubungan keluarga/afiliasi dengan pengambil keputusan tidak diungkapkan.</td><td>Conflict of interest.</td></tr>
+<tr><td>9</td><td>Biaya yang sama dibebankan ke dua sumber dana.</td><td>Double charging.</td></tr>
+<tr><td>10</td><td>Pengeluaran donor tanpa persetujuan yang diwajibkan.</td><td>Ineligible expenditure.</td></tr>
+<tr><td>11</td><td>Tidak mengatur kepemilikan hasil pekerjaan.</td><td>Sengketa intellectual property.</td></tr>
+<tr><td>12</td><td>Konsultan digunakan sebagai staf tetap tanpa struktur hubungan kerja yang benar.</td><td>Risiko ketenagakerjaan.</td></tr>
+</tbody></table></div></section>
+<h2 id="section-17" class="section-heading">17. Perspektif Accounting, Procurement, dan Internal Control</h2>
+<p>Untuk pengendalian keuangan, NGO sebaiknya memiliki alur yang memisahkan pemilihan konsultan, persetujuan kontrak, penerimaan deliverables, penghitungan pajak, dan pembayaran.</p>
+<h3>Alur kontrol pembayaran konsultansi</h3>
+<ul class="source-list">
+<li>Budget check: pastikan anggaran dan donor eligibility.</li>
+<li>Procurement / selection: lakukan seleksi sesuai threshold dan kebijakan pengadaan; dokumentasikan quotation, evaluasi, single-source justification bila relevan, dan conflict of interest.</li>
+<li>Contract approval: review TOR, nilai, milestone, kewenangan penandatangan, dan klausul wajib.</li>
+<li>Service delivery: konsultan menyerahkan deliverables, laporan kemajuan, dan bukti waktu jika disyaratkan.</li>
+<li>Acceptance: pemilik anggaran/technical reviewer mengonfirmasi hasil sesuai kontrak.</li>
+<li>Tax review: Finance menguji status pajak, menghitung PPh 21 atau pajak lain yang relevan, dan memisahkan reimbursement yang memenuhi syarat.</li>
+<li>Payment approval: maker-checker memastikan klaim, kontrak, acceptance, pajak, rekening, dan approval lengkap.</li>
+<li>Posting and archive: catat biaya pada project/cost centre/grant yang benar dan arsipkan seluruh dokumen.</li>
+</ul>
+<h3>Contoh jurnal ilustratif</h3>
+<p>Misalnya fee konsultan bruto Rp10.000.000, PPh 21 yang dipotong Rp250.000, dan nilai bersih dibayarkan Rp9.750.000. Jika pengakuan beban dilakukan saat jasa diterima dan kewajiban pajak diakui pada saat pemotongan, contoh pencatatannya:</p>
+<section class="table-wrapper" id="table-14">
+  <div class="table-caption">Contoh jurnal ilustratif</div>
+  <div class="table-header-wrapper" aria-label="Table actions">
+    <div class="copy-buttons">
+      <button type="button" class="copy-plain-btn" onclick="copyPlain(this)">Copy Plain Table</button>
+      <button type="button" class="copy-markdown-btn" onclick="copyMarkdown(this)">Copy Markdown Table</button>
+      <button type="button" class="export-csv-btn" onclick="exportCsv(this)">Export CSV</button>
+      <button type="button" class="export-json-btn" onclick="exportJson(this)">Export JSON</button>
+      <button type="button" class="export-xlsx-btn" onclick="exportXlsx(this)">Export XLSX</button>
+      <button type="button" class="export-pdf-btn" onclick="exportPdf(this)">Export PDF</button>
+    </div>
+    <button type="button" class="toggle-table-btn" onclick="toggleTable(this)">Collapse Table</button>
+  </div>
+  <div class="table-container"><table><thead><tr>
+<th scope="col">Akun</th>
+<th scope="col">Debit (Rp)</th>
+<th scope="col">Kredit (Rp)</th>
+</tr></thead><tbody>
+<tr><td>Consultancy expense / professional fee</td><td>10.000.000</td><td>—</td></tr>
+<tr><td>Bank</td><td>—</td><td>9.750.000</td></tr>
+<tr><td>PPh 21 payable</td><td>—</td><td>250.000</td></tr>
+</tbody></table></div></section>
+<p>Pada saat penyetoran pajak: Debit PPh 21 payable Rp250.000 dan Kredit Bank Rp250.000. Ini contoh sederhana; waktu pengakuan, akun, mata uang, dan pengelompokan biaya harus mengikuti kebijakan akuntansi, chart of accounts, sistem ERP, dan persyaratan donor organisasi.</p>
+<h3>Kontrol tambahan yang disarankan</h3>
+<ul class="source-list">
+<li>Contract register dengan nomor kontrak, nama konsultan, project, tanggal, nilai, masa berlaku, dan status deliverables.</li>
+<li>Payment checklist khusus konsultan, terpisah dari supplier, staff reimbursement, dan staff advance.</li>
+<li>Validasi rekening bank dan perubahan detail vendor/penerima melalui mekanisme independen.</li>
+<li>Pemisahan tugas antara requestor, evaluator, approver, accounts payable, dan payment releaser.</li>
+<li>Kontrol duplikasi pembayaran/invoice dan double charging lintas grant.</li>
+<li>Dokumentasi perubahan kontrak, perpanjangan, additional fee, dan contract closure.</li>
+</ul>
+<h2 id="section-18" class="section-heading">18. Rekomendasi klasifikasi untuk Finance Department NGO</h2>
+<section class="table-wrapper" id="table-15">
+  <div class="table-caption">18. Rekomendasi klasifikasi untuk Finance Department NGO</div>
+  <div class="table-header-wrapper" aria-label="Table actions">
+    <div class="copy-buttons">
+      <button type="button" class="copy-plain-btn" onclick="copyPlain(this)">Copy Plain Table</button>
+      <button type="button" class="copy-markdown-btn" onclick="copyMarkdown(this)">Copy Markdown Table</button>
+      <button type="button" class="export-csv-btn" onclick="exportCsv(this)">Export CSV</button>
+      <button type="button" class="export-json-btn" onclick="exportJson(this)">Export JSON</button>
+      <button type="button" class="export-xlsx-btn" onclick="exportXlsx(this)">Export XLSX</button>
+      <button type="button" class="export-pdf-btn" onclick="exportPdf(this)">Export PDF</button>
+    </div>
+    <button type="button" class="toggle-table-btn" onclick="toggleTable(this)">Collapse Table</button>
+  </div>
+  <div class="table-container"><table><thead><tr>
+<th scope="col">Kategori</th>
+<th scope="col">Contoh hubungan</th>
+<th scope="col">Dokumen utama</th>
+</tr></thead><tbody>
+<tr><td>A. Professional Consultancy</td><td>Individual Consultant, Financial Consultant, Legal Consultant, Research Consultant, Technical Expert.</td><td>Consultancy Agreement + TOR + Deliverables.</td></tr>
+<tr><td>B. Individual Service Procurement</td><td>Translator, Graphic Designer, Photographer, Developer, Editor.</td><td>Service Agreement / PO + Service Acceptance.</td></tr>
+<tr><td>C. Event-based Engagement</td><td>Speaker, Trainer, Moderator, Facilitator.</td><td>Letter of Engagement + Attendance / Activity Evidence.</td></tr>
+<tr><td>D. Partnership / Grant</td><td>Individual Implementing Partner, Grant Recipient, Fellow.</td><td>Partnership Agreement / Grant Agreement; uji juga Pasal 102–103 UU 27/2026 bila hubungan pekerjaan tertentu relevan.</td></tr>
+<tr><td>E. Employment</td><td>Project Staff, Finance Staff, Research Assistant, Project Officer.</td><td>PKWT / PKWTT.</td></tr>
+<tr><td>F. Volunteer</td><td>Community Volunteer, Event Volunteer, Social Volunteer.</td><td>Volunteer Agreement.</td></tr>
+</tbody></table></div></section>
+<p>Dengan klasifikasi tersebut, NGO dapat mengembangkan procurement procedures, consultant management procedures, individual payment checklist, contract register, consultant performance evaluation, tax withholding control, payment approval matrix, dan donor expenditure reporting.</p>
+<p>Prinsip utama: jangan menggunakan satu jenis perjanjian untuk semua orang perseorangan. Pilih bentuk berdasarkan substansi pekerjaan, hak dan kewajiban, mekanisme pembayaran, tanggung jawab hukum, dan ketentuan donor.</p>
+<h2 id="referensi" class="section-heading">19. Referensi hukum dan perpajakan</h2>
+<p>Daftar berikut mengarah ke sumber resmi atau sumber pemerintah yang relevan. Status peraturan dicatat berdasarkan informasi yang tersedia per 4 Desember 2026; lakukan pemeriksaan ulang sebelum mengadopsinya ke dalam kontrak atau SOP.</p>
+<ul class="source-list">
+<li>JDIH Kementerian Ketenagakerjaan — UU Nomor 27 Tahun 2026 tentang Pelindungan Ketenagakerjaan, termasuk naskah digital untuk Pasal 1, Pasal 82, dan Pasal 102–103.</li>
+<li>JDIH BPK — UU Nomor 27 Tahun 2026, termasuk tanggal berlaku dan status pencabutan/pengubahan.</li>
+<li>Peraturan.go.id — UU Nomor 6 Tahun 2023 tentang Penetapan Perppu Cipta Kerja menjadi Undang-Undang.</li>
+<li>Direktorat Jenderal Pajak — PMK Nomor 168 Tahun 2023, petunjuk pelaksanaan pemotongan PPh atas penghasilan sehubungan dengan pekerjaan, jasa, atau kegiatan orang pribadi.</li>
+<li>JDIH Kementerian Keuangan — Ringkasan PMK Nomor 168 Tahun 2023.</li>
+<li>JDIH BPK — UU Nomor 16 Tahun 2001 tentang Yayasan; peraturan ini diubah dengan UU Nomor 28 Tahun 2004.</li>
+<li>KUHPerdata, khususnya Pasal 1320 dan Pasal 1338, sebagai rujukan umum mengenai syarat sah perjanjian dan kekuatan mengikat perjanjian.</li>
+</ul>
+<p>Catatan penggunaan: dokumen ini merupakan panduan operasional umum, bukan pendapat hukum atau pajak untuk transaksi tertentu. Sebelum menerapkan, periksa naskah undang-undang lengkap, peraturan pelaksana terbaru, bentuk hukum NGO, anggaran dasar, kebijakan procurement, donor agreement, dan fakta hubungan dengan individu.</p>
+<h3>Ringkasan akhir</h3>
+<p>Jika NGO membutuhkan keahlian profesional dengan hasil kerja yang jelas, bentuk yang sering sesuai adalah Individual Consultancy Agreement. Jika yang dibeli adalah jasa operasional tertentu, gunakan Service Agreement atau purchase order. Untuk narasumber atau trainer, gunakan Letter of Engagement atau Training Agreement. Untuk hubungan kemitraan atau pekerjaan tertentu, telaah apakah Pasal 102–103 UU 27/2026 relevan dan gunakan perjanjian yang sesuai. Untuk hibah, gunakan Grant Agreement hanya apabila substansinya benar-benar pemberian dukungan, bukan pembayaran jasa. Jika individu bekerja dalam hubungan kerja, gunakan PKWT atau PKWTT sesuai hukum.</p>
+<p>Jangan tentukan status hanya berdasarkan nama kontrak. Pastikan klasifikasi, pengadaan, pajak, penerimaan hasil, pembayaran, dan pengarsipan saling konsisten.</p>
+<p class="back-to-top"><a href="#top">Kembali ke atas ↑</a></p>
+<p class="source-footer">Dokumen HTML • Bentuk Kerja Sama NGO dengan Orang Perseorangan • Referensi per 4 Desember 2026</p>
+    </main>
+  </div>
+  <script src="assets/xlsx.full.min.js"></script>
+  <script>
+    function getTable(btn) { return btn.closest('.table-wrapper').querySelector('table'); }
+    function tableRows(table) { return Array.from(table.rows).map(row => Array.from(row.cells).map(cell => (cell.innerText || cell.textContent || '').trim())); }
+    function plainTable(table) { return tableRows(table).map(row => row.join('\t')).join('\n'); }
+    function markdownTable(table) { const rows=tableRows(table); if(!rows.length) return ''; const safe=rows.map(row=>row.map(x=>x.replace(/\|/g,'\\|')).join(' | ')); return '| '+safe[0]+' |\n| '+rows[0].map(()=> '---').join(' | ')+' |\n'+safe.slice(1).map(x=>'| '+x+' |').join('\n'); }
+    async function copyText(text) { try { await navigator.clipboard.writeText(text); } catch(e) { const t=document.createElement('textarea'); t.value=text; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); } }
+    function copyPlain(btn) { copyText(plainTable(getTable(btn))); }
+    function copyMarkdown(btn) { copyText(markdownTable(getTable(btn))); }
+    function downloadBlob(name, text, type) { const blob=new Blob([text],{type}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download=name; a.click(); URL.revokeObjectURL(url); }
+    function exportCsv(btn) { const rows=tableRows(getTable(btn)); const csv=rows.map(r=>r.map(x=>'"'+x.replace(/"/g,'""')+'"').join(',')).join('\r\n'); downloadBlob('table.csv','\ufeff'+csv,'text/csv;charset=utf-8'); }
+    function exportJson(btn) { const rows=tableRows(getTable(btn)); const keys=rows.shift()||[]; const data=rows.map(row=>Object.fromEntries(keys.map((k,i)=>[k,row[i]||'']))); downloadBlob('table.json',JSON.stringify(data,null,2),'application/json'); }
+    function exportXlsx(btn) { const table=getTable(btn); if(window.XLSX) { const wb=XLSX.utils.table_to_book(table,{sheet:'Table'}); XLSX.writeFile(wb,'table.xlsx'); } else { exportCsv(btn); } }
+    function exportPdf(btn) {
+      const wrapper=btn.closest('.table-wrapper');
+      const table=wrapper && wrapper.querySelector('table');
+      if(!table) return;
+      const title=(wrapper.querySelector('.table-caption')?.innerText || 'Table export').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      const win=window.open('','_blank');
+      if(!win) { window.print(); return; }
+      win.document.write('<!doctype html><html><head><meta charset="utf-8"><title>'+title+'</title><style>body{font:12px Arial,sans-serif;padding:24px;color:#111}h1{font-size:16px;margin:0 0 16px}table{border-collapse:collapse;width:100%;font-size:11px}th,td{border:1px solid #999;padding:7px;text-align:left;vertical-align:top}th{background:#eee}@media print{body{padding:0}}</style></head><body><h1>'+title+'</h1>'+table.outerHTML+'</body></html>');
+      win.document.close(); win.focus(); setTimeout(()=>win.print(),300);
     }
-
-    const labelled = Array.from(doc.querySelectorAll('h1,h2,h3,h4,strong,summary,p,div'))
-      .filter((el) => normalise(el.textContent) === 'daftar isi');
-    for (const label of labelled) {
-      let parent = label;
-      while (parent && parent !== doc.body) {
-        if (parent.querySelectorAll && parent.querySelectorAll('a[href^="#"]').length >= 3) return parent;
-        parent = parent.parentElement;
-      }
-    }
-    return null;
-  }
-
-  function findTocList(root) {
-    return root.querySelector('ul, ol') || root.querySelector('nav') || root;
-  }
-
-  function findAwalHeading(doc, tocRoot) {
-    const headings = Array.from(doc.querySelectorAll('h1,h2,h3,h4,h5,h6,[role="heading"]'));
-    let match = headings.find((el) => isAwalLabel(el.textContent) && !(tocRoot && tocRoot.contains(el)));
-    if (match) return match;
-
-    const possible = Array.from(doc.querySelectorAll('strong,b,p,div'));
-    match = possible.find((el) => isAwalLabel(el.textContent) && !(tocRoot && tocRoot.contains(el)));
-    return match || null;
-  }
-
-  function startsWithHeading(node) {
-    let el = node;
-    while (el && el.nodeType === 1) {
-      if (isHeading(el) || el.getAttribute('role') === 'heading') return true;
-      el = el.firstElementChild;
-    }
-    return false;
-  }
-
-  function removeAwalSection(doc, tocRoot, targetId) {
-    let target = targetId ? doc.getElementById(targetId) : null;
-    let heading = findAwalHeading(doc, tocRoot);
-
-    if (!heading && target) {
-      heading = target.matches('h1,h2,h3,h4,h5,h6,[role="heading"]')
-        ? target
-        : target.querySelector('h1,h2,h3,h4,h5,h6,[role="heading"]');
-    }
-    if (!heading) return false;
-
-    const preferred = heading.closest('section, article, .content-section, .chapter-section, .conversation-section, .section');
-    if (preferred && preferred !== doc.body && preferred !== doc.documentElement) {
-      const otherHeadings = Array.from(preferred.querySelectorAll('h1,h2,h3,h4,h5,h6,[role="heading"]'))
-        .filter((el) => el !== heading);
-      if (otherHeadings.length === 0) {
-        preferred.remove();
-        return true;
-      }
-    }
-
-    const contentRoot = doc.querySelector('#mainContent, main, [role="main"], article, .main-content, .content') || doc.body;
-    let block = heading;
-    while (block.parentElement && block.parentElement !== contentRoot && block.parentElement.children.length === 1) {
-      block = block.parentElement;
-    }
-
-    const parent = block.parentElement;
-    if (parent) {
-      let current = block;
-      let removed = false;
-      while (current) {
-        const next = current.nextElementSibling;
-        if (next && startsWithHeading(next)) break;
-        const following = current.nextElementSibling;
-        current.remove();
-        removed = true;
-        current = following;
-      }
-      if (removed) return true;
-    }
-
-    heading.remove();
-    return true;
-  }
-
-  function removeHeaderDaftarIsiLink(doc, tocRoot) {
-    const header = doc.querySelector('#stickyMainHeader, #tv-header, header, .page-header');
-    if (!header) return;
-
-    Array.from(header.querySelectorAll('a, button, [role="button"]')).forEach((el) => {
-      if (tocRoot && tocRoot.contains(el)) return;
-      if (normalise(el.textContent) === 'daftar isi') {
-        el.remove();
-      }
+    function toggleTable(btn) { const wrapper=btn.closest('.table-wrapper'); const collapsed=wrapper.classList.toggle('table-collapsed'); btn.textContent=collapsed?'Expand Table':'Collapse Table'; updateToggleAllText(); }
+    function toggleAllTables() { const wrappers=Array.from(document.querySelectorAll('.table-wrapper')); const shouldCollapse=wrappers.some(w=>!w.classList.contains('table-collapsed')); wrappers.forEach(w=>{w.classList.toggle('table-collapsed',shouldCollapse); const b=w.querySelector('.toggle-table-btn'); if(b)b.textContent=shouldCollapse?'Expand Table':'Collapse Table';}); updateToggleAllText(); }
+    function updateToggleAllText() { const b=document.getElementById('toggleAllBtn'); if(!b)return; const allCollapsed=Array.from(document.querySelectorAll('.table-wrapper')).every(w=>w.classList.contains('table-collapsed')); b.textContent=allCollapsed?'Expand All Tables':'Collapse All Tables'; }
+    function copyDocumentText() { const main=document.getElementById('mainContent'); copyText(main.innerText); }
+    document.addEventListener('DOMContentLoaded',()=>{
+      const links=Array.from(document.querySelectorAll('#tocBar a'));
+      const sections=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+      if('IntersectionObserver' in window) { const io=new IntersectionObserver(entries=>{ entries.forEach(entry=>{ if(entry.isIntersecting) { links.forEach(a=>a.classList.toggle('toc-active',a.hash==='#'+entry.target.id)); } }); },{rootMargin:'-18% 0px -70% 0px',threshold:0}); sections.forEach(s=>io.observe(s)); }
     });
-  }
-
-  function setHeaderOffset(doc, tocRoot) {
-    const header = doc.querySelector('#stickyMainHeader, #tv-header, header, .page-header');
-    const height = header ? Math.ceil(header.getBoundingClientRect().height) : 0;
-    doc.documentElement.style.setProperty('--chat-0001-toc-top', height + 'px');
-    if (tocRoot) {
-      tocRoot.style.scrollMarginTop = (height + 12) + 'px';
-    }
-  }
-
-  function makeTocAlwaysOpen(root, doc) {
-    if (!root) return;
-    root.classList.add('chat-0001-toc-revision');
-
-    if (root.tagName === 'DETAILS') {
-      root.open = true;
-      root.addEventListener('click', (event) => {
-        if (event.target && event.target.closest('summary')) {
-          event.preventDefault();
-          event.stopPropagation();
-          root.open = true;
-        }
-      }, true);
-      root.addEventListener('toggle', () => {
-        if (!root.open) root.open = true;
-      });
-    }
-
-    root.querySelectorAll('summary').forEach((summary) => {
-      summary.style.cursor = 'default';
-      summary.setAttribute('aria-expanded', 'true');
-    });
-
-    root.querySelectorAll('button[aria-expanded], [role="button"][aria-expanded]').forEach((button) => {
-      button.setAttribute('aria-expanded', 'true');
-      button.disabled = true;
-      button.setAttribute('data-toc-collapse-control', 'true');
-    });
-
-    root.querySelectorAll('*').forEach((el) => {
-      if (el.children.length === 0 && /ketuk untuk membuka atau menutup/i.test(el.textContent || '')) {
-        el.textContent = (el.textContent || '').replace(/\s*[·•-]?\s*ketuk untuk membuka atau menutup\s*/i, '').trim();
-      }
-    });
-  }
-
-  function apply() {
-    const doc = document;
-    const tocRoot = findTocRoot(doc);
-    if (!tocRoot) return;
-
-    const list = findTocList(tocRoot);
-    const awalLink = Array.from(tocRoot.querySelectorAll('a[href^="#"]'))
-      .find((a) => isAwalLabel(a.textContent));
-    const targetId = awalLink ? decodeURIComponent((awalLink.getAttribute('href') || '').slice(1)) : '';
-
-    if (awalLink) {
-      const item = awalLink.closest('li') || awalLink;
-      item.remove();
-    }
-
-    removeAwalSection(doc, tocRoot, targetId);
-    removeHeaderDaftarIsiLink(doc, tocRoot);
-    makeTocAlwaysOpen(tocRoot, doc);
-
-    if (list) {
-      list.classList.add('chat-0001-toc-revision-list');
-      list.querySelectorAll('a[href^="#"]').forEach((a) => {
-        a.style.whiteSpace = 'nowrap';
-        a.style.scrollMarginTop = '140px';
-      });
-    }
-
-    setHeaderOffset(doc, tocRoot);
-  }
-
-  function init() {
-    apply();
-    window.addEventListener('resize', () => setHeaderOffset(document, findTocRoot(document)), { passive: true });
-
-    const observer = new MutationObserver(() => {
-      if (!document.querySelector('.chat-0001-toc-revision')) apply();
-    });
-    observer.observe(document.body || document.documentElement, { childList: true, subtree: true });
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init, { once: true });
-  } else {
-    init();
-  }
-})();
-</script>
+  </script>
+  <script src="assets/script.js"></script>
+</body>
+</html>
