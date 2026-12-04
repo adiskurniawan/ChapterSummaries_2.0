@@ -1,0 +1,316 @@
+<!--
+  Chat_0001.html — page-scoped TOC revision
+  Insert this complete fragment immediately before </body> in Chat_0001.html.
+  It does not modify any shared Tables Viewer asset.
+-->
+<style id="chat-0001-toc-revision-style">
+  /* Page-specific TOC presentation: pinned, always open, no more than 3 rows. */
+  .chat-0001-toc-revision {
+    position: sticky !important;
+    top: var(--chat-0001-toc-top, 0px) !important;
+    z-index: 1000 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    background: var(--bg, #fff) !important;
+    border: 1px solid var(--border, #e5e7eb) !important;
+    border-radius: 10px !important;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.08) !important;
+  }
+
+  .chat-0001-toc-revision-list {
+    display: grid !important;
+    grid-template-rows: repeat(3, minmax(30px, auto)) !important;
+    grid-auto-flow: column !important;
+    grid-auto-columns: max-content !important;
+    align-items: center !important;
+    gap: 4px 8px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: 112px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    overscroll-behavior-x: contain !important;
+    -webkit-overflow-scrolling: touch !important;
+    box-sizing: border-box !important;
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 6px 8px !important;
+    scrollbar-width: thin;
+  }
+
+  .chat-0001-toc-revision-list > li {
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .chat-0001-toc-revision-list a {
+    display: inline-block !important;
+    white-space: nowrap !important;
+    max-width: none !important;
+    padding: 6px 10px !important;
+    border-radius: 6px !important;
+    color: var(--toc-link, #2563eb) !important;
+    text-decoration: none !important;
+    line-height: 1.25 !important;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  .chat-0001-toc-revision-list a:hover,
+  .chat-0001-toc-revision-list a:focus-visible {
+    background: var(--toc-link-hover-bg, #e0f2fe) !important;
+    color: var(--toc-link-hover-color, #1e40af) !important;
+    outline-offset: 2px;
+  }
+
+  .chat-0001-toc-revision summary {
+    cursor: default !important;
+    list-style: none !important;
+  }
+
+  .chat-0001-toc-revision summary::-webkit-details-marker {
+    display: none !important;
+  }
+
+  .chat-0001-toc-revision [data-toc-collapse-control],
+  .chat-0001-toc-revision button[aria-expanded="false"] {
+    display: none !important;
+  }
+
+  @media (max-width: 600px) {
+    .chat-0001-toc-revision-list {
+      grid-template-rows: repeat(3, minmax(30px, auto)) !important;
+      gap: 3px 6px !important;
+      padding: 5px 6px !important;
+      max-height: 108px !important;
+    }
+
+    .chat-0001-toc-revision-list a {
+      padding: 5px 8px !important;
+      font-size: 13px !important;
+    }
+  }
+</style>
+
+<script>
+(function () {
+  'use strict';
+
+  if (window.__chat0001TocRevisionApplied) return;
+  window.__chat0001TocRevisionApplied = true;
+
+  const normalise = (value) => (value || '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLocaleLowerCase('id');
+
+  const isAwalLabel = (value) => normalise(value).replace(/[.:]+$/, '') === 'awal percakapan';
+  const isHeading = (el) => !!el && /^H[1-6]$/.test(el.tagName);
+
+  function findTocRoot(doc) {
+    const candidates = Array.from(doc.querySelectorAll('details, nav, aside, section, div'));
+    const scored = candidates.map((el) => {
+      const text = normalise(el.textContent);
+      const links = el.querySelectorAll('a[href^="#"]');
+      const hasTocLabel = text.includes('daftar isi');
+      const hasToggleHint = text.includes('ketuk untuk membuka atau menutup');
+      const hasSectionCount = /\b\d+\s+bagian\b/.test(text);
+      return { el, links: links.length, score: (hasTocLabel ? 3 : 0) + (hasToggleHint ? 3 : 0) + (hasSectionCount ? 2 : 0) };
+    }).filter((x) => x.links >= 3 && x.score > 0);
+
+    if (scored.length) {
+      scored.sort((a, b) => {
+        if (a.el.contains(b.el)) return 1;
+        if (b.el.contains(a.el)) return -1;
+        return a.el.textContent.length - b.el.textContent.length;
+      });
+      return scored[0].el;
+    }
+
+    const labelled = Array.from(doc.querySelectorAll('h1,h2,h3,h4,strong,summary,p,div'))
+      .filter((el) => normalise(el.textContent) === 'daftar isi');
+    for (const label of labelled) {
+      let parent = label;
+      while (parent && parent !== doc.body) {
+        if (parent.querySelectorAll && parent.querySelectorAll('a[href^="#"]').length >= 3) return parent;
+        parent = parent.parentElement;
+      }
+    }
+    return null;
+  }
+
+  function findTocList(root) {
+    return root.querySelector('ul, ol') || root.querySelector('nav') || root;
+  }
+
+  function findAwalHeading(doc, tocRoot) {
+    const headings = Array.from(doc.querySelectorAll('h1,h2,h3,h4,h5,h6,[role="heading"]'));
+    let match = headings.find((el) => isAwalLabel(el.textContent) && !(tocRoot && tocRoot.contains(el)));
+    if (match) return match;
+
+    const possible = Array.from(doc.querySelectorAll('strong,b,p,div'));
+    match = possible.find((el) => isAwalLabel(el.textContent) && !(tocRoot && tocRoot.contains(el)));
+    return match || null;
+  }
+
+  function startsWithHeading(node) {
+    let el = node;
+    while (el && el.nodeType === 1) {
+      if (isHeading(el) || el.getAttribute('role') === 'heading') return true;
+      el = el.firstElementChild;
+    }
+    return false;
+  }
+
+  function removeAwalSection(doc, tocRoot, targetId) {
+    let target = targetId ? doc.getElementById(targetId) : null;
+    let heading = findAwalHeading(doc, tocRoot);
+
+    if (!heading && target) {
+      heading = target.matches('h1,h2,h3,h4,h5,h6,[role="heading"]')
+        ? target
+        : target.querySelector('h1,h2,h3,h4,h5,h6,[role="heading"]');
+    }
+    if (!heading) return false;
+
+    const preferred = heading.closest('section, article, .content-section, .chapter-section, .conversation-section, .section');
+    if (preferred && preferred !== doc.body && preferred !== doc.documentElement) {
+      const otherHeadings = Array.from(preferred.querySelectorAll('h1,h2,h3,h4,h5,h6,[role="heading"]'))
+        .filter((el) => el !== heading);
+      if (otherHeadings.length === 0) {
+        preferred.remove();
+        return true;
+      }
+    }
+
+    const contentRoot = doc.querySelector('#mainContent, main, [role="main"], article, .main-content, .content') || doc.body;
+    let block = heading;
+    while (block.parentElement && block.parentElement !== contentRoot && block.parentElement.children.length === 1) {
+      block = block.parentElement;
+    }
+
+    const parent = block.parentElement;
+    if (parent) {
+      let current = block;
+      let removed = false;
+      while (current) {
+        const next = current.nextElementSibling;
+        if (next && startsWithHeading(next)) break;
+        const following = current.nextElementSibling;
+        current.remove();
+        removed = true;
+        current = following;
+      }
+      if (removed) return true;
+    }
+
+    heading.remove();
+    return true;
+  }
+
+  function removeHeaderDaftarIsiLink(doc, tocRoot) {
+    const header = doc.querySelector('#stickyMainHeader, #tv-header, header, .page-header');
+    if (!header) return;
+
+    Array.from(header.querySelectorAll('a, button, [role="button"]')).forEach((el) => {
+      if (tocRoot && tocRoot.contains(el)) return;
+      if (normalise(el.textContent) === 'daftar isi') {
+        el.remove();
+      }
+    });
+  }
+
+  function setHeaderOffset(doc, tocRoot) {
+    const header = doc.querySelector('#stickyMainHeader, #tv-header, header, .page-header');
+    const height = header ? Math.ceil(header.getBoundingClientRect().height) : 0;
+    doc.documentElement.style.setProperty('--chat-0001-toc-top', height + 'px');
+    if (tocRoot) {
+      tocRoot.style.scrollMarginTop = (height + 12) + 'px';
+    }
+  }
+
+  function makeTocAlwaysOpen(root, doc) {
+    if (!root) return;
+    root.classList.add('chat-0001-toc-revision');
+
+    if (root.tagName === 'DETAILS') {
+      root.open = true;
+      root.addEventListener('click', (event) => {
+        if (event.target && event.target.closest('summary')) {
+          event.preventDefault();
+          event.stopPropagation();
+          root.open = true;
+        }
+      }, true);
+      root.addEventListener('toggle', () => {
+        if (!root.open) root.open = true;
+      });
+    }
+
+    root.querySelectorAll('summary').forEach((summary) => {
+      summary.style.cursor = 'default';
+      summary.setAttribute('aria-expanded', 'true');
+    });
+
+    root.querySelectorAll('button[aria-expanded], [role="button"][aria-expanded]').forEach((button) => {
+      button.setAttribute('aria-expanded', 'true');
+      button.disabled = true;
+      button.setAttribute('data-toc-collapse-control', 'true');
+    });
+
+    root.querySelectorAll('*').forEach((el) => {
+      if (el.children.length === 0 && /ketuk untuk membuka atau menutup/i.test(el.textContent || '')) {
+        el.textContent = (el.textContent || '').replace(/\s*[·•-]?\s*ketuk untuk membuka atau menutup\s*/i, '').trim();
+      }
+    });
+  }
+
+  function apply() {
+    const doc = document;
+    const tocRoot = findTocRoot(doc);
+    if (!tocRoot) return;
+
+    const list = findTocList(tocRoot);
+    const awalLink = Array.from(tocRoot.querySelectorAll('a[href^="#"]'))
+      .find((a) => isAwalLabel(a.textContent));
+    const targetId = awalLink ? decodeURIComponent((awalLink.getAttribute('href') || '').slice(1)) : '';
+
+    if (awalLink) {
+      const item = awalLink.closest('li') || awalLink;
+      item.remove();
+    }
+
+    removeAwalSection(doc, tocRoot, targetId);
+    removeHeaderDaftarIsiLink(doc, tocRoot);
+    makeTocAlwaysOpen(tocRoot, doc);
+
+    if (list) {
+      list.classList.add('chat-0001-toc-revision-list');
+      list.querySelectorAll('a[href^="#"]').forEach((a) => {
+        a.style.whiteSpace = 'nowrap';
+        a.style.scrollMarginTop = '140px';
+      });
+    }
+
+    setHeaderOffset(doc, tocRoot);
+  }
+
+  function init() {
+    apply();
+    window.addEventListener('resize', () => setHeaderOffset(document, findTocRoot(document)), { passive: true });
+
+    const observer = new MutationObserver(() => {
+      if (!document.querySelector('.chat-0001-toc-revision')) apply();
+    });
+    observer.observe(document.body || document.documentElement, { childList: true, subtree: true });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init, { once: true });
+  } else {
+    init();
+  }
+})();
+</script>
