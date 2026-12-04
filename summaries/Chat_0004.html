@@ -1,4 +1,4 @@
-<!-- Chat_0001.html — rev7: interface chrome in English; search placeholder is plain "Search tables…" with the "/" shortcut shown as a proper keycap hint (hidden on touch/focus/typing). Document content unchanged. -->
+<!-- Chat_0001.html — rev8: table captions enlarged (13.5px semibold titles with accent marker) and rewritten as unique phrases via data-caption; no duplicates of section headings. Everything else unchanged from rev7. -->
 <!doctype html>
 <html lang="en">
 <head>
@@ -144,7 +144,7 @@ mark{background:#FDE68A;color:#1F2937;padding:0 2px;border-radius:3px}
 #tocBar::-webkit-scrollbar,.table-container::-webkit-scrollbar{height:6px}
 #tocBar::-webkit-scrollbar-thumb,.table-container::-webkit-scrollbar-thumb{border:0;background:var(--acc-blue-2);border-radius:3px}
 
-/* ---------- Sticky header: row1 = brand + search + theme, row2 = TOC ---------- */
+/* ---------- Sticky header ---------- */
 #stickyMainHeader{
   position:sticky;top:0;z-index:1001;
   background:var(--header-bg);
@@ -165,7 +165,6 @@ mark{background:#FDE68A;color:#1F2937;padding:0 2px;border-radius:3px}
 .toc-brand-text{display:flex;flex-direction:column;line-height:1.15}
 .toc-brand-text strong{font-size:13px;font-weight:700;letter-spacing:.01em}
 .toc-brand-text span{font-size:10.5px;color:var(--muted);font-family:var(--font-mono)}
-/* Search */
 .tv-search-wrap{position:relative;flex:1 1 auto;min-width:0;display:flex;align-items:center}
 .tv-search-wrap>.icon{position:absolute;left:10px;width:15px;height:15px;color:var(--muted);pointer-events:none}
 #searchBox{
@@ -181,7 +180,6 @@ mark{background:#FDE68A;color:#1F2937;padding:0 2px;border-radius:3px}
 #searchClear{position:absolute;right:5px;width:26px;height:26px;padding:0;border-radius:6px;border:0;background:transparent;color:var(--muted);min-height:0}
 #searchClear:hover{background:var(--focus-bg);color:var(--ink);transform:none;box-shadow:none}
 #searchClear .icon{width:13px;height:13px}
-/* "/" keyboard hint — a real keycap, not text inside the placeholder */
 .search-kbd{
   position:absolute;right:9px;pointer-events:none;
   font:600 11px/1 var(--font-mono);color:var(--muted);
@@ -192,7 +190,6 @@ mark{background:#FDE68A;color:#1F2937;padding:0 2px;border-radius:3px}
 @media (hover:none),(pointer:coarse){.search-kbd{display:none}}
 .theme-btn{flex:0 0 auto;min-height:34px;padding:6px 11px;font-size:12.5px;font-weight:600}
 .theme-btn .icon{width:15px;height:15px;color:var(--acc-amber)}
-/* TOC row */
 .toc-scroll-wrap{position:relative;flex:1 1 auto;min-width:0;width:100%}
 #tocBar{display:flex;align-items:center;gap:12px;width:100%;overflow-x:auto;padding:4px 2px 6px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
 #tocBar ul{display:flex;gap:7px;list-style:none;margin:0;padding:0;align-items:center}
@@ -236,7 +233,7 @@ mark{background:#FDE68A;color:#1F2937;padding:0 2px;border-radius:3px}
   .toc-brand-text{display:none}
   .theme-btn span{display:none}
   .theme-btn{width:34px;padding:0;justify-content:center}
-  #searchBox{font-size:16px;height:34px;padding-right:70px} /* 16px prevents iOS zoom */
+  #searchBox{font-size:16px;height:34px;padding-right:70px}
   .search-count{right:34px;font-size:10px}
   .toc-link{font-size:12px;padding:5px 9px;gap:6px}
   .toc-num{font-size:10px;min-width:19px;padding:2.5px 4px}
@@ -365,14 +362,18 @@ main{max-width:920px;margin:0 auto;padding:0 24px}
 .tw-520{min-width:520px}.tw-560{min-width:560px}.tw-620{min-width:620px}.tw-680{min-width:680px}.tw-760{min-width:760px}.tw-900{min-width:900px}
 .table-note{margin:9px 2px 0;font-size:12.5px;color:var(--muted);font-style:italic}
 
-/* ---------- Per-table toolbar ---------- */
-.table-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 8px}
-.table-toolbar-meta{display:flex;align-items:baseline;gap:8px;min-width:0;flex:1 1 auto}
+/* ---------- Per-table toolbar: readable title captions ---------- */
+.table-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 2px 9px}
+.table-toolbar-meta{display:flex;align-items:baseline;gap:9px;min-width:0;flex:1 1 auto;flex-wrap:wrap}
 .table-toolbar-label{
-  font:600 11.5px/1.3 var(--font-mono);letter-spacing:.03em;color:var(--muted);
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;
+  font-family:var(--font-sans);font-size:13.5px;font-weight:650;line-height:1.35;
+  letter-spacing:.005em;color:var(--ink);min-width:0;
 }
-.row-count{font:500 10.5px/1.3 var(--font-mono);color:var(--acc-cyan);white-space:nowrap;flex:0 0 auto}
+.table-toolbar-label::before{
+  content:"";display:inline-block;width:8px;height:8px;border-radius:2px;
+  background:var(--sec-acc,var(--acc-blue));margin-right:8px;vertical-align:1px;
+}
+.row-count{font:500 11px/1.3 var(--font-mono);color:var(--acc-cyan);white-space:nowrap;flex:0 0 auto}
 .table-toolbar-actions{display:flex;gap:6px;flex:0 0 auto}
 .table-toolbar button{padding:5px 11px;font-size:12.5px;font-weight:600;min-height:30px;border-radius:7px;gap:6px}
 .table-toolbar button .icon{width:14px;height:14px}
@@ -386,7 +387,8 @@ main{max-width:920px;margin:0 auto;padding:0 24px}
 .tbl-copy-btn.copied{border-color:var(--acc-emerald);color:var(--acc-emerald)}
 .tbl-copy-btn.copied .icon{color:var(--acc-emerald)}
 @media (max-width:560px){
-  .table-toolbar-label{font-size:10.5px}
+  .table-toolbar{align-items:flex-start}
+  .table-toolbar-label{font-size:13px}
   .row-count{display:none}
   .table-toolbar button{padding:5px 9px;font-size:12px}
 }
@@ -632,7 +634,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 24px 40px;t
     <p>Kerja sama antara NGO dan orang perseorangan tidak selalu berarti mempekerjakan orang tersebut sebagai karyawan. Bentuk hubungan harus dipilih berdasarkan substansi pekerjaan, tingkat kendali, tanggung jawab, tujuan pembayaran, serta ketentuan hukum dan donor.</p>
     <figure class="table-shell">
       <div class="table-container">
-        <table class="doc-table tw-760" aria-label="Bentuk kerja sama NGO dengan orang perseorangan">
+        <table class="doc-table tw-760" data-caption="Cooperation Models at a Glance" aria-label="Bentuk kerja sama NGO dengan orang perseorangan">
           <thead><tr><th scope="col">No.</th><th scope="col">Bentuk kerja sama</th><th scope="col">Dokumen utama</th><th scope="col">Karakteristik</th></tr></thead>
           <tbody>
             <tr><td class="idx">1</td><td>Individual Consultant</td><td>Consultancy Agreement</td><td>Individu memberikan keahlian profesional.</td></tr>
@@ -676,7 +678,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 24px 40px;t
     <h3>Jenis konsultan perorangan</h3>
     <figure class="table-shell">
       <div class="table-container">
-        <table class="doc-table tw-560" aria-label="Jenis konsultan perorangan">
+        <table class="doc-table tw-560" data-caption="Consultant Types and Sample Assignments" aria-label="Jenis konsultan perorangan">
           <thead><tr><th scope="col">Jenis konsultan</th><th scope="col">Contoh pekerjaan</th></tr></thead>
           <tbody>
             <tr><td>Financial Consultant</td><td>Analisis keuangan dan perbaikan sistem keuangan.</td></tr>
@@ -703,7 +705,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 24px 40px;t
     <h3>Contoh paket konsultansi</h3>
     <figure class="table-shell">
       <div class="table-container">
-        <table class="doc-table tw-520" aria-label="Contoh paket konsultansi">
+        <table class="doc-table tw-520" data-caption="Sample Consulting Package" aria-label="Contoh paket konsultansi">
           <thead><tr><th scope="col">Komponen</th><th scope="col">Contoh</th></tr></thead>
           <tbody>
             <tr><th scope="row">Consultant</th><td>Individual Financial Consultant</td></tr>
@@ -757,7 +759,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 24px 40px;t
     <p>Individu memberikan jasa profesional yang tidak selalu bersifat konsultansi atau pemberian nasihat. Contoh:</p>
     <figure class="table-shell">
       <div class="table-container">
-        <table class="doc-table tw-520" aria-label="Penyedia jasa perorangan">
+        <table class="doc-table tw-520" data-caption="Individual Service Providers" aria-label="Penyedia jasa perorangan">
           <thead><tr><th scope="col">Penyedia jasa</th><th scope="col">Jasa yang diberikan</th></tr></thead>
           <tbody>
             <tr><td>Individual Translator</td><td>Penerjemahan dokumen.</td></tr>
@@ -859,7 +861,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 24px 40px;t
     <p>Dokumen: Grant Agreement, Fellowship Agreement, Scholarship Agreement, atau Individual Funding Agreement.</p>
     <figure class="table-shell">
       <div class="table-container">
-        <table class="doc-table tw-520" aria-label="Perbandingan konsultan dan penerima hibah">
+        <table class="doc-table tw-520" data-caption="Consultant vs Grant Recipient" aria-label="Perbandingan konsultan dan penerima hibah">
           <thead><tr><th scope="col">Konsultan</th><th scope="col">Penerima hibah / beasiswa</th></tr></thead>
           <tbody>
             <tr><td>Memberikan jasa kepada NGO.</td><td>Menerima dukungan dari NGO.</td></tr>
@@ -903,7 +905,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 24px 40px;t
     </header>
     <figure class="table-shell">
       <div class="table-container">
-        <table class="doc-table sticky-col tw-900" aria-label="Perbandingan konsultan, karyawan, vendor perorangan, dan mitra">
+        <table class="doc-table sticky-col tw-900" data-caption="Engagement Models Side by Side" aria-label="Perbandingan konsultan, karyawan, vendor perorangan, dan mitra">
           <thead><tr><th scope="col">Aspek</th><th scope="col">Konsultan</th><th scope="col">Karyawan</th><th scope="col">Vendor perorangan</th><th scope="col">Mitra</th></tr></thead>
           <tbody>
             <tr><th scope="row">Hubungan</th><td>Jasa profesional</td><td>Hubungan kerja</td><td>Penyedia jasa</td><td>Kemitraan</td></tr>
@@ -955,7 +957,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 24px 40px;t
     <p>Konsultan menerima consultancy fee bruto Rp10.000.000. Dengan asumsi dasar pengenaan 50% dan tarif lapisan pertama 5% berlaku untuk seluruh dasar pengenaan dalam contoh sederhana ini:</p>
     <figure class="table-shell">
       <div class="table-container">
-        <table class="doc-table" aria-label="Contoh ilustrasi PPh 21">
+        <table class="doc-table" data-caption="PPh 21 Withholding Example" aria-label="Contoh ilustrasi PPh 21">
           <thead><tr><th scope="col">Komponen</th><th scope="col">Jumlah</th></tr></thead>
           <tbody>
             <tr><th scope="row">Consultancy fee bruto</th><td class="num">Rp10.000.000</td></tr>
@@ -995,7 +997,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 24px 40px;t
     <h3>A. Sebelum kontrak</h3>
     <figure class="table-shell">
       <div class="table-container">
-        <table class="doc-table tw-620" aria-label="Dokumen sebelum kontrak">
+        <table class="doc-table tw-620" data-caption="Pre-Contract Checklist" aria-label="Dokumen sebelum kontrak">
           <thead><tr><th scope="col">No.</th><th scope="col">Dokumen</th><th scope="col">Tujuan</th></tr></thead>
           <tbody>
             <tr><td class="idx">1</td><td>Approved Budget</td><td>Memastikan anggaran tersedia.</td></tr>
@@ -1014,7 +1016,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 24px 40px;t
     <h3>B. Pada saat penandatanganan kontrak</h3>
     <figure class="table-shell">
       <div class="table-container">
-        <table class="doc-table tw-620" aria-label="Dokumen pada saat penandatanganan kontrak">
+        <table class="doc-table tw-620" data-caption="Signing-Day Documents" aria-label="Dokumen pada saat penandatanganan kontrak">
           <thead><tr><th scope="col">No.</th><th scope="col">Dokumen</th><th scope="col">Tujuan</th></tr></thead>
           <tbody>
             <tr><td class="idx">1</td><td>Consultancy Agreement</td><td>Dasar hukum transaksi.</td></tr>
@@ -1034,7 +1036,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 24px 40px;t
     <h3>C. Pada saat pembayaran</h3>
     <figure class="table-shell">
       <div class="table-container">
-        <table class="doc-table tw-620" aria-label="Dokumen pada saat pembayaran">
+        <table class="doc-table tw-620" data-caption="Payment-Time Documents" aria-label="Dokumen pada saat pembayaran">
           <thead><tr><th scope="col">No.</th><th scope="col">Dokumen</th><th scope="col">Tujuan</th></tr></thead>
           <tbody>
             <tr><td class="idx">1</td><td>Consultant Invoice / Payment Claim</td><td>Permintaan pembayaran.</td></tr>
@@ -1055,7 +1057,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 24px 40px;t
     <h3>D. Setelah pekerjaan selesai</h3>
     <figure class="table-shell">
       <div class="table-container">
-        <table class="doc-table tw-620" aria-label="Dokumen setelah pekerjaan selesai">
+        <table class="doc-table tw-620" data-caption="Close-Out Documents" aria-label="Dokumen setelah pekerjaan selesai">
           <thead><tr><th scope="col">No.</th><th scope="col">Dokumen</th><th scope="col">Tujuan</th></tr></thead>
           <tbody>
             <tr><td class="idx">1</td><td>Final Report</td><td>Hasil akhir.</td></tr>
@@ -1080,7 +1082,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 24px 40px;t
     <p>Struktur yang dapat digunakan sebagai kerangka awal:</p>
     <figure class="table-shell">
       <div class="table-container">
-        <table class="doc-table tw-560" aria-label="Struktur Individual Consultancy Agreement">
+        <table class="doc-table tw-560" data-caption="Agreement Clause Map" aria-label="Struktur Individual Consultancy Agreement">
           <thead><tr><th scope="col">Bagian</th><th scope="col">Isi</th></tr></thead>
           <tbody>
             <tr><th scope="row">1. Parties</th><td>Identitas NGO dan konsultan.</td></tr>
@@ -1122,7 +1124,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 24px 40px;t
     </header>
     <figure class="table-shell">
       <div class="table-container">
-        <table class="doc-table tw-680" aria-label="Risiko yang sering terjadi dalam NGO">
+        <table class="doc-table tw-680" data-caption="Common Pitfalls and Consequences" aria-label="Risiko yang sering terjadi dalam NGO">
           <thead><tr><th scope="col">No.</th><th scope="col">Kesalahan</th><th scope="col">Risiko</th></tr></thead>
           <tbody>
             <tr><td class="idx">1</td><td>Semua individu diberi status konsultan.</td><td>Salah klasifikasi hubungan kerja.</td></tr>
@@ -1165,7 +1167,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 24px 40px;t
     <p>Misalnya fee konsultan bruto Rp10.000.000, PPh 21 yang dipotong Rp250.000, dan nilai bersih dibayarkan Rp9.750.000. Jika pengakuan beban dilakukan saat jasa diterima dan kewajiban pajak diakui pada saat pemotongan, contoh pencatatannya:</p>
     <figure class="table-shell">
       <div class="table-container">
-        <table class="doc-table" aria-label="Contoh jurnal ilustratif">
+        <table class="doc-table" data-caption="Illustrative Journal Entry" aria-label="Contoh jurnal ilustratif">
           <thead><tr><th scope="col">Akun</th><th scope="col">Debit (Rp)</th><th scope="col">Kredit (Rp)</th></tr></thead>
           <tbody>
             <tr><th scope="row">Consultancy expense / professional fee</th><td class="num">10.000.000</td><td class="num">—</td></tr>
@@ -1195,7 +1197,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 24px 40px;t
     </header>
     <figure class="table-shell">
       <div class="table-container">
-        <table class="doc-table tw-760" aria-label="Rekomendasi klasifikasi untuk Finance Department NGO">
+        <table class="doc-table tw-760" data-caption="Classification Matrix for Finance" aria-label="Rekomendasi klasifikasi untuk Finance Department NGO">
           <thead><tr><th scope="col">Kategori</th><th scope="col">Contoh hubungan</th><th scope="col">Dokumen utama</th></tr></thead>
           <tbody>
             <tr><td>A. Professional Consultancy</td><td>Individual Consultant, Financial Consultant, Legal Consultant, Research Consultant, Technical Expert.</td><td>Consultancy Agreement + TOR + Deliverables.</td></tr>
@@ -1280,7 +1282,8 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 24px 40px;t
 
 <script>
 /* TOC engine (reference behavior) + Theme + table search + per-table Copy/Excel.
-   Interface strings are English; document content remains Indonesian. */
+   Interface strings are English; document content remains Indonesian.
+   Table captions come from data-caption (unique phrases), not headings. */
 (function () {
 'use strict';
 
@@ -1556,6 +1559,10 @@ function tableTitle(table) {
   var h = sec && sec.querySelector('h2');
   return h ? h.textContent.replace(/\s+/g, ' ').trim() : 'Table';
 }
+function tableCaption(table) {
+  var c = table.getAttribute('data-caption');
+  return (c && c.trim()) ? c.trim() : tableTitle(table);
+}
 function tableAOA(table) {
   var aoa = [];
   for (var r = 0; r < table.rows.length; r++) {
@@ -1681,7 +1688,7 @@ function buildTableToolbars() {
     label.className = 'table-toolbar-label';
     label.setAttribute('data-decor', '');
     label.setAttribute('aria-hidden', 'true');
-    label.textContent = tableTitle(table);
+    label.textContent = tableCaption(table);
     var count = doc.createElement('span');
     count.className = 'row-count';
     count.setAttribute('data-decor', '');
