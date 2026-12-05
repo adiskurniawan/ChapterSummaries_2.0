@@ -1,17 +1,30 @@
 <!doctype html>
-<!-- Chat_0005_Bank_Charges_Allocation.html — rev3: Follow-Up Exchange and Preparation Notes removed;
-     transcript now ends at Key References. All [[n]] citation markers remain hyperlinked [n] citations and
-     Key References uses the benchmark's linked ref-card presentation (Chat_0004.html, inspected 2026-12-05).
+<!-- Chat_0005.html — rev4 (mobile correctness pass).
      Shared assets referenced unchanged: assets/style_chat.css, assets/script_chat.js (defer),
-     assets/xlsx.full.min.js (lazy, via script). Page-scoped overrides (documented, minimal): the shared CSS
-     contains a merged no-JavaScript fallback block (@media all) hiding .hero-actions, #backToTop, .sec-anchor,
-     .tv-search-wrap, .theme-btn; the html.js rules below restore them only when JavaScript is enabled.
-     .chat-row.assistant, a.cite and .bubble paragraph margins are additive page-scoped styles.
-     No shared file is edited. -->
+     assets/xlsx.full.min.js (lazy, loaded by the shared script). No shared file is modified.
+
+     Page-scoped fixes applied in this revision (all documented, all scoped to this document):
+     1. LAYOUT OVERFLOW / CLIPPING: #mainContent is max-width 920px border-box with 24px padding,
+        so its content box maxes out at 872px. The benchmark's .tw-900 tables (min-width 900px)
+        therefore overflowed the container while .table-container is overflow:visible at >=900px,
+        and body{overflow-x:clip} made the last column unreachable. Widest tables now use .tw-860,
+        and the 900-959px band keeps overflow-x:auto with static thead so nothing is ever clipped.
+     2. TOUCH TARGETS: TOC pills, toolbar buttons, section anchors, search clear and theme toggle
+        were 26-32px tall. On coarse pointers they are raised to >=38px (44px for hero actions).
+     3. PINNED ROW LABELS: wide tables keep their label column pinned while scrolling horizontally
+        (.pin-col, and .pin-2 for the two index-first tables), reusing the benchmark's sticky-col
+        mechanism with opaque striped backgrounds so no text ever shows through.
+     4. SCROLL AFFORDANCE: each scrollable table gets a palette-drawn draggable rail, an edge fade
+        and a one-time swipe hint. Rails/fades are data-decor so Copy text output is unaffected.
+     5. TEXT OVERFLOW: long URLs and domain chips can now break anywhere inside bubbles/cards.
+     6. LANDSCAPE PHONES: header compacts under 520px height so it does not eat the viewport.
+     7. The shared stylesheet's merged no-JS @media all block hides interactive controls
+        unconditionally; html.js rules restore them only when JavaScript is running.
+-->
 <html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="A comprehensive guide to bank charges allocation across projects, grants, and cost centres, with worked journals, donor rules, systems, and controls.">
 <title>Bank Charges Allocation — A Comprehensive Practical Guide</title>
@@ -19,18 +32,148 @@
 <script src="assets/script_chat.js" defer></script>
 <link rel="stylesheet" href="assets/style_chat.css">
 <style>
-/* Page-scoped overrides — see comment at top of file. */
+/* ============ 7. restore controls hidden by the shared no-JS fallback block ============ */
 html.js .hero-actions{display:flex!important}
 html.js #backToTop{display:block!important}
 html.js .sec-anchor{display:inline-flex!important}
 html.js .tv-search-wrap{display:flex!important}
 html.js .theme-btn{display:inline-flex!important}
+
+/* ============ document additions ============ */
 .chat-row.assistant .bubble{background:var(--surface);border-left:4px solid var(--acc-emerald);border-top-left-radius:4px}
 a.cite{font-size:.78em;font-weight:600;vertical-align:.3em;white-space:nowrap;text-decoration:none!important;color:var(--acc-blue)}
 a.cite:hover{text-decoration:underline!important}
 .bubble p{margin:.55em 0}
 .bubble p:first-child{margin-top:0}
 .bubble p:last-child{margin-bottom:0}
+.tw-860{min-width:860px}
+
+/* ============ 5. long-token overflow guards ============ */
+.bubble,.bubble a,.ref-card a,.ref-domain,.doc-section p,.doc-section li{overflow-wrap:anywhere}
+.ref-domain{max-width:100%}
+.table-shell,.tbl-viewport,.table-container{max-width:100%}
+
+/* ============ 1. never clip a wide table between 900 and 959px ============ */
+@media (min-width:900px) and (max-width:959px){
+  .table-container{overflow-x:auto}
+  .doc-table thead th{position:static}
+  .doc-table.sticky-col thead th:first-child,
+  .doc-table.pin-col thead th:first-child,
+  .doc-table.pin-2 thead th:nth-child(-n+2){position:sticky;top:0}
+}
+
+/* ============ 3. pinned label columns ============ */
+.doc-table.pin-col tbody :is(td,th):first-child,
+.doc-table.pin-2 tbody :is(td,th):nth-child(-n+2){position:sticky;z-index:2}
+.doc-table.pin-col tbody :is(td,th):first-child{left:0;width:148px;min-width:124px;max-width:164px;box-shadow:var(--sticky-shadow)}
+.doc-table.pin-2 tbody :is(td,th):first-child{left:0;width:44px;min-width:44px;max-width:44px;padding-left:8px;padding-right:8px}
+.doc-table.pin-2 tbody :is(td,th):nth-child(2){left:44px;width:148px;min-width:124px;max-width:164px;box-shadow:var(--sticky-shadow)}
+
+.doc-table.pin-col thead th:first-child,
+.doc-table.pin-2 thead th:nth-child(-n+2){position:sticky;top:0;z-index:4;background:var(--th-bg)}
+.doc-table.pin-col thead th:first-child{left:0;width:148px;min-width:124px;max-width:164px}
+.doc-table.pin-2 thead th:first-child{left:0;width:44px;min-width:44px;max-width:44px;padding-left:8px;padding-right:8px}
+.doc-table.pin-2 thead th:nth-child(2){left:44px;width:148px;min-width:124px;max-width:164px}
+
+.doc-table.pin-col tbody tr:nth-child(odd) :is(td,th):first-child,
+.doc-table.pin-2 tbody tr:nth-child(odd) :is(td,th):nth-child(-n+2){background:var(--row-odd)}
+.doc-table.pin-col tbody tr:nth-child(even) :is(td,th):first-child,
+.doc-table.pin-2 tbody tr:nth-child(even) :is(td,th):nth-child(-n+2){background:var(--row-even)}
+.doc-table.pin-col tbody tr:hover :is(td,th):first-child,
+.doc-table.pin-2 tbody tr:hover :is(td,th):nth-child(-n+2){background:var(--row-hover)}
+
+@media (min-width:960px){
+  .doc-table.pin-col thead th:first-child,
+  .doc-table.pin-2 thead th:nth-child(-n+2){top:var(--tv-header-h)}
+}
+@media (max-width:420px){
+  .doc-table.pin-col tbody :is(td,th):first-child,
+  .doc-table.pin-col thead th:first-child,
+  .doc-table.pin-2 tbody :is(td,th):nth-child(2),
+  .doc-table.pin-2 thead th:nth-child(2){width:126px;min-width:110px;max-width:136px}
+}
+
+/* ============ 4. scroll affordance: fade, rail, hint ============ */
+.tbl-viewport{position:relative}
+.tbl-viewport::after{
+  content:"";position:absolute;top:1px;right:1px;bottom:1px;width:42px;
+  border-radius:0 12px 12px 0;pointer-events:none;opacity:0;transition:opacity .2s var(--ease);
+  background:linear-gradient(270deg,var(--surface) 10%,rgba(255,255,255,0));
+}
+.table-shell.can-scroll:not(.at-end) .tbl-viewport::after{opacity:1}
+.tbl-rail{
+  position:relative;height:9px;margin:9px 2px 0;border-radius:999px;overflow:hidden;
+  background:var(--chip-bg);border:1px solid var(--chip-line);cursor:grab;touch-action:none;
+}
+.tbl-rail[hidden]{display:none}
+.tbl-rail.grabbing{cursor:grabbing}
+.tbl-rail-thumb{
+  position:absolute;top:0;bottom:0;left:0;min-width:30px;border-radius:999px;
+  background:linear-gradient(90deg,var(--acc-blue-2),var(--acc-cyan));
+  box-shadow:0 1px 5px rgba(37,99,235,.35);
+}
+.tbl-rail:hover .tbl-rail-thumb,.tbl-rail.grabbing .tbl-rail-thumb{
+  background:linear-gradient(90deg,var(--acc-blue),var(--acc-plum));
+}
+.tbl-hint{
+  margin:7px 2px 0;font:500 11.5px/1.35 var(--font-mono);letter-spacing:.02em;color:var(--acc-cyan);
+}
+.tbl-hint[hidden]{display:none}
+
+/* ============ 2. touch targets ============ */
+@media (pointer:coarse){
+  .toc-link{min-height:38px;padding:8px 12px}
+  #tocBar{padding:5px 2px 7px}
+  #searchBox{height:38px}
+  .theme-btn{min-height:38px}
+  #searchClear{width:32px;height:32px;right:4px}
+  .sec-anchor{width:38px;height:38px;opacity:.5}
+  .table-toolbar button{min-height:38px;padding:8px 12px}
+  .hero-actions button{min-height:44px}
+  .hero-quicklinks a{min-height:34px;align-items:center}
+  #backToTop{width:50px;height:50px}
+  .tbl-rail{height:12px}
+}
+@media (pointer:coarse) and (max-width:760px){
+  .theme-btn{width:38px}
+}
+/* keep the result counter clear of typed text on narrow screens */
+.tv-search-wrap:has(.search-count:not([hidden])) #searchBox{padding-right:112px}
+@media (max-width:560px){
+  .search-count{font-size:9.5px;padding:3px 5px}
+  .row-count{display:inline}
+}
+
+/* ============ 6. landscape phones + small-screen density ============ */
+@media (max-height:520px) and (orientation:landscape){
+  .toc-header-inner{padding:4px 12px;gap:3px}
+  .toc-link{min-height:30px;padding:5px 10px}
+  #tocBar{padding:2px 2px 4px}
+  #searchBox,.theme-btn{height:30px;min-height:30px}
+  .hero{padding:24px 0 16px}
+  .doc-section{margin:30px 0}
+}
+@media (max-width:600px){
+  .doc-section{margin:40px 0}
+  .sec-head{margin-bottom:14px;padding-bottom:10px}
+  .doc-section h3{margin:22px 0 8px}
+}
+@media (max-width:420px){
+  .bubble{padding:11px 13px}
+  .callout{padding:12px 13px;gap:10px}
+  .ref-card{padding:12px 13px 12px 46px}
+  .ref-card::before{left:11px;top:13px}
+  .closing-panel{padding:16px 15px}
+  .table-toolbar{gap:8px}
+}
+@media print{
+  .tbl-rail,.tbl-hint{display:none!important}
+  .tbl-viewport::after{display:none!important}
+  .doc-table.pin-col tbody :is(td,th):first-child,
+  .doc-table.pin-2 tbody :is(td,th):nth-child(-n+2),
+  .doc-table.pin-col thead th:first-child,
+  .doc-table.pin-2 thead th:nth-child(-n+2){position:static!important;box-shadow:none!important}
+}
 </style>
 </head>
 <body id="top">
@@ -55,11 +198,6 @@ a.cite:hover{text-decoration:underline!important}
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14A8 8 0 1 1 10 4a7 7 0 0 0 10 10z"/></symbol>
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></symbol>
-<symbol id="i-coins" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
-<symbol id="i-percent" viewBox="0 0 24 24"><path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></symbol>
-<symbol id="i-cycle" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></symbol>
-<symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></symbol>
-<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></symbol>
 <symbol id="i-quote" viewBox="0 0 24 24"><path d="M8 6c-2.5 1-4 3-4 6v6h6v-6H6c0-2.5 1-4 3-5zM18 6c-2.5 1-4 3-4 6v6h6v-6h-4c0-2.5 1-4 3-5z"/></symbol>
 </svg>
 <a class="skip-link" href="#conversation">Skip to content</a>
@@ -161,8 +299,8 @@ a.cite:hover{text-decoration:underline!important}
     </header>
     <p><strong>Bank charges (biaya administrasi bank / biaya transaksi bank)</strong> are fees a bank levies for maintaining accounts and executing transactions. They are <strong>not</strong> interest, and <strong>not</strong> exchange-rate differences — keep these three separate in the ledger.</p>
     <figure class="table-shell">
-      <div class="table-container">
-        <table class="doc-table tw-900" data-caption="Bank Charge Types and Indicative Costs" aria-label="Bank Charge Types and Indicative Costs">
+      <div class="tbl-viewport"><div class="table-container">
+        <table class="doc-table pin-2 tw-860" data-caption="Bank Charge Types and Indicative Costs" aria-label="Bank Charge Types and Indicative Costs">
           <thead><tr><th scope="col">No.</th><th scope="col">Charge type</th><th scope="col">Typical trigger</th><th scope="col">Indicative cost (Indonesia)</th></tr></thead>
           <tbody>
             <tr><td class="idx">1</td><td>Account admin fee (biaya administrasi rekening)</td><td>Monthly, per account</td><td>Rp10,000–Rp50,000/month</td></tr>
@@ -181,7 +319,7 @@ a.cite:hover{text-decoration:underline!important}
             <tr><td class="idx">14</td><td>Bank confirmation / statement fees</td><td>Audit confirmations, duplicates</td><td>Per request</td></tr>
           </tbody>
         </table>
-      </div>
+      </div></div>
     </figure>
     <p><strong>Distinguish carefully:</strong></p>
     <ul>
@@ -201,15 +339,15 @@ a.cite:hover{text-decoration:underline!important}
     <p><strong>Recognition.</strong> Bank charges are expensed when incurred (accrual basis), normally evidenced by the bank statement or debit advice.</p>
     <p><strong>Basic journal:</strong></p>
     <figure class="table-shell">
-      <div class="table-container">
-        <table class="doc-table tw-520" data-caption="Basic Bank Charge Journal" aria-label="Basic Bank Charge Journal">
+      <div class="tbl-viewport"><div class="table-container">
+        <table class="doc-table pin-col tw-520" data-caption="Basic Bank Charge Journal" aria-label="Basic Bank Charge Journal">
           <thead><tr><th scope="col">Account</th><th scope="col">Debit</th><th scope="col">Credit</th></tr></thead>
           <tbody>
             <tr><td>Bank charges expense</td><td class="num">Rp XXX</td><td class="num">—</td></tr>
             <tr><td>Cash at bank</td><td class="num">—</td><td class="num">Rp XXX</td></tr>
           </tbody>
         </table>
-      </div>
+      </div></div>
     </figure>
     <p><strong>Presentation.</strong></p>
     <ul>
@@ -236,8 +374,8 @@ a.cite:hover{text-decoration:underline!important}
     </header>
     <p><strong>Allocation = assigning each bank charge to the cost object that caused or benefited from it</strong>, instead of dumping everything into one overhead account. Cost allocation assigns a portion of shared or indirect costs to the cost centers — programs, departments, or locations — that they benefit <a class="cite" href="https://www.nonprofitaccountingbasics.org/cost-allocations-basics" target="_blank" rel="noopener" aria-label="Source 5: Nonprofit Accounting Basics">[5]</a>.</p>
     <figure class="table-shell">
-      <div class="table-container">
-        <table class="doc-table tw-620" data-caption="Cost Objects for Bank Charges" aria-label="Cost Objects for Bank Charges">
+      <div class="tbl-viewport"><div class="table-container">
+        <table class="doc-table pin-col tw-620" data-caption="Cost Objects for Bank Charges" aria-label="Cost Objects for Bank Charges">
           <thead><tr><th scope="col">Cost object</th><th scope="col">Typical question answered</th></tr></thead>
           <tbody>
             <tr><td>Project / grant / donor</td><td>"How much of our bank fees can we charge to Donor A?"</td></tr>
@@ -247,7 +385,7 @@ a.cite:hover{text-decoration:underline!important}
             <tr><td>Program vs. G&amp;A vs. fundraising</td><td>"How do fees appear in the functional expense matrix?"</td></tr>
           </tbody>
         </table>
-      </div>
+      </div></div>
     </figure>
     <p><strong>Why it matters:</strong> full cost recovery and honest program costs, donor compliance and audit defensibility, fair sharing between funders, and budget control — funders expect each award to pay only its fair share of indirect costs <a class="cite" href="https://www.nonprofitaccountingbasics.org/cost-allocations-basics" target="_blank" rel="noopener" aria-label="Source 5: Nonprofit Accounting Basics">[5]</a>.</p>
   </section>
@@ -275,8 +413,8 @@ a.cite:hover{text-decoration:underline!important}
     </header>
     <p>Pick the driver that best reflects <strong>cause or benefit</strong>, document it, and apply it <strong>consistently</strong> across all programs and funders <a class="cite" href="https://www.nonprofitaccountingbasics.org/cost-allocations-basics" target="_blank" rel="noopener" aria-label="Source 5: Nonprofit Accounting Basics">[5]</a>.</p>
     <figure class="table-shell">
-      <div class="table-container">
-        <table class="doc-table sticky-col tw-900" data-caption="Allocation Bases and Drivers" aria-label="Allocation Bases and Drivers">
+      <div class="tbl-viewport"><div class="table-container">
+        <table class="doc-table sticky-col tw-860" data-caption="Allocation Bases and Drivers" aria-label="Allocation Bases and Drivers">
           <thead><tr><th scope="col">Base</th><th scope="col">How it works</th><th scope="col">Best for</th><th scope="col">Watch-outs</th></tr></thead>
           <tbody>
             <tr><th scope="row"><strong>Transaction count</strong></th><td>Pool × (project's payments ÷ total payments)</td><td>Transfer-fee pools</td><td>Count only fee-generating transactions</td></tr>
@@ -289,7 +427,7 @@ a.cite:hover{text-decoration:underline!important}
             <tr><th scope="row"><strong>Source-tagging</strong></th><td>Fee follows the tagged payment</td><td>Real-time allocation at payment entry</td><td>Needs discipline in the payment workflow</td></tr>
           </tbody>
         </table>
-      </div>
+      </div></div>
     </figure>
     <p>The logic parallels standard usage-based allocation: if 3 of 12 gallons benefit Award A, charge A 25% — if 24 of 60 transfers belong to Project A, charge A 40% of the transfer-fee pool <a class="cite" href="https://finance.uw.edu/pafc/spending/cost-allocation" target="_blank" rel="noopener" aria-label="Source 29: University of Washington Cost Allocation">[29]</a>.</p>
   </section>
@@ -322,8 +460,8 @@ a.cite:hover{text-decoration:underline!important}
     <h3>Example A — NGO, one shared IDR account, three projects + administration (November 2026)</h3>
     <p><strong>Charges per statement:</strong></p>
     <figure class="table-shell">
-      <div class="table-container">
-        <table class="doc-table tw-680" data-caption="Example A — Charges per Statement" aria-label="Example A Charges per Statement">
+      <div class="tbl-viewport"><div class="table-container">
+        <table class="doc-table pin-col tw-680" data-caption="Example A — Charges per Statement" aria-label="Example A Charges per Statement">
           <thead><tr><th scope="col">Charge</th><th scope="col">Amount</th><th scope="col">Treatment</th></tr></thead>
           <tbody>
             <tr><td>Monthly account admin fee</td><td class="num">Rp150,000</td><td>Shared pool</td></tr>
@@ -333,12 +471,12 @@ a.cite:hover{text-decoration:underline!important}
             <tr><td><strong>Total</strong></td><td class="num"><strong>Rp680,000</strong></td><td></td></tr>
           </tbody>
         </table>
-      </div>
+      </div></div>
     </figure>
     <p><strong>Step 1 — Post charges (from reconciliation):</strong></p>
     <figure class="table-shell">
-      <div class="table-container">
-        <table class="doc-table tw-680" data-caption="Example A — Step 1 Posting Journal" aria-label="Example A Step 1 Posting Journal">
+      <div class="tbl-viewport"><div class="table-container">
+        <table class="doc-table pin-col tw-680" data-caption="Example A — Step 1 Posting Journal" aria-label="Example A Step 1 Posting Journal">
           <thead><tr><th scope="col">Account (cost center)</th><th scope="col">Debit (Rp)</th><th scope="col">Credit (Rp)</th></tr></thead>
           <tbody>
             <tr><td>Bank charges – Project A</td><td class="num">60,000</td><td class="num">—</td></tr>
@@ -350,12 +488,12 @@ a.cite:hover{text-decoration:underline!important}
             <tr><td>Bank – operational account</td><td class="num">—</td><td class="num">680,000</td></tr>
           </tbody>
         </table>
-      </div>
+      </div></div>
     </figure>
     <p><strong>Step 2 — Allocate the pool by expenditure</strong> (A Rp500m, B Rp300m, C Rp150m, Admin Rp50m → 50/30/15/5%):</p>
     <figure class="table-shell">
-      <div class="table-container">
-        <table class="doc-table tw-680" data-caption="Example A — Step 2 Allocation Journal" aria-label="Example A Step 2 Allocation Journal">
+      <div class="tbl-viewport"><div class="table-container">
+        <table class="doc-table pin-col tw-680" data-caption="Example A — Step 2 Allocation Journal" aria-label="Example A Step 2 Allocation Journal">
           <thead><tr><th scope="col">Account</th><th scope="col">Debit (Rp)</th><th scope="col">Credit (Rp)</th></tr></thead>
           <tbody>
             <tr><td>Bank charges – Project A (50%)</td><td class="num">75,000</td><td class="num">—</td></tr>
@@ -365,12 +503,12 @@ a.cite:hover{text-decoration:underline!important}
             <tr><td>Bank charges – shared pool</td><td class="num">—</td><td class="num">150,000</td></tr>
           </tbody>
         </table>
-      </div>
+      </div></div>
     </figure>
     <p><strong>Result (pool now zero):</strong></p>
     <figure class="table-shell">
-      <div class="table-container">
-        <table class="doc-table tw-680" data-caption="Example A — Allocation Result" aria-label="Example A Allocation Result">
+      <div class="tbl-viewport"><div class="table-container">
+        <table class="doc-table pin-col tw-680" data-caption="Example A — Allocation Result" aria-label="Example A Allocation Result">
           <thead><tr><th scope="col">Cost object</th><th scope="col">Direct</th><th scope="col">Allocated</th><th scope="col">Total</th></tr></thead>
           <tbody>
             <tr><td>Project A</td><td class="num">60,000</td><td class="num">75,000</td><td class="num">135,000</td></tr>
@@ -381,14 +519,14 @@ a.cite:hover{text-decoration:underline!important}
             <tr><td><strong>Total</strong></td><td class="num"><strong>530,000</strong></td><td class="num"><strong>150,000</strong></td><td class="num"><strong>680,000</strong> ✓</td></tr>
           </tbody>
         </table>
-      </div>
+      </div></div>
     </figure>
     <h3>Example B — Dedicated grant account</h3>
     <p>Donor X requires a separate account. Statement shows Rp85,000 of fees → <strong>Dr</strong> Bank charges – Grant X 85,000; <strong>Cr</strong> Bank – Grant X 85,000. Everything is direct; no driver needed. This is why donors and finance teams prefer dedicated accounts: the audit trail is the statement itself.</p>
     <h3>Example C — Who bears the transfer fee: OUR / SHA / BEN</h3>
     <figure class="table-shell">
-      <div class="table-container">
-        <table class="doc-table tw-760" data-caption="SWIFT Charge Codes OUR SHA BEN" aria-label="SWIFT Charge Codes OUR SHA BEN">
+      <div class="tbl-viewport"><div class="table-container">
+        <table class="doc-table pin-col tw-760" data-caption="SWIFT Charge Codes OUR SHA BEN" aria-label="SWIFT Charge Codes OUR SHA BEN">
           <thead><tr><th scope="col">SWIFT code</th><th scope="col">Who pays</th><th scope="col">Effect</th></tr></thead>
           <tbody>
             <tr><td><strong>OUR</strong></td><td>Remitter pays all fees</td><td>Beneficiary receives full amount; fees are your expense, tagged to the paying project</td></tr>
@@ -396,7 +534,7 @@ a.cite:hover{text-decoration:underline!important}
             <tr><td><strong>BEN</strong></td><td>Beneficiary pays all fees</td><td>Amount arrives net of all charges</td></tr>
           </tbody>
         </table>
-      </div>
+      </div></div>
     </figure>
     <p><strong>Trap:</strong> with SHA/BEN a partner or supplier receives less than invoiced — your payable stays open. Either gross-up/top-up per contract, or obtain written acceptance of net settlement; never silently clear the shortfall to "bank charges." Some ERP flows formalize this: Oracle's Asia/Pacific payment feature lets you deduct bank charges from supplier payments, auto-generating entries through a discount-type account, with a manual entry when the charge hits the bank statement <a class="cite" href="https://docs.oracle.com/en/cloud/saas/financials/26d/fauap/how-bank-charges-are-accounted.html" target="_blank" rel="noopener" aria-label="Source 11: Oracle How Bank Charges Are Accounted">[11]</a>.</p>
   </section>
@@ -409,8 +547,8 @@ a.cite:hover{text-decoration:underline!important}
     </header>
     <p><strong>The grant agreement overrides your internal policy.</strong> Check eligibility before charging anything to a donor.</p>
     <figure class="table-shell">
-      <div class="table-container">
-        <table class="doc-table tw-760" data-caption="Donor Framework Rules of Thumb" aria-label="Donor Framework Rules of Thumb">
+      <div class="tbl-viewport"><div class="table-container">
+        <table class="doc-table pin-col tw-760" data-caption="Donor Framework Rules of Thumb" aria-label="Donor Framework Rules of Thumb">
           <thead><tr><th scope="col">Framework</th><th scope="col">Rule of thumb</th></tr></thead>
           <tbody>
             <tr><td><strong>Horizon Europe</strong></td><td>Bank charges for transfers <em>from</em> the EU Commission are <strong>non-eligible</strong>, as are currency exchange losses <a class="cite" href="https://www.ffg.at/en/europe/heu/legal-financial/theme_eligible-costs" target="_blank" rel="noopener" aria-label="Source 33: FFG Horizon Europe eligible costs">[33]</a></td></tr>
@@ -420,7 +558,7 @@ a.cite:hover{text-decoration:underline!important}
             <tr><td><strong>Any donor</strong></td><td>Allocate shared costs so each funder pays only its fair share, using a consistent, documented method <a class="cite" href="https://www.nonprofitaccountingbasics.org/cost-allocations-basics" target="_blank" rel="noopener" aria-label="Source 5: Nonprofit Accounting Basics">[5]</a></td></tr>
           </tbody>
         </table>
-      </div>
+      </div></div>
     </figure>
     <p><strong>Practical compliance rules:</strong></p>
     <ul>
@@ -439,8 +577,8 @@ a.cite:hover{text-decoration:underline!important}
       <button type="button" class="sec-anchor" data-anchor="systems" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
     </header>
     <figure class="table-shell">
-      <div class="table-container">
-        <table class="doc-table tw-760" data-caption="Accounting System Mechanisms" aria-label="Accounting System Mechanisms">
+      <div class="tbl-viewport"><div class="table-container">
+        <table class="doc-table pin-col tw-760" data-caption="Accounting System Mechanisms" aria-label="Accounting System Mechanisms">
           <thead><tr><th scope="col">System</th><th scope="col">Mechanism</th></tr></thead>
           <tbody>
             <tr><td><strong>ERPNext</strong></td><td><em>Cost Center Allocation</em>: post to one main cost center; the system splits the GL amount to receiving cost centers by submitted percentages totaling 100% (e.g., 50/30/20), effective from a "Valid From" date; the transaction total never changes, only the cost-center classification <a class="cite" href="https://docs.frappe.io/erpnext/cost_center_allocation" target="_blank" rel="noopener" aria-label="Source 9: ERPNext Cost Center Allocation">[9]</a></td></tr>
@@ -449,7 +587,7 @@ a.cite:hover{text-decoration:underline!important}
             <tr><td><strong>QuickBooks / Xero</strong></td><td>No built-in allocation engine → monthly allocation journal entry with classes/tracking categories per cost center <a class="cite" href="https://www.nonprofitaccountingbasics.org/cost-allocations-basics" target="_blank" rel="noopener" aria-label="Source 5: Nonprofit Accounting Basics">[5]</a></td></tr>
           </tbody>
         </table>
-      </div>
+      </div></div>
     </figure>
     <p><strong>System design tips:</strong></p>
     <ul>
@@ -487,8 +625,8 @@ a.cite:hover{text-decoration:underline!important}
       <button type="button" class="sec-anchor" data-anchor="pitfalls" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
     </header>
     <figure class="table-shell">
-      <div class="table-container">
-        <table class="doc-table tw-760" data-caption="Common Pitfalls and Consequences" aria-label="Common Pitfalls and Consequences">
+      <div class="tbl-viewport"><div class="table-container">
+        <table class="doc-table pin-2 tw-760" data-caption="Common Pitfalls and Consequences" aria-label="Common Pitfalls and Consequences">
           <thead><tr><th scope="col">No.</th><th scope="col">Mistake</th><th scope="col">Consequence</th></tr></thead>
           <tbody>
             <tr><td class="idx">1</td><td>All fees dumped into admin overhead</td><td>Understated program costs; lost cost recovery</td></tr>
@@ -505,7 +643,7 @@ a.cite:hover{text-decoration:underline!important}
             <tr><td class="idx">12</td><td>VAT on fees ignored or misclassified</td><td>Input-tax errors; wrong allocation totals <a class="cite" href="https://www.instagram.com/p/DfWPCMhC2pc/" target="_blank" rel="noopener" aria-label="Source 75: PPN on service fees only">[75]</a></td></tr>
           </tbody>
         </table>
-      </div>
+      </div></div>
     </figure>
   </section>
 
@@ -560,5 +698,119 @@ a.cite:hover{text-decoration:underline!important}
 
 <button type="button" id="backToTop" aria-label="Back to top" title="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button>
 <div class="toast-root" id="toastRoot" role="status" aria-live="polite" aria-atomic="false"></div>
+
+<script>
+/* Page-scoped: horizontal scroll affordance for tables (rail + edge fade + one-time hint).
+   Independent of the shared viewer script; fixed listeners only, no per-interaction allocation. */
+(function () {
+  'use strict';
+  var shells = Array.prototype.slice.call(document.querySelectorAll('.table-shell'));
+  if (!shells.length) return;
+  var items = [];
+
+  shells.forEach(function (shell) {
+    var c = shell.querySelector('.table-container');
+    var t = shell.querySelector('table');
+    if (!c || !t) return;
+
+    var rail = document.createElement('div');
+    rail.className = 'tbl-rail';
+    rail.setAttribute('data-decor', '');
+    rail.setAttribute('aria-hidden', 'true');
+    rail.hidden = true;
+    var thumb = document.createElement('span');
+    thumb.className = 'tbl-rail-thumb';
+    rail.appendChild(thumb);
+
+    var hint = document.createElement('p');
+    hint.className = 'tbl-hint';
+    hint.setAttribute('data-decor', '');
+    hint.textContent = 'Swipe or drag the bar to see every column →';
+    hint.hidden = true;
+
+    shell.appendChild(rail);
+    shell.appendChild(hint);
+
+    var o = { shell: shell, c: c, t: t, rail: rail, thumb: thumb, hint: hint, seen: false, dragging: false };
+    items.push(o);
+
+    c.addEventListener('scroll', function () {
+      if (!o.seen && c.scrollLeft > 6) { o.seen = true; }
+      sync(o);
+    }, { passive: true });
+
+    function seek(ev) {
+      var max = c.scrollWidth - c.clientWidth;
+      if (max <= 0) return;
+      var rect = rail.getBoundingClientRect();
+      var tw = thumb.offsetWidth || 30;
+      var track = Math.max(1, rect.width - tw);
+      var x = ev.clientX - rect.left - tw / 2;
+      x = Math.max(0, Math.min(track, x));
+      c.scrollLeft = (x / track) * max;
+    }
+    rail.addEventListener('pointerdown', function (ev) {
+      if (c.scrollWidth - c.clientWidth <= 2) return;
+      o.dragging = true;
+      o.seen = true;
+      rail.classList.add('grabbing');
+      try { rail.setPointerCapture(ev.pointerId); } catch (e) {}
+      seek(ev);
+      ev.preventDefault();
+    });
+    rail.addEventListener('pointermove', function (ev) { if (o.dragging) seek(ev); });
+    function stop() { o.dragging = false; rail.classList.remove('grabbing'); }
+    rail.addEventListener('pointerup', stop);
+    rail.addEventListener('pointercancel', stop);
+    rail.addEventListener('lostpointercapture', stop);
+  });
+
+  function sync(o) {
+    var max = o.c.scrollWidth - o.c.clientWidth;
+    var scrollable = max > 2;
+    o.shell.classList.toggle('can-scroll', scrollable);
+    o.rail.hidden = !scrollable;
+    o.hint.hidden = !scrollable || o.seen;
+    if (!scrollable) {
+      o.shell.classList.remove('at-end', 'at-start');
+      return;
+    }
+    var rw = o.rail.clientWidth;
+    var tw = Math.max(30, Math.round((o.c.clientWidth / o.c.scrollWidth) * rw));
+    tw = Math.min(tw, rw);
+    var track = Math.max(0, rw - tw);
+    var x = max > 0 ? (o.c.scrollLeft / max) * track : 0;
+    o.thumb.style.width = tw + 'px';
+    o.thumb.style.transform = 'translateX(' + x.toFixed(2) + 'px)';
+    o.shell.classList.toggle('at-start', o.c.scrollLeft <= 2);
+    o.shell.classList.toggle('at-end', o.c.scrollLeft >= max - 2);
+  }
+
+  var pending = false;
+  function syncAll() {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(function () {
+      pending = false;
+      for (var i = 0; i < items.length; i++) { try { sync(items[i]); } catch (e) {} }
+    });
+  }
+
+  window.addEventListener('resize', syncAll, { passive: true });
+  window.addEventListener('orientationchange', function () { setTimeout(syncAll, 220); }, { passive: true });
+  window.addEventListener('load', syncAll);
+
+  if (window.ResizeObserver) {
+    var ro = new ResizeObserver(syncAll);
+    items.forEach(function (o) { ro.observe(o.t); ro.observe(o.c); });
+  }
+  var sb = document.getElementById('searchBox');
+  if (sb) { sb.addEventListener('input', function () { setTimeout(syncAll, 220); }); }
+  var sc = document.getElementById('searchClear');
+  if (sc) { sc.addEventListener('click', function () { setTimeout(syncAll, 220); }); }
+
+  syncAll();
+})();
+</script>
 </body>
 </html>
