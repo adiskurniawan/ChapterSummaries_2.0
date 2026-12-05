@@ -1,155 +1,240 @@
-<!-- Chat_0001.html — rev8: table captions enlarged (13.5px semibold titles with accent marker) and rewritten as unique phrases via data-caption; no duplicates of section headings. Everything else unchanged from rev7. -->
-<!doctype html>
-<html lang="en" class="no-js">
+<!DOCTYPE html>
+<!--
+  Chat_0004.html — Tables Viewer v2.1
+  Location : D:\Dropbox\Projects\tables_viewer_v2_1\output_combined\Chat_0004.html
+  Assets   : D:\Dropbox\Projects\tables_viewer_v2_1\output_combined\assets\
+             style_chat.css · script_chat.js · xlsx.full.min.js (lazy-loaded by the engine)
+
+  REPAIR NOTE (why the search bar was missing)
+  assets/style_chat.css carries the benchmark's <noscript> fallback inside "@media all",
+  so ".tv-search-wrap, .theme-btn, .hero-actions, #backToTop, .sec-anchor" were forced to
+  display:none even with JavaScript running. The small screen-only repair layer below
+  restores them when scripting is active (html.js is set pre-paint), keeps the real
+  no-JS fallback intact, and stops author "button{display:inline-flex}" from overriding
+  the [hidden] attribute on #searchClear. No asset file needs to be edited.
+-->
+<html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Panduan praktis bentuk kerja sama NGO dengan orang perseorangan di Indonesia: kontrak, ketenagakerjaan, procurement, pembayaran, pajak, akuntansi, pengendalian internal, dan audit.">
+<meta name="description" content="Panduan praktis bentuk kerja sama NGO dengan orang perseorangan di Indonesia: konsultan perorangan, tenaga ahli, penyedia jasa, narasumber, mitra, relawan, hibah, dan hubungan kerja — dari kontrak, procurement, pajak, akuntansi, hingga audit.">
 <title>Bentuk Kerja Sama NGO dengan Orang Perseorangan di Indonesia</title>
-<script src="assets/script_chat.js" defer></script>
+
 <link rel="stylesheet" href="assets/style_chat.css">
 
-</head>
-<body id="top">
+<style>
+/* ── Repair layer · screen only, so @media print rules stay untouched ───────── */
+[hidden]{display:none!important}
+@media screen{
+  html.js .tv-search-wrap{display:flex!important}
+  html.js .theme-btn{display:inline-flex!important}
+  html.js .hero-actions{display:flex!important}
+  html.js #backToTop{display:inline-flex!important}
+  html.js .sec-anchor{display:inline-flex!important}
+}
+</style>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
-  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
-  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
-  <symbol id="i-scope" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></symbol>
-  <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
-  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
-  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
-  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></symbol>
-  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
-  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
-  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
-  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M8 21h8M4 7h16"/><path d="M6 7l-3 7a3.2 3.2 0 0 0 6 0L6 7z"/><path d="M18 7l-3 7a3.2 3.2 0 0 0 6 0l-3-7z"/></symbol>
-  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+<script>
+/* Pre-paint bootstrap: marks scripting as available (gates the repair layer)
+   and applies the stored theme before first paint. The full engine stays external. */
+(function(){var d=document.documentElement;d.className+=" js";
+try{var m=localStorage.getItem("uiMode");
+if(m==="dark")d.setAttribute("data-theme","dark");
+else if(m==="light")d.setAttribute("data-theme","light");}catch(e){}})();
+</script>
+</head>
+
+<body>
+
+<!-- ── icon sprite ─────────────────────────────────────────────────────────── -->
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
-  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></symbol>
-  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></symbol>
-  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
-  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-alert-oct" viewBox="0 0 24 24"><path d="M7.9 2h8.2L22 7.9v8.2L16.1 22H7.9L2 16.1V7.9z"/><path d="M12 8v4M12 16h.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 007.5.5l3-3a5 5 0 00-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 00-7.5-.5l-3 3a5 5 0 007 7l1.7-1.7"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><path d="M15 3h6v6M10 14L21 3"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+  <symbol id="i-book-open" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 014 4v12a3 3 0 00-3-3H2z"/><path d="M22 4h-6a4 4 0 00-4 4v12a3 3 0 013-3h7z"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2l9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5M3 17l9 5 9-5"/></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v4M8 22h8"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 2h6M10 2v6L4.5 18A2 2 0 006.2 21h11.6a2 2 0 001.7-3L14 8V2"/><path d="M7.5 15h9"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 5.6a5 5 0 00-7.1 0L12 7.3l-1.7-1.7a5 5 0 10-7.1 7.1L12 21.5l8.8-8.8a5 5 0 000-7.1z"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/><path d="M12 8S10.5 3 8 3a2.5 2.5 0 000 5M12 8s1.5-5 4-5a2.5 2.5 0 010 5"/></symbol>
+  <symbol id="i-user-check" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M16 11l2 2 4-4"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M8 21h8M4 7h16M6 7l-3 6a3 3 0 006 0zM18 7l-3 6a3 3 0 006 0z"/></symbol>
+  <symbol id="i-percent" viewBox="0 0 24 24"><path d="M19 5L5 19"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></symbol>
+  <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4a2 2 0 012-2h2a2 2 0 012 2v1H9z"/><path d="M9 11h6M9 15h4"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-coins" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 01-9 8.4 9 9 0 01-4-.9L3 21l1.9-4.5A8.4 8.4 0 013 11.5a8.4 8.4 0 019-8.4 8.4 8.4 0 019 8.4z"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 010 18a15 15 0 010-18z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
 </svg>
 
-<a class="skip-link" href="#conversation">Skip to content</a>
 <div class="bg-mesh" aria-hidden="true"></div>
 <div class="bg-grain" aria-hidden="true"></div>
+<span id="top" class="anchor-point" aria-hidden="true"></span>
+<a class="skip-link" href="#conversation">Skip to content</a>
 
-<!-- STICKY HEADER -->
+<!-- ── sticky header · brand + search + theme + TOC ────────────────────────── -->
 <header id="stickyMainHeader">
-  <span id="daftar-isi" class="anchor-point" aria-hidden="true"></span>
   <div class="toc-header-inner">
     <div class="toc-toprow">
-      <div class="toc-brand">
-        <svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>
-        <div class="toc-brand-text"><strong>Contents</strong><span>20 sections</span></div>
-      </div>
+
+      <a class="toc-brand" href="#daftar-isi" title="Back to contents">
+        <svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>
+        <span class="toc-brand-text"><strong>Contents</strong><span>20 sections</span></span>
+      </a>
+
       <div class="tv-search-wrap" id="searchWrap">
         <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
-        <input id="searchBox" type="search" placeholder="Search tables…" aria-label="Search all tables" autocomplete="off" spellcheck="false">
-        <span id="searchCount" class="search-count" role="status" aria-live="polite" hidden></span>
-        <button type="button" id="searchClear" aria-label="Clear search" hidden><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
-        <kbd class="search-kbd" id="searchKbd" aria-hidden="true" title="Press / to focus search">/</kbd>
+        <input id="searchBox" type="search" placeholder="Search tables…" autocomplete="off" spellcheck="false" aria-label="Search rows across all tables">
+        <span class="search-count" id="searchCount" hidden></span>
+        <button id="searchClear" type="button" hidden aria-label="Clear search" title="Clear search">
+          <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+        </button>
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
       </div>
-      <button type="button" id="modeBtn" class="theme-btn" aria-pressed="false" title="Toggle light / dark theme">
+
+      <button id="modeBtn" class="theme-btn" type="button" aria-pressed="false" title="Switch to dark theme">
         <svg class="icon" aria-hidden="true"><use id="modeIcon" href="#i-moon"/></svg><span>Theme</span>
       </button>
+
     </div>
+
     <div class="toc-scroll-wrap">
-      <nav id="tocBar" lang="id" aria-label="Daftar isi dokumen">
+      <div class="toc-fade left" aria-hidden="true"></div>
+      <nav id="tocBar" aria-label="Table of contents">
         <ul>
-          <li style="--i:0;--acc:var(--acc-blue)"><a class="toc-link" href="#conversation"><span class="toc-num" aria-hidden="true">•</span>Awal percakapan</a></li>
-          <li style="--i:1;--acc:var(--acc-blue)"><a class="toc-link" href="#overview"><span class="toc-num" aria-hidden="true">1</span>Gambaran umum</a></li>
-          <li style="--i:2;--acc:var(--acc-blue)"><a class="toc-link" href="#consultant"><span class="toc-num" aria-hidden="true">2</span>Konsultan perorangan</a></li>
-          <li style="--i:3;--acc:var(--acc-blue)"><a class="toc-link" href="#expert"><span class="toc-num" aria-hidden="true">3</span>Tenaga ahli</a></li>
-          <li style="--i:4;--acc:var(--acc-cyan)"><a class="toc-link" href="#service"><span class="toc-num" aria-hidden="true">4</span>Penyedia jasa</a></li>
-          <li style="--i:5;--acc:var(--acc-blue)"><a class="toc-link" href="#speaker"><span class="toc-num" aria-hidden="true">5</span>Narasumber / trainer</a></li>
-          <li style="--i:6;--acc:var(--acc-cyan)"><a class="toc-link" href="#research"><span class="toc-num" aria-hidden="true">6</span>Peneliti / evaluator</a></li>
-          <li style="--i:7;--acc:var(--acc-plum)"><a class="toc-link" href="#partner"><span class="toc-num" aria-hidden="true">7</span>Mitra pelaksana</a></li>
-          <li style="--i:8;--acc:var(--acc-emerald)"><a class="toc-link" href="#volunteer"><span class="toc-num" aria-hidden="true">8</span>Relawan</a></li>
-          <li style="--i:9;--acc:var(--acc-emerald)"><a class="toc-link" href="#grant"><span class="toc-num" aria-hidden="true">9</span>Penerima hibah / fellow</a></li>
-          <li style="--i:10;--acc:var(--acc-plum)"><a class="toc-link" href="#employment"><span class="toc-num" aria-hidden="true">10</span>Karyawan</a></li>
-          <li style="--i:11;--acc:var(--acc-blue)"><a class="toc-link" href="#comparison"><span class="toc-num" aria-hidden="true">11</span>Perbandingan bentuk</a></li>
-          <li style="--i:12;--acc:var(--acc-plum)"><a class="toc-link" href="#law"><span class="toc-num" aria-hidden="true">12</span>Kerangka hukum</a></li>
-          <li style="--i:13;--acc:var(--acc-amber)"><a class="toc-link" href="#tax"><span class="toc-num" aria-hidden="true">13</span>Pajak</a></li>
-          <li style="--i:14;--acc:var(--acc-amber)"><a class="toc-link" href="#documents"><span class="toc-num" aria-hidden="true">14</span>Dokumen pendukung</a></li>
-          <li style="--i:15;--acc:var(--acc-plum)"><a class="toc-link" href="#agreement"><span class="toc-num" aria-hidden="true">15</span>Struktur kontrak</a></li>
-          <li style="--i:16;--acc:var(--acc-red)"><a class="toc-link" href="#risks"><span class="toc-num" aria-hidden="true">16</span>Risiko audit</a></li>
-          <li style="--i:17;--acc:var(--acc-cyan)"><a class="toc-link" href="#accounting"><span class="toc-num" aria-hidden="true">17</span>Akuntansi dan kontrol</a></li>
-          <li style="--i:18;--acc:var(--acc-emerald)"><a class="toc-link" href="#recommendation"><span class="toc-num" aria-hidden="true">18</span>Rekomendasi klasifikasi</a></li>
-          <li style="--i:19;--acc:var(--acc-blue)"><a class="toc-link" href="#references"><span class="toc-num" aria-hidden="true">19</span>Referensi</a></li>
+          <li style="--i:0"><a class="toc-link" href="#conversation" style="--acc:var(--acc-plum)"><span class="toc-num">•</span>Awal percakapan</a></li>
+          <li style="--i:1"><a class="toc-link" href="#overview" style="--acc:var(--acc-blue)"><span class="toc-num">1</span>Gambaran umum</a></li>
+          <li style="--i:2"><a class="toc-link" href="#consultant" style="--acc:var(--acc-blue-2)"><span class="toc-num">2</span>Konsultan perorangan</a></li>
+          <li style="--i:3"><a class="toc-link" href="#expert" style="--acc:var(--acc-cyan)"><span class="toc-num">3</span>Tenaga ahli</a></li>
+          <li style="--i:4"><a class="toc-link" href="#service" style="--acc:var(--acc-emerald)"><span class="toc-num">4</span>Penyedia jasa</a></li>
+          <li style="--i:5"><a class="toc-link" href="#speaker" style="--acc:var(--acc-amber)"><span class="toc-num">5</span>Narasumber / trainer</a></li>
+          <li style="--i:6"><a class="toc-link" href="#research" style="--acc:var(--acc-cyan)"><span class="toc-num">6</span>Peneliti / evaluator</a></li>
+          <li style="--i:7"><a class="toc-link" href="#partner" style="--acc:var(--acc-plum)"><span class="toc-num">7</span>Mitra pelaksana</a></li>
+          <li style="--i:8"><a class="toc-link" href="#volunteer" style="--acc:var(--acc-emerald)"><span class="toc-num">8</span>Relawan</a></li>
+          <li style="--i:9"><a class="toc-link" href="#grant" style="--acc:var(--acc-amber)"><span class="toc-num">9</span>Penerima hibah / fellow</a></li>
+          <li style="--i:10"><a class="toc-link" href="#employment" style="--acc:var(--acc-blue)"><span class="toc-num">10</span>Karyawan</a></li>
+          <li style="--i:11"><a class="toc-link" href="#comparison" style="--acc:var(--acc-plum)"><span class="toc-num">11</span>Perbandingan bentuk</a></li>
+          <li style="--i:12"><a class="toc-link" href="#law" style="--acc:var(--acc-plum)"><span class="toc-num">12</span>Kerangka hukum</a></li>
+          <li style="--i:13"><a class="toc-link" href="#tax" style="--acc:var(--acc-amber)"><span class="toc-num">13</span>Pajak</a></li>
+          <li style="--i:14"><a class="toc-link" href="#documents" style="--acc:var(--acc-cyan)"><span class="toc-num">14</span>Dokumen pendukung</a></li>
+          <li style="--i:15"><a class="toc-link" href="#agreement" style="--acc:var(--acc-blue)"><span class="toc-num">15</span>Struktur kontrak</a></li>
+          <li style="--i:16"><a class="toc-link" href="#risks" style="--acc:var(--acc-red)"><span class="toc-num">16</span>Risiko audit</a></li>
+          <li style="--i:17"><a class="toc-link" href="#accounting" style="--acc:var(--acc-emerald)"><span class="toc-num">17</span>Akuntansi dan kontrol</a></li>
+          <li style="--i:18"><a class="toc-link" href="#recommendation" style="--acc:var(--acc-blue-2)"><span class="toc-num">18</span>Rekomendasi klasifikasi</a></li>
+          <li style="--i:19"><a class="toc-link" href="#references" style="--acc:var(--acc-cyan)"><span class="toc-num">19</span>Referensi</a></li>
         </ul>
       </nav>
-      <div class="toc-fade left" aria-hidden="true"></div>
       <div class="toc-fade right" aria-hidden="true"></div>
     </div>
   </div>
   <div class="toc-progress" aria-hidden="true"><span id="tocProgressFill"></span></div>
 </header>
 
-<main id="mainContent" lang="id">
+<main id="mainContent">
 
-  <!-- Hero -->
-  <section class="hero" aria-labelledby="pageTitle">
-    <div class="hero-watermark" aria-hidden="true">§</div>
+  <!-- ── hero ──────────────────────────────────────────────────────────────── -->
+  <section class="hero">
+    <span class="hero-watermark" aria-hidden="true" data-decor>§</span>
     <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Panduan NGO • Indonesia</p>
-    <h1 id="pageTitle">Bentuk Kerja Sama NGO dengan Orang Perseorangan</h1>
+    <h1>Bentuk Kerja Sama NGO dengan Orang Perseorangan</h1>
     <p class="lead">Panduan praktis mengenai konsultan perorangan dan bentuk hubungan lain antara NGO dengan individu, dilihat dari aspek kontrak, ketenagakerjaan, procurement, pembayaran, pajak, akuntansi, pengendalian internal, dan audit.</p>
+
     <ul class="meta-badges">
-      <li><svg class="icon" aria-hidden="true"><use href="#i-cal"/></svg>Tanggal referensi: 4 Desember 2026</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Tanggal referensi: 4 Desember 2026</li>
       <li><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Bahasa: Indonesia</li>
-      <li><svg class="icon" aria-hidden="true"><use href="#i-scope"/></svg>Cakupan: NGO / yayasan / organisasi nirlaba</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Cakupan: NGO / yayasan / organisasi nirlaba</li>
     </ul>
+
     <div class="hero-actions">
-      <button type="button" id="printBtn" class="btn-primary"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>Print / Save as PDF</button>
-      <button type="button" id="copyTextBtn"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy text</button>
+      <button id="printBtn" class="btn-primary" type="button">
+        <svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>Print / Save as PDF
+      </button>
+      <button id="copyTextBtn" type="button">
+        <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy text
+      </button>
     </div>
+
     <div class="hero-quicklinks">
-      <a href="#daftar-isi"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Daftar isi</a>
-      <a href="#references"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>Lihat referensi</a>
+      <a href="#daftar-isi"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>Daftar isi</a>
+      <a href="#references"><svg class="icon" aria-hidden="true"><use href="#i-book-open"/></svg>Lihat referensi</a>
     </div>
-    <div class="tenun-band" aria-hidden="true"></div>
+
+    <noscript>
+      <div class="callout warn">
+        <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+        <p><strong>JavaScript nonaktif.</strong> Seluruh isi dokumen tetap dapat dibaca dan dicetak. Pencarian tabel, tombol tema, salin teks, dan ekspor Excel memerlukan JavaScript.</p>
+      </div>
+    </noscript>
+
+    <div class="tenun-band" aria-hidden="true" data-decor></div>
   </section>
 
-  <!-- Awal percakapan -->
-  <section class="doc-section" id="conversation" style="--sec-acc:var(--acc-blue)">
-    <header class="sec-head" data-ghost="00">
-      <h2><span class="h-glyph" aria-hidden="true"><svg class="icon"><use href="#i-chat"/></svg></span>Awal percakapan</h2>
-      <button type="button" class="sec-anchor" data-anchor="conversation" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
-    </header>
+  <!-- ── conversation ──────────────────────────────────────────────────────── -->
+  <section id="conversation" class="doc-section" style="--sec-acc:var(--acc-plum)">
+    <div class="sec-head" data-ghost="•">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></span>Awal percakapan</h2>
+      <button class="sec-anchor" type="button" data-anchor="conversation" title="Copy section link" aria-label="Copy link to Awal percakapan">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+
     <div class="chat-log">
       <div class="chat-row user">
         <span class="chat-label">Pertanyaan pertama:</span>
-        <blockquote class="bubble">ngo kerjasama dengan prorangan</blockquote>
+        <p class="bubble">ngo kerjasama dengan prorangan</p>
       </div>
       <div class="chat-row system">
         <span class="chat-label">Klarifikasi:</span>
-        <blockquote class="bubble">Apakah yang ingin dibahas adalah kerja sama antara NGO dan individu/perorangan, khususnya dari sisi perjanjian kerja sama, pembayaran, pajak, atau dokumen pertanggungjawaban?</blockquote>
+        <p class="bubble">Apakah yang ingin dibahas adalah kerja sama antara NGO dan individu/perorangan, khususnya dari sisi perjanjian kerja sama, pembayaran, pajak, atau dokumen pertanggungjawaban?</p>
       </div>
       <div class="chat-row user">
         <span class="chat-label">Pertanyaan lanjutan:</span>
-        <blockquote class="bubble">apa bentuknya, konsultan, jelaskan sebanyak kamu tau</blockquote>
+        <p class="bubble">apa bentuknya, konsultan, jelaskan sebanyak kamu tau</p>
       </div>
     </div>
+
     <p>Isi berikut merangkum dan menyusun jawaban terperinci atas pertanyaan tersebut agar dapat digunakan sebagai bahan referensi kerja NGO.</p>
   </section>
 
-  <!-- 1 -->
-  <section class="doc-section" id="overview" style="--sec-acc:var(--acc-blue)">
-    <header class="sec-head" data-ghost="01">
-      <h2><span class="h-num">1.</span> Mengenal berbagai bentuk kerja sama</h2>
-      <button type="button" class="sec-anchor" data-anchor="overview" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
-    </header>
+  <!-- ── 1 ─────────────────────────────────────────────────────────────────── -->
+  <section id="overview" class="doc-section" style="--sec-acc:var(--acc-blue)">
+    <div class="sec-head" data-ghost="1">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span><span class="h-num">1.</span> Mengenal berbagai bentuk kerja sama</h2>
+      <button class="sec-anchor" type="button" data-anchor="overview" title="Copy section link" aria-label="Copy link to section 1">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+
     <p>Kerja sama antara NGO dan orang perseorangan tidak selalu berarti mempekerjakan orang tersebut sebagai karyawan. Bentuk hubungan harus dipilih berdasarkan substansi pekerjaan, tingkat kendali, tanggung jawab, tujuan pembayaran, serta ketentuan hukum dan donor.</p>
-    <figure class="table-shell">
+
+    <div class="table-shell">
       <div class="table-container">
-        <table class="doc-table tw-760" data-caption="Cooperation Models at a Glance" aria-label="Bentuk kerja sama NGO dengan orang perseorangan">
-          <thead><tr><th scope="col">No.</th><th scope="col">Bentuk kerja sama</th><th scope="col">Dokumen utama</th><th scope="col">Karakteristik</th></tr></thead>
+        <table class="doc-table tw-760" data-caption="Peta 13 bentuk kerja sama dengan individu" aria-label="Peta bentuk kerja sama NGO dengan orang perseorangan">
+          <thead>
+            <tr><th>No.</th><th>Bentuk kerja sama</th><th>Dokumen utama</th><th>Karakteristik</th></tr>
+          </thead>
           <tbody>
             <tr><td class="idx">1</td><td>Individual Consultant</td><td>Consultancy Agreement</td><td>Individu memberikan keahlian profesional.</td></tr>
             <tr><td class="idx">2</td><td>Individual Expert</td><td>Individual Expert Agreement</td><td>Individu memberikan keahlian khusus.</td></tr>
@@ -167,18 +252,28 @@
           </tbody>
         </table>
       </div>
-    </figure>
-    <p>Setiap bentuk mempunyai konsekuensi berbeda terhadap pengadaan, kontrak, pembayaran, perpajakan, dan pencatatan keuangan.</p>
-    <p class="table-note">Bentuk umum untuk jasa konsultansi</p>
+      <p class="table-note">Gunakan kolom pencarian di atas untuk menyaring baris pada seluruh tabel di dokumen ini.</p>
+    </div>
+
+    <p class="muted">Setiap bentuk mempunyai konsekuensi berbeda terhadap pengadaan, kontrak, pembayaran, perpajakan, dan pencatatan keuangan.</p>
+
+    <div class="callout info">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+      <p><strong>Bentuk umum untuk jasa konsultansi.</strong> Individual Consultant dibahas paling rinci pada bagian berikut, karena bentuk ini paling sering dipakai NGO untuk membeli keahlian profesional dengan hasil kerja yang jelas.</p>
+    </div>
   </section>
 
-  <!-- 2 -->
-  <section class="doc-section" id="consultant" style="--sec-acc:var(--acc-blue)">
-    <header class="sec-head" data-ghost="02">
-      <h2><span class="h-num">2.</span> Individual Consultant (Konsultan Perorangan)</h2>
-      <button type="button" class="sec-anchor" data-anchor="consultant" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
-    </header>
+  <!-- ── 2 ─────────────────────────────────────────────────────────────────── -->
+  <section id="consultant" class="doc-section" style="--sec-acc:var(--acc-blue-2)">
+    <div class="sec-head" data-ghost="2">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg></span><span class="h-num">2.</span> Individual Consultant (Konsultan Perorangan)</h2>
+      <button class="sec-anchor" type="button" data-anchor="consultant" title="Copy section link" aria-label="Copy link to section 2">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+
     <p><strong>Pengertian.</strong> Individual Consultant adalah seseorang yang mempunyai keahlian, pengetahuan, pengalaman, atau kompetensi profesional tertentu dan memberikan jasa konsultansi kepada NGO berdasarkan kontrak. Statusnya tidak otomatis menjadi karyawan NGO.</p>
+
     <h3>Contoh kebutuhan konsultan</h3>
     <ul>
       <li>Menyusun Financial Management Manual.</li>
@@ -189,11 +284,12 @@
       <li>Melakukan monitoring and evaluation (M&amp;E).</li>
       <li>Melakukan penelitian, analisis data, dan penyusunan laporan.</li>
     </ul>
+
     <h3>Jenis konsultan perorangan</h3>
-    <figure class="table-shell">
+    <div class="table-shell">
       <div class="table-container">
-        <table class="doc-table tw-560" data-caption="Consultant Types and Sample Assignments" aria-label="Jenis konsultan perorangan">
-          <thead><tr><th scope="col">Jenis konsultan</th><th scope="col">Contoh pekerjaan</th></tr></thead>
+        <table class="doc-table tw-560 sticky-col" data-caption="Lima belas jenis konsultan perorangan" aria-label="Jenis konsultan perorangan dan contoh pekerjaan">
+          <thead><tr><th>Jenis konsultan</th><th>Contoh pekerjaan</th></tr></thead>
           <tbody>
             <tr><td>Financial Consultant</td><td>Analisis keuangan dan perbaikan sistem keuangan.</td></tr>
             <tr><td>Accounting Consultant</td><td>Penyusunan SOP accounting dan accounting manual.</td></tr>
@@ -213,68 +309,83 @@
           </tbody>
         </table>
       </div>
-    </figure>
+    </div>
+
     <h3>Kontrak dan TOR</h3>
     <p>Dokumen yang umum digunakan adalah Individual Consultancy Agreement atau Perjanjian Jasa Konsultansi Perorangan. Kontrak sebaiknya dilengkapi Terms of Reference (TOR), yang menjelaskan latar belakang, tujuan, ruang lingkup, deliverables, jadwal, dan kriteria penerimaan hasil.</p>
-    <h3>Contoh paket konsultansi</h3>
-    <figure class="table-shell">
+
+    <h4>Contoh paket konsultansi</h4>
+    <div class="table-shell">
       <div class="table-container">
-        <table class="doc-table tw-520" data-caption="Sample Consulting Package" aria-label="Contoh paket konsultansi">
-          <thead><tr><th scope="col">Komponen</th><th scope="col">Contoh</th></tr></thead>
+        <table class="doc-table tw-520 sticky-col" data-caption="Contoh paket konsultansi keuangan" aria-label="Contoh paket konsultansi Individual Financial Consultant">
+          <thead><tr><th>Komponen</th><th>Contoh</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Consultant</th><td>Individual Financial Consultant</td></tr>
-            <tr><th scope="row">Project</th><td>Financial Governance Improvement</td></tr>
-            <tr><th scope="row">Duration</th><td>2 bulan</td></tr>
-            <tr><th scope="row">Objective</th><td>Review financial management system</td></tr>
-            <tr><th scope="row">Deliverable 1</th><td>Financial management assessment report</td></tr>
-            <tr><th scope="row">Deliverable 2</th><td>Gap analysis</td></tr>
-            <tr><th scope="row">Deliverable 3</th><td>Revised financial procedures</td></tr>
-            <tr><th scope="row">Deliverable 4</th><td>Final presentation</td></tr>
-            <tr><th scope="row">Contract fee</th><td>Rp40.000.000</td></tr>
-            <tr><th scope="row">Payment</th><td>30% + 40% + 30%, sesuai milestone dan penerimaan hasil</td></tr>
+            <tr><td>Consultant</td><td>Individual Financial Consultant</td></tr>
+            <tr><td>Project</td><td>Financial Governance Improvement</td></tr>
+            <tr><td>Duration</td><td>2 bulan</td></tr>
+            <tr><td>Objective</td><td>Review financial management system</td></tr>
+            <tr><td>Deliverable 1</td><td>Financial management assessment report</td></tr>
+            <tr><td>Deliverable 2</td><td>Gap analysis</td></tr>
+            <tr><td>Deliverable 3</td><td>Revised financial procedures</td></tr>
+            <tr><td>Deliverable 4</td><td>Final presentation</td></tr>
+            <tr><td>Contract fee</td><td class="num">Rp40.000.000</td></tr>
+            <tr><td>Payment</td><td>30% + 40% + 30%, sesuai milestone dan penerimaan hasil</td></tr>
           </tbody>
         </table>
       </div>
-    </figure>
+    </div>
+
     <h3>Model pembayaran konsultan</h3>
+
     <h4>A. Lump-sum contract</h4>
     <p>Jumlah tetap dibayarkan untuk menyelesaikan seluruh pekerjaan. Cocok jika scope dan hasil akhir sudah jelas. Contoh: Rp40 juta untuk penyusunan Financial Management Manual.</p>
+
     <h4>B. Time-based contract</h4>
     <p>Pembayaran berdasarkan waktu yang digunakan. Contoh: daily rate Rp2.000.000 untuk maksimum 20 hari, dengan nilai kontrak maksimum Rp40.000.000. Cocok untuk penugasan yang memerlukan fleksibilitas dan pencatatan waktu.</p>
+
     <h4>C. Retainer agreement</h4>
     <p>Pembayaran berkala untuk ketersediaan jasa konsultansi. Contoh: Rp8.000.000 per bulan selama enam bulan, untuk konsultasi sesuai ruang lingkup yang disepakati. Retainer tidak otomatis berarti hubungan kerja, tetapi perlu diuji berdasarkan praktiknya.</p>
+
     <h3>Hak dan kewajiban konsultan</h3>
     <p><strong>Hak:</strong> menerima pembayaran sesuai kontrak; memperoleh informasi yang diperlukan; mendapatkan persetujuan biaya perjalanan yang disepakati; dan memperoleh perlindungan atas informasi serta hak kekayaan intelektual sesuai kontrak.</p>
     <p><strong>Kewajiban:</strong> menyelesaikan pekerjaan sesuai TOR; menyerahkan laporan dan deliverables; menjaga kerahasiaan; mematuhi ketentuan anti-fraud, anti-corruption, safeguarding dan data protection yang relevan; mengungkapkan konflik kepentingan; serta menyerahkan hasil pekerjaan sesuai kontrak.</p>
-    <aside class="callout warn">
+
+    <div class="callout warn">
       <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
       <p><strong>Perhatian mengenai status konsultan.</strong> Judul Consultancy Agreement tidak otomatis menentukan status hukum. Jika kenyataan hubungan menunjukkan adanya pekerjaan, upah, dan perintah, hubungan tersebut dapat dinilai sebagai hubungan kerja. Uji substansi hubungan, bukan hanya nama kontrak.</p>
-    </aside>
+    </div>
   </section>
 
-  <!-- 3 -->
-  <section class="doc-section" id="expert" style="--sec-acc:var(--acc-blue)">
-    <header class="sec-head" data-ghost="03">
-      <h2><span class="h-num">3.</span> Individual Expert (Tenaga Ahli Perorangan)</h2>
-      <button type="button" class="sec-anchor" data-anchor="expert" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
-    </header>
+  <!-- ── 3 ─────────────────────────────────────────────────────────────────── -->
+  <section id="expert" class="doc-section" style="--sec-acc:var(--acc-cyan)">
+    <div class="sec-head" data-ghost="3">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></span><span class="h-num">3.</span> Individual Expert (Tenaga Ahli Perorangan)</h2>
+      <button class="sec-anchor" type="button" data-anchor="expert" title="Copy section link" aria-label="Copy link to section 3">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+
     <p>Individual Expert mempunyai kemiripan dengan konsultan, tetapi fokusnya pada kompetensi teknis atau profesional tertentu yang dibutuhkan NGO.</p>
     <p>Contoh: epidemiologist, clinical research expert, public health specialist, statistician, data scientist, laboratory expert, environmental specialist, gender specialist, dan governance expert.</p>
     <p>Konsultan biasanya diminta memberikan solusi atau menghasilkan pekerjaan konsultansi. Tenaga ahli dapat diminta memberikan keahlian teknis, technical review, pendapat profesional, atau kontribusi khusus.</p>
     <p>Dokumen yang dapat digunakan: Individual Expert Agreement, Expert Services Agreement, Letter of Appointment, TOR, atau Technical Assignment. Pembayaran dapat berupa professional fee, honorarium, daily rate, atau lump-sum fee sesuai kontrak.</p>
   </section>
 
-  <!-- 4 -->
-  <section class="doc-section" id="service" style="--sec-acc:var(--acc-cyan)">
-    <header class="sec-head" data-ghost="04">
-      <h2><span class="h-num">4.</span> Professional Service Provider (Penyedia Jasa Perorangan)</h2>
-      <button type="button" class="sec-anchor" data-anchor="service" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
-    </header>
+  <!-- ── 4 ─────────────────────────────────────────────────────────────────── -->
+  <section id="service" class="doc-section" style="--sec-acc:var(--acc-emerald)">
+    <div class="sec-head" data-ghost="4">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg></span><span class="h-num">4.</span> Professional Service Provider (Penyedia Jasa Perorangan)</h2>
+      <button class="sec-anchor" type="button" data-anchor="service" title="Copy section link" aria-label="Copy link to section 4">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+
     <p>Individu memberikan jasa profesional yang tidak selalu bersifat konsultansi atau pemberian nasihat. Contoh:</p>
-    <figure class="table-shell">
+
+    <div class="table-shell">
       <div class="table-container">
-        <table class="doc-table tw-520" data-caption="Individual Service Providers" aria-label="Penyedia jasa perorangan">
-          <thead><tr><th scope="col">Penyedia jasa</th><th scope="col">Jasa yang diberikan</th></tr></thead>
+        <table class="doc-table tw-560 sticky-col" data-caption="Sepuluh penyedia jasa perorangan" aria-label="Penyedia jasa perorangan dan jasa yang diberikan">
+          <thead><tr><th>Penyedia jasa</th><th>Jasa yang diberikan</th></tr></thead>
           <tbody>
             <tr><td>Individual Translator</td><td>Penerjemahan dokumen.</td></tr>
             <tr><td>Graphic Designer</td><td>Desain publikasi.</td></tr>
@@ -289,17 +400,21 @@
           </tbody>
         </table>
       </div>
-    </figure>
+    </div>
+
     <p>Dokumen: Service Agreement, Professional Services Agreement, Purchase Order (PO), Work Order, dan Service Delivery Acceptance Form. Untuk pekerjaan sederhana, dokumennya dapat lebih ringkas, tetapi tetap harus menjelaskan ruang lingkup, harga, hak cipta, dan penerimaan hasil.</p>
     <p>Contoh: NGO menunjuk graphic designer untuk membuat 20 materi publikasi kampanye kesehatan. Pembayaran dilakukan berdasarkan hasil pekerjaan yang telah memenuhi spesifikasi dan diterima.</p>
   </section>
 
-  <!-- 5 -->
-  <section class="doc-section" id="speaker" style="--sec-acc:var(--acc-blue)">
-    <header class="sec-head" data-ghost="05">
-      <h2><span class="h-num">5.</span> Resource Person / Speaker / Trainer</h2>
-      <button type="button" class="sec-anchor" data-anchor="speaker" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
-    </header>
+  <!-- ── 5 ─────────────────────────────────────────────────────────────────── -->
+  <section id="speaker" class="doc-section" style="--sec-acc:var(--acc-amber)">
+    <div class="sec-head" data-ghost="5">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg></span><span class="h-num">5.</span> Resource Person / Speaker / Trainer</h2>
+      <button class="sec-anchor" type="button" data-anchor="speaker" title="Copy section link" aria-label="Copy link to section 5">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+
     <p>Bentuk kerja sama ini umum untuk kegiatan NGO yang bersifat singkat atau berbasis acara.</p>
     <ul>
       <li>Narasumber seminar.</li>
@@ -309,74 +424,101 @@
       <li>Facilitator workshop.</li>
       <li>Guest lecturer atau panelist.</li>
     </ul>
+
     <p>Dokumen: Letter of Engagement, Speaker Agreement, Training Agreement, Surat Penugasan Narasumber, atau Honorarium Approval Form.</p>
     <p>Contoh: NGO mengundang akuntan profesional untuk memberikan pelatihan pengelolaan keuangan selama dua hari. Honorarium Rp3.000.000 dan biaya perjalanan/akomodasi dibayarkan sesuai kebijakan dan persetujuan NGO.</p>
-    <aside class="callout warn">
-      <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+
+    <div class="callout info">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
       <p><strong>Bedakan honorarium dan reimbursement.</strong> Honorarium adalah imbalan atas jasa atau kegiatan. Reimbursement adalah penggantian biaya yang benar-benar dikeluarkan, didukung bukti, dan sesuai kebijakan. Keduanya sebaiknya dipisahkan dalam kontrak, klaim, dan pencatatan.</p>
-    </aside>
+    </div>
   </section>
 
-  <!-- 6 -->
-  <section class="doc-section" id="research" style="--sec-acc:var(--acc-cyan)">
-    <header class="sec-head" data-ghost="06">
-      <h2><span class="h-num">6.</span> Researcher / Evaluator / Field Research Consultant</h2>
-      <button type="button" class="sec-anchor" data-anchor="research" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
-    </header>
+  <!-- ── 6 ─────────────────────────────────────────────────────────────────── -->
+  <section id="research" class="doc-section" style="--sec-acc:var(--acc-cyan)">
+    <div class="sec-head" data-ghost="6">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-flask"/></svg></span><span class="h-num">6.</span> Researcher / Evaluator / Field Research Consultant</h2>
+      <button class="sec-anchor" type="button" data-anchor="research" title="Copy section link" aria-label="Copy link to section 6">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+
     <p>Bentuk ini umum pada NGO yang bergerak dalam penelitian, kesehatan, pendidikan, dan pembangunan masyarakat.</p>
     <p>Contoh: Individual Researcher, Survey Consultant, Research Analyst, Independent Evaluator, Field Assessment Consultant, Monitoring Consultant, dan Data Analyst.</p>
     <p>Kontrak dapat menggunakan pendekatan deliverables seperti inception report, metodologi survei, data collection, analysis report, dan final research report. Alternatifnya, pembayaran dapat berdasarkan waktu/aktivitas seperti daily rate enumerator, fee wawancara, analisis data, atau penyusunan laporan.</p>
-    <p>Enumerator atau peneliti lapangan yang diatur dan diawasi langsung seperti karyawan dapat menimbulkan persoalan klasifikasi hubungan kerja. Status harus dinilai dari praktik sebenarnya.</p>
+
+    <div class="callout warn">
+      <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+      <p><strong>Risiko klasifikasi lapangan.</strong> Enumerator atau peneliti lapangan yang diatur dan diawasi langsung seperti karyawan dapat menimbulkan persoalan klasifikasi hubungan kerja. Status harus dinilai dari praktik sebenarnya.</p>
+    </div>
   </section>
 
-  <!-- 7 -->
-  <section class="doc-section" id="partner" style="--sec-acc:var(--acc-plum)">
-    <header class="sec-head" data-ghost="07">
-      <h2><span class="h-num">7.</span> Independent Implementing Partner (Mitra Pelaksana Perorangan)</h2>
-      <button type="button" class="sec-anchor" data-anchor="partner" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
-    </header>
+  <!-- ── 7 ─────────────────────────────────────────────────────────────────── -->
+  <section id="partner" class="doc-section" style="--sec-acc:var(--acc-plum)">
+    <div class="sec-head" data-ghost="7">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span><span class="h-num">7.</span> Independent Implementing Partner (Mitra Pelaksana Perorangan)</h2>
+      <button class="sec-anchor" type="button" data-anchor="partner" title="Copy section link" aria-label="Copy link to section 7">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+
     <p>Dalam program NGO, individu mungkin tidak hanya memberikan jasa profesional, tetapi juga membantu melaksanakan kegiatan di lapangan.</p>
     <p>Contoh: Community Mobilizer, Independent Project Implementer, Local Development Facilitator, Community Coordinator, atau Individual Field Partner.</p>
     <p>Ruang lingkup dapat mencakup mengorganisasi kegiatan, menghubungkan NGO dengan masyarakat, mengoordinasikan peserta, membantu pelaksanaan kegiatan, dan menyusun laporan.</p>
-    <aside class="callout legal">
+
+    <div class="callout legal">
       <svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg>
       <p><strong>Catatan perkembangan hukum:</strong> Pasal 102 UU Nomor 27 Tahun 2026 mengatur kategori tersendiri bernama Hubungan Pekerjaan Tertentu, yang bersifat fleksibel berdasarkan kesepakatan untuk melaksanakan suatu pekerjaan. Pelaksanaannya dapat menggunakan perjanjian kemitraan atau perjanjian lain untuk melaksanakan pekerjaan. Pihak yang terlibat berhak atas penghasilan yang layak, pelindungan K3, jaminan sosial, dan hak lain yang diatur dalam kesepakatan. Kategori ini tidak boleh langsung dianggap sama dengan semua kontrak konsultan atau semua kemitraan; ruang lingkup pasal dan peraturan pelaksananya perlu diperiksa untuk kasus konkret.</p>
-    </aside>
+    </div>
+
     <p>Dokumen yang mungkin digunakan: Partnership Agreement / Perjanjian Kerja Sama atau perjanjian lain untuk melaksanakan pekerjaan, sepanjang sesuai dengan karakter hubungan dan ketentuan yang berlaku. Namun, klasifikasikan dengan benar:</p>
     <ul>
       <li>Individu benar-benar merupakan mitra dengan kontribusi dan tanggung jawab bersama.</li>
       <li>Individu sebenarnya memberikan jasa kepada NGO.</li>
       <li>Individu sebenarnya bekerja sebagai staf NGO di lapangan.</li>
     </ul>
-    <aside class="callout danger">
-      <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+
+    <div class="callout danger">
+      <svg class="icon" aria-hidden="true"><use href="#i-alert-oct"/></svg>
       <p><strong>Jangan menggunakan Partnership Agreement untuk menyamarkan hubungan kerja atau pembelian jasa.</strong> Jika NGO memberikan dana untuk pelaksanaan kegiatan dengan persyaratan penggunaan dan pelaporan tertentu, pertimbangkan Grant Agreement, sepanjang sesuai dengan desain program dan aturan donor.</p>
-    </aside>
+    </div>
   </section>
 
-  <!-- 8 -->
-  <section class="doc-section" id="volunteer" style="--sec-acc:var(--acc-emerald)">
-    <header class="sec-head" data-ghost="08">
-      <h2><span class="h-num">8.</span> Volunteer (Relawan)</h2>
-      <button type="button" class="sec-anchor" data-anchor="volunteer" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
-    </header>
+  <!-- ── 8 ─────────────────────────────────────────────────────────────────── -->
+  <section id="volunteer" class="doc-section" style="--sec-acc:var(--acc-emerald)">
+    <div class="sec-head" data-ghost="8">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></span><span class="h-num">8.</span> Volunteer (Relawan)</h2>
+      <button class="sec-anchor" type="button" data-anchor="volunteer" title="Copy section link" aria-label="Copy link to section 8">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+
     <p>Volunteer adalah individu yang memberikan kontribusi secara sukarela. Contoh: Community Volunteer, Event Volunteer, Health Campaign Volunteer, Research Volunteer, dan Administrative Volunteer.</p>
     <p>Dokumen: Volunteer Agreement atau Volunteer Commitment Form.</p>
-    <p>Dalam pengaturan relawan, peran dan tanggung jawab harus jelas; biaya yang dapat diganti perlu diatur; serta ketentuan keselamatan, perlindungan, kode etik, dan safeguarding perlu diterapkan. Label volunteer tidak otomatis menghilangkan risiko hubungan kerja apabila praktik hubungan menunjukkan unsur pekerjaan, upah, dan perintah.</p>
+    <p>Dalam pengaturan relawan, peran dan tanggung jawab harus jelas; biaya yang dapat diganti perlu diatur; serta ketentuan keselamatan, perlindungan, kode etik, dan safeguarding perlu diterapkan.</p>
+
+    <div class="callout warn">
+      <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+      <p><strong>Label bukan pelindung.</strong> Label volunteer tidak otomatis menghilangkan risiko hubungan kerja apabila praktik hubungan menunjukkan unsur pekerjaan, upah, dan perintah.</p>
+    </div>
   </section>
 
-  <!-- 9 -->
-  <section class="doc-section" id="grant" style="--sec-acc:var(--acc-emerald)">
-    <header class="sec-head" data-ghost="09">
-      <h2><span class="h-num">9.</span> Grant Recipient / Fellowship Recipient</h2>
-      <button type="button" class="sec-anchor" data-anchor="grant" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
-    </header>
+  <!-- ── 9 ─────────────────────────────────────────────────────────────────── -->
+  <section id="grant" class="doc-section" style="--sec-acc:var(--acc-amber)">
+    <div class="sec-head" data-ghost="9">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-gift"/></svg></span><span class="h-num">9.</span> Grant Recipient / Fellowship Recipient</h2>
+      <button class="sec-anchor" type="button" data-anchor="grant" title="Copy section link" aria-label="Copy link to section 9">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+
     <p>NGO dapat memberikan dukungan langsung kepada individu, misalnya Research Grant Recipient, Fellowship Recipient, Scholarship Recipient, Community Development Grant Recipient, atau Individual Beneficiary.</p>
     <p>Dokumen: Grant Agreement, Fellowship Agreement, Scholarship Agreement, atau Individual Funding Agreement.</p>
-    <figure class="table-shell">
+
+    <div class="table-shell">
       <div class="table-container">
-        <table class="doc-table tw-520" data-caption="Consultant vs Grant Recipient" aria-label="Perbandingan konsultan dan penerima hibah">
-          <thead><tr><th scope="col">Konsultan</th><th scope="col">Penerima hibah / beasiswa</th></tr></thead>
+        <table class="doc-table tw-620" data-caption="Konsultan versus penerima hibah" aria-label="Perbedaan konsultan dan penerima hibah atau beasiswa">
+          <thead><tr><th>Konsultan</th><th>Penerima hibah / beasiswa</th></tr></thead>
           <tbody>
             <tr><td>Memberikan jasa kepada NGO.</td><td>Menerima dukungan dari NGO.</td></tr>
             <tr><td>Ada kewajiban deliverables jasa.</td><td>Ada kewajiban menggunakan dana sesuai tujuan hibah.</td></tr>
@@ -385,16 +527,20 @@
           </tbody>
         </table>
       </div>
-    </figure>
+    </div>
+
     <p>Pastikan dana benar-benar merupakan hibah, bukan pembayaran jasa yang diberi label hibah. Periksa juga apakah donor mengizinkan pemberian hibah langsung kepada individu dan bagaimana pertanggungjawabannya.</p>
   </section>
 
-  <!-- 10 -->
-  <section class="doc-section" id="employment" style="--sec-acc:var(--acc-plum)">
-    <header class="sec-head" data-ghost="10">
-      <h2><span class="h-num">10.</span> Hubungan Pekerjaan Tertentu dan Hubungan Kerja</h2>
-      <button type="button" class="sec-anchor" data-anchor="employment" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
-    </header>
+  <!-- ── 10 ────────────────────────────────────────────────────────────────── -->
+  <section id="employment" class="doc-section" style="--sec-acc:var(--acc-blue)">
+    <div class="sec-head" data-ghost="10">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-user-check"/></svg></span><span class="h-num">10.</span> Hubungan Pekerjaan Tertentu dan Hubungan Kerja</h2>
+      <button class="sec-anchor" type="button" data-anchor="employment" title="Copy section link" aria-label="Copy link to section 10">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+
     <h3>A. Hubungan Pekerjaan Tertentu (Pasal 102–103 UU 27/2026)</h3>
     <p>UU Nomor 27 Tahun 2026 memperkenalkan bab khusus mengenai Hubungan Pekerjaan Tertentu. Hubungan ini bersifat fleksibel berdasarkan kesepakatan untuk melaksanakan suatu pekerjaan dan dilaksanakan melalui:</p>
     <ul>
@@ -402,117 +548,153 @@
       <li>Perjanjian lainnya untuk melaksanakan pekerjaan.</li>
     </ul>
     <p>Pihak yang melaksanakan hubungan tersebut berhak atas penghasilan yang layak, perlindungan keselamatan dan kesehatan kerja (K3), jaminan sosial, serta hak lain yang ditentukan dalam kesepakatan. Pasal 103 menyebut ketentuan lebih lanjut untuk hubungan berdasarkan perjanjian kemitraan diatur dengan undang-undang, sedangkan perjanjian lain diatur dengan Peraturan Menteri.</p>
-    <p>Jangan menyamakan semua kontrak jasa dengan kategori ini. Hubungan pekerjaan tertentu merupakan kategori hukum tersendiri dalam UU 27/2026. Penerapannya pada engagement NGO harus ditelaah berdasarkan fakta, tujuan hubungan, isi kesepakatan, dan aturan pelaksana yang relevan. Kategori ini juga tidak boleh digunakan untuk menghindari kewajiban hubungan kerja apabila faktanya merupakan hubungan kerja.</p>
+
+    <div class="callout legal">
+      <svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg>
+      <p><strong>Jangan menyamakan semua kontrak jasa dengan kategori ini.</strong> Hubungan pekerjaan tertentu merupakan kategori hukum tersendiri dalam UU 27/2026. Penerapannya pada engagement NGO harus ditelaah berdasarkan fakta, tujuan hubungan, isi kesepakatan, dan aturan pelaksana yang relevan. Kategori ini juga tidak boleh digunakan untuk menghindari kewajiban hubungan kerja apabila faktanya merupakan hubungan kerja.</p>
+    </div>
+
     <h3>B. PKWT (Perjanjian Kerja Waktu Tertentu)</h3>
     <p>PKWT adalah hubungan kerja untuk pekerjaan yang memenuhi kriteria tertentu atau bersifat sementara sesuai peraturan ketenagakerjaan. Contoh posisi dapat berupa Project Finance Assistant untuk pekerjaan sementara atau Project Administrator untuk proyek terbatas, sepanjang memenuhi kriteria hukum.</p>
     <p>Menurut Pasal 82 UU 27/2026, PKWT dapat didasarkan pada jangka waktu atau selesainya pekerjaan tertentu. Jangka waktunya paling lama dua tahun dan hanya dapat diperpanjang dua kali, masing-masing paling lama satu tahun. Periksa keseluruhan syarat, jenis pekerjaan yang diperbolehkan, bentuk tertulis, pencatatan, kompensasi, dan peraturan pelaksana sebelum menyusun kontrak.</p>
+
     <h3>C. PKWTT (Perjanjian Kerja Waktu Tidak Tertentu)</h3>
     <p>Digunakan untuk hubungan kerja yang tidak dibatasi jangka waktu tertentu. Contoh jabatan: Finance Manager, HR Manager, Procurement Officer, Accountant, atau Programme Manager.</p>
     <p>Karyawan merupakan bagian dari struktur organisasi dan bekerja dalam hubungan kerja berdasarkan pengaturan yang berlaku.</p>
   </section>
 
-  <!-- 11 -->
-  <section class="doc-section" id="comparison" style="--sec-acc:var(--acc-blue)">
-    <header class="sec-head" data-ghost="11">
-      <h2><span class="h-num">11.</span> Perbandingan: Konsultan vs Karyawan vs Vendor vs Mitra</h2>
-      <button type="button" class="sec-anchor" data-anchor="comparison" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
-    </header>
-    <figure class="table-shell">
+  <!-- ── 11 ────────────────────────────────────────────────────────────────── -->
+  <section id="comparison" class="doc-section" style="--sec-acc:var(--acc-plum)">
+    <div class="sec-head" data-ghost="11">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></span><span class="h-num">11.</span> Perbandingan: Konsultan vs Karyawan vs Vendor vs Mitra</h2>
+      <button class="sec-anchor" type="button" data-anchor="comparison" title="Copy section link" aria-label="Copy link to section 11">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+
+    <div class="table-shell">
       <div class="table-container">
-        <table class="doc-table sticky-col tw-900" data-caption="Engagement Models Side by Side" aria-label="Perbandingan konsultan, karyawan, vendor perorangan, dan mitra">
-          <thead><tr><th scope="col">Aspek</th><th scope="col">Konsultan</th><th scope="col">Karyawan</th><th scope="col">Vendor perorangan</th><th scope="col">Mitra</th></tr></thead>
+        <table class="doc-table tw-900 sticky-col" data-caption="Matriks perbandingan empat kategori hubungan" aria-label="Perbandingan konsultan karyawan vendor perorangan dan mitra">
+          <thead>
+            <tr><th>Aspek</th><th>Konsultan</th><th>Karyawan</th><th>Vendor perorangan</th><th>Mitra</th></tr>
+          </thead>
           <tbody>
-            <tr><th scope="row">Hubungan</th><td>Jasa profesional</td><td>Hubungan kerja</td><td>Penyedia jasa</td><td>Kemitraan</td></tr>
-            <tr><th scope="row">Dokumen</th><td>Consultancy Agreement</td><td>PKWT / PKWTT</td><td>Service Agreement / PO</td><td>Partnership Agreement</td></tr>
-            <tr><th scope="row">Pekerjaan</th><td>Berdasarkan TOR</td><td>Berdasarkan jabatan dan instruksi kerja</td><td>Berdasarkan pesanan/spesifikasi</td><td>Berdasarkan kontribusi bersama</td></tr>
-            <tr><th scope="row">Pengawasan</th><td>Fokus pada hasil dan kesepakatan</td><td>Pengawasan manajemen</td><td>Fokus pada spesifikasi jasa</td><td>Koordinasi dan kesepakatan</td></tr>
-            <tr><th scope="row">Pembayaran</th><td>Consultancy fee</td><td>Salary / wages</td><td>Service fee</td><td>Sesuai perjanjian</td></tr>
-            <tr><th scope="row">Timesheet</th><td>Jika diperlukan kontrak</td><td>Mengikuti sistem waktu kerja</td><td>Jika disyaratkan</td><td>Sesuai kebutuhan</td></tr>
-            <tr><th scope="row">Deliverables</th><td>Umumnya ada</td><td>Tidak selalu berupa dokumen</td><td>Biasanya ada hasil jasa</td><td>Hasil kegiatan bersama</td></tr>
-            <tr><th scope="row">Hubungan Pekerjaan Tertentu</th><td>Tidak otomatis; analisis berdasarkan Pasal 102–103 UU 27/2026</td><td>Bukan klasifikasi hubungan kerja</td><td>Dapat relevan tergantung substansi dan kesepakatan</td><td>Dapat menggunakan perjanjian kemitraan atau perjanjian lain sesuai Pasal 102</td></tr>
-            <tr><th scope="row">Cuti karyawan</th><td>Tidak otomatis</td><td>Berlaku sesuai ketentuan</td><td>Tidak otomatis</td><td>Tidak otomatis</td></tr>
-            <tr><th scope="row">Pajak</th><td>Umumnya perlu menguji PPh 21 Bukan Pegawai</td><td>PPh 21 pegawai</td><td>Bergantung status dan jenis transaksi</td><td>Bergantung substansi transaksi</td></tr>
-            <tr><th scope="row">Bukti penyelesaian</th><td>Deliverable acceptance</td><td>Bukti pelaksanaan kerja</td><td>Service acceptance</td><td>Laporan kegiatan / bukti kontribusi</td></tr>
+            <tr><td>Hubungan</td><td>Jasa profesional</td><td>Hubungan kerja</td><td>Penyedia jasa</td><td>Kemitraan</td></tr>
+            <tr><td>Dokumen</td><td>Consultancy Agreement</td><td>PKWT / PKWTT</td><td>Service Agreement / PO</td><td>Partnership Agreement</td></tr>
+            <tr><td>Pekerjaan</td><td>Berdasarkan TOR</td><td>Berdasarkan jabatan dan instruksi kerja</td><td>Berdasarkan pesanan/spesifikasi</td><td>Berdasarkan kontribusi bersama</td></tr>
+            <tr><td>Pengawasan</td><td>Fokus pada hasil dan kesepakatan</td><td>Pengawasan manajemen</td><td>Fokus pada spesifikasi jasa</td><td>Koordinasi dan kesepakatan</td></tr>
+            <tr><td>Pembayaran</td><td>Consultancy fee</td><td>Salary / wages</td><td>Service fee</td><td>Sesuai perjanjian</td></tr>
+            <tr><td>Timesheet</td><td>Jika diperlukan kontrak</td><td>Mengikuti sistem waktu kerja</td><td>Jika disyaratkan</td><td>Sesuai kebutuhan</td></tr>
+            <tr><td>Deliverables</td><td>Umumnya ada</td><td>Tidak selalu berupa dokumen</td><td>Biasanya ada hasil jasa</td><td>Hasil kegiatan bersama</td></tr>
+            <tr><td>Hubungan Pekerjaan Tertentu</td><td>Tidak otomatis; analisis berdasarkan Pasal 102–103 UU 27/2026</td><td>Bukan klasifikasi hubungan kerja</td><td>Dapat relevan tergantung substansi dan kesepakatan</td><td>Dapat menggunakan perjanjian kemitraan atau perjanjian lain sesuai Pasal 102</td></tr>
+            <tr><td>Cuti karyawan</td><td>Tidak otomatis</td><td>Berlaku sesuai ketentuan</td><td>Tidak otomatis</td><td>Tidak otomatis</td></tr>
+            <tr><td>Pajak</td><td>Umumnya perlu menguji PPh 21 Bukan Pegawai</td><td>PPh 21 pegawai</td><td>Bergantung status dan jenis transaksi</td><td>Bergantung substansi transaksi</td></tr>
+            <tr><td>Bukti penyelesaian</td><td>Deliverable acceptance</td><td>Bukti pelaksanaan kerja</td><td>Service acceptance</td><td>Laporan kegiatan / bukti kontribusi</td></tr>
           </tbody>
         </table>
       </div>
-    </figure>
-    <p>Tabel ini adalah panduan operasional. Klasifikasi hukum, pajak, dan akuntansi tetap harus ditentukan berdasarkan fakta transaksi, kontrak, peraturan, dan kebijakan organisasi.</p>
+      <p class="table-note">Kolom pertama tetap terlihat saat tabel digeser ke samping pada layar sempit.</p>
+    </div>
+
+    <p class="muted">Tabel ini adalah panduan operasional. Klasifikasi hukum, pajak, dan akuntansi tetap harus ditentukan berdasarkan fakta transaksi, kontrak, peraturan, dan kebijakan organisasi.</p>
   </section>
 
-  <!-- 12 -->
-  <section class="doc-section" id="law" style="--sec-acc:var(--acc-plum)">
-    <header class="sec-head" data-ghost="12">
-      <h2><span class="h-num">12.</span> Legal Framework di Indonesia</h2>
-      <button type="button" class="sec-anchor" data-anchor="law" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
-    </header>
+  <!-- ── 12 ────────────────────────────────────────────────────────────────── -->
+  <section id="law" class="doc-section" style="--sec-acc:var(--acc-plum)">
+    <div class="sec-head" data-ghost="12">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg></span><span class="h-num">12.</span> Legal Framework di Indonesia</h2>
+      <button class="sec-anchor" type="button" data-anchor="law" title="Copy section link" aria-label="Copy link to section 12">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+
     <h3>12.1 UU Nomor 27 Tahun 2026 tentang Pelindungan Ketenagakerjaan</h3>
     <p>Per 4 Desember 2026, UU Nomor 27 Tahun 2026 tentang Pelindungan Ketenagakerjaan tercatat berlaku sejak 28 Oktober 2026. JDIH Kementerian Ketenagakerjaan dan JDIH BPK mencatat undang-undang ini mencabut UU Nomor 13 Tahun 2003 dan mencabut sebagian ketentuan klaster ketenagakerjaan dalam UU Nomor 6 Tahun 2023.</p>
     <p>Undang-undang ini merupakan kerangka ketenagakerjaan yang perlu menjadi rujukan untuk menentukan apakah hubungan dengan individu merupakan hubungan kerja serta untuk memeriksa syarat PKWT, PKWTT, hak pekerja, dan kewajiban pemberi kerja. Peraturan pelaksana harus diperiksa karena undang-undang memberi tenggat pembentukan peraturan pelaksana paling lama satu tahun sejak pengundangan.</p>
-    <p><strong>Implikasi untuk NGO:</strong> organisasi nirlaba atau yayasan tidak otomatis dikecualikan dari kewajiban ketenagakerjaan jika pada kenyataannya mempekerjakan orang dalam hubungan kerja.</p>
+
+    <div class="callout info">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+      <p><strong>Implikasi untuk NGO:</strong> organisasi nirlaba atau yayasan tidak otomatis dikecualikan dari kewajiban ketenagakerjaan jika pada kenyataannya mempekerjakan orang dalam hubungan kerja.</p>
+    </div>
+
     <h3>12.2 Hubungan Pekerjaan Tertentu (Pasal 102–103 UU 27/2026)</h3>
     <p>Pasal 102 mengatur hubungan pekerjaan tertentu sebagai hubungan fleksibel berdasarkan kesepakatan untuk melaksanakan suatu pekerjaan, melalui perjanjian kemitraan atau perjanjian lainnya. Pasal tersebut juga menyebut hak atas penghasilan yang layak, pelindungan K3, jaminan sosial, dan hak lain sesuai kesepakatan. Pasal 103 mengatur bahwa rincian lebih lanjut untuk perjanjian kemitraan ditetapkan dengan undang-undang, sedangkan perjanjian lainnya diatur dengan Peraturan Menteri. Karena ini merupakan kategori khusus, NGO perlu memeriksa peraturan pelaksana dan tidak menganggap setiap kontrak konsultansi otomatis termasuk ke dalam kategori tersebut.</p>
+
     <h3>12.3 KUHPerdata</h3>
     <p>Untuk kontrak jasa dan kerja sama perdata, rujukan penting adalah KUHPerdata. Pasal 1320 mengatur empat syarat sah perjanjian: kesepakatan, kecakapan, objek tertentu, dan sebab yang tidak terlarang. Pasal 1338 mengatur bahwa perjanjian yang dibuat secara sah mengikat para pihak dan harus dilaksanakan dengan itikad baik.</p>
+
     <h3>12.4 Undang-Undang Yayasan</h3>
     <p>Apabila NGO berbentuk yayasan, perhatikan UU Nomor 16 Tahun 2001 tentang Yayasan sebagaimana diubah dengan UU Nomor 28 Tahun 2004. Pastikan pihak yang menandatangani kontrak mempunyai kewenangan mewakili yayasan menurut anggaran dasar, keputusan organ yayasan, dan kebijakan internal.</p>
   </section>
 
-  <!-- 13 -->
-  <section class="doc-section" id="tax" style="--sec-acc:var(--acc-amber)">
-    <header class="sec-head" data-ghost="13">
-      <h2><span class="h-num">13.</span> Perpajakan: Konsultan Perorangan</h2>
-      <button type="button" class="sec-anchor" data-anchor="tax" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
-    </header>
+  <!-- ── 13 ────────────────────────────────────────────────────────────────── -->
+  <section id="tax" class="doc-section" style="--sec-acc:var(--acc-amber)">
+    <div class="sec-head" data-ghost="13">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-percent"/></svg></span><span class="h-num">13.</span> Perpajakan: Konsultan Perorangan</h2>
+      <button class="sec-anchor" type="button" data-anchor="tax" title="Copy section link" aria-label="Copy link to section 13">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+
     <h3>13.1 PPh Pasal 21</h3>
     <p>Konsultan individu yang menerima penghasilan atas jasa dapat termasuk kategori Bukan Pegawai, sepanjang sesuai dengan definisi dan substansi transaksi. PMK Nomor 168 Tahun 2023 mengatur bahwa dasar pengenaan dan pemotongan PPh 21 untuk Bukan Pegawai pada umumnya sebesar 50% dari jumlah penghasilan bruto yang relevan, kemudian dikenakan tarif Pasal 17 UU PPh.</p>
     <p>Kategori Bukan Pegawai dapat mencakup pemberi jasa profesional. Namun, NGO harus memeriksa kategori penerima, karakter penghasilan, status hubungan, komponen bruto, dan ketentuan terbaru sebelum memotong pajak.</p>
+
     <h4>Contoh ilustrasi</h4>
     <p>Konsultan menerima consultancy fee bruto Rp10.000.000. Dengan asumsi dasar pengenaan 50% dan tarif lapisan pertama 5% berlaku untuk seluruh dasar pengenaan dalam contoh sederhana ini:</p>
-    <figure class="table-shell">
+
+    <div class="table-shell">
       <div class="table-container">
-        <table class="doc-table" data-caption="PPh 21 Withholding Example" aria-label="Contoh ilustrasi PPh 21">
-          <thead><tr><th scope="col">Komponen</th><th scope="col">Jumlah</th></tr></thead>
+        <table class="doc-table tw-520" data-caption="Ilustrasi perhitungan PPh 21 Bukan Pegawai" aria-label="Ilustrasi perhitungan PPh 21 konsultan perorangan">
+          <thead><tr><th>Komponen</th><th>Jumlah</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Consultancy fee bruto</th><td class="num">Rp10.000.000</td></tr>
-            <tr><th scope="row">Dasar pengenaan (50%)</th><td class="num">Rp5.000.000</td></tr>
-            <tr><th scope="row">Tarif ilustratif</th><td class="num">5%</td></tr>
-            <tr><th scope="row">PPh 21 ilustratif</th><td class="num">Rp250.000</td></tr>
-            <tr><th scope="row">Pembayaran bersih</th><td class="num">Rp9.750.000</td></tr>
+            <tr><td>Consultancy fee bruto</td><td class="num">Rp10.000.000</td></tr>
+            <tr><td>Dasar pengenaan (50%)</td><td class="num">Rp5.000.000</td></tr>
+            <tr><td>Tarif ilustratif</td><td class="num">5%</td></tr>
+            <tr><td>PPh 21 ilustratif</td><td class="num">Rp250.000</td></tr>
+            <tr><td>Pembayaran bersih</td><td class="num">Rp9.750.000</td></tr>
           </tbody>
         </table>
       </div>
-    </figure>
+    </div>
+
     <p class="muted">Contoh ini bukan kalkulator pajak. Perhitungan sebenarnya dapat dipengaruhi penghasilan kumulatif, tarif progresif, kategori penerima, komponen penghasilan bruto yang dikecualikan menurut aturan, dan ketentuan pada saat pembayaran.</p>
-    <aside class="callout info">
-      <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+
+    <div class="callout warn">
+      <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
       <p><strong>50% merupakan dasar pengenaan pajak</strong> dalam skema Bukan Pegawai, bukan tarif pajak 50%.</p>
-    </aside>
+    </div>
+
     <h4>Kontrol pajak yang disarankan</h4>
-    <ul>
+    <ol>
       <li>Identifikasi status dan kategori penerima.</li>
       <li>Tentukan jumlah penghasilan bruto sesuai ketentuan.</li>
       <li>Hitung dan potong PPh 21 pada saat terutang.</li>
       <li>Setor dan laporkan sesuai batas waktu.</li>
       <li>Terbitkan bukti potong kepada konsultan dan simpan perhitungan.</li>
-    </ul>
+    </ol>
+
     <h3>13.2 Bagaimana dengan PPh 23?</h3>
     <p>Jangan otomatis menggunakan PPh 23 hanya karena pembayaran diberi nama professional fee. Pembayaran kepada individu yang termasuk Bukan Pegawai pada umumnya perlu diuji berdasarkan PPh 21. Jika penyedia jasa adalah badan usaha, klasifikasi dan ketentuan pajaknya dapat berbeda.</p>
+
     <h3>13.3 Bagaimana dengan PPN?</h3>
     <p>Periksa status Pengusaha Kena Pajak (PKP), karakter transaksi, dan kewajiban perpajakan yang berlaku. Jangan otomatis menambahkan PPN pada semua pembayaran jasa kepada individu.</p>
   </section>
 
-  <!-- 14 -->
-  <section class="doc-section" id="documents" style="--sec-acc:var(--acc-amber)">
-    <header class="sec-head" data-ghost="14">
-      <h2><span class="h-num">14.</span> Dokumen yang disiapkan NGO untuk konsultan perorangan</h2>
-      <button type="button" class="sec-anchor" data-anchor="documents" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
-    </header>
+  <!-- ── 14 ────────────────────────────────────────────────────────────────── -->
+  <section id="documents" class="doc-section" style="--sec-acc:var(--acc-cyan)">
+    <div class="sec-head" data-ghost="14">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"/></svg></span><span class="h-num">14.</span> Dokumen yang disiapkan NGO untuk konsultan perorangan</h2>
+      <button class="sec-anchor" type="button" data-anchor="documents" title="Copy section link" aria-label="Copy link to section 14">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+
     <h3>A. Sebelum kontrak</h3>
-    <figure class="table-shell">
+    <div class="table-shell">
       <div class="table-container">
-        <table class="doc-table tw-620" data-caption="Pre-Contract Checklist" aria-label="Dokumen sebelum kontrak">
-          <thead><tr><th scope="col">No.</th><th scope="col">Dokumen</th><th scope="col">Tujuan</th></tr></thead>
+        <table class="doc-table tw-680" data-caption="Checklist dokumen pra-kontrak" aria-label="Dokumen sebelum kontrak konsultan perorangan">
+          <thead><tr><th>No.</th><th>Dokumen</th><th>Tujuan</th></tr></thead>
           <tbody>
             <tr><td class="idx">1</td><td>Approved Budget</td><td>Memastikan anggaran tersedia.</td></tr>
             <tr><td class="idx">2</td><td>Terms of Reference</td><td>Menentukan kebutuhan dan ruang lingkup jasa.</td></tr>
@@ -526,12 +708,13 @@
           </tbody>
         </table>
       </div>
-    </figure>
+    </div>
+
     <h3>B. Pada saat penandatanganan kontrak</h3>
-    <figure class="table-shell">
+    <div class="table-shell">
       <div class="table-container">
-        <table class="doc-table tw-620" data-caption="Signing-Day Documents" aria-label="Dokumen pada saat penandatanganan kontrak">
-          <thead><tr><th scope="col">No.</th><th scope="col">Dokumen</th><th scope="col">Tujuan</th></tr></thead>
+        <table class="doc-table tw-680" data-caption="Checklist dokumen saat penandatanganan" aria-label="Dokumen pada saat penandatanganan kontrak konsultan">
+          <thead><tr><th>No.</th><th>Dokumen</th><th>Tujuan</th></tr></thead>
           <tbody>
             <tr><td class="idx">1</td><td>Consultancy Agreement</td><td>Dasar hukum transaksi.</td></tr>
             <tr><td class="idx">2</td><td>TOR Attachment</td><td>Ruang lingkup jasa.</td></tr>
@@ -546,12 +729,13 @@
           </tbody>
         </table>
       </div>
-    </figure>
+    </div>
+
     <h3>C. Pada saat pembayaran</h3>
-    <figure class="table-shell">
+    <div class="table-shell">
       <div class="table-container">
-        <table class="doc-table tw-620" data-caption="Payment-Time Documents" aria-label="Dokumen pada saat pembayaran">
-          <thead><tr><th scope="col">No.</th><th scope="col">Dokumen</th><th scope="col">Tujuan</th></tr></thead>
+        <table class="doc-table tw-680" data-caption="Checklist dokumen saat pembayaran" aria-label="Dokumen pada saat pembayaran konsultan perorangan">
+          <thead><tr><th>No.</th><th>Dokumen</th><th>Tujuan</th></tr></thead>
           <tbody>
             <tr><td class="idx">1</td><td>Consultant Invoice / Payment Claim</td><td>Permintaan pembayaran.</td></tr>
             <tr><td class="idx">2</td><td>Progress Report</td><td>Bukti kemajuan.</td></tr>
@@ -567,12 +751,13 @@
           </tbody>
         </table>
       </div>
-    </figure>
+    </div>
+
     <h3>D. Setelah pekerjaan selesai</h3>
-    <figure class="table-shell">
+    <div class="table-shell">
       <div class="table-container">
-        <table class="doc-table tw-620" data-caption="Close-Out Documents" aria-label="Dokumen setelah pekerjaan selesai">
-          <thead><tr><th scope="col">No.</th><th scope="col">Dokumen</th><th scope="col">Tujuan</th></tr></thead>
+        <table class="doc-table tw-680" data-caption="Checklist dokumen pasca-pekerjaan" aria-label="Dokumen setelah pekerjaan konsultan selesai">
+          <thead><tr><th>No.</th><th>Dokumen</th><th>Tujuan</th></tr></thead>
           <tbody>
             <tr><td class="idx">1</td><td>Final Report</td><td>Hasil akhir.</td></tr>
             <tr><td class="idx">2</td><td>Final Deliverable Acceptance</td><td>Persetujuan penyelesaian.</td></tr>
@@ -583,63 +768,72 @@
           </tbody>
         </table>
       </div>
-    </figure>
-    <p>Dokumentasi disesuaikan dengan nilai kontrak, risiko, jenis jasa, kebijakan procurement NGO, dan persyaratan donor.</p>
+    </div>
+
+    <p class="muted">Dokumentasi disesuaikan dengan nilai kontrak, risiko, jenis jasa, kebijakan procurement NGO, dan persyaratan donor.</p>
   </section>
 
-  <!-- 15 -->
-  <section class="doc-section" id="agreement" style="--sec-acc:var(--acc-plum)">
-    <header class="sec-head" data-ghost="15">
-      <h2><span class="h-num">15.</span> Struktur Individual Consultancy Agreement</h2>
-      <button type="button" class="sec-anchor" data-anchor="agreement" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
-    </header>
+  <!-- ── 15 ────────────────────────────────────────────────────────────────── -->
+  <section id="agreement" class="doc-section" style="--sec-acc:var(--acc-blue)">
+    <div class="sec-head" data-ghost="15">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></span><span class="h-num">15.</span> Struktur Individual Consultancy Agreement</h2>
+      <button class="sec-anchor" type="button" data-anchor="agreement" title="Copy section link" aria-label="Copy link to section 15">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+
     <p>Struktur yang dapat digunakan sebagai kerangka awal:</p>
-    <figure class="table-shell">
+
+    <div class="table-shell">
       <div class="table-container">
-        <table class="doc-table tw-560" data-caption="Agreement Clause Map" aria-label="Struktur Individual Consultancy Agreement">
-          <thead><tr><th scope="col">Bagian</th><th scope="col">Isi</th></tr></thead>
+        <table class="doc-table tw-620 sticky-col" data-caption="Anatomi 24 klausul perjanjian konsultansi" aria-label="Struktur Individual Consultancy Agreement">
+          <thead><tr><th>Bagian</th><th>Isi</th></tr></thead>
           <tbody>
-            <tr><th scope="row">1. Parties</th><td>Identitas NGO dan konsultan.</td></tr>
-            <tr><th scope="row">2. Background</th><td>Latar belakang pekerjaan.</td></tr>
-            <tr><th scope="row">3. Objective</th><td>Tujuan konsultansi.</td></tr>
-            <tr><th scope="row">4. Scope of Services</th><td>Ruang lingkup jasa.</td></tr>
-            <tr><th scope="row">5. Deliverables</th><td>Hasil pekerjaan.</td></tr>
-            <tr><th scope="row">6. Timeline</th><td>Jadwal pekerjaan.</td></tr>
-            <tr><th scope="row">7. Consultant Responsibilities</th><td>Kewajiban konsultan.</td></tr>
-            <tr><th scope="row">8. NGO Responsibilities</th><td>Kewajiban NGO.</td></tr>
-            <tr><th scope="row">9. Consultancy Fee</th><td>Nilai kontrak.</td></tr>
-            <tr><th scope="row">10. Payment Schedule</th><td>Jadwal pembayaran.</td></tr>
-            <tr><th scope="row">11. Taxes</th><td>Ketentuan perpajakan.</td></tr>
-            <tr><th scope="row">12. Reimbursable Expenses</th><td>Penggantian biaya.</td></tr>
-            <tr><th scope="row">13. Independence</th><td>Pengaturan hubungan jasa independen, sesuai fakta dan hukum.</td></tr>
-            <tr><th scope="row">14. Confidentiality</th><td>Kerahasiaan.</td></tr>
-            <tr><th scope="row">15. Intellectual Property</th><td>Hak atas hasil pekerjaan.</td></tr>
-            <tr><th scope="row">16. Data Protection</th><td>Perlindungan data.</td></tr>
-            <tr><th scope="row">17. Conflict of Interest</th><td>Konflik kepentingan.</td></tr>
-            <tr><th scope="row">18. Anti-Fraud and Anti-Corruption</th><td>Pencegahan kecurangan dan korupsi.</td></tr>
-            <tr><th scope="row">19. Safeguarding</th><td>Perlindungan dan kode etik.</td></tr>
-            <tr><th scope="row">20. Termination</th><td>Pengakhiran kontrak.</td></tr>
-            <tr><th scope="row">21. Liability</th><td>Tanggung jawab.</td></tr>
-            <tr><th scope="row">22. Dispute Resolution</th><td>Penyelesaian sengketa.</td></tr>
-            <tr><th scope="row">23. Governing Law</th><td>Hukum yang berlaku.</td></tr>
-            <tr><th scope="row">24. Signatures</th><td>Tanda tangan para pihak.</td></tr>
+            <tr><td>1. Parties</td><td>Identitas NGO dan konsultan.</td></tr>
+            <tr><td>2. Background</td><td>Latar belakang pekerjaan.</td></tr>
+            <tr><td>3. Objective</td><td>Tujuan konsultansi.</td></tr>
+            <tr><td>4. Scope of Services</td><td>Ruang lingkup jasa.</td></tr>
+            <tr><td>5. Deliverables</td><td>Hasil pekerjaan.</td></tr>
+            <tr><td>6. Timeline</td><td>Jadwal pekerjaan.</td></tr>
+            <tr><td>7. Consultant Responsibilities</td><td>Kewajiban konsultan.</td></tr>
+            <tr><td>8. NGO Responsibilities</td><td>Kewajiban NGO.</td></tr>
+            <tr><td>9. Consultancy Fee</td><td>Nilai kontrak.</td></tr>
+            <tr><td>10. Payment Schedule</td><td>Jadwal pembayaran.</td></tr>
+            <tr><td>11. Taxes</td><td>Ketentuan perpajakan.</td></tr>
+            <tr><td>12. Reimbursable Expenses</td><td>Penggantian biaya.</td></tr>
+            <tr><td>13. Independence</td><td>Pengaturan hubungan jasa independen, sesuai fakta dan hukum.</td></tr>
+            <tr><td>14. Confidentiality</td><td>Kerahasiaan.</td></tr>
+            <tr><td>15. Intellectual Property</td><td>Hak atas hasil pekerjaan.</td></tr>
+            <tr><td>16. Data Protection</td><td>Perlindungan data.</td></tr>
+            <tr><td>17. Conflict of Interest</td><td>Konflik kepentingan.</td></tr>
+            <tr><td>18. Anti-Fraud and Anti-Corruption</td><td>Pencegahan kecurangan dan korupsi.</td></tr>
+            <tr><td>19. Safeguarding</td><td>Perlindungan dan kode etik.</td></tr>
+            <tr><td>20. Termination</td><td>Pengakhiran kontrak.</td></tr>
+            <tr><td>21. Liability</td><td>Tanggung jawab.</td></tr>
+            <tr><td>22. Dispute Resolution</td><td>Penyelesaian sengketa.</td></tr>
+            <tr><td>23. Governing Law</td><td>Hukum yang berlaku.</td></tr>
+            <tr><td>24. Signatures</td><td>Tanda tangan para pihak.</td></tr>
           </tbody>
         </table>
       </div>
-    </figure>
+    </div>
+
     <p>Pastikan hak cipta dan kepemilikan hasil pekerjaan jelas; konsultan tidak boleh menggunakan data penerima manfaat secara sembarangan; perubahan scope disetujui tertulis; pembayaran berhubungan dengan kewajiban kontrak; biaya tambahan disetujui; dan kontrak menjelaskan penyelesaian pembayaran jika pekerjaan dihentikan sebelum selesai.</p>
   </section>
 
-  <!-- 16 -->
-  <section class="doc-section" id="risks" style="--sec-acc:var(--acc-red)">
-    <header class="sec-head" data-ghost="16">
-      <h2><span class="h-num">16.</span> Risiko yang sering terjadi dalam NGO</h2>
-      <button type="button" class="sec-anchor" data-anchor="risks" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
-    </header>
-    <figure class="table-shell">
+  <!-- ── 16 ────────────────────────────────────────────────────────────────── -->
+  <section id="risks" class="doc-section" style="--sec-acc:var(--acc-red)">
+    <div class="sec-head" data-ghost="16">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg></span><span class="h-num">16.</span> Risiko yang sering terjadi dalam NGO</h2>
+      <button class="sec-anchor" type="button" data-anchor="risks" title="Copy section link" aria-label="Copy link to section 16">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+
+    <div class="table-shell">
       <div class="table-container">
-        <table class="doc-table tw-680" data-caption="Common Pitfalls and Consequences" aria-label="Risiko yang sering terjadi dalam NGO">
-          <thead><tr><th scope="col">No.</th><th scope="col">Kesalahan</th><th scope="col">Risiko</th></tr></thead>
+        <table class="doc-table tw-760" data-caption="Register dua belas risiko audit" aria-label="Kesalahan yang sering terjadi dan risikonya dalam NGO">
+          <thead><tr><th>No.</th><th>Kesalahan</th><th>Risiko</th></tr></thead>
           <tbody>
             <tr><td class="idx">1</td><td>Semua individu diberi status konsultan.</td><td>Salah klasifikasi hubungan kerja.</td></tr>
             <tr><td class="idx">2</td><td>Tidak mempunyai TOR.</td><td>Tujuan dan tanggung jawab tidak jelas.</td></tr>
@@ -656,16 +850,20 @@
           </tbody>
         </table>
       </div>
-    </figure>
+    </div>
   </section>
 
-  <!-- 17 -->
-  <section class="doc-section" id="accounting" style="--sec-acc:var(--acc-cyan)">
-    <header class="sec-head" data-ghost="17">
-      <h2><span class="h-num">17.</span> Perspektif Accounting, Procurement, dan Internal Control</h2>
-      <button type="button" class="sec-anchor" data-anchor="accounting" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
-    </header>
+  <!-- ── 17 ────────────────────────────────────────────────────────────────── -->
+  <section id="accounting" class="doc-section" style="--sec-acc:var(--acc-emerald)">
+    <div class="sec-head" data-ghost="17">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-coins"/></svg></span><span class="h-num">17.</span> Perspektif Accounting, Procurement, dan Internal Control</h2>
+      <button class="sec-anchor" type="button" data-anchor="accounting" title="Copy section link" aria-label="Copy link to section 17">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+
     <p>Untuk pengendalian keuangan, NGO sebaiknya memiliki alur yang memisahkan pemilihan konsultan, persetujuan kontrak, penerimaan deliverables, penghitungan pajak, dan pembayaran.</p>
+
     <h3>Alur kontrol pembayaran konsultansi</h3>
     <ol>
       <li><strong>Budget check:</strong> pastikan anggaran dan donor eligibility.</li>
@@ -677,21 +875,25 @@
       <li><strong>Payment approval:</strong> maker-checker memastikan klaim, kontrak, acceptance, pajak, rekening, dan approval lengkap.</li>
       <li><strong>Posting and archive:</strong> catat biaya pada project/cost centre/grant yang benar dan arsipkan seluruh dokumen.</li>
     </ol>
+
     <h3>Contoh jurnal ilustratif</h3>
     <p>Misalnya fee konsultan bruto Rp10.000.000, PPh 21 yang dipotong Rp250.000, dan nilai bersih dibayarkan Rp9.750.000. Jika pengakuan beban dilakukan saat jasa diterima dan kewajiban pajak diakui pada saat pemotongan, contoh pencatatannya:</p>
-    <figure class="table-shell">
+
+    <div class="table-shell">
       <div class="table-container">
-        <table class="doc-table" data-caption="Illustrative Journal Entry" aria-label="Contoh jurnal ilustratif">
-          <thead><tr><th scope="col">Akun</th><th scope="col">Debit (Rp)</th><th scope="col">Kredit (Rp)</th></tr></thead>
+        <table class="doc-table tw-520" data-caption="Jurnal ilustratif pembayaran konsultan" aria-label="Contoh jurnal pembayaran fee konsultan dan PPh 21">
+          <thead><tr><th>Akun</th><th>Debit (Rp)</th><th>Kredit (Rp)</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Consultancy expense / professional fee</th><td class="num">10.000.000</td><td class="num">—</td></tr>
-            <tr><th scope="row">Bank</th><td class="num">—</td><td class="num">9.750.000</td></tr>
-            <tr><th scope="row">PPh 21 payable</th><td class="num">—</td><td class="num">250.000</td></tr>
+            <tr><td>Consultancy expense / professional fee</td><td class="num">10.000.000</td><td class="num">—</td></tr>
+            <tr><td>Bank</td><td class="num">—</td><td class="num">9.750.000</td></tr>
+            <tr><td>PPh 21 payable</td><td class="num">—</td><td class="num">250.000</td></tr>
           </tbody>
         </table>
       </div>
-    </figure>
+    </div>
+
     <p>Pada saat penyetoran pajak: Debit PPh 21 payable Rp250.000 dan Kredit Bank Rp250.000. Ini contoh sederhana; waktu pengakuan, akun, mata uang, dan pengelompokan biaya harus mengikuti kebijakan akuntansi, chart of accounts, sistem ERP, dan persyaratan donor organisasi.</p>
+
     <h3>Kontrol tambahan yang disarankan</h3>
     <ul>
       <li>Contract register dengan nomor kontrak, nama konsultan, project, tanggal, nilai, masa berlaku, dan status deliverables.</li>
@@ -703,16 +905,19 @@
     </ul>
   </section>
 
-  <!-- 18 -->
-  <section class="doc-section" id="recommendation" style="--sec-acc:var(--acc-emerald)">
-    <header class="sec-head" data-ghost="18">
-      <h2><span class="h-num">18.</span> Rekomendasi klasifikasi untuk Finance Department NGO</h2>
-      <button type="button" class="sec-anchor" data-anchor="recommendation" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
-    </header>
-    <figure class="table-shell">
+  <!-- ── 18 ────────────────────────────────────────────────────────────────── -->
+  <section id="recommendation" class="doc-section" style="--sec-acc:var(--acc-blue-2)">
+    <div class="sec-head" data-ghost="18">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg></span><span class="h-num">18.</span> Rekomendasi klasifikasi untuk Finance Department NGO</h2>
+      <button class="sec-anchor" type="button" data-anchor="recommendation" title="Copy section link" aria-label="Copy link to section 18">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+
+    <div class="table-shell">
       <div class="table-container">
-        <table class="doc-table tw-760" data-caption="Classification Matrix for Finance" aria-label="Rekomendasi klasifikasi untuk Finance Department NGO">
-          <thead><tr><th scope="col">Kategori</th><th scope="col">Contoh hubungan</th><th scope="col">Dokumen utama</th></tr></thead>
+        <table class="doc-table tw-760" data-caption="Enam kategori klasifikasi untuk Finance" aria-label="Rekomendasi klasifikasi hubungan dengan individu untuk Finance Department NGO">
+          <thead><tr><th>Kategori</th><th>Contoh hubungan</th><th>Dokumen utama</th></tr></thead>
           <tbody>
             <tr><td>A. Professional Consultancy</td><td>Individual Consultant, Financial Consultant, Legal Consultant, Research Consultant, Technical Expert.</td><td>Consultancy Agreement + TOR + Deliverables.</td></tr>
             <tr><td>B. Individual Service Procurement</td><td>Translator, Graphic Designer, Photographer, Developer, Editor.</td><td>Service Agreement / PO + Service Acceptance.</td></tr>
@@ -723,75 +928,93 @@
           </tbody>
         </table>
       </div>
-    </figure>
+    </div>
+
     <p>Dengan klasifikasi tersebut, NGO dapat mengembangkan procurement procedures, consultant management procedures, individual payment checklist, contract register, consultant performance evaluation, tax withholding control, payment approval matrix, dan donor expenditure reporting.</p>
-    <aside class="callout success">
-      <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+
+    <div class="callout success">
+      <svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>
       <p><strong>Prinsip utama:</strong> jangan menggunakan satu jenis perjanjian untuk semua orang perseorangan. Pilih bentuk berdasarkan substansi pekerjaan, hak dan kewajiban, mekanisme pembayaran, tanggung jawab hukum, dan ketentuan donor.</p>
-    </aside>
+    </div>
   </section>
 
-  <!-- 19 -->
-  <section class="doc-section" id="references" style="--sec-acc:var(--acc-blue)">
-    <header class="sec-head" data-ghost="19">
-      <h2><span class="h-num">19.</span> Referensi hukum dan perpajakan</h2>
-      <button type="button" class="sec-anchor" data-anchor="references" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
-    </header>
+  <!-- ── 19 ────────────────────────────────────────────────────────────────── -->
+  <section id="references" class="doc-section" style="--sec-acc:var(--acc-cyan)">
+    <div class="sec-head" data-ghost="19">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-book-open"/></svg></span><span class="h-num">19.</span> Referensi hukum dan perpajakan</h2>
+      <button class="sec-anchor" type="button" data-anchor="references" title="Copy section link" aria-label="Copy link to section 19">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+
     <p>Daftar berikut mengarah ke sumber resmi atau sumber pemerintah yang relevan. Status peraturan dicatat berdasarkan informasi yang tersedia per 4 Desember 2026; lakukan pemeriksaan ulang sebelum mengadopsinya ke dalam kontrak atau SOP.</p>
+
     <ol class="ref-list">
       <li class="ref-card">
-        <a href="https://jdih.kemnaker.go.id/peraturan/detail/3126/undang-undang-nomor-27-tahun-2026" target="_blank" rel="noopener">JDIH Kementerian Ketenagakerjaan — UU Nomor 27 Tahun 2026 tentang Pelindungan Ketenagakerjaan<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain" data-decor>jdih.kemnaker.go.id</span>
-        <p>termasuk naskah digital untuk Pasal 1, Pasal 82, dan Pasal 102–103.</p>
+        <a href="https://jdih.kemnaker.go.id/peraturan/detail/3126/undang-undang-nomor-27-tahun-2026" target="_blank" rel="noopener noreferrer">JDIH Kementerian Ketenagakerjaan — UU Nomor 27 Tahun 2026 tentang Pelindungan Ketenagakerjaan<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">jdih.kemnaker.go.id</span>
+        <p>Termasuk naskah digital untuk Pasal 1, Pasal 82, dan Pasal 102–103.</p>
       </li>
       <li class="ref-card">
-        <a href="https://peraturan.bpk.go.id/Details/359755/uu-no-27-tahun-2026-pelindungan-ketenagakerjaan" target="_blank" rel="noopener">JDIH BPK — UU Nomor 27 Tahun 2026<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain" data-decor>peraturan.bpk.go.id</span>
-        <p>termasuk tanggal berlaku dan status pencabutan/pengubahan.</p>
+        <a href="https://peraturan.bpk.go.id/Details/359755/uu-no-27-tahun-2026-pelindungan-ketenagakerjaan" target="_blank" rel="noopener noreferrer">JDIH BPK — UU Nomor 27 Tahun 2026<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">peraturan.bpk.go.id</span>
+        <p>Termasuk tanggal berlaku dan status pencabutan/pengubahan.</p>
       </li>
       <li class="ref-card">
-        <a href="https://www.peraturan.go.id/id/uu-no-6-tahun-2023" target="_blank" rel="noopener">Peraturan.go.id — UU Nomor 6 Tahun 2023 tentang Penetapan Perppu Cipta Kerja menjadi Undang-Undang<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain" data-decor>peraturan.go.id</span>
+        <a href="https://www.peraturan.go.id/id/uu-no-6-tahun-2023" target="_blank" rel="noopener noreferrer">Peraturan.go.id — UU Nomor 6 Tahun 2023 tentang Penetapan Perppu Cipta Kerja menjadi Undang-Undang<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">peraturan.go.id</span>
+        <p>Rujukan klaster ketenagakerjaan yang sebagian ketentuannya dicabut oleh UU 27/2026.</p>
       </li>
       <li class="ref-card">
-        <a href="https://www.pajak.go.id/id/peraturan/wj1rkowdL2-168-tahun-2023" target="_blank" rel="noopener">Direktorat Jenderal Pajak — PMK Nomor 168 Tahun 2023<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain" data-decor>pajak.go.id</span>
-        <p>petunjuk pelaksanaan pemotongan PPh atas penghasilan sehubungan dengan pekerjaan, jasa, atau kegiatan orang pribadi.</p>
+        <a href="https://www.pajak.go.id/id/peraturan/wj1rkowdL2-168-tahun-2023" target="_blank" rel="noopener noreferrer">Direktorat Jenderal Pajak — PMK Nomor 168 Tahun 2023<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">pajak.go.id</span>
+        <p>Petunjuk pelaksanaan pemotongan PPh atas penghasilan sehubungan dengan pekerjaan, jasa, atau kegiatan orang pribadi.</p>
       </li>
       <li class="ref-card">
-        <a href="https://jdih.kemenkeu.go.id/dok/pmk-168-tahun-2023/summary" target="_blank" rel="noopener">JDIH Kementerian Keuangan — Ringkasan PMK Nomor 168 Tahun 2023<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain" data-decor>jdih.kemenkeu.go.id</span>
+        <a href="https://jdih.kemenkeu.go.id/dok/pmk-168-tahun-2023/summary" target="_blank" rel="noopener noreferrer">JDIH Kementerian Keuangan — Ringkasan PMK Nomor 168 Tahun 2023<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">jdih.kemenkeu.go.id</span>
+        <p>Ringkasan resmi untuk penelusuran cepat kategori penerima dan dasar pengenaan.</p>
       </li>
       <li class="ref-card">
-        <a href="https://peraturan.bpk.go.id/Details/44893/uu-no-16-tahun-2001" target="_blank" rel="noopener">JDIH BPK — UU Nomor 16 Tahun 2001 tentang Yayasan<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain" data-decor>peraturan.bpk.go.id</span>
-        <p>peraturan ini diubah dengan UU Nomor 28 Tahun 2004.</p>
+        <a href="https://peraturan.bpk.go.id/Details/44893/uu-no-16-tahun-2001" target="_blank" rel="noopener noreferrer">JDIH BPK — UU Nomor 16 Tahun 2001 tentang Yayasan<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span class="ref-domain">peraturan.bpk.go.id</span>
+        <p>Peraturan ini diubah dengan UU Nomor 28 Tahun 2004.</p>
       </li>
       <li class="ref-card plain">
         <span class="ref-title">KUHPerdata, khususnya Pasal 1320 dan Pasal 1338,</span>
-        <p>sebagai rujukan umum mengenai syarat sah perjanjian dan kekuatan mengikat perjanjian.</p>
+        <p>Sebagai rujukan umum mengenai syarat sah perjanjian dan kekuatan mengikat perjanjian.</p>
       </li>
     </ol>
-    <aside class="callout">
+
+    <div class="callout">
       <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
       <p><strong>Catatan penggunaan:</strong> dokumen ini merupakan panduan operasional umum, bukan pendapat hukum atau pajak untuk transaksi tertentu. Sebelum menerapkan, periksa naskah undang-undang lengkap, peraturan pelaksana terbaru, bentuk hukum NGO, anggaran dasar, kebijakan procurement, donor agreement, dan fakta hubungan dengan individu.</p>
-    </aside>
+    </div>
   </section>
 
-  <!-- Ringkasan akhir -->
-  <section class="doc-section" id="summary" style="--sec-acc:var(--acc-emerald)">
-    <header class="sec-head" data-ghost="✦">
-      <h2><span class="h-glyph" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>Ringkasan akhir</h2>
-      <button type="button" class="sec-anchor" data-anchor="summary" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
-    </header>
+  <!-- ── closing ───────────────────────────────────────────────────────────── -->
+  <section id="closing" class="doc-section" style="--sec-acc:var(--acc-emerald)">
+    <div class="sec-head" data-ghost="§">
+      <h2><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg></span>Ringkasan akhir</h2>
+      <button class="sec-anchor" type="button" data-anchor="closing" title="Copy section link" aria-label="Copy link to Ringkasan akhir">
+        <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+      </button>
+    </div>
+
     <div class="closing-panel">
       <p>Jika NGO membutuhkan keahlian profesional dengan hasil kerja yang jelas, bentuk yang sering sesuai adalah Individual Consultancy Agreement. Jika yang dibeli adalah jasa operasional tertentu, gunakan Service Agreement atau purchase order. Untuk narasumber atau trainer, gunakan Letter of Engagement atau Training Agreement. Untuk hubungan kemitraan atau pekerjaan tertentu, telaah apakah Pasal 102–103 UU 27/2026 relevan dan gunakan perjanjian yang sesuai. Untuk hibah, gunakan Grant Agreement hanya apabila substansinya benar-benar pemberian dukungan, bukan pembayaran jasa. Jika individu bekerja dalam hubungan kerja, gunakan PKWT atau PKWTT sesuai hukum.</p>
       <p class="principle">Jangan tentukan status hanya berdasarkan nama kontrak. Pastikan klasifikasi, pengadaan, pajak, penerimaan hasil, pembayaran, dan pengarsipan saling konsisten.</p>
     </div>
-    <a class="back-top-link" href="#top">Kembali ke atas ↑</a>
+
+    <a class="back-top-link" href="#top"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>Kembali ke atas</a>
   </section>
 
 </main>
 
-<footer lang="id">
+<footer>
   Dokumen HTML • Bentuk Kerja Sama NGO dengan Orang Perseorangan • Referensi per 4 Desember 2026
 </footer>
 
-<button type="button" id="backToTop" aria-label="Back to top" title="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button>
-<div class="toast-root" id="toastRoot" role="status" aria-live="polite" aria-atomic="false"></div>
+<button id="backToTop" type="button" aria-label="Kembali ke atas" title="Back to top">
+  <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+</button>
+
+<div class="toast-root" id="toastRoot" role="status" aria-live="polite"></div>
+
+<script src="assets/script_chat.js" defer></script>
 </body>
 </html>
