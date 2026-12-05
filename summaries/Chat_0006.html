@@ -44,6 +44,19 @@ html.js .sec-anchor{display:inline-flex!important}
 html.js .tv-search-wrap{display:flex!important}
 html.js .theme-btn{display:inline-flex!important}
 }
+/* Mobile Safari can mis-composite a sticky element while its entrance animation
+   applies a transform. Keep the shared header sticky, but remove that transform
+   animation on narrow screens so it remains anchored during scrolling. */
+@media screen and (max-width:760px){
+  #stickyMainHeader{
+    position:-webkit-sticky;
+    position:sticky;
+    top:0;
+    z-index:1001;
+    animation:none!important;
+    transform:none!important;
+  }
+}
 </style>
 </head>
 <body id="top">
