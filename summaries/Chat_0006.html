@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<!--
+  Chat_0006_Staff_Cost_Allocation.html — rev 2 (2026-12-05)
+  Rev 2 (user-directed revision, PROMPT_133_REV2 §2/§7.2): removed section 15 "Pertukaran Lanjutan (Meta-Konten)"
+  in full — the knowledge-base injection representation, the assistant "Yes" acknowledgement, the document-assembly
+  instruction + sample TOC, and the payload-corruption and source-limitation callouts. Dependent counts updated:
+  TOC entries 16→15; brand "16 sections"→"15 sections"; section-0 apparatus note cross-reference trimmed.
+  Page-scoped additive rules (.chat-row.assistant bubble, .bubble ol, .upload-manifest) removed as unused after deletion.
+  No substantive message was removed: the user question and the complete staff-cost-allocation guide (sections 0–14)
+  remain verbatim.
+  Omitted-payload disclosure (relocated here from the removed section): attachment payloads were never expanded;
+  the extracted text copies of script_chat.js, style_chat.css and xlsx.full.min.js show extraction corruption
+  (spaces injected inside tokens/identifiers, e.g. "& &", "doc.createEleme nt", "requ estTick") and were not used
+  as running assets; this document references the original shared assets unchanged.
+  Rev 1 basis: verbatim transcript of the accessible "Staff cost allocation" conversation.
+  Benchmark: Chat_0004.html (Tables Viewer v2.1), published copy fetched and inspected 2026-12-05 at
+  https://adiskurniawan.github.io/ChapterSummaries_2.0/summaries/Chat_0004.html (text-level inspection; raw byte size
+  not measurable this run — code sandbox unavailable). Baseline structure per PROMPT_133_REV2 §4.1.
+  Shared assets referenced UNCHANGED: assets/style_chat.css; assets/script_chat.js (deferred);
+  transitive assets/xlsx.full.min.js loaded by script_chat.js on Excel export; MathJax CDN loader belongs to
+  script_chat.js (this transcript contains no LaTeX; loader stays idle-safe).
+  Page-scoped override (documented per PROMPT_133_REV2 §6.1; shared assets NOT modified):
+   1) html.js screen-only restoration of .hero-actions, #backToTop, .sec-anchor, .tv-search-wrap, .theme-btn
+      (shared style_chat.css contains a merged no-JS @media all block that hides them unconditionally).
+  Deviation: html lang="id" (Indonesian content) vs benchmark lang="en" — accessibility requirement §15.
+  Citation markers [[1]] [[11]] [[30]] [[32]] preserved verbatim; no hyperlink conversion was requested.
+-->
+<html lang="id" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Transkrip verbatim: alokasi biaya staf (staff cost allocation) untuk NGO — komponen biaya, metode alokasi, timesheet, aturan donor, pajak dan akuntansi Indonesia, jurnal, dan pengendalian internal.">
+<title>Chat 0006 — Alokasi Biaya Staf (Staff Cost Allocation)</title>
+<script>document.documentElement.classList.replace('no-js','js');</script>
+<script src="assets/script_chat.js" defer></script>
+<link rel="stylesheet" href="assets/style_chat.css">
+<style>
+/* Page-scoped override — see leading comment. Shared assets remain unchanged. */
+@media screen{
+html.js .hero-actions{display:flex!important}
+html.js #backToTop{display:inline-flex!important}
+html.js .sec-anchor{display:inline-flex!important}
+html.js .tv-search-wrap{display:flex!important}
+html.js .theme-btn{display:inline-flex!important}
+}
+</style>
+</head>
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+<symbol id="i-scope" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="2"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+</svg>
+<a class="skip-link" href="#mainContent">Skip to content</a>
+<div class="bg-mesh" aria-hidden="true"></div>
+<div class="bg-grain" aria-hidden="true"></div>
+
+<header id="stickyMainHeader">
+<span id="daftar-isi" class="anchor-point"></span>
+<div class="toc-header-inner">
+<div class="toc-toprow">
+<a class="toc-brand" href="#daftar-isi"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span class="toc-brand-text"><strong>Contents</strong><span>Chat 0006 • 15 sections</span></span></a>
+<div class="tv-search-wrap" id="searchWrap">
+<svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+<input id="searchBox" type="search" placeholder="Search tables…" aria-label="Search table rows" autocomplete="off">
+<span id="searchCount" class="search-count" hidden></span>
+<button id="searchClear" type="button" hidden aria-label="Clear search"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+<kbd class="search-kbd" aria-hidden="true">/</kbd>
+</div>
+<button id="modeBtn" class="theme-btn" type="button" aria-pressed="false" title="Switch to dark theme"><svg class="icon" aria-hidden="true"><use id="modeIcon" href="#i-moon"/></svg><span>Theme</span></button>
+</div>
+<div class="toc-scroll-wrap">
+<nav id="tocBar" aria-label="Table of contents">
+<ul>
+<li style="--i:0;--acc:var(--acc-blue)"><a class="toc-link" href="#awal-percakapan"><span class="toc-num">0</span>Awal Percakapan</a></li>
+<li style="--i:1;--acc:var(--acc-cyan)"><a class="toc-link" href="#pengertian-tujuan"><span class="toc-num">1</span>Pengertian &amp; Tujuan</a></li>
+<li style="--i:2;--acc:var(--acc-plum)"><a class="toc-link" href="#komponen-biaya-staf"><span class="toc-num">2</span>Komponen Biaya Staf</a></li>
+<li style="--i:3;--acc:var(--acc-amber)"><a class="toc-link" href="#klasifikasi-biaya-staf"><span class="toc-num">3</span>Klasifikasi Biaya</a></li>
+<li style="--i:4;--acc:var(--acc-emerald)"><a class="toc-link" href="#metode-alokasi"><span class="toc-num">4</span>Metode Alokasi</a></li>
+<li style="--i:5;--acc:var(--acc-red)"><a class="toc-link" href="#contoh-perhitungan"><span class="toc-num">5</span>Contoh Perhitungan</a></li>
+<li style="--i:6;--acc:var(--acc-blue)"><a class="toc-link" href="#timesheet"><span class="toc-num">6</span>Timesheet</a></li>
+<li style="--i:7;--acc:var(--acc-cyan)"><a class="toc-link" href="#aturan-donor"><span class="toc-num">7</span>Aturan Donor</a></li>
+<li style="--i:8;--acc:var(--acc-plum)"><a class="toc-link" href="#pajak-akuntansi"><span class="toc-num">8</span>Pajak &amp; Akuntansi</a></li>
+<li style="--i:9;--acc:var(--acc-amber)"><a class="toc-link" href="#jurnal-ilustratif"><span class="toc-num">9</span>Jurnal Ilustratif</a></li>
+<li style="--i:10;--acc:var(--acc-emerald)"><a class="toc-link" href="#kebijakan-cap"><span class="toc-num">10</span>Kebijakan (CAP)</a></li>
+<li style="--i:11;--acc:var(--acc-red)"><a class="toc-link" href="#rekonsiliasi-kontrol"><span class="toc-num">11</span>Rekonsiliasi &amp; Kontrol</a></li>
+<li style="--i:12;--acc:var(--acc-blue)"><a class="toc-link" href="#kesalahan-umum"><span class="toc-num">12</span>Kesalahan Umum</a></li>
+<li style="--i:13;--acc:var(--acc-cyan)"><a class="toc-link" href="#ringkasan-implementasi"><span class="toc-num">13</span>Ringkasan</a></li>
+<li style="--i:14;--acc:var(--acc-plum)"><a class="toc-link" href="#referensi"><span class="toc-num">14</span>Referensi</a></li>
+</ul>
+</nav>
+<div class="toc-fade left" aria-hidden="true"></div>
+<div class="toc-fade right" aria-hidden="true"></div>
+</div>
+</div>
+<div class="toc-progress"><span id="tocProgressFill"></span></div>
+</header>
+
+<main id="mainContent">
+<section class="hero" aria-labelledby="pageTitle">
+<div class="hero-watermark" aria-hidden="true">§</div>
+<p class="eyebrow"><span class="eyebrow-dot"></span>Panduan NGO • Indonesia</p>
+<h1 id="pageTitle">Alokasi Biaya Staf (Staff Cost Allocation)</h1>
+<p class="lead">Panduan praktis mengenai konsep, komponen biaya, metode alokasi, timesheet, kepatuhan donor, pajak dan akuntansi, jurnal, pengendalian internal, hingga audit atas biaya staf yang dibebankan ke proyek, hibah, dan cost centre.</p>
+<ul class="meta-badges">
+<li><svg class="icon" aria-hidden="true"><use href="#i-cal"/></svg>Tanggal referensi: 5 Desember 2026</li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Bahasa: Indonesia</li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-scope"/></svg>Cakupan: NGO / yayasan / organisasi nirlaba dengan pendanaan multi-donor</li>
+</ul>
+<div class="hero-actions">
+<button id="printBtn" class="btn-primary" type="button"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>Print / Save as PDF</button>
+<button id="copyTextBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy text</button>
+</div>
+<div class="hero-quicklinks">
+<a href="#daftar-isi"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>Daftar isi</a>
+<a href="#referensi"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>Lihat referensi</a>
+</div>
+<div class="tenun-band" aria-hidden="true"></div>
+</section>
+
+<section id="awal-percakapan" class="doc-section" style="--sec-acc:var(--acc-blue)">
+<header class="sec-head" data-ghost="00"><h2><span class="h-num">0.</span> Awal Percakapan</h2><button class="sec-anchor" type="button" data-anchor="awal-percakapan" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<div class="chat-log">
+<div class="chat-row user"><span class="chat-label">Pertanyaan pertama:</span><blockquote class="bubble">Explain about Staff cost allocation comprehensively.<br><br>Example of explanation:<br><a href="https://adiskurniawan.github.io/ChapterSummaries_2.0/summaries/Chat_0004.html" target="_blank" rel="noopener">https://adiskurniawan.github.io/ChapterSummaries_2.0/summaries/Chat_0004.html</a><br><br>Don't ask questions at the end of the response.</blockquote></div>
+</div>
+<aside class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Catatan penyusunan dokumen:</strong> jawaban asisten atas pertanyaan ini direproduksi lengkap dan verbatim pada bagian 1–14 di bawah, dengan judul, tabel, angka, dan penanda sitasi [[…]] apa adanya. Bagian meta-konten (pertukaran lanjutan) dihapus atas permintaan pengguna pada rev 2; rinciannya dicatat dalam komentar HTML dan laporan revisi.</p></aside>
+</section>
+
+<section id="pengertian-tujuan" class="doc-section" style="--sec-acc:var(--acc-cyan)">
+<header class="sec-head" data-ghost="01"><h2><span class="h-num">1.</span> Pengertian dan Tujuan</h2><button class="sec-anchor" type="button" data-anchor="pengertian-tujuan" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p><strong>Staff cost allocation</strong> adalah proses membebankan biaya pegawai (gaji, tunjangan, kontribusi BPJS pemberi kerja, THR, dan imbalan kerja lain) ke objek biaya yang tepat: proyek/hibah, program, kegiatan, cost centre, atau dana unrestricted — berdasarkan porsi kerja yang benar-benar diberikan staf untuk objek tersebut.</p>
+<p>Tujuannya:</p>
+<figure class="table-shell"><div class="table-container"><table class="doc-table tw-620" data-caption="Allocation Objectives" aria-label="Allocation Objectives">
+<thead><tr><th>No.</th><th>Tujuan</th><th>Penjelasan</th></tr></thead>
+<tbody>
+<tr><td class="idx">1</td><td>Akurasi biaya program</td><td>Laporan donor mencerminkan biaya staf yang sebenarnya dipakai program.</td></tr>
+<tr><td class="idx">2</td><td>Kepatuhan donor</td><td>Biaya hanya boleh dibebankan sebesar porsi kerja untuk hibah tersebut (allocable).</td></tr>
+<tr><td class="idx">3</td><td>Mencegah double charging</td><td>Satu rupiah biaya gaji tidak boleh ditagih ke dua sumber dana.</td></tr>
+<tr><td class="idx">4</td><td>Cost recovery</td><td>NGO memulihkan biaya staf pendukung secara wajar melalui alokasi atau indirect cost.</td></tr>
+<tr><td class="idx">5</td><td>Keputusan manajemen</td><td>Harga proposal, budgeting, dan analisis efisiensi berbasis biaya penuh (full cost).</td></tr>
+<tr><td class="idx">6</td><td>Audit trail</td><td>Setiap angka di laporan keuangan donor dapat ditelusuri ke payroll dan bukti waktu kerja.</td></tr>
+</tbody></table></div></figure>
+<p>Prinsip kunci: <strong>total alokasi satu staf harus = 100% biaya pemberi kerja staf tersebut — tidak lebih, tidak kurang.</strong> Kelebihan &gt;100% berarti double charging; kekurangan berarti ada biaya yang "menganggur" tanpa sumber pendanaan.</p>
+</section>
+
+<section id="komponen-biaya-staf" class="doc-section" style="--sec-acc:var(--acc-plum)">
+<header class="sec-head" data-ghost="02"><h2><span class="h-num">2.</span> Komponen Biaya Staf (Full Employer Cost)</h2><button class="sec-anchor" type="button" data-anchor="komponen-biaya-staf" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>Yang dialokasikan bukan hanya gaji yang diterima staf, tetapi <strong>total biaya pemberi kerja</strong>:</p>
+<figure class="table-shell"><div class="table-container"><table class="doc-table tw-760" data-caption="Full Employer Cost Components" aria-label="Full Employer Cost Components">
+<thead><tr><th>Komponen</th><th>Contoh / tarif ilustratif</th><th>Perlakuan alokasi</th></tr></thead>
+<tbody>
+<tr><td>Gaji pokok</td><td>Rp8.000.000/bulan</td><td>Komponen utama.</td></tr>
+<tr><td>Tunjangan tetap</td><td>Rp2.000.000 (jabatan, kemahalan)</td><td>Ikut dialokasikan; juga dasar iuran BPJS.</td></tr>
+<tr><td>Tunjangan tidak tetap</td><td>Transport/makan berbasis kehadiran</td><td>Dialokasikan mengikuti pola kerja.</td></tr>
+<tr><td>THR keagamaan</td><td>1 bulan upah/tahun (masa kerja ≥12 bulan), proporsional bila &lt;12 bulan</td><td>Diakru 1/12 per bulan agar tidak membebani satu donor di bulan pembayaran.</td></tr>
+<tr><td>BPJS Kesehatan — pemberi kerja</td><td>4% (batas upah Rp12 juta)</td><td>Biaya pemberi kerja; dialokasikan.</td></tr>
+<tr><td>BPJS JHT — pemberi kerja</td><td>3,7%</td><td>Dialokasikan.</td></tr>
+<tr><td>BPJS JP — pemberi kerja</td><td>2% (batas upah ditetapkan tahunan)</td><td>Dialokasikan.</td></tr>
+<tr><td>BPJS JKK — pemberi kerja</td><td>0,24%–1,74% sesuai kelas risiko</td><td>Dialokasikan.</td></tr>
+<tr><td>BPJS JKM — pemberi kerja</td><td>0,3%</td><td>Dialokasikan.</td></tr>
+<tr><td>Lembur, bonus, insentif</td><td>Sesuai kebijakan penggajian</td><td>Sering dibatasi donor; periksa grant agreement.</td></tr>
+<tr><td>Provisi pesangon / imbalan pasca-kerja</td><td>PSAK 219</td><td>Banyak donor tidak mendanai; bebankan ke dana unrestricted/cadangan.</td></tr>
+<tr><td>Potongan pegawai (PPh 21, BPJS bagian pegawai)</td><td>1% Kesehatan, 2% JHT, 1% JP, PPh 21</td><td><strong>Bukan biaya tambahan</strong> — sudah bagian dari gaji bruto; hanya mengurangi pembayaran neto.</td></tr>
+<tr><td>Tunjangan pajak (metode gross-up)</td><td>Sesuai kebijakan</td><td>Menjadi biaya pemberi kerja; ikut dialokasikan.</td></tr>
+</tbody></table></div></figure>
+<p><strong>Catatan klasifikasi:</strong> fee konsultan perorangan <strong>bukan</strong> staff cost — itu professional fee dengan dokumen, pajak (umumnya diuji PPh 21 Bukan Pegawai), dan kontrol berbeda. Jangan mencampur staf (hubungan kerja) dan konsultan dalam satu garis "personnel" tanpa pemisahan yang jelas.</p>
+</section>
+
+<section id="klasifikasi-biaya-staf" class="doc-section" style="--sec-acc:var(--acc-amber)">
+<header class="sec-head" data-ghost="03"><h2><span class="h-num">3.</span> Klasifikasi Biaya Staf: Direct, Shared, Indirect</h2><button class="sec-anchor" type="button" data-anchor="klasifikasi-biaya-staf" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<figure class="table-shell"><div class="table-container"><table class="doc-table tw-760" data-caption="Staff Cost Classification" aria-label="Staff Cost Classification">
+<thead><tr><th>Kategori</th><th>Contoh</th><th>Cara pembebanan</th></tr></thead>
+<tbody>
+<tr><td><strong>Direct staff</strong></td><td>Project Officer yang 100% bekerja untuk Hibah A</td><td>Direct charge 100% ke Hibah A.</td></tr>
+<tr><td><strong>Shared / split-funded staff</strong></td><td>Program Manager untuk 3 hibah; M&amp;E Officer lintas proyek</td><td>Dialokasikan berdasarkan waktu kerja atau driver lain (timesheet / LOE).</td></tr>
+<tr><td><strong>Support staff (bisa direct atau indirect)</strong></td><td>Finance, HR, IT, procurement</td><td>Tergantung kebijakan: dialokasikan langsung sebagai direct support cost, ATAU dikumpulkan dalam pool indirect/overhead — <strong>tidak boleh keduanya</strong>.</td></tr>
+<tr><td><strong>Management / governance</strong></td><td>Direktur Eksekutif, pengurus yayasan</td><td>Umumnya indirect/overhead; porsi kerja program tertentu dapat direct bila terdokumentasi dan diizinkan donor.</td></tr>
+<tr><td><strong>Idle time / cuti / pelatihan umum</strong></td><td>Cuti tahunan, rapat umum organisasi</td><td>Dibebankan proporsional mengikuti alokasi kerja produktif, atau ke overhead, sesuai kebijakan konsisten.</td></tr>
+</tbody></table></div></figure>
+<p>Konsistensi adalah kewajiban: biaya yang incurred untuk tujuan yang sama harus diperlakukan sama (direct vs indirect) di semua hibah — ini prinsip <em>consistent treatment</em> dalam 2 CFR 200.403 dan 200.412, dan praktik baik untuk semua donor.</p>
+</section>
+
+<section id="metode-alokasi" class="doc-section" style="--sec-acc:var(--acc-emerald)">
+<header class="sec-head" data-ghost="04"><h2><span class="h-num">4.</span> Metode Alokasi</h2><button class="sec-anchor" type="button" data-anchor="metode-alokasi" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<figure class="table-shell"><div class="table-container"><table class="doc-table tw-900" data-caption="Allocation Methods Compared" aria-label="Allocation Methods Compared">
+<thead><tr><th>Metode</th><th>Basis</th><th>Cocok untuk</th><th>Kelemahan</th></tr></thead>
+<tbody>
+<tr><td><strong>Direct charge 100%</strong></td><td>Penugasan eksklusif</td><td>Staf yang didedikasikan penuh ke satu hibah</td><td>Perlu bukti dedikasi (kontrak/surat penugasan).</td></tr>
+<tr><td><strong>Timesheet / time recording</strong></td><td>Jam/hari aktual per proyek</td><td>Shared staff, donor yang mensyaratkan bukti aktual</td><td>Beban administrasi; harus disiplin dan tepat waktu.</td></tr>
+<tr><td><strong>LOE % tetap (budget-based)</strong></td><td>Persentase level of effort yang disetujui di budget</td><td>Pola kerja stabil dan dapat diprediksi</td><td>Harus direview berkala terhadap aktual; estimasi saja tidak cukup untuk donor tertentu.</td></tr>
+<tr><td><strong>Cost driver</strong></td><td>Jumlah transaksi, staf yang dilayani, beneficiary, jurnal yang diproses</td><td>Staf pendukung (finance, HR, IT)</td><td>Driver harus adil, terukur, dan didokumentasikan.</td></tr>
+<tr><td><strong>Prorata gaji / proporsi pendanaan</strong></td><td>Rasio nilai hibah atau porsi gaji di budget</td><td>Praktik sederhana pada NGO kecil</td><td>Paling lemah secara audit; hindari untuk donor ketat.</td></tr>
+<tr><td><strong>Daily/hourly rate</strong></td><td>Biaya tahunan ÷ hari kerja standar</td><td>Skema unit cost donor (mis. EU)</td><td>Harus mengikuti formula donor, bukan formula sendiri.</td></tr>
+</tbody></table></div></figure>
+<h3>Penjelasan singkat</h3>
+<p><strong>a. Timesheet (paling kuat secara audit).</strong> Staf mencatat waktu aktual per proyek per hari/minggu; biaya dialokasikan = tarif × waktu tercatat. Untuk hibah pemerintah AS, pembebanan gaji harus berbasis catatan yang akurat mencerminkan pekerjaan yang dilakukan — estimasi budget saja tidak memenuhi standar dokumentasi 2 CFR 200.430 [[1]].</p>
+<p><strong>b. LOE tetap + review.</strong> Persentase disepakati dalam grant budget (mis. Program Manager: A 50%, B 30%, umum 20%), payroll dialokasikan otomatis tiap bulan, lalu direview triwulanan terhadap kondisi aktual; perubahan signifikan direalisasi melalui revisi budget/realokasi dengan persetujuan donor bila disyaratkan.</p>
+<p><strong>c. Cost driver untuk shared support.</strong> Contoh: biaya Finance Manager dialokasikan ke hibah berdasarkan jumlah transaksi yang diproses per hibah. Driver harus masuk akal (<em>cause-and-effect</em> atau <em>benefits received</em>), bukan sekadar "siapa yang masih punya sisa budget".</p>
+<p><strong>d. Daily rate gaya EU.</strong> Horizon Europe menghitung biaya personel per orang: daily rate = biaya personel tahunan ÷ 215 hari, dikalikan hari yang dideklarasikan untuk proyek; maksimum 215 day-equivalents per orang per tahun lintas semua hibah EU untuk mencegah double funding [[32]].</p>
+</section>
+
+<section id="contoh-perhitungan" class="doc-section" style="--sec-acc:var(--acc-red)">
+<header class="sec-head" data-ghost="05"><h2><span class="h-num">5.</span> Contoh Perhitungan Lengkap</h2><button class="sec-anchor" type="button" data-anchor="contoh-perhitungan" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<h3>5.1 Menghitung full employer cost</h3>
+<p>Staf dengan gaji pokok Rp8.000.000 + tunjangan tetap Rp2.000.000 (dasar BPJS Rp10.000.000, di bawah batas upah JP dan Kesehatan; JKK kelas risiko terendah):</p>
+<figure class="table-shell"><div class="table-container"><table class="doc-table tw-620" data-caption="Full Employer Cost Calculation" aria-label="Full Employer Cost Calculation">
+<thead><tr><th>Komponen</th><th>Perhitungan</th><th>Jumlah (Rp)</th></tr></thead>
+<tbody>
+<tr><td>Gaji + tunjangan tetap</td><td>—</td><td class="num">10.000.000</td></tr>
+<tr><td>BPJS Kesehatan (pemberi kerja)</td><td>4% × 10 jt</td><td class="num">400.000</td></tr>
+<tr><td>JHT (pemberi kerja)</td><td>3,7% × 10 jt</td><td class="num">370.000</td></tr>
+<tr><td>JP (pemberi kerja)</td><td>2% × 10 jt</td><td class="num">200.000</td></tr>
+<tr><td>JKK (pemberi kerja)</td><td>0,24% × 10 jt</td><td class="num">24.000</td></tr>
+<tr><td>JKM (pemberi kerja)</td><td>0,3% × 10 jt</td><td class="num">30.000</td></tr>
+<tr><td>Akrual THR</td><td>10 jt ÷ 12</td><td class="num">833.333</td></tr>
+<tr><td><strong>Total biaya pemberi kerja/bulan</strong></td><td></td><td class="num"><strong>11.857.333</strong></td></tr>
+</tbody></table></div></figure>
+<h3>5.2 Alokasi metode LOE (50% / 30% / 20%)</h3>
+<figure class="table-shell"><div class="table-container"><table class="doc-table tw-520" data-caption="LOE Allocation 50-30-20" aria-label="LOE Allocation 50-30-20">
+<thead><tr><th>Objek biaya</th><th>LOE</th><th>Alokasi (Rp)</th></tr></thead>
+<tbody>
+<tr><td>Hibah A — Program Kesehatan</td><td class="num">50%</td><td class="num">5.928.667</td></tr>
+<tr><td>Hibah B — Program Pendidikan</td><td class="num">30%</td><td class="num">3.557.200</td></tr>
+<tr><td>Umum/fundraising (unrestricted)</td><td class="num">20%</td><td class="num">2.371.466</td></tr>
+<tr><td><strong>Total</strong></td><td class="num"><strong>100%</strong></td><td class="num"><strong>11.857.333</strong></td></tr>
+</tbody></table></div></figure>
+<h3>5.3 Alokasi metode timesheet</h3>
+<p>Staf lain, total biaya pemberi kerja Rp15.000.000/bulan, 20 hari kerja → daily rate internal Rp750.000:</p>
+<figure class="table-shell"><div class="table-container"><table class="doc-table tw-520" data-caption="Timesheet Allocation Example" aria-label="Timesheet Allocation Example">
+<thead><tr><th>Aktivitas (timesheet bulan berjalan)</th><th>Hari</th><th>Alokasi (Rp)</th></tr></thead>
+<tbody>
+<tr><td>Hibah A</td><td class="num">10</td><td class="num">7.500.000</td></tr>
+<tr><td>Hibah B</td><td class="num">5</td><td class="num">3.750.000</td></tr>
+<tr><td>Administrasi umum</td><td class="num">5</td><td class="num">3.750.000</td></tr>
+<tr><td><strong>Total</strong></td><td class="num"><strong>20</strong></td><td class="num"><strong>15.000.000</strong></td></tr>
+</tbody></table></div></figure>
+<p>Cuti/hari libur diperlakukan sesuai kebijakan (mis. di-load proporsional ke hari produktif), konsisten sepanjang tahun.</p>
+<h3>5.4 Alokasi shared staff dengan cost driver</h3>
+<p>Finance Manager, total biaya Rp20.000.000/bulan, driver = jumlah transaksi per hibah:</p>
+<figure class="table-shell"><div class="table-container"><table class="doc-table tw-560 sticky-col" data-caption="Cost Driver Allocation" aria-label="Cost Driver Allocation">
+<thead><tr><th>Hibah</th><th>Transaksi</th><th>Proporsi</th><th>Alokasi (Rp)</th></tr></thead>
+<tbody>
+<tr><td>A</td><td class="num">500</td><td class="num">50%</td><td class="num">10.000.000</td></tr>
+<tr><td>B</td><td class="num">300</td><td class="num">30%</td><td class="num">6.000.000</td></tr>
+<tr><td>C</td><td class="num">200</td><td class="num">20%</td><td class="num">4.000.000</td></tr>
+<tr><td><strong>Total</strong></td><td class="num"><strong>1.000</strong></td><td class="num"><strong>100%</strong></td><td class="num"><strong>20.000.000</strong></td></tr>
+</tbody></table></div></figure>
+<p>Metode, driver, dan sumber datanya harus tertulis dalam kebijakan alokasi dan diterapkan konsisten.</p>
+</section>
+
+<section id="timesheet" class="doc-section" style="--sec-acc:var(--acc-blue)">
+<header class="sec-head" data-ghost="06"><h2><span class="h-num">6.</span> Timesheet: Persyaratan dan Format</h2><button class="sec-anchor" type="button" data-anchor="timesheet" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>Persyaratan minimum timesheet yang tahan audit:</p>
+<ol>
+<li>Mencakup <strong>seluruh</strong> waktu yang dibayar (semua proyek + administrasi + cuti), total 100% — bukan hanya jam yang ditagih donor.</li>
+<li>Diisi periodik (harian/mingguan) dan diselesaikan tepat waktu, bukan direkonstruksi menjelang audit.</li>
+<li>Ditandatangani staf dan disetujui atasan yang mengetahui pekerjaan staf.</li>
+<li>Konsisten dengan payroll: total biaya teralokasi = total biaya payroll periode itu.</li>
+<li>Menggunakan kode proyek/cost centre yang sama dengan chart of accounts dan grant budget.</li>
+<li>Perubahan setelah approval terdokumentasi (siapa, kapan, mengapa).</li>
+<li>Terarsip dan dapat diambil per staf per bulan per donor.</li>
+</ol>
+<p>Contoh format ringkas (mingguan):</p>
+<figure class="table-shell"><div class="table-container"><table class="doc-table tw-680" data-caption="Weekly Timesheet Format" aria-label="Weekly Timesheet Format">
+<thead><tr><th>Hari</th><th>Hibah A</th><th>Hibah B</th><th>Umum</th><th>Cuti</th><th>Total jam</th></tr></thead>
+<tbody>
+<tr><td>Senin</td><td class="num">4</td><td class="num">4</td><td class="num">0</td><td class="num">0</td><td class="num">8</td></tr>
+<tr><td>Selasa</td><td class="num">8</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">8</td></tr>
+<tr><td>Rabu</td><td class="num">0</td><td class="num">6</td><td class="num">2</td><td class="num">0</td><td class="num">8</td></tr>
+<tr><td>Kamis</td><td class="num">4</td><td class="num">0</td><td class="num">4</td><td class="num">0</td><td class="num">8</td></tr>
+<tr><td>Jumat</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">8</td><td class="num">8</td></tr>
+<tr><td><strong>Total</strong></td><td class="num"><strong>16</strong></td><td class="num"><strong>10</strong></td><td class="num"><strong>6</strong></td><td class="num"><strong>8</strong></td><td class="num"><strong>40</strong></td></tr>
+</tbody></table></div></figure>
+</section>
+
+<section id="aturan-donor" class="doc-section" style="--sec-acc:var(--acc-cyan)">
+<header class="sec-head" data-ghost="07"><h2><span class="h-num">7.</span> Aturan Donor</h2><button class="sec-anchor" type="button" data-anchor="aturan-donor" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<figure class="table-shell"><div class="table-container"><table class="doc-table tw-760" data-caption="Donor Rules Overview" aria-label="Donor Rules Overview">
+<thead><tr><th>Donor / skema</th><th>Aturan kunci biaya staf</th></tr></thead>
+<tbody>
+<tr><td><strong>Pemerintah AS (2 CFR 200)</strong></td><td>Gaji harus berbasis catatan yang akurat mencerminkan pekerjaan, mencakup total aktivitas yang dibayar, dan menjadi bagian pengendalian internal (200.430) [[1]]. Allocability: biaya dapat dibebankan ke hibah sejauh memberi manfaat bagi hibah tersebut (200.405). Fringe benefit, cuti, pesangon diatur 200.431.</td></tr>
+<tr><td><strong>Indirect cost AS</strong></td><td>Tanpa NICRA, boleh memilih de minimis hingga <strong>15% MTDC</strong> (naik dari 10%, berlaku untuk award sejak 1 Oktober 2024) [[11]]. Biaya yang sudah masuk pool indirect tidak boleh juga ditagih direct.</td></tr>
+<tr><td><strong>EU (Horizon Europe)</strong></td><td>Daily rate = biaya personel tahunan ÷ 215; plafon 215 hari/orang/tahun lintas hibah EU; deklarasikan hari aktual untuk action [[32]]. Sebagian skema meminta time record atau deklarasi kerja eksklusif.</td></tr>
+<tr><td><strong>PBB / Global Fund / dana multilateral</strong></td><td>Umumnya berbasis garis budget personel yang disetujui + laporan aktual; beberapa menetapkan salary scale/cap; periksa aturan realokasi antar-garis (sering ada fleksibilitas ±10%).</td></tr>
+<tr><td><strong>Yayasan/filantropi swasta</strong></td><td>Mengikuti grant agreement dan kebijakan organisasi; banyak yang menerima LOE budget-based, tetapi tetap menuntut tidak ada double charging.</td></tr>
+</tbody></table></div></figure>
+<p>Aturan praktis: <strong>grant agreement selalu menang</strong>. Bila donor mensyaratkan metode tertentu (timesheet, cap gaji, larangan bonus/pesangon), ikuti; bila diam, gunakan kebijakan alokasi organisasi yang wajar dan konsisten.</p>
+</section>
+
+<section id="pajak-akuntansi" class="doc-section" style="--sec-acc:var(--acc-plum)">
+<header class="sec-head" data-ghost="08"><h2><span class="h-num">8.</span> Perlakuan Pajak dan Akuntansi Indonesia</h2><button class="sec-anchor" type="button" data-anchor="pajak-akuntansi" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p><strong>PPh 21.</strong> Pemotongan gaji pegawai menggunakan tarif efektif rata-rata (TER) bulanan sesuai PP 58/2023 dan PMK 168/2023, dengan perhitungan ulang progresif Pasal 17 di masa pajak terakhir. PPh 21 adalah potongan atas gaji bruto pegawai — <strong>tidak mengubah dasar alokasi</strong> (yang dialokasikan tetap biaya pemberi kerja bruto). Bila NGO menanggung pajak via tunjangan pajak (gross-up), tunjangan itu menjadi biaya tambahan yang ikut dialokasikan.</p>
+<p><strong>BPJS.</strong> Iuran JKK dan JKM yang dibayar pemberi kerja merupakan penambah penghasilan bruto pegawai untuk PPh 21; iuran JHT/JP bagian pemberi kerja tidak dipotong saat penyetoran. Bagian pemberi kerja seluruhnya adalah biaya yang dialokasikan; bagian pegawai hanyalah potongan gaji.</p>
+<p><strong>THR.</strong> Permenaker 6/2016: satu bulan upah bagi masa kerja ≥12 bulan, proporsional bila kurang. Akru bulanan mencegah lonjakan biaya di satu hibah pada bulan pembayaran THR — periksa apakah donor mendanai komponen ini.</p>
+<p><strong>Ketenagakerjaan.</strong> Kerangka hubungan kerja dan hak pegawai mengacu pada UU No. 27 Tahun 2026 tentang Pelindungan Ketenagakerjaan (mencabut UU 13/2003; periksa peraturan pelaksananya). Komponen seperti kompensasi akhir PKWT dan pesangon perlu diestimasi dan dikebijakkan sumber pendanaannya — banyak donor tidak mengizinkan pembebanan pesangon.</p>
+<p><strong>Akuntansi.</strong> PSAK 219 <em>Imbalan Kerja</em> (penomoran baru dari PSAK 24, efektif 1 Januari 2024) mengatur pengakuan liabilitas imbalan pasca-kerja dan imbalan kerja jangka pendek seperti cuti [[30]]. Penyajian laporan keuangan organisasi nirlaba mengikuti ISAK 35; alokasi biaya per program vs pendukung menjadi dasar pengungkapan biaya fungsional. Kebijakan alokasi harus selaras dengan pengakuan akrual (THR, cuti, pesangon), bukan hanya basis kas payroll.</p>
+</section>
+
+<section id="jurnal-ilustratif" class="doc-section" style="--sec-acc:var(--acc-amber)">
+<header class="sec-head" data-ghost="09"><h2><span class="h-num">9.</span> Jurnal Ilustratif</h2><button class="sec-anchor" type="button" data-anchor="jurnal-ilustratif" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>Akrual payroll bulanan staf pada contoh 5.1–5.2 (PPh 21 Rp150.000 dan potongan pegawai Rp400.000 hanya ilustrasi; angka aktual mengikuti TER/PTKP):</p>
+<figure class="table-shell"><div class="table-container"><table class="doc-table tw-620" data-caption="Illustrative Payroll Journal" aria-label="Illustrative Payroll Journal">
+<thead><tr><th>Akun</th><th>Debit (Rp)</th><th>Kredit (Rp)</th></tr></thead>
+<tbody>
+<tr><td>Staff cost — Hibah A</td><td class="num">5.928.667</td><td class="num">—</td></tr>
+<tr><td>Staff cost — Hibah B</td><td class="num">3.557.200</td><td class="num">—</td></tr>
+<tr><td>Staff cost — Umum/unrestricted</td><td class="num">2.371.466</td><td class="num">—</td></tr>
+<tr><td>Salary payable (neto)</td><td class="num">—</td><td class="num">9.450.000</td></tr>
+<tr><td>PPh 21 payable</td><td class="num">—</td><td class="num">150.000</td></tr>
+<tr><td>BPJS payable — potongan pegawai</td><td class="num">—</td><td class="num">400.000</td></tr>
+<tr><td>BPJS payable — bagian pemberi kerja</td><td class="num">—</td><td class="num">1.024.000</td></tr>
+<tr><td>Accrued THR (liabilitas imbalan kerja)</td><td class="num">—</td><td class="num">833.333</td></tr>
+</tbody></table></div></figure>
+<p>Saat pembayaran gaji: Debit Salary payable, Kredit Bank. Saat setor pajak/iuran: Debit PPh 21 payable dan BPJS payable, Kredit Bank. Saat pembayaran THR: Debit Accrued THR, Kredit Bank/PPh 21 payable.</p>
+<p><strong>Jurnal realokasi</strong> (setelah review aktual, dengan persetujuan yang disyaratkan donor): Debit Staff cost — Hibah B, Kredit Staff cost — Hibah A, dilampiri kertas kerja revisi alokasi dan approval. Akun, dimensi proyek, dan mata uang mengikuti chart of accounts serta sistem akuntansi organisasi.</p>
+</section>
+
+<section id="kebijakan-cap" class="doc-section" style="--sec-acc:var(--acc-emerald)">
+<header class="sec-head" data-ghost="10"><h2><span class="h-num">10.</span> Kebijakan Alokasi / Cost Allocation Plan (CAP)</h2><button class="sec-anchor" type="button" data-anchor="kebijakan-cap" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>Kerangka isi kebijakan alokasi biaya staf:</p>
+<figure class="table-shell"><div class="table-container"><table class="doc-table tw-680" data-caption="Cost Allocation Policy Outline" aria-label="Cost Allocation Policy Outline">
+<thead><tr><th>Bagian</th><th>Isi</th></tr></thead>
+<tbody>
+<tr><td>1. Tujuan &amp; ruang lingkup</td><td>Jenis biaya dan staf yang dicakup.</td></tr>
+<tr><td>2. Definisi</td><td>Direct, shared, indirect, LOE, timesheet, full employer cost.</td></tr>
+<tr><td>3. Komponen biaya</td><td>Gaji s.d. provisi imbalan kerja; perlakuan potongan pegawai.</td></tr>
+<tr><td>4. Metode per kategori staf</td><td>Direct charge / timesheet / LOE / driver — ditetapkan per kategori, bukan per kesempatan.</td></tr>
+<tr><td>5. Basis &amp; dokumentasi</td><td>Format timesheet, sumber data driver, periode review.</td></tr>
+<tr><td>6. Perlakuan cuti, THR, pesangon</td><td>Load proporsional atau overhead; sumber dana bila donor menolak.</td></tr>
+<tr><td>7. Direct vs indirect</td><td>Batas tegas; larangan biaya ganda direct + indirect.</td></tr>
+<tr><td>8. Kepatuhan donor</td><td>Klausul grant agreement mengatasi kebijakan umum.</td></tr>
+<tr><td>9. Rekonsiliasi &amp; realokasi</td><td>Prosedur bulanan/tahunan, ambang materialitas, approval donor.</td></tr>
+<tr><td>10. Peran &amp; persetujuan</td><td>Pembuat timesheet, approver, finance, reviewer independen.</td></tr>
+<tr><td>11. Review kebijakan</td><td>Minimal tahunan dan saat ada perubahan struktur/pendanaan.</td></tr>
+<tr><td>12. Arsip &amp; retensi</td><td>Sesuai ketentuan donor dan hukum (umumnya ≥5–10 tahun).</td></tr>
+</tbody></table></div></figure>
+</section>
+
+<section id="rekonsiliasi-kontrol" class="doc-section" style="--sec-acc:var(--acc-red)">
+<header class="sec-head" data-ghost="11"><h2><span class="h-num">11.</span> Rekonsiliasi dan Pengendalian Internal</h2><button class="sec-anchor" type="button" data-anchor="rekonsiliasi-kontrol" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p><strong>Alur bulanan yang disarankan:</strong></p>
+<ol>
+<li><strong>Payroll final</strong> — HR/Finance menetapkan daftar gaji, potongan, dan iuran.</li>
+<li><strong>Kumpulkan basis alokasi</strong> — timesheet tervalidasi atau matriks LOE yang berlaku.</li>
+<li><strong>Hitung alokasi</strong> — total biaya pemberi kerja × porsi per objek biaya.</li>
+<li><strong>Rekonsiliasi</strong> — total teralokasi seluruh staf = total biaya payroll; LOE per staf ≤100%; tidak ada proyek yang sudah tutup menerima biaya.</li>
+<li><strong>Posting</strong> — jurnal per proyek/cost centre/grant.</li>
+<li><strong>Review independen</strong> — checker memverifikasi angka, kode proyek, dan eligibility donor.</li>
+<li><strong>Arsip</strong> — payroll, timesheet, kertas kerja alokasi, approval.</li>
+</ol>
+<p><strong>Kontrol kunci:</strong></p>
+<figure class="table-shell"><div class="table-container"><table class="doc-table tw-680" data-caption="Key Internal Controls" aria-label="Key Internal Controls">
+<thead><tr><th>Kontrol</th><th>Tujuan</th></tr></thead>
+<tbody>
+<tr><td>Rekonsiliasi payroll ↔ alokasi ↔ general ledger</td><td>Tidak ada biaya hilang/ganda.</td></tr>
+<tr><td>Validasi total LOE per staf = 100%</td><td>Cegah over/under charging.</td></tr>
+<tr><td>Pemisahan tugas: HR (payroll), program (timesheet approval), finance (posting), reviewer independen</td><td>Cegah manipulasi.</td></tr>
+<tr><td>Register hibah aktif &amp; tanggal tutup</td><td>Cegah "parking" biaya ke hibah yang masih buka.</td></tr>
+<tr><td>Review budget vs actual per garis staf</td><td>Deteksi penyimpangan dini; revisi tepat waktu.</td></tr>
+<tr><td>Pembatasan akses data gaji</td><td>Kerahasiaan penggajian.</td></tr>
+<tr><td>Rekonsiliasi tahunan untuk donor berbasis aktual</td><td>Realokasi akhir tahun dengan persetujuan.</td></tr>
+</tbody></table></div></figure>
+</section>
+
+<section id="kesalahan-umum" class="doc-section" style="--sec-acc:var(--acc-blue)">
+<header class="sec-head" data-ghost="12"><h2><span class="h-num">12.</span> Kesalahan Umum dan Risikonya</h2><button class="sec-anchor" type="button" data-anchor="kesalahan-umum" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<figure class="table-shell"><div class="table-container"><table class="doc-table tw-760" data-caption="Common Mistakes and Risks" aria-label="Common Mistakes and Risks">
+<thead><tr><th>No.</th><th>Kesalahan</th><th>Risiko</th></tr></thead>
+<tbody>
+<tr><td class="idx">1</td><td>Biaya sama ditagih ke dua donor</td><td>Double charging; temuan audit; pengembalian dana.</td></tr>
+<tr><td class="idx">2</td><td>Alokasi hanya sebesar gaji neto, BPJS/THR tertinggal lalu dibebankan acak</td><td>Salah saji biaya; ineligible cost.</td></tr>
+<tr><td class="idx">3</td><td>Timesheet dibuat massal menjelang audit</td><td>Dokumentasi tidak dapat diandalkan; biaya ditolak.</td></tr>
+<tr><td class="idx">4</td><td>LOE budget dianggap aktual tanpa review</td><td>Alokasi tidak mencerminkan pekerjaan nyata.</td></tr>
+<tr><td class="idx">5</td><td>Memindahkan biaya ke hibah yang masih ada sisa budget</td><td>Charging tidak allocable; pelanggaran serius.</td></tr>
+<tr><td class="idx">6</td><td>Biaya support masuk indirect sekaligus direct</td><td>Double recovery.</td></tr>
+<tr><td class="idx">7</td><td>THR/pesangon dibebankan sekaligus ke donor yang kebetulan aktif</td><td>Biaya tidak wajar dan tidak konsisten.</td></tr>
+<tr><td class="idx">8</td><td>Fee konsultan dicatat sebagai staff cost (atau sebaliknya)</td><td>Salah klasifikasi pajak dan pelaporan.</td></tr>
+<tr><td class="idx">9</td><td>Metode alokasi berbeda-beda antar hibah tanpa dasar</td><td>Melanggar prinsip konsistensi.</td></tr>
+<tr><td class="idx">10</td><td>Tidak ada kebijakan alokasi tertulis</td><td>Tidak ada dasar audit; temuan pengendalian.</td></tr>
+<tr><td class="idx">11</td><td>Melebihi salary cap donor</td><td>Selisih menjadi ineligible.</td></tr>
+<tr><td class="idx">12</td><td>Timesheet tidak mencakup cuti/kegiatan non-proyek</td><td>Total effort tidak 100%; standar dokumentasi gagal.</td></tr>
+</tbody></table></div></figure>
+</section>
+
+<section id="ringkasan-implementasi" class="doc-section" style="--sec-acc:var(--acc-cyan)">
+<header class="sec-head" data-ghost="13"><h2><span class="h-num">13.</span> Ringkasan Implementasi</h2><button class="sec-anchor" type="button" data-anchor="ringkasan-implementasi" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<ol>
+<li>Tetapkan <strong>kebijakan alokasi tertulis</strong>: kategori staf, metode, driver, perlakuan THR/cuti/pesangon.</li>
+<li>Hitung <strong>full employer cost</strong> per staf (gaji bruto + BPJS pemberi kerja + akrual THR + tunjangan pajak bila ada).</li>
+<li>Pilih metode per kategori: <strong>direct charge</strong> untuk staf dedikasi, <strong>timesheet</strong> untuk shared staff, <strong>LOE + review berkala</strong> bila pola stabil dan donor mengizinkan, <strong>driver</strong> untuk support pool.</li>
+<li>Jalankan <strong>rekonsiliasi bulanan</strong> payroll ↔ alokasi ↔ GL; total per staf tepat 100%.</li>
+<li>Patuhi <strong>grant agreement</strong> masing-masing donor (dokumentasi waktu, cap, indirect, komponen yang dilarang).</li>
+<li>Lakukan <strong>review budget vs actual</strong> dan realokasi dengan approval sebelum tutup buku/tutup hibah.</li>
+<li>Arsipkan seluruh rantai bukti: kontrak kerja → payroll → timesheet/LOE → kertas kerja alokasi → jurnal → laporan donor.</li>
+</ol>
+</section>
+
+<section id="referensi" class="doc-section" style="--sec-acc:var(--acc-plum)">
+<header class="sec-head" data-ghost="14"><h2><span class="h-num">14.</span> Referensi</h2><button class="sec-anchor" type="button" data-anchor="referensi" aria-label="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<ol class="ref-list">
+<li class="ref-card"><a href="https://ecfr.gov" target="_blank" rel="noopener">eCFR — 2 CFR 200.430<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain" data-decor>ecfr.gov</span><p><em>Compensation—personal services</em> (standar dokumentasi biaya personel) [[1]]</p></li>
+<li class="ref-card"><a href="https://ecfr.gov" target="_blank" rel="noopener">eCFR — 2 CFR 200.414<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain" data-decor>ecfr.gov</span><p><em>Indirect costs</em> (de minimis hingga 15% MTDC) [[11]]</p></li>
+<li class="ref-card"><a href="https://ecfr.gov" target="_blank" rel="noopener">eCFR — 2 CFR 200.405 &amp; 200.431<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain" data-decor>ecfr.gov</span><p>(allocability; fringe benefits, cuti, pesangon)</p></li>
+<li class="ref-card"><a href="https://pajak.go.id" target="_blank" rel="noopener">PP 58/2023 &amp; PMK 168/2023<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain" data-decor>pajak.go.id / jdih.kemenkeu.go.id</span><p>pemotongan PPh 21 dengan tarif efektif rata-rata</p></li>
+<li class="ref-card plain"><span class="ref-title">Permenaker 6/2016</span><p>THR keagamaan (periksa status keberlakuan terhadap peraturan pelaksana UU 27/2026)</p></li>
+<li class="ref-card plain"><span class="ref-title">Perpres 64/2020 — iuran BPJS Kesehatan; PP 44/2015 &amp; PP 46/2015</span><p>JKK, JKM, JHT, JP (batas upah JP ditetapkan tahunan)</p></li>
+<li class="ref-card"><a href="https://jdih.kemnaker.go.id" target="_blank" rel="noopener">UU No. 27 Tahun 2026 tentang Pelindungan Ketenagakerjaan<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain" data-decor>jdih.kemnaker.go.id / peraturan.bpk.go.id</span><p>(mencabut UU 13/2003; peraturan pelaksana perlu diperiksa)</p></li>
+<li class="ref-card"><a href="https://iaiglobal.or.id" target="_blank" rel="noopener">IAI — PSAK 219<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain" data-decor>iaiglobal.or.id</span><p><em>Imbalan Kerja</em> (penomoran baru PSAK 24, efektif 1 Januari 2024) dan <strong>ISAK 35</strong> [[30]]</p></li>
+<li class="ref-card plain"><span class="ref-title">European Commission — Horizon Europe Annotated Grant Agreement</span><p>personel: daily rate = biaya tahunan ÷ 215 — EU Funding &amp; Tenders Portal; panduan FFG [[32]]</p></li>
+</ol>
+<p>Status peraturan dan tarif dicatat berdasarkan informasi yang tersedia per 5 Desember 2026; periksa ulang sebelum mengadopsinya ke dalam kebijakan atau SOP organisasi.</p>
+</section>
+
+<a class="back-top-link" href="#top">Kembali ke atas ↑</a>
+</main>
+
+<footer>Chat 0006 • Alokasi Biaya Staf — transkrip verbatim • Tables Viewer v2.1 • Disusun 5 Desember 2026 • Aset bersama digunakan tanpa modifikasi.</footer>
+<button id="backToTop" type="button" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button>
+<div id="toastRoot" class="toast-root" aria-live="polite"></div>
+</body>
+</html>
