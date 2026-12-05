@@ -522,6 +522,38 @@ text-align:left!important;-webkit-overflow-scrolling:touch;
 @media print{
 #mainContent mjx-container[display="true"]{overflow:visible!important;background:#fff!important;color:#000!important;border-color:#bbb!important;break-inside:avoid}
 }
+/* ==========================================================================
+   PAGE-LOCAL FIX — mobile right-side gap (diagnosis vs Chat_0004 / Chat_0005)
+   --------------------------------------------------------------------------
+   Why 0006 showed blank space on the right in mobile view while the
+   benchmarks did not:
+   1) The benchmarks keep EVERY wide child inside a scroll/clip boundary:
+      tables (min-width 520–760px) live in .table-container{overflow-x:auto},
+      the pill nav in #tocBar{overflow-x:auto}, and body{overflow-x:clip}
+      clips the decorative overflow (.hero-watermark right:-30px, ghost
+      numerals). The broken 0006 markup let wide content escape those
+      boundaries, so the layout viewport grew wider than the device —
+      rendering as an empty band on the right.
+   2) The opening bubble contains one unbreakable 74-character URL
+      (https://adiskurniawan.github.io/...Chat_0004.html). .bubble has no
+      overflow-wrap in the shared CSS, so on a 360px phone that single
+      token is ~550px wide and pushes the page open. `overflow-x:clip`
+      alone is not a safe net: it is unsupported on older mobile browsers
+      (Safari < 16), where the declaration is dropped entirely.
+   Fix applied below (shared stylesheet untouched):
+   - root-level clip WITH an `overflow-x:hidden` fallback for old engines
+     (hidden on <html> propagates to the viewport and keeps sticky working);
+   - overflow-wrap:anywhere on prose/bubbles so long URLs wrap instead of
+     widening the page (also lets flex items shrink: min-content becomes
+     the longest character, not the longest token);
+   - min-width:0 on main + wrap on hero quicklinks for 320px devices.
+   ========================================================================== */
+html{overflow-x:hidden;overflow-x:clip}
+body{overflow-x:clip}
+main{min-width:0}
+.bubble,.doc-section p,.doc-section li,.callout p,.ref-card p,.ref-card a,
+.table-toolbar-label,.meta-badges li,.math-plain{overflow-wrap:anywhere}
+.hero-quicklinks{flex-wrap:wrap}
 /* ---------- Page-local: graceful math fallback ---------- */
 .math-plain{display:none;font-family:var(--font-mono);font-size:14px}
 .math-render-fallback .math-tex{display:none}
