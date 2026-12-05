@@ -20,6 +20,7 @@
      6. LANDSCAPE PHONES: header compacts under 520px height so it does not eat the viewport.
      7. The shared stylesheet's merged no-JS @media all block hides interactive controls
         unconditionally; html.js rules restore them only when JavaScript is running.
+     8. MOBILE SAFE AREA: the sticky header respects top and side safe-area insets on viewport-fit=cover devices.
 -->
 <html lang="en" class="no-js">
 <head>
@@ -173,6 +174,23 @@ a.cite:hover{text-decoration:underline!important}
   .doc-table.pin-2 tbody :is(td,th):nth-child(-n+2),
   .doc-table.pin-col thead th:first-child,
   .doc-table.pin-2 thead th:nth-child(-n+2){position:static!important;box-shadow:none!important}
+}
+
+
+/* ============ 8. mobile sticky header safe-area alignment ============ */
+/* This page opts into viewport-fit=cover. Keep the sticky header content
+   below the iOS status-bar/notch area; the padding is included in
+   offsetHeight so script_chat.js measures the true sticky-header height. */
+@media (max-width:760px){
+  #stickyMainHeader{
+    position:-webkit-sticky;
+    position:sticky;
+    top:0;
+    padding-top:constant(safe-area-inset-top);
+    padding-top:env(safe-area-inset-top, 0px);
+    padding-left:env(safe-area-inset-left, 0px);
+    padding-right:env(safe-area-inset-right, 0px);
+  }
 }
 </style>
 </head>
