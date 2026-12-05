@@ -1,398 +1,1899 @@
-<!-- Chat_0007_Staff_Cost_Allocation.html — rev2 (2026-12-05). User-directed revision per PROMPT_133 §2/§7.2: Section 20 "Follow-Up Exchange" removed in full at the user's request — the knowledge-base injection message (four file payloads referenced, not expanded), the assistant's "Yes" acknowledgement, the document-generation instruction with its sample TOC, and both apparatus notes. Dependent counts updated: 20 content sections + hero (21 section elements), 20 TOC links, brand "20 sections", hero badge "1 user · 1 assistant message"; 14 tables unchanged; back-to-top link relocated to the end of Section 19. The removed payloads had shown text-extraction corruption (stripped operators, split identifiers); the published project assets were fetched and used as the inspection basis instead. Substantive transcript content (first user request + full assistant reply, Sections 0–19) is preserved verbatim. Rev1 was a complete verbatim transcript of the accessible conversation (3 user messages, 2 assistant messages).
-Benchmark: Chat_0004.html fetched 2026-12-05 from https://adiskurniawan.github.io/ChapterSummaries_2.0/summaries/Chat_0004.html (70,405 bytes; 22 sections incl. hero, 21 content sections, 20 TOC links, 15 tables, 3 chat rows). Design/structure only; no benchmark prose copied.
-Shared assets referenced UNCHANGED: assets/style_chat.css, assets/script_chat.js (deferred); transitive assets/xlsx.full.min.js loaded by the shared script for Excel export. Naming: highest published page verified as Chat_0006.html; Chat_0007–0010 return 404; index lists only Book_0001–0003.
-Page-scoped overrides (documented per PROMPT_133 §6.1): (1) @media screen html.js restorations of .hero-actions, #backToTop, .sec-anchor, .tv-search-wrap, .theme-btn — the shared style_chat.css contains an unconditional @media all fallback block that hides these controls even when JS runs; html class is swapped no-js→js by the one-line inline script below; genuine no-JS fallback remains intact; screen-scoped so print hiding is unaffected. (2) additive .chat-row.assistant bubble style retained from rev1 (currently unused after the removal). (3) additive .cite marker styling, .payload-note, .kb-head, .sample-toc, .bubble p/ol spacing. No shared asset edited.
-Disclosures (PROMPT_133 §7.2/§7.3): citation markers [[n]] are preserved verbatim (no hyperlink conversion was requested). Internal tool activity (web searches/fetches) was not user-visible message content and is excluded. Apparatus: hero badges, TOC labels, document note, footer. -->
-<!doctype html>
-<html lang="en" class="no-js">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<meta name="description" content="Verbatim transcript of the Staff Cost Allocation conversation, rendered with the Tables Viewer v2.1 shared assets (benchmark Chat_0004.html).">
-<title>Staff Cost Allocation — Verbatim Chat Transcript (Chat_0007)</title>
-<script>document.documentElement.classList.replace('no-js','js');</script>
-<script src="assets/script_chat.js" defer></script>
-<link rel="stylesheet" href="assets/style_chat.css">
+<meta name="description" content="Comprehensive English reference guide to staff cost allocation: bases, timesheets, fringe, shared pools, donor rules, journals, controls, and audit readiness.">
+<title>Staff Cost Allocation — Tables Viewer v2.1</title>
 <style>
-/* Page-scoped overrides — see leading comment. Restore controls hidden by the shared no-JS fallback block, only when JS is on and only on screen. */
-@media screen{
-html.js .hero-actions{display:flex!important}
-html.js #backToTop{display:inline-flex!important}
-html.js .sec-anchor{display:inline-flex!important}
-html.js .tv-search-wrap{display:flex!important}
-html.js .theme-btn{display:inline-flex!important}
+:root{
+color-scheme:light dark;
+--acc-blue:#1D4ED8;--acc-blue-2:#2563EB;--acc-blue-3:#3B82F6;
+--acc-cyan:#0E7490;--acc-plum:#6D28D9;
+--acc-amber:#B45309;--acc-red:#B91C1C;--acc-emerald:#047857;
+--paper:#F6F3EC;--surface:#FFFFFF;--surface-2:#FBFAF5;--overlay:#FFFFFF;
+--ink:#101B2D;--muted:#5B6472;--line:#E4E0D4;--line-2:#D6D2C4;
+--scrim:rgba(16,27,45,.45);
+--wash-blue:rgba(37,99,235,.13);--wash-amber:rgba(245,158,11,.11);
+--wash-cyan:rgba(8,145,178,.10);--wash-plum:rgba(124,58,237,.07);
+--toc-link:#1D4ED8;--toc-hover-bg:#E3ECFD;--toc-hover-ink:#1E3A8A;
+--chip-bg:#F1EFE7;--chip-line:#E0DCCE;
+--header-bg:rgba(252,251,247,.86);--header-line:#E4E0D4;
+--header-shadow:0 8px 28px rgba(16,27,45,.10);
+--th-bg:#EDEFF7;--th-ink:#101B2D;
+--row-odd:#FFFFFF;--row-even:#F8F6F0;--row-hover:rgba(37,99,235,.07);
+--cell-line:#E7E3D7;--sticky-shadow:2px 0 6px -2px rgba(16,27,45,.14);
+--warn-bg:#FBF3E1;--warn-line:#E9B84C;--warn-title:#92400E;--warn-icon:#B45309;
+--info-bg:#E9F2FB;--info-line:#6FB1E8;--info-title:#1E40AF;--info-icon:#1D4ED8;
+--legal-bg:#F1ECFB;--legal-line:#B79CE8;--legal-title:#5B21B6;--legal-icon:#6D28D9;
+--danger-bg:#FBEAE7;--danger-line:#E89A8C;--danger-title:#991B1B;--danger-icon:#B91C1C;
+--success-bg:#E7F4EC;--success-line:#7CC9A0;--success-title:#065F46;--success-icon:#047857;
+--note-bg:#F1EFE8;--note-line:#CFC9B8;--note-title:#3F4756;--note-icon:#5B6472;
+--btn-bg:#FFFFFF;--btn-ink:#101B2D;--btn-line:#D6D2C4;
+--focus-ring:rgba(37,99,235,.30);--focus-bg:rgba(37,99,235,.06);
+--toast-bg:#101B2D;--toast-ink:#F6F3EC;
+--tv-header-h:96px;
+--measure:74ch;
+--font-sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+--font-serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+--font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono","Courier New",monospace;
+--dur:160ms;--ease:cubic-bezier(.2,.9,.2,1);
+--grain-op:.045;--tenun-op:.55;--ghost-op:.08;
 }
-/* Additive: assistant bubble (benchmark styles only .user and .system). */
-.chat-row.assistant .bubble{background:var(--surface);border-left:4px solid var(--acc-emerald);border-top-left-radius:4px}
-.bubble p{margin:8px 0}.bubble p:first-child{margin-top:0}.bubble p:last-child{margin-bottom:0}
-.bubble ol.sample-toc{margin:8px 0;padding-left:30px}
-.cite{font:600 .82em var(--font-mono);color:var(--acc-cyan);white-space:nowrap}
-.kb-head{font-family:var(--font-mono);font-size:13px}
-.payload-ref{color:var(--muted);font-style:italic}
-.payload-note{margin:10px 0 0;padding:10px 12px;border:1px dashed var(--line-2);border-radius:10px;font-size:13px;color:var(--muted);background:var(--surface-2)}
+@media (prefers-color-scheme: dark){
+:root:not([data-theme="light"]){
+color-scheme:dark;
+--acc-blue:#60A5FA;--acc-blue-2:#3B82F6;--acc-blue-3:#93C5FD;
+--acc-cyan:#22D3EE;--acc-plum:#A78BFA;
+--acc-amber:#FBBF24;--acc-red:#F87171;--acc-emerald:#34D399;
+--paper:#0B1220;--surface:#121A2B;--surface-2:#0F1626;--overlay:#141D30;
+--ink:#E7ECF5;--muted:#9AA6BC;--line:#24304A;--line-2:#2E3B5C;
+--scrim:rgba(2,6,16,.62);
+--wash-blue:rgba(59,130,246,.16);--wash-amber:rgba(251,191,36,.07);
+--wash-cyan:rgba(34,211,238,.08);--wash-plum:rgba(167,139,250,.08);
+--toc-link:#93C5FD;--toc-hover-bg:#1B2A4A;--toc-hover-ink:#DBEAFE;
+--chip-bg:#182238;--chip-line:#2A3757;
+--header-bg:rgba(11,18,32,.84);--header-line:#24304A;
+--header-shadow:0 10px 30px rgba(0,0,0,.45);
+--th-bg:#1A2440;--th-ink:#E7ECF5;
+--row-odd:#121A2B;--row-even:#161F33;--row-hover:rgba(96,165,250,.12);
+--cell-line:#24304A;--sticky-shadow:2px 0 6px -2px rgba(0,0,0,.5);
+--warn-bg:rgba(251,191,36,.09);--warn-line:#8A6A1F;--warn-title:#FCD34D;--warn-icon:#FBBF24;
+--info-bg:rgba(96,165,250,.09);--info-line:#2C4A7C;--info-title:#BFDBFE;--info-icon:#60A5FA;
+--legal-bg:rgba(167,139,250,.09);--legal-line:#4C3A78;--legal-title:#DDD6FE;--legal-icon:#A78BFA;
+--danger-bg:rgba(248,113,113,.09);--danger-line:#7A3A34;--danger-title:#FECACA;--danger-icon:#F87171;
+--success-bg:rgba(52,211,153,.09);--success-line:#2C5C48;--success-title:#A7F3D0;--success-icon:#34D399;
+--note-bg:rgba(154,166,188,.08);--note-line:#33415E;--note-title:#C6CFDF;--note-icon:#9AA6BC;
+--btn-bg:#182238;--btn-ink:#E7ECF5;--btn-line:#2E3B5C;
+--focus-ring:rgba(96,165,250,.40);--focus-bg:rgba(96,165,250,.10);
+--toast-bg:#E7ECF5;--toast-ink:#0B1220;
+--grain-op:.06;--tenun-op:.38;--ghost-op:.13;
+}
+}
+:root[data-theme="dark"]{
+color-scheme:dark;
+--acc-blue:#60A5FA;--acc-blue-2:#3B82F6;--acc-blue-3:#93C5FD;
+--acc-cyan:#22D3EE;--acc-plum:#A78BFA;
+--acc-amber:#FBBF24;--acc-red:#F87171;--acc-emerald:#34D399;
+--paper:#0B1220;--surface:#121A2B;--surface-2:#0F1626;--overlay:#141D30;
+--ink:#E7ECF5;--muted:#9AA6BC;--line:#24304A;--line-2:#2E3B5C;
+--scrim:rgba(2,6,16,.62);
+--wash-blue:rgba(59,130,246,.16);--wash-amber:rgba(251,191,36,.07);
+--wash-cyan:rgba(34,211,238,.08);--wash-plum:rgba(167,139,250,.08);
+--toc-link:#93C5FD;--toc-hover-bg:#1B2A4A;--toc-hover-ink:#DBEAFE;
+--chip-bg:#182238;--chip-line:#2A3757;
+--header-bg:rgba(11,18,32,.84);--header-line:#24304A;
+--header-shadow:0 10px 30px rgba(0,0,0,.45);
+--th-bg:#1A2440;--th-ink:#E7ECF5;
+--row-odd:#121A2B;--row-even:#161F33;--row-hover:rgba(96,165,250,.12);
+--cell-line:#24304A;--sticky-shadow:2px 0 6px -2px rgba(0,0,0,.5);
+--warn-bg:rgba(251,191,36,.09);--warn-line:#8A6A1F;--warn-title:#FCD34D;--warn-icon:#FBBF24;
+--info-bg:rgba(96,165,250,.09);--info-line:#2C4A7C;--info-title:#BFDBFE;--info-icon:#60A5FA;
+--legal-bg:rgba(167,139,250,.09);--legal-line:#4C3A78;--legal-title:#DDD6FE;--legal-icon:#A78BFA;
+--danger-bg:rgba(248,113,113,.09);--danger-line:#7A3A34;--danger-title:#FECACA;--danger-icon:#F87171;
+--success-bg:rgba(52,211,153,.09);--success-line:#2C5C48;--success-title:#A7F3D0;--success-icon:#34D399;
+--note-bg:rgba(154,166,188,.08);--note-line:#33415E;--note-title:#C6CFDF;--note-icon:#9AA6BC;
+--btn-bg:#182238;--btn-ink:#E7ECF5;--btn-line:#2E3B5C;
+--focus-ring:rgba(96,165,250,.40);--focus-bg:rgba(96,165,250,.10);
+--toast-bg:#E7ECF5;--toast-ink:#0B1220;
+--grain-op:.06;--tenun-op:.38;--ghost-op:.13;
+}
+:root[data-theme="light"]{color-scheme:light}
+*,::before,::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+margin:0;background:var(--paper);color:var(--ink);
+font-family:var(--font-sans);font-size:16px;line-height:1.7;
+-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+-webkit-text-size-adjust:100%;overflow-x:clip;min-height:100vh;
+transition:background-color var(--dur) var(--ease),color var(--dur) var(--ease);
+}
+.bg-mesh{position:fixed;inset:-22%;z-index:0;pointer-events:none;
+background:
+radial-gradient(720px 480px at 12% 6%,var(--wash-blue),transparent 68%),
+radial-gradient(640px 460px at 88% 12%,var(--wash-amber),transparent 70%),
+radial-gradient(760px 560px at 78% 88%,var(--wash-cyan),transparent 72%),
+radial-gradient(560px 420px at 8% 82%,var(--wash-plum),transparent 70%);
+animation:meshDrift 46s ease-in-out infinite alternate;
+}
+@keyframes meshDrift{0%{transform:translate3d(0,0,0) rotate(0deg)}100%{transform:translate3d(2.5%,3%,0) rotate(1.2deg)}}
+.bg-grain{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:var(--grain-op);
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+#stickyMainHeader,main,footer,#backToTop,.toast-root,.copy-modal{position:relative;z-index:1}
+a{color:var(--acc-blue);text-decoration:none;transition:color var(--dur) var(--ease),background var(--dur) var(--ease)}
+img,svg{display:block;max-width:100%}
+.icon{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+::selection{background:rgba(37,99,235,.25);color:var(--ink)}
+:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px;border-radius:8px;background:var(--focus-bg)}
+mark{background:#FDE68A;color:#1F2937;padding:0 2px;border-radius:3px}
+.skip-link{position:fixed;top:-60px;left:14px;z-index:2000;background:var(--acc-blue-2);color:#fff;padding:8px 14px;border-radius:8px;font-weight:600;transition:top .2s var(--ease)}
+.skip-link:focus{top:12px}
+*{scrollbar-width:thin;scrollbar-color:var(--acc-blue-2) transparent}
+::-webkit-scrollbar{width:10px;height:8px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--acc-blue-2),var(--acc-cyan));border-radius:8px;border:2px solid var(--paper)}
+::-webkit-scrollbar-thumb:hover{background:var(--acc-blue)}
+#tocBar::-webkit-scrollbar,.table-container::-webkit-scrollbar{height:6px}
+#tocBar::-webkit-scrollbar-thumb,.table-container::-webkit-scrollbar-thumb{border:0;background:var(--acc-blue-2);border-radius:3px}
+#stickyMainHeader{
+position:sticky;top:0;z-index:1001;
+background:var(--header-bg);
+-webkit-backdrop-filter:blur(12px) saturate(1.35);backdrop-filter:blur(12px) saturate(1.35);
+border-bottom:1px solid var(--header-line);
+transition:box-shadow .25s var(--ease),background var(--dur) var(--ease);
+animation:hdrIn .55s var(--ease) both;
+}
+@keyframes hdrIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+#stickyMainHeader.scrolled{box-shadow:var(--header-shadow)}
+#stickyMainHeader.pulse{animation:tocPulse .95s var(--ease)}
+@keyframes tocPulse{0%{box-shadow:0 0 0 0 rgba(37,99,235,.45)}70%{box-shadow:0 0 0 14px rgba(37,99,235,0)}100%{box-shadow:0 0 0 0 rgba(37,99,235,0)}}
+.anchor-point{position:absolute;top:0;left:0;width:1px;height:1px}
+.toc-header-inner{display:flex;flex-direction:column;gap:6px;padding:8px 16px;max-width:1240px;margin:0 auto}
+.toc-toprow{display:flex;align-items:center;gap:10px;width:100%}
+.toc-brand{display:flex;align-items:center;gap:9px;flex:0 0 auto;color:var(--ink)}
+.toc-brand .icon{width:20px;height:20px;color:var(--acc-blue-2)}
+.toc-brand-text{display:flex;flex-direction:column;line-height:1.15}
+.toc-brand-text strong{font-size:13px;font-weight:700;letter-spacing:.01em}
+.toc-brand-text span{font-size:10.5px;color:var(--muted);font-family:var(--font-mono)}
+.tv-search-wrap{position:relative;flex:1 1 auto;min-width:0;display:flex;align-items:center}
+.tv-search-wrap>.icon{position:absolute;left:10px;width:15px;height:15px;color:var(--muted);pointer-events:none}
+#searchBox{
+width:100%;height:34px;padding:6px 78px 6px 32px;font-size:13.5px;font-family:inherit;
+border:1px solid var(--btn-line);border-radius:8px;background:var(--btn-bg);color:var(--ink);
+transition:border-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease);
+}
+#searchBox::placeholder{color:var(--muted)}
+#searchBox:focus{outline:none;border-color:var(--acc-blue-2);box-shadow:0 0 0 3px var(--focus-ring)}
+#searchBox::-webkit-search-cancel-button{display:none}
+.search-count{position:absolute;right:36px;font:600 10.5px/1 var(--font-mono);color:var(--acc-cyan);
+background:var(--chip-bg);border:1px solid var(--chip-line);padding:4px 7px;border-radius:999px;pointer-events:none;white-space:nowrap}
+#searchClear{position:absolute;right:5px;width:26px;height:26px;padding:0;border-radius:6px;border:0;background:transparent;color:var(--muted);min-height:0}
+#searchClear:hover{background:var(--focus-bg);color:var(--ink);transform:none;box-shadow:none}
+#searchClear .icon{width:13px;height:13px}
+.search-kbd{
+position:absolute;right:9px;pointer-events:none;
+font:600 11px/1 var(--font-mono);color:var(--muted);
+background:var(--chip-bg);border:1px solid var(--chip-line);border-bottom-width:2px;
+padding:4px 8px;border-radius:5px;transition:opacity .15s ease;
+}
+.tv-search-wrap:focus-within .search-kbd,.tv-search-wrap.typing .search-kbd{opacity:0}
+@media (hover:none),(pointer:coarse){.search-kbd{display:none}}
+.theme-btn{flex:0 0 auto;min-height:34px;padding:6px 11px;font-size:12.5px;font-weight:600}
+.theme-btn .icon{width:15px;height:15px;color:var(--acc-amber)}
+.toc-scroll-wrap{position:relative;flex:1 1 auto;min-width:0;width:100%}
+#tocBar{display:flex;align-items:center;gap:12px;width:100%;overflow-x:auto;padding:4px 2px 6px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+#tocBar ul{display:flex;gap:7px;list-style:none;margin:0;padding:0;align-items:center}
+#tocBar li{animation:pillIn .5s var(--ease) both;animation-delay:calc(var(--i)*22ms)}
+@keyframes pillIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.toc-link{
+display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+padding:6px 11px;border-radius:8px;font-size:13px;font-weight:500;
+color:var(--toc-link);-webkit-tap-highlight-color:transparent;touch-action:manipulation;
+transition:background .18s ease,color .18s ease,box-shadow .18s ease;
+}
+.toc-num{
+font:600 10.5px/1 var(--font-mono);color:var(--acc,var(--acc-blue));
+background:var(--chip-bg);border:1px solid var(--chip-line);
+padding:3px 5px;border-radius:5px;min-width:21px;text-align:center;
+transition:background .18s ease,color .18s ease,border-color .18s ease;
+}
+@media (hover:hover) and (pointer:fine){
+.toc-link:hover{background:var(--toc-hover-bg);color:var(--toc-hover-ink)}
+.toc-link.toc-active:hover{filter:brightness(.94)}
+}
+.toc-link:not(.toc-active):focus,.toc-link:not(.toc-active):focus-visible,.toc-link:not(.toc-active):active{
+background:transparent!important;outline:none!important;box-shadow:none!important;
+}
+.toc-link.toc-active{
+background:linear-gradient(135deg,var(--acc-blue-2),var(--acc-blue))!important;
+color:#fff!important;font-weight:600!important;
+box-shadow:0 2px 12px rgba(37,99,235,.38);
+}
+.toc-link.toc-active .toc-num{background:rgba(255,255,255,.18);color:#fff;border-color:transparent}
+.toc-fade{position:absolute;top:0;bottom:6px;width:28px;pointer-events:none;opacity:0;transition:opacity .2s ease;z-index:2}
+.toc-fade.left{left:0;background:linear-gradient(90deg,var(--header-bg),transparent)}
+.toc-fade.right{right:0;background:linear-gradient(270deg,var(--header-bg),transparent)}
+.toc-progress{height:2.5px;background:transparent;overflow:hidden}
+#tocProgressFill{display:block;height:100%;width:0%;
+background:linear-gradient(90deg,#2563EB,#0891B2,#059669,#F59E0B);
+transition:width .12s linear;border-radius:0 2px 2px 0}
+@media (max-width:760px){
+.toc-header-inner{padding:6px 10px;gap:5px}
+.toc-toprow{gap:8px}
+.toc-brand-text{display:none}
+.theme-btn span{display:none}
+.theme-btn{width:34px;padding:0;justify-content:center}
+#searchBox{font-size:16px;height:34px;padding-right:70px}
+.search-count{right:34px;font-size:10px}
+.toc-link{font-size:12px;padding:5px 9px;gap:6px}
+.toc-num{font-size:10px;min-width:19px;padding:2.5px 4px}
+}
+button{
+font-family:inherit;background:var(--btn-bg);color:var(--btn-ink);
+border:1px solid var(--btn-line);padding:8px 14px;border-radius:8px;cursor:pointer;
+font-size:14px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease),background var(--dur) var(--ease),border-color var(--dur) var(--ease);
+}
+button:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(16,27,45,.08)}
+button:active{transform:scale(.99)}
+button:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px;background:var(--focus-bg)}
+.btn-primary{background:linear-gradient(135deg,var(--acc-blue-2),var(--acc-blue));border-color:transparent;color:#fff;font-weight:600}
+.btn-primary:hover{box-shadow:0 8px 22px rgba(37,99,235,.35)}
+.btn-primary:focus-visible{color:#fff}
+main{max-width:920px;margin:0 auto;padding:0 24px}
+.hero{position:relative;padding:56px 0 34px}
+.hero>*{position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;margin:0 0 14px;
+font:600 12px/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--acc-blue);
+animation:fadeUp .6s var(--ease) both .05s}
+.eyebrow-dot{width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,#2563EB,#0891B2);box-shadow:0 0 0 4px rgba(37,99,235,.14)}
+.hero h1{font-family:var(--font-serif);font-weight:700;letter-spacing:-.012em;
+font-size:clamp(30px,4.6vw,52px);line-height:1.12;margin:0 0 16px;max-width:20ch;
+animation:fadeUp .6s var(--ease) both .12s}
+.hero .lead{font-size:17px;color:var(--muted);max-width:64ch;margin:0 0 22px;animation:fadeUp .6s var(--ease) both .2s}
+.meta-badges{display:flex;flex-wrap:wrap;gap:9px;list-style:none;margin:0 0 24px;padding:0;animation:fadeUp .6s var(--ease) both .28s}
+.meta-badges li{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:500;
+padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.meta-badges .icon{width:14px;height:14px}
+.meta-badges li:nth-child(1) .icon{color:var(--acc-amber)}
+.meta-badges li:nth-child(2) .icon{color:var(--acc-cyan)}
+.meta-badges li:nth-child(3) .icon{color:var(--acc-emerald)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px;animation:fadeUp .6s var(--ease) both .36s}
+.hero-quicklinks{display:flex;gap:18px;font-size:13.5px;font-weight:500;animation:fadeUp .6s var(--ease) both .44s}
+.hero-quicklinks a{display:inline-flex;align-items:center;gap:6px;color:var(--acc-blue);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(37,99,235,.35)}
+.hero-quicklinks a:hover{text-decoration-color:currentColor}
+.hero-quicklinks .icon{width:14px;height:14px}
+.hero-watermark{position:absolute;right:-30px;top:-24px;z-index:0;font:700 250px/1 var(--font-serif);
+color:transparent;background:linear-gradient(160deg,var(--acc-blue-2),var(--acc-plum));
+-webkit-background-clip:text;background-clip:text;opacity:.07;pointer-events:none;user-select:none;
+transform:rotate(-8deg);will-change:transform}
+.tenun-band{height:14px;margin-top:30px;opacity:var(--tenun-op);
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='14' viewBox='0 0 56 14'%3E%3Cpath d='M0 7h56' stroke='%231D4ED8' stroke-opacity='.22'/%3E%3Cpath d='M7 2l5 5-5 5-5-5z' fill='%232563EB'/%3E%3Cpath d='M21 3.5l3.5 3.5-3.5 3.5-3.5-3.5z' fill='%23F59E0B'/%3E%3Cpath d='M35 2l5 5-5 5-5-5z' fill='%237C3AED'/%3E%3Cpath d='M49 3.5l3.5 3.5-3.5 3.5-3.5-3.5z' fill='%230891B2'/%3E%3C/svg%3E");
+background-repeat:repeat-x;background-position:center;
+-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+animation:fadeUp .7s var(--ease) both .5s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (max-width:900px){.hero-watermark{display:none}}
+@media (max-width:600px){.hero{padding:36px 0 24px}main{padding:0 16px}.hero .lead{font-size:15.5px}}
+.doc-section{position:relative;margin:54px 0;scroll-margin-top:calc(var(--tv-header-h) + 14px)}
+.doc-section:focus{outline:none}
+.sec-head{position:relative;display:flex;align-items:baseline;gap:10px;margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.sec-head::after{content:"";position:absolute;left:0;bottom:-1px;width:74px;height:2px;border-radius:2px;
+background:linear-gradient(90deg,var(--sec-acc,var(--acc-blue)),transparent)}
+.sec-head::before{content:attr(data-ghost);position:absolute;right:0;top:-46px;z-index:0;
+font:700 108px/1 var(--font-serif);color:transparent;pointer-events:none;user-select:none;
+background:linear-gradient(165deg,var(--sec-acc,var(--acc-blue)),var(--acc-plum));
+-webkit-background-clip:text;background-clip:text;opacity:var(--ghost-op)}
+.sec-head h2{position:relative;z-index:1;margin:0;font-size:clamp(20px,2.4vw,25px);font-weight:700;letter-spacing:-.01em;line-height:1.3}
+.h-num{font-family:var(--font-serif);font-weight:700;font-size:1.32em;color:var(--sec-acc,var(--acc-blue));margin-right:2px}
+.h-glyph{display:inline-flex;vertical-align:-3px;margin-right:8px;color:var(--sec-acc,var(--acc-blue))}
+.h-glyph .icon{width:22px;height:22px}
+.sec-anchor{position:relative;z-index:1;margin-left:auto;flex:0 0 auto;width:32px;height:32px;padding:0;border-radius:8px;
+opacity:0;color:var(--muted);transition:opacity .18s ease,transform var(--dur) var(--ease)}
+.sec-head:hover .sec-anchor,.sec-anchor:focus-visible{opacity:1}
+@media (hover:none){.sec-anchor{opacity:.45}}
+@media (max-width:900px){.sec-head::before{display:none}}
+.doc-section h3{font-size:17px;font-weight:700;margin:26px 0 10px;letter-spacing:-.005em;scroll-margin-top:calc(var(--tv-header-h) + 14px)}
+.doc-section h4{font-size:15px;font-weight:700;margin:20px 0 8px;color:var(--ink)}
+.doc-section p{margin:12px 0;max-width:var(--measure)}
+.doc-section p.muted{color:var(--muted);font-size:14.5px}
+.doc-section ul,.doc-section ol{margin:12px 0;padding-left:26px;max-width:var(--measure)}
+.doc-section li{margin:7px 0}
+.doc-section li::marker{color:var(--sec-acc,var(--acc-blue));font-weight:600}
+.doc-section strong{font-weight:650}
+.doc-section a:not(.toc-link){text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:.08em}
+.doc-section.rv{opacity:0;transform:translateY(16px)}
+.doc-section.rv-in{opacity:1;transform:none;transition:opacity .55s var(--ease),transform .55s var(--ease)}
+.table-shell{margin:18px 0}
+.table-container{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--cell-line);border-radius:12px;background:var(--surface)}
+.doc-table{width:100%;border-collapse:separate;border-spacing:0;table-layout:auto;font-size:14.5px;line-height:1.55;background:transparent}
+.doc-table thead th{
+position:static;
+background:var(--th-bg);color:var(--th-ink);text-align:left;vertical-align:middle;
+font-weight:700;font-size:13px;letter-spacing:.02em;padding:11px 14px;
+border-bottom:2px solid var(--line-2);border-right:1px solid var(--cell-line);
+}
+.doc-table thead th:last-child{border-right:0}
+.doc-table thead th:first-child{border-top-left-radius:11px}
+.doc-table thead th:last-child{border-top-right-radius:11px}
+.doc-table tbody td,.doc-table tbody th{
+padding:11px 14px;vertical-align:top;border-bottom:1px solid var(--cell-line);border-right:1px solid var(--cell-line);
+font-weight:400;text-align:left;word-break:break-word;overflow-wrap:anywhere;
+}
+.doc-table tbody th{font-weight:600}
+.doc-table tbody td:last-child,.doc-table tbody th:last-child{border-right:0}
+.doc-table tbody tr:last-child td,.doc-table tbody tr:last-child th{border-bottom:0}
+.doc-table tbody tr:nth-child(odd) :is(td,th){background:var(--row-odd)}
+.doc-table tbody tr:nth-child(even) :is(td,th){background:var(--row-even)}
+.doc-table tbody tr:hover :is(td,th){background:var(--row-hover)}
+.doc-table .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.doc-table .idx{color:var(--muted);font-family:var(--font-mono);font-size:12.5px;white-space:nowrap}
+.doc-table.sticky-col tbody :is(td,th):first-child{
+position:sticky;left:0;z-index:2;box-shadow:var(--sticky-shadow);min-width:148px;max-width:190px;
+}
+.doc-table.sticky-col thead th:first-child{position:sticky;left:0;top:0;z-index:4;background:var(--th-bg)}
+.doc-table.sticky-col tbody tr:nth-child(odd) :is(td,th):first-child{background:var(--row-odd)}
+.doc-table.sticky-col tbody tr:nth-child(even) :is(td,th):first-child{background:var(--row-even)}
+.doc-table.sticky-col tbody tr:hover :is(td,th):first-child{background:var(--row-hover)}
+@media (min-width:900px){
+.table-container{overflow:visible}
+.doc-table thead th{position:sticky;top:var(--tv-header-h);z-index:3;scroll-margin-top:calc(var(--tv-header-h) + 8px)}
+.doc-table.sticky-col thead th:first-child{top:var(--tv-header-h)}
+}
+.tw-520{min-width:520px}.tw-560{min-width:560px}.tw-620{min-width:620px}.tw-680{min-width:680px}.tw-760{min-width:760px}.tw-900{min-width:900px}
+.table-note{margin:9px 2px 0;font-size:12.5px;color:var(--muted);font-style:italic}
+.table-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 2px 9px}
+.table-toolbar-meta{display:flex;align-items:baseline;gap:9px;min-width:0;flex:1 1 auto;flex-wrap:wrap}
+.table-toolbar-label{
+font-family:var(--font-sans);font-size:13.5px;font-weight:650;line-height:1.35;
+letter-spacing:.005em;color:var(--ink);min-width:0;
+}
+.table-toolbar-label::before{
+content:"";display:inline-block;width:8px;height:8px;border-radius:2px;
+background:var(--sec-acc,var(--acc-blue));margin-right:8px;vertical-align:1px;
+}
+.row-count{font:500 11px/1.3 var(--font-mono);color:var(--acc-cyan);white-space:nowrap;flex:0 0 auto}
+.table-toolbar-actions{display:flex;gap:6px;flex:0 0 auto}
+.table-toolbar button{padding:5px 11px;font-size:12.5px;font-weight:600;min-height:30px;border-radius:7px;gap:6px}
+.table-toolbar button .icon{width:14px;height:14px}
+.tbl-copy-btn .icon{color:var(--acc-blue)}
+.tbl-xlsx-btn .icon{color:var(--acc-emerald)}
+@media (hover:hover) and (pointer:fine){
+.tbl-copy-btn:hover{border-color:var(--acc-blue-3)}
+.tbl-xlsx-btn:hover{border-color:var(--acc-emerald)}
+}
+.table-toolbar button[disabled]{opacity:.55;cursor:progress;transform:none!important;box-shadow:none!important}
+.tbl-copy-btn.copied{border-color:var(--acc-emerald);color:var(--acc-emerald)}
+.tbl-copy-btn.copied .icon{color:var(--acc-emerald)}
+@media (max-width:560px){
+.table-toolbar{align-items:flex-start}
+.table-toolbar-label{font-size:13px}
+.row-count{display:none}
+.table-toolbar button{padding:5px 9px;font-size:12px}
+}
+.callout{display:flex;gap:12px;align-items:flex-start;margin:18px 0;padding:14px 16px;border-radius:12px;
+border:1px solid var(--note-line);border-left-width:4px;background:var(--note-bg);max-width:var(--measure)}
+.callout .icon{width:19px;height:19px;margin-top:2px;color:var(--note-icon)}
+.callout p{margin:0!important;font-size:14.5px;line-height:1.6}
+.callout strong{color:var(--note-title)}
+.callout.warn{background:var(--warn-bg);border-color:var(--warn-line)}
+.callout.warn .icon{color:var(--warn-icon)}.callout.warn strong{color:var(--warn-title)}
+.callout.info{background:var(--info-bg);border-color:var(--info-line)}
+.callout.info .icon{color:var(--info-icon)}.callout.info strong{color:var(--info-title)}
+.callout.legal{background:var(--legal-bg);border-color:var(--legal-line)}
+.callout.legal .icon{color:var(--legal-icon)}.callout.legal strong{color:var(--legal-title)}
+.callout.danger{background:var(--danger-bg);border-color:var(--danger-line)}
+.callout.danger .icon{color:var(--danger-icon)}.callout.danger strong{color:var(--danger-title)}
+.callout.success{background:var(--success-bg);border-color:var(--success-line)}
+.callout.success .icon{color:var(--success-icon)}.callout.success strong{color:var(--success-title)}
+.chat-log{display:flex;flex-direction:column;gap:16px;margin:16px 0;max-width:660px}
+.chat-row{display:flex;flex-direction:column;gap:6px}
+.chat-label{
+font-family:var(--font-serif);font-style:italic;font-weight:600;
+font-size:13.5px;line-height:1.3;letter-spacing:.01em;text-transform:none;
+color:var(--muted);
+}
+.bubble{margin:0;padding:12px 16px;border-radius:14px;font-size:15px;line-height:1.6;border:1px solid var(--line)}
+.chat-row.user .bubble{background:var(--info-bg);border-color:var(--info-line);border-top-left-radius:4px}
+.chat-row.system .bubble{background:var(--surface);border-left:4px solid var(--acc-cyan);border-top-left-radius:4px;color:var(--muted)}
+.ref-list{list-style:none;margin:16px 0;padding:0;counter-reset:ref;display:flex;flex-direction:column;gap:10px;max-width:var(--measure)}
+.ref-card{counter-increment:ref;position:relative;padding:14px 16px 14px 52px;border:1px solid var(--line);border-radius:12px;background:var(--surface);
+transition:border-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease),transform var(--dur) var(--ease)}
+.ref-card::before{content:counter(ref,decimal-leading-zero);position:absolute;left:14px;top:15px;
+font:700 12px/1 var(--font-mono);color:var(--acc-cyan);background:var(--chip-bg);border:1px solid var(--chip-line);padding:5px 6px;border-radius:7px}
+.ref-card:hover{border-color:var(--acc-blue-3);box-shadow:0 8px 22px rgba(37,99,235,.10);transform:translateY(-2px)}
+.ref-card a{font-weight:600;font-size:14.5px;display:inline;line-height:1.45}
+.ref-card a .icon{display:inline-block;vertical-align:-3px;width:14px;height:14px;margin-left:5px}
+.ref-domain{display:inline-block;margin-left:8px;font:500 11px/1 var(--font-mono);color:var(--acc-cyan);
+background:var(--chip-bg);border:1px solid var(--chip-line);padding:3px 7px;border-radius:999px;vertical-align:1px}
+.ref-card p{margin:6px 0 0!important;font-size:13.5px;color:var(--muted)}
+.ref-card.plain .ref-title{font-weight:600;font-size:14.5px}
+.closing-panel{border:1px solid var(--success-line);background:var(--success-bg);border-radius:14px;padding:20px 22px;margin-top:6px}
+.closing-panel p{max-width:none}
+.principle{border-left:4px solid var(--acc-emerald);padding:4px 0 4px 14px;font-weight:600;color:var(--success-title)}
+.back-top-link{display:inline-flex;align-items:center;gap:7px;margin:26px 0 8px;font-weight:600;font-size:14px}
+footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 24px 40px;text-align:center;color:var(--muted);font-size:13px}
+#backToTop{position:fixed;bottom:24px;right:24px;z-index:1100;width:46px;height:46px;padding:0;border-radius:50%;
+background:linear-gradient(135deg,var(--acc-blue-2),var(--acc-blue));color:#fff;border:0;
+box-shadow:0 8px 24px rgba(37,99,235,.4);opacity:0;pointer-events:none;transform:translateY(10px);
+transition:opacity .25s var(--ease),transform .25s var(--ease)}
+#backToTop.show{opacity:1;pointer-events:auto;transform:none}
+#backToTop:hover{transform:translateY(-3px)}
+#backToTop .icon{width:20px;height:20px}
+.toast-root{position:fixed;bottom:24px;right:84px;z-index:1300;display:flex;flex-direction:column;gap:8px;align-items:flex-end;pointer-events:none;max-width:min(360px,calc(100vw - 110px))}
+.toast{display:flex;align-items:center;gap:9px;pointer-events:auto;cursor:pointer;
+background:var(--toast-bg);color:var(--toast-ink);padding:10px 14px;border-radius:10px;font-size:13.5px;font-weight:500;
+box-shadow:0 10px 30px rgba(16,27,45,.25);opacity:0;transform:translateY(8px);transition:opacity .2s var(--ease),transform .2s var(--ease)}
+.toast.on{opacity:1;transform:none}
+.toast .icon{width:16px;height:16px}
+.toast.success .icon{color:#34D399}.toast.warn .icon{color:#FBBF24}.toast.info .icon{color:#93C5FD}
+@media (max-width:600px){.toast-root{right:16px;bottom:82px}}
+.copy-modal{position:fixed;inset:0;z-index:1400;background:var(--scrim);display:flex;align-items:center;justify-content:center;padding:20px}
+.copy-panel{background:var(--overlay);color:var(--ink);border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.35);
+width:min(92vw,860px);max-height:82vh;display:flex;flex-direction:column;gap:10px;padding:16px}
+.copy-panel header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.copy-panel textarea{width:100%;height:320px;resize:vertical;font-family:var(--font-mono);font-size:12.5px;line-height:1.55;
+background:var(--surface-2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px}
+.copy-panel .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+.bg-mesh{animation:none}
+.doc-section.rv{opacity:1;transform:none}
+}
+@media print{
+:root{color-scheme:light}
+body{background:#fff;color:#000;font-size:12px}
+.bg-mesh,.bg-grain,#stickyMainHeader,.hero-actions,.hero-quicklinks,.hero-watermark,.tenun-band,
+#backToTop,.toast-root,.copy-modal,.sec-anchor,.skip-link,.table-toolbar{display:none!important}
+.doc-section{margin:22px 0;break-inside:auto}
+.sec-head::before,.sec-head::after{display:none}
+.table-container{overflow:visible!important;border-color:#999}
+.doc-table thead th{position:static!important;background:#eee!important;color:#000!important}
+.doc-table tbody :is(td,th){position:static!important;background:#fff!important;color:#000!important;box-shadow:none!important;border-color:#999!important}
+.doc-table tbody tr{display:table-row!important}
+.doc-table{min-width:0!important}
+mark{background:transparent!important;color:inherit!important}
+.table-shell,.callout,.ref-card,.closing-panel{break-inside:avoid}
+.callout,.ref-card,.closing-panel,.bubble{background:#fff!important;border-color:#999!important}
+.callout p,.callout strong,.principle,.ref-card p{color:#000!important}
+a{color:#000!important}
+.hero{padding:10px 0}
+.doc-section.rv{opacity:1!important;transform:none!important}
+}
+#mainContent mjx-container{color:inherit;max-width:100%}
+#mainContent mjx-container[jax="CHTML"]{font-size:1.02em}
+#mainContent mjx-container[display="true"]{
+display:block;box-sizing:border-box;max-width:100%;
+overflow-x:auto;overflow-y:hidden;
+padding:.7em .85em;margin:.9em 0;
+border:1px solid var(--line);border-left:4px solid var(--acc-blue);
+border-radius:11px;background:var(--surface);
+text-align:left!important;-webkit-overflow-scrolling:touch;
+}
+#mainContent mjx-container:not([display="true"]){
+display:inline-block;max-width:100%;vertical-align:-0.08em;
+}
+#mainContent li mjx-container:not([display="true"]),
+#mainContent p mjx-container:not([display="true"]){margin-inline:.08em}
+#mainContent mjx-container mjx-math{color:inherit}
+.math-render-fallback #mainContent{overflow-wrap:anywhere}
+@media (max-width:600px){
+#mainContent mjx-container[display="true"]{padding:.5em .55em;margin:.7em 0;font-size:.92em}
+}
+@media print{
+#mainContent mjx-container[display="true"]{
+overflow:visible!important;background:#fff!important;color:#000!important;
+border-color:#bbb!important;break-inside:avoid;
+}
+}
+/* Page-scoped additions (disclosed deviations; shared design unchanged) */
+html{overflow-x:hidden;overflow-x:clip}
+.doc-section p,.doc-section li,.bubble,.ref-card,.ref-card p,.callout p,.table-toolbar-label,.toc-brand-text{overflow-wrap:anywhere}
+.hero-quicklinks{flex-wrap:wrap}
+.hero-actions button{min-width:0}
+@media (max-width:1000px){.hero-watermark{display:none}}
+.doc-table tfoot td,.doc-table tfoot th{
+padding:11px 14px;border-top:2px solid var(--line-2);border-right:1px solid var(--cell-line);
+background:var(--th-bg);color:var(--th-ink);font-weight:700;text-align:left;
+}
+.doc-table tfoot td:last-child,.doc-table tfoot th:last-child{border-right:0}
+.doc-table tfoot .num{text-align:right}
+@media print{.doc-table tfoot :is(td,th){background:#eee!important;color:#000!important;border-color:#999!important}}
 </style>
+<noscript><style>
+.hero-actions,#backToTop,.sec-anchor,.tv-search-wrap,.theme-btn{display:none!important}
+</style></noscript>
 </head>
 <body id="top">
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
-<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.5-4.5"/></symbol>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
-<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></symbol>
-<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
-<symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
-<symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3z"/><path d="M12 9v4M12 17h.01"/></symbol>
-<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></symbol>
 <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
-<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></symbol>
-<symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
-<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
-<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
-<symbol id="i-scope" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
-<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
-<symbol id="i-ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></symbol>
-<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 6-10 6L2 8z"/><path d="m2 14 10 6 10-6"/></symbol>
+<symbol id="i-percent" viewBox="0 0 24 24"><path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"/></symbol>
 </svg>
-<a class="skip-link" href="#mainContent">Skip to content</a>
 <div class="bg-mesh" aria-hidden="true"></div>
 <div class="bg-grain" aria-hidden="true"></div>
+<a class="skip-link" href="#mainContent">Skip to content</a>
 <header id="stickyMainHeader">
-<span id="daftar-isi" class="anchor-point" aria-hidden="true"></span>
 <div class="toc-header-inner">
 <div class="toc-toprow">
-<div class="toc-brand"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><div class="toc-brand-text"><strong>Contents</strong><span>20 sections</span></div></div>
-<div class="tv-search-wrap" id="searchWrap">
+<a class="toc-brand" href="#top" aria-label="Tables Viewer — back to top">
+<svg class="icon" aria-hidden="true"><use href="#i-table"/></svg>
+<span class="toc-brand-text"><strong>Tables Viewer</strong><span>staff-cost-allocation · v2.1</span></span>
+</a>
+<div id="searchWrap" class="tv-search-wrap">
 <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
-<input id="searchBox" type="search" placeholder="Search tables…" aria-label="Search all tables" autocomplete="off" spellcheck="false">
-<span id="searchCount" class="search-count" role="status" aria-live="polite" hidden></span>
-<button type="button" id="searchClear" aria-label="Clear search" hidden><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
-<kbd class="search-kbd" id="searchKbd" aria-hidden="true" title="Press / to focus search">/</kbd>
+<input id="searchBox" type="search" placeholder="Search tables…" aria-label="Search table rows" autocomplete="off" spellcheck="false">
+<span id="searchCount" class="search-count" hidden aria-live="polite"></span>
+<button id="searchClear" type="button" hidden aria-label="Clear search"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+<kbd class="search-kbd" aria-hidden="true">/</kbd>
 </div>
-<button type="button" id="modeBtn" class="theme-btn" aria-pressed="false" title="Toggle light / dark theme"><svg class="icon" aria-hidden="true"><use id="modeIcon" href="#i-moon"/></svg><span>Theme</span></button>
+<button id="modeBtn" type="button" class="theme-btn" aria-pressed="false" title="Switch to dark theme">
+<svg class="icon" aria-hidden="true"><use id="modeIcon" href="#i-moon"/></svg><span>Theme</span>
+</button>
 </div>
-<div class="toc-scroll-wrap">
-<nav id="tocBar" aria-label="Document contents"><ul>
-<li style="--i:0;--acc:var(--acc-blue)"><a class="toc-link" href="#conversation"><span class="toc-num" aria-hidden="true">•</span>Awal Percakapan</a></li>
-<li style="--i:1;--acc:var(--acc-blue)"><a class="toc-link" href="#definition"><span class="toc-num" aria-hidden="true">1</span>Definition &amp; Purpose</a></li>
-<li style="--i:2;--acc:var(--acc-blue)"><a class="toc-link" href="#terminology"><span class="toc-num" aria-hidden="true">2</span>Key Terminology</a></li>
-<li style="--i:3;--acc:var(--acc-blue)"><a class="toc-link" href="#components"><span class="toc-num" aria-hidden="true">3</span>Staff Cost Components</a></li>
-<li style="--i:4;--acc:var(--acc-cyan)"><a class="toc-link" href="#principles"><span class="toc-num" aria-hidden="true">4</span>Core Principles</a></li>
-<li style="--i:5;--acc:var(--acc-cyan)"><a class="toc-link" href="#direct-shared-indirect"><span class="toc-num" aria-hidden="true">5</span>Direct vs Shared vs Indirect</a></li>
-<li style="--i:6;--acc:var(--acc-cyan)"><a class="toc-link" href="#bases"><span class="toc-num" aria-hidden="true">6</span>Allocation Bases</a></li>
-<li style="--i:7;--acc:var(--acc-plum)"><a class="toc-link" href="#rates"><span class="toc-num" aria-hidden="true">7</span>Charge-Out Rates</a></li>
-<li style="--i:8;--acc:var(--acc-plum)"><a class="toc-link" href="#examples"><span class="toc-num" aria-hidden="true">8</span>Worked Examples</a></li>
-<li style="--i:9;--acc:var(--acc-amber)"><a class="toc-link" href="#timesheets"><span class="toc-num" aria-hidden="true">9</span>Timesheets &amp; Effort</a></li>
-<li style="--i:10;--acc:var(--acc-amber)"><a class="toc-link" href="#frameworks"><span class="toc-num" aria-hidden="true">10</span>Donor Frameworks</a></li>
-<li style="--i:11;--acc:var(--acc-emerald)"><a class="toc-link" href="#accounting"><span class="toc-num" aria-hidden="true">11</span>Accounting Treatment</a></li>
-<li style="--i:12;--acc:var(--acc-emerald)"><a class="toc-link" href="#budgeting"><span class="toc-num" aria-hidden="true">12</span>Budgeting &amp; LoE</a></li>
-<li style="--i:13;--acc:var(--acc-blue)"><a class="toc-link" href="#workflow"><span class="toc-num" aria-hidden="true">13</span>Month-End Workflow</a></li>
-<li style="--i:14;--acc:var(--acc-cyan)"><a class="toc-link" href="#controls"><span class="toc-num" aria-hidden="true">14</span>Controls &amp; Cost Transfers</a></li>
-<li style="--i:15;--acc:var(--acc-red)"><a class="toc-link" href="#pitfalls"><span class="toc-num" aria-hidden="true">15</span>Common Pitfalls</a></li>
-<li style="--i:16;--acc:var(--acc-plum)"><a class="toc-link" href="#policy"><span class="toc-num" aria-hidden="true">16</span>Policy Contents</a></li>
-<li style="--i:17;--acc:var(--acc-amber)"><a class="toc-link" href="#indonesia"><span class="toc-num" aria-hidden="true">17</span>Indonesia Notes</a></li>
-<li style="--i:18;--acc:var(--acc-emerald)"><a class="toc-link" href="#takeaway"><span class="toc-num" aria-hidden="true">18</span>Key Takeaway</a></li>
-<li style="--i:19;--acc:var(--acc-cyan)"><a class="toc-link" href="#referensi"><span class="toc-num" aria-hidden="true">19</span>Referensi</a></li>
-</ul></nav>
+<div class="toc-scroll-wrap" id="daftar-isi">
 <div class="toc-fade left" aria-hidden="true"></div>
+<nav id="tocBar" aria-label="Table of contents"><ul><li style="--i:0"><a class="toc-link" href="#overview"><span class="toc-num">1</span>Overview</a></li><li style="--i:1"><a class="toc-link" href="#principles"><span class="toc-num">2</span>Core principles</a></li><li style="--i:2"><a class="toc-link" href="#direct-indirect"><span class="toc-num">3</span>Direct vs shared</a></li><li style="--i:3"><a class="toc-link" href="#bases"><span class="toc-num">4</span>Allocation bases</a></li><li style="--i:4"><a class="toc-link" href="#time-recording"><span class="toc-num">5</span>Time recording</a></li><li style="--i:5"><a class="toc-link" href="#workflow"><span class="toc-num">6</span>Month-end workflow</a></li><li style="--i:6"><a class="toc-link" href="#example-single"><span class="toc-num">7</span>Worked example I</a></li><li style="--i:7"><a class="toc-link" href="#example-matrix"><span class="toc-num">8</span>Worked example II</a></li><li style="--i:8"><a class="toc-link" href="#fringe"><span class="toc-num">9</span>Fringe benefits</a></li><li style="--i:9"><a class="toc-link" href="#shared-pools"><span class="toc-num">10</span>Shared pools</a></li><li style="--i:10"><a class="toc-link" href="#leave-overtime"><span class="toc-num">11</span>Leave &amp; overtime</a></li><li style="--i:11"><a class="toc-link" href="#donor-rules"><span class="toc-num">12</span>Donor rules</a></li><li style="--i:12"><a class="toc-link" href="#accounting"><span class="toc-num">13</span>Accounting entries</a></li><li style="--i:13"><a class="toc-link" href="#budget-trueups"><span class="toc-num">14</span>Budget true-ups</a></li><li style="--i:14"><a class="toc-link" href="#controls"><span class="toc-num">15</span>Controls &amp; evidence</a></li><li style="--i:15"><a class="toc-link" href="#risks"><span class="toc-num">16</span>Common risks</a></li><li style="--i:16"><a class="toc-link" href="#roadmap"><span class="toc-num">17</span>Roadmap &amp; KPIs</a></li><li style="--i:17"><a class="toc-link" href="#references"><span class="toc-num">18</span>References</a></li></ul></nav>
 <div class="toc-fade right" aria-hidden="true"></div>
 </div>
 </div>
 <div class="toc-progress" aria-hidden="true"><span id="tocProgressFill"></span></div>
 </header>
 <main id="mainContent">
-<section class="hero" aria-labelledby="pageTitle">
-<div class="hero-watermark" aria-hidden="true">§</div>
-<p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Chapter Summaries · Verbatim Chat Transcript</p>
-<h1 id="pageTitle">Staff Cost Allocation — A Comprehensive Guide</h1>
-<p class="lead"><em>Reference date: 5 December 2026 · Language: English · Scope: companies, NGOs/yayasan, and grant-funded organizations</em></p>
-<p class="lead">Staff cost allocation is the process of distributing employee costs to the activities, projects, grants, departments, or cost objects that actually benefit from the employees' work. Done correctly, it produces accurate project costs, defensible donor reports, and clean audits. Done incorrectly, it creates double charging, ineligible expenditure, and audit findings.</p>
+<header class="hero">
+<div class="hero-watermark" aria-hidden="true">Σ</div>
+<p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Finance &amp; Operations • Reference Guide</p>
+<h1>Staff Cost Allocation</h1>
+<p class="lead">A practical, end-to-end guide to distributing salaries and related personnel costs across projects, grants, and cost centers — covering allocation bases, time recording, fringe benefits, shared staff, donor rules, journal entries, controls, and audit readiness.</p>
 <ul class="meta-badges">
-<li><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>1 user · 1 assistant message</li>
-<li><svg class="icon" aria-hidden="true"><use href="#i-scope"/></svg>14 tables</li>
-<li><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>English</li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-cal"/></svg>Reference date: 5 December 2026</li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Language: English</li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>Scope: NGOs, nonprofits &amp; project-based organizations</li>
 </ul>
 <div class="hero-actions">
-<button type="button" id="printBtn" class="btn-primary"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>Print / Save as PDF</button>
-<button type="button" id="copyTextBtn"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy text</button>
+<button id="printBtn" type="button" class="btn-primary"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg><span>Print / Save as PDF</span></button>
+<button id="copyTextBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy text</span></button>
 </div>
 <div class="hero-quicklinks">
-<a href="#daftar-isi"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Daftar isi</a>
-<a href="#referensi"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>Lihat referensi</a>
+<a href="#daftar-isi"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>Contents</a>
+<a href="#references"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>References</a>
 </div>
 <div class="tenun-band" aria-hidden="true"></div>
+</header>
+<section class="doc-section" id="overview" style="--sec-acc:var(--acc-blue)" aria-labelledby="overview-h">
+<div class="sec-head" data-ghost="01"><h2 id="overview-h"><span class="h-num">1.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span>What Is Staff Cost Allocation?</h2><button type="button" class="sec-anchor" data-anchor="overview" aria-label="Copy link to section 1: What Is Staff Cost Allocation?" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p><strong>Staff cost allocation</strong> is the process of distributing the full cost of employing people — salaries plus everything the employer pays on top — across the projects, grants, programs, departments, and other <em>cost objects</em> that benefit from their work. It answers one deceptively simple question: <strong>who should bear each unit of payroll?</strong> Because personnel is usually the largest expense in NGOs, research institutions, and professional-service organizations, the answer drives reported program costs, donor billings, pricing, and audit outcomes.</p>
+<p>Allocation is needed whenever one person's time serves more than one funding source or activity. A program officer who spends the morning on Grant A, the afternoon on Grant B, and Friday on internal administration cannot be charged wholly to either grant. The allocation system converts recorded effort into money and posts it to the right ledgers, every pay period, with evidence.</p>
+<h3>Why it matters</h3>
+<ul>
+<li><strong>True program cost.</strong> Without allocation, programs look cheaper than they are and support functions look bloated.</li>
+<li><strong>Donor compliance and cost recovery.</strong> Most grant regimes only reimburse costs supported by records of actual work; unsupported charges become disallowed costs that must be repaid.</li>
+<li><strong>Full-cost budgeting and sustainability.</strong> Proposals built on allocated, fully loaded costs recover a fair share of shared overhead instead of silently subsidizing donors.</li>
+<li><strong>Fair performance measurement.</strong> Project margins and departmental KPIs are only comparable when staff costs land consistently.</li>
+<li><strong>Audit defensibility.</strong> A reconciled allocation trail (payroll → time records → matrix → ledger → donor report) is the single most tested area in grant audits.</li>
+</ul>
+<h3>What counts as “staff cost”</h3>
+<p>Allocate the <em>fully loaded</em> cost of employment, not just gross salary. The table below lists the components and how each is typically handled.</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-620" data-caption="Components of Fully Loaded Staff Cost" aria-label="Components of Fully Loaded Staff Cost">
+<thead><tr><th scope="col">Component</th><th scope="col">What it includes</th><th scope="col">Typical treatment in allocation</th></tr></thead>
+<tbody>
+<tr><th scope="row">Base salary and wages</th><td>Contracted monthly salary or hourly wages</td><td>Primary amount distributed by effort shares</td></tr>
+<tr><th scope="row">Overtime and premiums</th><td>Overtime, shift, weekend, and hardship premiums</td><td>Direct-charge to the activity that caused them, where policy allows</td></tr>
+<tr><th scope="row">Bonuses and allowances</th><td>Performance bonuses; housing, transport, and duty-station allowances</td><td>Include in the loaded base if policy-based and consistently applied</td></tr>
+<tr><th scope="row">Employer payroll taxes</th><td>Social security, pension levies, payroll taxes borne by the employer</td><td>Follow the salary via a fringe rate or actual components</td></tr>
+<tr><th scope="row">Health and life insurance</th><td>Medical, accident, and life cover paid by the employer</td><td>Fringe pool or per-employee actual cost</td></tr>
+<tr><th scope="row">Retirement contributions</th><td>Employer pension or provident-fund contributions</td><td>Fringe pool or per-employee actual cost</td></tr>
+<tr><th scope="row">Leave and holiday pay</th><td>Paid annual leave, sick leave, and public holidays</td><td>Spread over productive time via an effective rate, or charge to a general pool</td></tr>
+<tr><th scope="row">Severance and end-of-service</th><td>Accrued termination benefits and end-of-service gratuity</td><td>Accrue per policy; special allowability rules apply to awards</td></tr>
+</tbody>
+</table>
+</div>
+<p class="table-note">One defined basis, applied consistently: either per-employee actual components or a composite fringe rate — never both for the same person and period.</p>
+</div>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Salary is only the starting point.</strong> Allocating gross salary alone systematically under-charges projects; adding components again on top of a loaded rate double-counts. Define one “fully loaded” basis in policy and apply it to everyone.</p></div>
+<h3>Key vocabulary</h3>
+<ul>
+<li><strong>Cost object</strong> — the thing being costed: a grant, project, program, department, or event.</li>
+<li><strong>Cost pool</strong> — a temporary holding account for shared costs (for example, “Operations — staff”) awaiting redistribution.</li>
+<li><strong>Allocation base / driver</strong> — the measure used to split a cost: hours, effort percentage, headcount, salaries, floor area.</li>
+<li><strong>Direct vs indirect</strong> — direct costs are identifiable to one object with high accuracy; indirect (shared) costs benefit several and are distributed via a base.</li>
+<li><strong>Level of effort (LOE)</strong> — the share of a person's total working time committed to an activity, expressed as a percentage or person-months.</li>
+</ul>
 </section>
-<section id="conversation" class="doc-section" style="--sec-acc:var(--acc-blue)" aria-labelledby="h-conversation">
-<header class="sec-head" data-ghost="00"><h2 id="h-conversation"><span class="h-glyph" aria-hidden="true"><svg class="icon"><use href="#i-chat"/></svg></span>Awal Percakapan</h2><button type="button" class="sec-anchor" data-anchor="conversation" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
-<div class="chat-log">
-<div class="chat-row user"><span class="chat-label">User — first request</span>
-<blockquote class="bubble">
-<p>Explain about Staff cost allocation comprehensively in English.</p>
-<p>Example of explanation:<br><a href="https://adiskurniawan.github.io/ChapterSummaries_2.0/summaries/Chat_0004.html" target="_blank" rel="noopener">https://adiskurniawan.github.io/ChapterSummaries_2.0/summaries/Chat_0004.html<svg class="icon" aria-hidden="true" style="display:inline-block;vertical-align:-2px;width:13px;height:13px"><use href="#i-ext"/></svg></a></p>
-<p>Don't ask questions at the end of the response.</p>
-</blockquote></div>
-<div class="chat-row system"><span class="chat-label">Document note — apparatus, not a conversation message</span>
-<blockquote class="bubble"><p>The assistant's full reply is reproduced verbatim in Sections 1–19 below. Rev2 (user-directed): the follow-up meta-content — the knowledge-base injection, the assistant's acknowledgement, and the document-generation instruction — was removed at the user's request and is not reproduced here. Internal tool activity (web searches and page fetches) was not user-visible conversation content and is excluded. Citation markers such as [[1]] are preserved exactly as written in the reply.</p></blockquote></div>
+<section class="doc-section" id="principles" style="--sec-acc:var(--acc-plum)" aria-labelledby="principles-h">
+<div class="sec-head" data-ghost="02"><h2 id="principles-h"><span class="h-num">2.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>Core Principles and the Allocation Equation</h2><button type="button" class="sec-anchor" data-anchor="principles" aria-label="Copy link to section 2: Core Principles and the Allocation Equation" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Every credible allocation policy rests on four tests, articulated in the US Uniform Guidance (2 CFR 200) but sound as universal management logic:</p>
+<ol>
+<li><strong>Allowability.</strong> The cost itself must be permitted by the award, the organization's policies, and law — reasonable, necessary, and adequately documented.</li>
+<li><strong>Allocability.</strong> A cost is chargeable to an object <em>in accordance with the relative benefits received</em> (2 CFR 200.405). If Grant A received 60% of the benefit of a person's month, it bears 60% of that person's loaded cost — no more.</li>
+<li><strong>Reasonableness.</strong> The amount and the allocation method must be what a prudent person would accept: no parking spare budget on a grant just because it can absorb it.</li>
+<li><strong>Consistency.</strong> Like costs in like circumstances are treated the same way. A cost may not be charged directly to an award and also recovered through an indirect-cost rate — that is double charging.</li>
+</ol>
+<h3>The 100% rule</h3>
+<p>Each employee's <em>total compensated activity</em> — all funded and unfunded work, including administration, fundraising, and idle time — must be distributed exactly once. Effort shares across all activities sum to 100%, never more. This is the backbone of effort documentation under 2 CFR 200.430 and the first thing an auditor recomputes.</p>
+<p>\[ \sum_{i=1}^{n} e_i = 100\% \qquad A_i = C_{\text{loaded}} \times e_i \]</p>
+<p>Here \(e_i\) is the effort share of activity \(i\), \(A_i\) the amount allocated to it, and \(C_{\text{loaded}}\) the employee's fully loaded cost for the period. Every method in this guide is a way of establishing trustworthy values of \(e_i\).</p>
+<h3>Causality over convenience</h3>
+<p>Choose allocation bases that reflect why the cost exists. Actual time is the strongest driver for people costs; headcount or salary weights are acceptable proxies for genuinely shared functions; arbitrary flat splits are not a method. Where a proxy is used for practicality, it must be reviewed and corrected to actuals.</p>
+<div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Budget percentages are a plan, not evidence.</strong> Under 2 CFR 200.430, budget estimates alone do not qualify as support for final charges. They may be used for interim accounting only if the system produces reasonable approximations of actual activity and is reconciled to actual records at least periodically.</p></div>
+</section>
+<section class="doc-section" id="direct-indirect" style="--sec-acc:var(--acc-cyan)" aria-labelledby="direct-indirect-h">
+<div class="sec-head" data-ghost="03"><h2 id="direct-indirect-h"><span class="h-num">3.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span>Direct Costs vs Shared (Indirect) Staff</h2><button type="button" class="sec-anchor" data-anchor="direct-indirect" aria-label="Copy link to section 3: Direct Costs vs Shared (Indirect) Staff" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p><strong>Direct staff costs</strong> can be identified with a specific award or activity accurately and without undue effort: a project officer hired for one grant, an enumerator working on one survey. <strong>Shared (indirect) staff costs</strong> benefit several objects at once and cannot be traced economically: the executive director, HR, general finance, IT support. Dual-role staff are split — the directly identifiable part by recorded time, the shared part through a pool.</p>
+<p>Classification follows the <em>circumstances of the work</em>, not the job title. A finance officer dedicated to one project is direct for that project; the same role serving five grants is shared. Document the classification logic in policy so it survives staff turnover.</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-680" data-caption="Typical Classification by Role" aria-label="Typical Classification by Role">
+<thead><tr><th scope="col">Role</th><th scope="col">Usual classification</th><th scope="col">Typical allocation route</th></tr></thead>
+<tbody>
+<tr><th scope="row">Program / project officer</th><td>Direct to the employing project(s)</td><td>Timesheet or certified effort shares</td></tr>
+<tr><th scope="row">Field enumerator / surveyor</th><td>Direct to the survey or grant</td><td>Daily time records by activity</td></tr>
+<tr><th scope="row">Project-dedicated finance officer</th><td>Direct, if integral and specifically identifiable</td><td>Timesheet; explicit budget line or donor approval</td></tr>
+<tr><th scope="row">Executive director</th><td>Shared / indirect (unless a documented direct split)</td><td>Effort percentages, or indirect pool on a salary/direct-cost base</td></tr>
+<tr><th scope="row">HR and general administration</th><td>Shared / indirect</td><td>Pool distributed on headcount or total salaries</td></tr>
+<tr><th scope="row">IT support</th><td>Shared / indirect</td><td>Pool distributed on users, devices, or tickets</td></tr>
+<tr><th scope="row">Fundraising and proposal development</th><td>Unrestricted — generally unallowable on awards</td><td>Charged to unrestricted funds; never spread onto grants</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Administrative salaries can be direct — conditionally.</strong> Under 2 CFR 200.413(c), administrative or clerical salaries may be charged directly to a federal award only when the services are integral to the project, specifically identifiable, explicitly included in the approved budget or prior-approved in writing, and not also recovered as indirect costs.</p></div>
+<p>Two structural choices follow from this classification:</p>
+<ul>
+<li><strong>Direct-allocate model:</strong> shared staff time is distributed to programs via pools and bases (Sections 4 and 10). Common in NGOs and required where donors pay actual costs.</li>
+<li><strong>Indirect-rate model:</strong> shared costs accumulate in an indirect pool recovered through a negotiated rate or a de minimis percentage (Section 12). The same cost may never travel both routes.</li>
+</ul>
+</section>
+<section class="doc-section" id="bases" style="--sec-acc:var(--acc-amber)" aria-labelledby="bases-h">
+<div class="sec-head" data-ghost="04"><h2 id="bases-h"><span class="h-num">4.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-percent"/></svg></span>Allocation Bases and Cost Drivers</h2><button type="button" class="sec-anchor" data-anchor="bases" aria-label="Copy link to section 4: Allocation Bases and Cost Drivers" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>The allocation base is the denominator logic that converts a pool or a salary into per-object amounts. For people costs there is a clear hierarchy of evidence: <strong>actual recorded time</strong> beats <strong>after-the-fact certified effort</strong>, which beats <strong>statistical samples</strong>, which beat <strong>convenience proxies</strong> such as budget ratios. Pick the strongest base the organization can operate reliably — a perfect method executed badly is worse than a good method executed consistently.</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table sticky-col tw-760" data-caption="Allocation Bases Compared" aria-label="Allocation Bases Compared">
+<thead><tr><th scope="col">Base</th><th scope="col">Best suited for</th><th scope="col">Data required</th><th scope="col">Strength</th><th scope="col">Watch-out</th></tr></thead>
+<tbody>
+<tr><th scope="row">Actual hours (timesheets)</th><td>Staff splitting time across grants and activities</td><td>Daily or weekly hour records by activity code</td><td>Strongest audit evidence; naturally sums to 100%</td><td>Administrative burden; needs discipline and approvals</td></tr>
+<tr><th scope="row">Certified effort percentages</th><td>Researchers and professional staff with fluid schedules</td><td>Periodic after-the-fact effort certification tied to payroll</td><td>Flexible; captures outcome-oriented work</td><td>Must reflect actual work, not the budget; supervisory review essential</td></tr>
+<tr><th scope="row">Budgeted LOE (interim proxy)</th><td>Stable, predictable staffing patterns</td><td>Approved budget plus periodic true-up to actuals</td><td>Simple to operate monthly</td><td>Not final support on its own; reconcile to actual records</td></tr>
+<tr><th scope="row">Headcount</th><td>HR and general administration pools</td><td>Staff counts per program at a point in time</td><td>Cheap, objective data</td><td>Ignores salary differences and service intensity</td></tr>
+<tr><th scope="row">Salary or direct-cost weights</th><td>Shared management; composite fringe pools</td><td>Payroll or direct-cost totals per object</td><td>Reflects the scale of what is being supported</td><td>Avoid circular bases that include the pool itself</td></tr>
+<tr><th scope="row">Usage statistics (devices, tickets, m²)</th><td>IT, facilities, and fleet staff</td><td>Asset registers, ticket counts, floor plans</td><td>Causal for service-type functions</td><td>Needs reliable, refreshed statistics</td></tr>
+<tr><th scope="row">Beneficiaries or outputs served</th><td>Field supervision spread across sites</td><td>Program monitoring statistics</td><td>Links cost to delivery volume</td><td>Can distort when cost intensity differs per output</td></tr>
+</tbody>
+</table>
+</div>
+<p class="table-note">Match the base to the cost's behavior. Document the choice, the data source, and the refresh frequency for every pool in the allocation policy.</p>
+</div>
+<div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Proxies decay.</strong> Any proxy base (headcount, budget LOE, statistics) must be reviewed at least annually — and trued up to actuals wherever the award requires actual-cost support. A proxy that is never revisited becomes a finding.</p></div>
+</section>
+<section class="doc-section" id="time-recording" style="--sec-acc:var(--acc-emerald)" aria-labelledby="time-recording-h">
+<div class="sec-head" data-ghost="05"><h2 id="time-recording-h"><span class="h-num">5.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span>Time Recording and Effort Documentation</h2><button type="button" class="sec-anchor" data-anchor="time-recording" aria-label="Copy link to section 5: Time Recording and Effort Documentation" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>For US federal awards, 2 CFR 200.430 — Standards for Documentation of Personnel Expenses (paragraph (g) in the current text; formerly (i)) — sets the benchmark most donors implicitly echo. Charges for salaries and wages must be based on records that <strong>accurately reflect the work performed</strong>. The regulation prescribes outcomes, not a form:</p>
+<ul>
+<li>Records are supported by a system of <strong>internal control</strong> giving reasonable assurance that charges are accurate, allowable, and properly allocated.</li>
+<li>They reflect <strong>total activity</strong> for which the employee is compensated — all activities, funded and unfunded, summing to 100%.</li>
+<li>They accommodate <strong>changes in work</strong> promptly and comply with the organization's established accounting policies.</li>
+<li>They support the <strong>distribution among specific activities or cost objectives</strong>; budget estimates alone do not qualify as final support.</li>
+</ul>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-760" data-caption="Time-Recording Methods" aria-label="Time-Recording Methods">
+<thead><tr><th scope="col">Method</th><th scope="col">How it works</th><th scope="col">Control requirements</th><th scope="col">Best fit</th></tr></thead>
+<tbody>
+<tr><th scope="row">Daily timesheets</th><td>Hours entered each day against activity codes</td><td>Employee sign-off; supervisor approval; locked periods</td><td>Hourly staff, field teams, mixed funding</td></tr>
+<tr><th scope="row">Weekly timesheets</th><td>Hours entered weekly, reconciled to attendance</td><td>Same as daily, plus attendance cross-check</td><td>Office-based project staff</td></tr>
+<tr><th scope="row">Monthly time distribution</th><td>Total month split by percentage across activities</td><td>Completed after the fact; certified by employee or supervisor</td><td>Salaried staff with recurring patterns</td></tr>
+<tr><th scope="row">After-the-fact effort certification</th><td>Periodic certification of actual effort against payroll</td><td>Certification signed with knowledge of the work; supervisory review</td><td>Researchers and professionals</td></tr>
+<tr><th scope="row">Exception / sampling systems</th><td>Fixed schedule assumed; only deviations recorded, or statistical samples</td><td>Documented statistical validity; periodic full-activity confirmation</td><td>Large, stable workforces under approved regimes</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<h3>Operating rules that keep records credible</h3>
+<ul>
+<li><strong>Activity codes mirror the ledger.</strong> One code per grant/project/cost-center combination; no “miscellaneous” bucket.</li>
+<li><strong>Approvals before posting.</strong> Supervisor approval is part of the record, with a deadline aligned to the payroll close calendar.</li>
+<li><strong>Corrections leave a trail.</strong> Amend via dated, approved adjustments — never erase and rewrite history.</li>
+<li><strong>Everyone shared is recorded.</strong> Part-time staff, secondees, and management with split roles are in scope, not exempt.</li>
+<li><strong>Leave is coded separately</strong> so productive-time rates can be computed (Section 11).</li>
+</ul>
+</section>
+<section class="doc-section" id="workflow" style="--sec-acc:var(--acc-blue)" aria-labelledby="workflow-h">
+<div class="sec-head" data-ghost="06"><h2 id="workflow-h"><span class="h-num">6.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg></span>The Month-End Allocation Workflow</h2><button type="button" class="sec-anchor" data-anchor="workflow" aria-label="Copy link to section 6: The Month-End Allocation Workflow" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Allocation is a recurring close process, not an annual spreadsheet event. A sound monthly cycle runs in eight steps, each with an owner and a retained artifact:</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-760" data-caption="Month-End Allocation Workflow" aria-label="Month-End Allocation Workflow">
+<thead><tr><th scope="col">Step</th><th scope="col">Action</th><th scope="col">Owner</th><th scope="col">Evidence retained</th></tr></thead>
+<tbody>
+<tr><td class="num idx">1</td><td>Lock payroll and reconcile the payroll register to the general ledger</td><td>Payroll / Finance</td><td>Payroll register; GL tie-out</td></tr>
+<tr><td class="num idx">2</td><td>Collect and approve time records for all in-scope staff</td><td>HR / supervisors</td><td>Approved timesheets or effort certifications</td></tr>
+<tr><td class="num idx">3</td><td>Validate the 100% rule and activity-code eligibility</td><td>Finance</td><td>Validation report; exception log</td></tr>
+<tr><td class="num idx">4</td><td>Compute loaded costs: apply fringe rate or actual components</td><td>Finance</td><td>Fringe computation; rate approval</td></tr>
+<tr><td class="num idx">5</td><td>Run the allocation matrix (system or controlled spreadsheet)</td><td>Finance</td><td>Allocation matrix with row and column checks</td></tr>
+<tr><td class="num idx">6</td><td>Post allocation journals and reclasses</td><td>Accounting</td><td>Journal vouchers with matrix attached</td></tr>
+<tr><td class="num idx">7</td><td>Review effort and cost variances against budget</td><td>Budget holders</td><td>Variance report; explanations; true-up decisions</td></tr>
+<tr><td class="num idx">8</td><td>Approve, archive, and feed donor financial reports</td><td>Controller</td><td>Signed close pack; retention per donor rules</td></tr>
+</tbody>
+</table>
+</div>
+<p class="table-note">Steps 1–3 are gates: do not compute allocations on unreconciled payroll or unapproved time data.</p>
+</div>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Maker–checker applies to allocation too.</strong> The person who prepares the matrix should not be the person who approves and posts it. A second pair of eyes on the 100% check and the pool bases catches most errors before they reach a donor report.</p></div>
+</section>
+<section class="doc-section" id="example-single" style="--sec-acc:var(--acc-cyan)" aria-labelledby="example-single-h">
+<div class="sec-head" data-ghost="07"><h2 id="example-single-h"><span class="h-num">7.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-percent"/></svg></span>Worked Example I — One Employee, Three Cost Objects</h2><button type="button" class="sec-anchor" data-anchor="example-single" aria-label="Copy link to section 7: Worked Example I — One Employee, Three Cost Objects" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>A program officer earns a monthly gross salary of <strong>USD 4,000</strong>. The employer additionally pays payroll taxes of <strong>USD 340</strong>, health insurance of <strong>USD 420</strong>, and pension contributions of <strong>USD 240</strong>. The fully loaded monthly cost is therefore <strong>USD 5,000</strong>.</p>
+<p>Her approved timesheet for the month records 160 paid hours: 96 hours on Project A, 48 hours on Project B, and 16 hours on general administration. Hours are the allocation base:</p>
+<p>\[ A_i = C_{\text{loaded}} \times \frac{h_i}{\sum_{j} h_j} \]</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-560" data-caption="Single-Employee Allocation (Monthly)" aria-label="Single-Employee Allocation (Monthly)">
+<thead><tr><th scope="col">Cost object</th><th scope="col">Hours</th><th scope="col">Share</th><th scope="col">Allocated cost (USD)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Project A</th><td class="num">96</td><td class="num">60%</td><td class="num">3,000</td></tr>
+<tr><th scope="row">Project B</th><td class="num">48</td><td class="num">30%</td><td class="num">1,500</td></tr>
+<tr><th scope="row">Operations pool (general admin)</th><td class="num">16</td><td class="num">10%</td><td class="num">500</td></tr>
+</tbody>
+<tfoot><tr><td>Total</td><td class="num">160</td><td class="num">100%</td><td class="num">5,000</td></tr></tfoot>
+</table>
+</div>
+<p class="table-note">The USD 500 charged to the Operations pool is redistributed to final cost objects in Section 10 — pools are waypoints, not destinations.</p>
+</div>
+<div class="callout success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><strong>Cross-check every run.</strong> The allocated amounts must sum exactly to the loaded cost (3,000 + 1,500 + 500 = 5,000) and the shares to 100%. Assign any rounding residue to the largest share by policy, and keep the check inside the workbook or system.</p></div>
+</section>
+<section class="doc-section" id="example-matrix" style="--sec-acc:var(--acc-plum)" aria-labelledby="example-matrix-h">
+<div class="sec-head" data-ghost="08"><h2 id="example-matrix-h"><span class="h-num">8.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-table"/></svg></span>Worked Example II — Organization-Wide Allocation Matrix</h2><button type="button" class="sec-anchor" data-anchor="example-matrix" aria-label="Copy link to section 8: Worked Example II — Organization-Wide Allocation Matrix" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Scale the same logic to a small organization: five staff, one month, four destinations — Project A (grant), Project B (grant), an Operations pool, and unrestricted Fundraising. Effort shares come from approved time records; loaded costs include fringe. First the effort, then the money:</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-560" data-caption="Approved Effort Shares (%)" aria-label="Approved Effort Shares (%)">
+<thead><tr><th scope="col">Staff member</th><th scope="col">Project A</th><th scope="col">Project B</th><th scope="col">Operations</th><th scope="col">Fundraising</th><th scope="col">Total</th></tr></thead>
+<tbody>
+<tr><th scope="row">Finance Manager</th><td class="num">25%</td><td class="num">25%</td><td class="num">50%</td><td class="num">—</td><td class="num">100%</td></tr>
+<tr><th scope="row">Program Officer A</th><td class="num">80%</td><td class="num">10%</td><td class="num">10%</td><td class="num">—</td><td class="num">100%</td></tr>
+<tr><th scope="row">Program Officer B</th><td class="num">15%</td><td class="num">75%</td><td class="num">10%</td><td class="num">—</td><td class="num">100%</td></tr>
+<tr><th scope="row">M&amp;E Officer</th><td class="num">45%</td><td class="num">45%</td><td class="num">10%</td><td class="num">—</td><td class="num">100%</td></tr>
+<tr><th scope="row">Executive Director</th><td class="num">20%</td><td class="num">20%</td><td class="num">45%</td><td class="num">15%</td><td class="num">100%</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table sticky-col tw-760" data-caption="Monthly Staff Cost Allocation Matrix (USD)" aria-label="Monthly Staff Cost Allocation Matrix (USD)">
+<thead><tr><th scope="col">Staff member</th><th scope="col">Loaded cost</th><th scope="col">Project A</th><th scope="col">Project B</th><th scope="col">Operations</th><th scope="col">Fundraising</th></tr></thead>
+<tbody>
+<tr><th scope="row">Finance Manager</th><td class="num">8,000</td><td class="num">2,000</td><td class="num">2,000</td><td class="num">4,000</td><td class="num">—</td></tr>
+<tr><th scope="row">Program Officer A</th><td class="num">5,000</td><td class="num">4,000</td><td class="num">500</td><td class="num">500</td><td class="num">—</td></tr>
+<tr><th scope="row">Program Officer B</th><td class="num">4,500</td><td class="num">675</td><td class="num">3,375</td><td class="num">450</td><td class="num">—</td></tr>
+<tr><th scope="row">M&amp;E Officer</th><td class="num">5,500</td><td class="num">2,475</td><td class="num">2,475</td><td class="num">550</td><td class="num">—</td></tr>
+<tr><th scope="row">Executive Director</th><td class="num">12,000</td><td class="num">2,400</td><td class="num">2,400</td><td class="num">5,400</td><td class="num">1,800</td></tr>
+</tbody>
+<tfoot><tr><td>Total</td><td class="num">35,000</td><td class="num">11,550</td><td class="num">10,750</td><td class="num">10,900</td><td class="num">1,800</td></tr></tfoot>
+</table>
+</div>
+<p class="table-note">Every row: loaded cost × effort share. Every row sums horizontally to its loaded cost; columns sum to the grand total of 35,000, which ties to payroll plus fringe.</p>
+</div>
+<p>Three checks make this matrix audit-ready. <strong>Row check:</strong> each person's allocations equal their loaded cost exactly (for example, the M&amp;E Officer: 2,475 + 2,475 + 550 = 5,500). <strong>Column check:</strong> destination totals sum to the loaded payroll of USD 35,000. <strong>Eligibility check:</strong> the Executive Director's 15% fundraising effort (USD 1,800) lands on unrestricted funds — proposal and fundraising work is generally unallowable on awards and must never be spread across grants.</p>
+<div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>The double-charging test.</strong> No employee's combined charges across all donors may exceed 100% of actual effort in any period — including cost-shared or matched effort, which must be recorded even when not billed.</p></div>
+</section>
+<section class="doc-section" id="fringe" style="--sec-acc:var(--acc-amber)" aria-labelledby="fringe-h">
+<div class="sec-head" data-ghost="09"><h2 id="fringe-h"><span class="h-num">9.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>Fringe Benefits, Payroll Taxes, and Loaded Rates</h2><button type="button" class="sec-anchor" data-anchor="fringe" aria-label="Copy link to section 9: Fringe Benefits, Payroll Taxes, and Loaded Rates" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Fringe benefits are the employer-side costs that ride on salary: payroll taxes, insurance, pension, and similar benefits. Two defensible approaches exist. <strong>Actual components per employee</strong> are most precise and suit small teams. A <strong>composite fringe rate</strong> suits larger payrolls: pool the fringe costs, divide by the salary base, and apply the rate uniformly.</p>
+<p>\[ r_f = \frac{\text{Fringe pool}}{\text{Salary base}} = \frac{150{,}000}{600{,}000} = 25\% \]</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-560" data-caption="Composite Fringe Rate Build-Up (Annual, USD)" aria-label="Composite Fringe Rate Build-Up (Annual, USD)">
+<thead><tr><th scope="col">Component</th><th scope="col">Annual amount</th><th scope="col">Share of salary base</th></tr></thead>
+<tbody>
+<tr><th scope="row">Employer payroll taxes</th><td class="num">60,000</td><td class="num">10%</td></tr>
+<tr><th scope="row">Health and life insurance</th><td class="num">54,000</td><td class="num">9%</td></tr>
+<tr><th scope="row">Pension contributions</th><td class="num">30,000</td><td class="num">5%</td></tr>
+<tr><th scope="row">Other policy-based benefits</th><td class="num">6,000</td><td class="num">1%</td></tr>
+</tbody>
+<tfoot><tr><td>Total fringe pool / rate</td><td class="num">150,000</td><td class="num">25%</td></tr></tfoot>
+</table>
+</div>
+<p class="table-note">Salary base: USD 600,000 of gross salaries. Loaded cost = salary × (1 + 25%). Reconcile the pool to actual fringe spending at year end and adjust over- or under-applied amounts.</p>
+</div>
+<p>Whichever approach is chosen, <strong>fringe follows salary</strong>: if 60% of a person's salary is allocated to Project A, then 60% of that person's fringe goes to Project A as well. Applying effort shares to the loaded amount achieves this automatically.</p>
+<div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Consistency is the allowability condition.</strong> 2 CFR 200.431 accepts fringe costs when they are reasonable and required by law, policy, or agreement — and applied consistently. Do not mix a composite rate and actual components for the same person and period, and do not leave the fringe pool unreconciled.</p></div>
+</section>
+<section class="doc-section" id="shared-pools" style="--sec-acc:var(--acc-cyan)" aria-labelledby="shared-pools-h">
+<div class="sec-head" data-ghost="10"><h2 id="shared-pools-h"><span class="h-num">10.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span>Shared Staff and Two-Stage Pool Allocation</h2><button type="button" class="sec-anchor" data-anchor="shared-pools" aria-label="Copy link to section 10: Shared Staff and Two-Stage Pool Allocation" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Shared staff are allocated in two stages. <strong>Primary distribution</strong> sends each person's loaded cost to direct objects and to shared pools by effort (Sections 7–8). <strong>Secondary distribution</strong> empties each pool onto final cost objects using a base that reflects the service the pool provides:</p>
+<p>\[ A_p = P \times \frac{b_p}{\sum_{k} b_k} \]</p>
+<p>where \(P\) is the pool total and \(b_p\) the base quantity of object \(p\). Illustration: an Operations staff pool of <strong>USD 10,000</strong> is distributed on direct program salaries — Project A carries USD 60,000, Project B USD 40,000:</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-620" data-caption="Secondary Distribution of a Shared Pool (USD)" aria-label="Secondary Distribution of a Shared Pool (USD)">
+<thead><tr><th scope="col">Cost object</th><th scope="col">Allocation base (direct salaries)</th><th scope="col">Share</th><th scope="col">Pool received</th></tr></thead>
+<tbody>
+<tr><th scope="row">Project A</th><td class="num">60,000</td><td class="num">60%</td><td class="num">6,000</td></tr>
+<tr><th scope="row">Project B</th><td class="num">40,000</td><td class="num">40%</td><td class="num">4,000</td></tr>
+</tbody>
+<tfoot><tr><td>Total</td><td class="num">100,000</td><td class="num">100%</td><td class="num">10,000</td></tr></tfoot>
+</table>
+</div>
+</div>
+<h3>Choosing bases per pool</h3>
+<ul>
+<li><strong>General management and administration:</strong> total direct costs or total salaries of the objects served.</li>
+<li><strong>HR:</strong> headcount of each program.</li>
+<li><strong>IT:</strong> users, devices, or ticket volumes.</li>
+<li><strong>Facilities staff:</strong> floor area occupied.</li>
+</ul>
+<p>Cost accounting offers three redistribution techniques: the <strong>direct method</strong> (pools go straight to final objects, ignoring services between pools), the <strong>step-down method</strong> (pools are emptied in a fixed order, some into other pools), and the <strong>reciprocal method</strong> (simultaneous equations recognize mutual services). Most NGOs use the direct method for clarity; step-down is worth the effort when support departments serve each other heavily.</p>
+<div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Close every pool, exactly once.</strong> No pool may carry a balance after the period close, no base may include the pool being distributed (circularity), and a cost recovered through an indirect rate must not also be pushed through a direct-charge pool.</p></div>
+</section>
+<section class="doc-section" id="leave-overtime" style="--sec-acc:var(--acc-emerald)" aria-labelledby="leave-overtime-h">
+<div class="sec-head" data-ghost="11"><h2 id="leave-overtime-h"><span class="h-num">11.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span>Leave, Holidays, Overtime, and Effective Rates</h2><button type="button" class="sec-anchor" data-anchor="leave-overtime" aria-label="Copy link to section 11: Leave, Holidays, Overtime, and Effective Rates" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Paid hours are not productive hours. An employee on a 40-hour contract is paid for 2,080 hours a year but, after annual leave and public holidays, delivers far fewer hours to activities. Rates built on paid hours quietly under-recover staff cost.</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-560" data-caption="Paid vs Productive Hours (Annual)" aria-label="Paid vs Productive Hours (Annual)">
+<thead><tr><th scope="col">Item</th><th scope="col">Hours</th><th scope="col">Treatment</th></tr></thead>
+<tbody>
+<tr><th scope="row">Contracted paid hours</th><td class="num">2,080</td><td>Basis of gross salary</td></tr>
+<tr><th scope="row">Annual leave (30 days × 8 h)</th><td class="num">(240)</td><td>Paid, not available to projects</td></tr>
+<tr><th scope="row">Public holidays (11 days × 8 h)</th><td class="num">(88)</td><td>Paid, not available to projects</td></tr>
+</tbody>
+<tfoot><tr><td>Productive hours</td><td class="num">1,752</td><td>Denominator for effective hourly rates</td></tr></tfoot>
+</table>
+</div>
+<p class="table-note">Illustrative calendar; substitute the organization's actual leave entitlements and holiday schedule.</p>
+</div>
+<p>With an annual loaded cost of USD 60,000, the effective productive-hour rate is:</p>
+<p>\[ r_{\text{eff}} = \frac{C_{\text{annual}}}{H_{\text{productive}}} = \frac{60{,}000}{1{,}752} \approx 34.25 \text{ USD/hour} \]</p>
+<p>Charging the same person at 60,000 ÷ 2,080 ≈ 28.85 would recover only about USD 50,500 across the year's productive hours — roughly <strong>16% of staff cost silently unrecovered</strong>. Two consistent treatments exist: spread leave and holiday cost over productive hours via the effective rate (the logic behind EU daily-rate systems), or charge leave to a general pool. Choose one in policy; 2 CFR 200.431 requires leave costs to follow established, consistently applied policies.</p>
+<h3>Overtime, bonuses, and severance</h3>
+<ul>
+<li><strong>Overtime</strong> is direct-charged to the activity that caused it, with prior approval and a clear premium policy — not smeared across all grants.</li>
+<li><strong>Bonuses</strong> enter the loaded base only when paid under a documented, consistently applied policy; incentive compensation on awards faces specific conditions.</li>
+<li><strong>Severance and idle capacity</strong> are subject to special allowability rules (2 CFR 200.431); abnormal or mass severance generally needs prior approval, and idle time is not chargeable to awards.</li>
+</ul>
+</section>
+<section class="doc-section" id="donor-rules" style="--sec-acc:var(--acc-red)" aria-labelledby="donor-rules-h">
+<div class="sec-head" data-ghost="12"><h2 id="donor-rules-h"><span class="h-num">12.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>Donor Rules and Regulatory Frameworks</h2><button type="button" class="sec-anchor" data-anchor="donor-rules" aria-label="Copy link to section 12: Donor Rules and Regulatory Frameworks" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Internal policy allocates; the award decides what is reimbursable. Where donor terms are stricter than policy, donor terms win. The major regimes differ in mechanics but converge on the same demand: prove the work, prove the rate, never charge twice.</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table sticky-col tw-760" data-caption="Selected Donor Regimes" aria-label="Selected Donor Regimes">
+<thead><tr><th scope="col">Regime</th><th scope="col">Cost basis</th><th scope="col">Documentation</th><th scope="col">Key limits</th></tr></thead>
+<tbody>
+<tr><th scope="row">US federal — 2 CFR 200 (Uniform Guidance)</th><td>Actual work performed; loaded compensation per policy</td><td>Records meeting 200.430 standards (total activity, internal control); fringe per 200.431</td><td>Budget estimates interim only; indirect via negotiated rate or de minimis up to 15% of MTDC (2024 revision; formerly 10%); no double recovery</td></tr>
+<tr><th scope="row">EU — Horizon Europe</th><td>Daily rate = annual personnel costs ÷ 215; days worked on the action</td><td>Time records or monthly day declarations; optional simplified personnel unit cost (2024)</td><td>Maximum 215 declarable day-equivalents per person per year across EU grants; no double funding</td></tr>
+<tr><th scope="row">UK research — full economic costing (fEC / TRAC)</th><td>Full economic cost with estates, indirect, and infrastructure charges</td><td>TRAC-consistent time allocation for academic staff</td><td>Funder pays a share (commonly 80%) of fEC; institution funds the balance</td></tr>
+<tr><th scope="row">Private foundations and INGO donors</th><td>Contract-specific: budget lines, LOE schedules, salary scales</td><td>Per grant agreement: timesheets, effort reports, or agreed percentages</td><td>Salary caps, line-transfer limits, and prior-approval clauses vary; written approval for changes</td></tr>
+</tbody>
+</table>
+</div>
+<p class="table-note">Status summarized as of 5 December 2026. Verify the current regulation text and your specific award terms before adoption — see References.</p>
+</div>
+<h3>Cross-cutting compliance points</h3>
+<ul>
+<li><strong>Salary caps.</strong> Some agencies cap the chargeable salary rate; the excess is borne by unrestricted funds and must be tracked, not hidden.</li>
+<li><strong>Cost sharing / matching.</strong> Committed effort that is not billed still consumes part of the 100% and must be recorded as match.</li>
+<li><strong>Indirect vs direct.</strong> Organizations without a negotiated federal rate may elect the de minimis rate of up to 15% of modified total direct costs; costs already in the indirect pool cannot also be direct-charged.</li>
+<li><strong>Local law still applies.</strong> Labor law, payroll taxes, and statutory benefits determine the loaded cost before any donor rule allocates it.</li>
+</ul>
+<div class="callout legal"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>General reference, not advice.</strong> This guide explains mechanics. The controlling documents for any real engagement are the signed award, the approved budget, current regulations, and local law. Re-verify before adopting rates or methods.</p></div>
+</section>
+<section class="doc-section" id="accounting" style="--sec-acc:var(--acc-blue)" aria-labelledby="accounting-h">
+<div class="sec-head" data-ghost="13"><h2 id="accounting-h"><span class="h-num">13.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></span>Accounting Entries and Chart-of-Accounts Design</h2><button type="button" class="sec-anchor" data-anchor="accounting" aria-label="Copy link to section 13: Accounting Entries and Chart-of-Accounts Design" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Allocation only works if the ledger can receive it. Design the chart of accounts with independent dimensions — <strong>natural account × cost center × project/grant × activity × funding source × period</strong> — so any salary can be expressed as several coded lines without duplicating accounts. Activity codes on timesheets should map one-to-one onto these combinations.</p>
+<p>A common pattern posts payroll to a central clearing account, then reclasses it per the approved matrix. Using the Section 7 example (loaded cost USD 5,000):</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-560" data-caption="Allocation Journal — Program Officer (USD)" aria-label="Allocation Journal — Program Officer (USD)">
+<thead><tr><th scope="col">Account</th><th scope="col">Debit</th><th scope="col">Credit</th></tr></thead>
+<tbody>
+<tr><th scope="row">Project A — staff costs (salary + fringe)</th><td class="num">3,000</td><td class="num">—</td></tr>
+<tr><th scope="row">Project B — staff costs (salary + fringe)</th><td class="num">1,500</td><td class="num">—</td></tr>
+<tr><th scope="row">Operations pool — staff costs</th><td class="num">500</td><td class="num">—</td></tr>
+<tr><th scope="row">Staff cost clearing / payroll payable</th><td class="num">—</td><td class="num">5,000</td></tr>
+</tbody>
+</table>
+</div>
+<p class="table-note">Secondary distribution of the Operations pool (Section 10) posts a further journal debiting the projects and crediting the pool to zero.</p>
+</div>
+<h3>The reconciliation chain</h3>
+<ul>
+<li><strong>Payroll register ↔ general ledger:</strong> gross pay, deductions, employer taxes, and fringe tie out every period.</li>
+<li><strong>GL ↔ approved time records:</strong> every allocated person has complete, approved effort totaling 100%.</li>
+<li><strong>Time records ↔ allocation matrix:</strong> shares in the matrix equal the certified shares; amounts equal shares × loaded cost.</li>
+<li><strong>Matrix ↔ donor reports:</strong> amounts billed to each award equal the ledger's project-coded staff costs for the reporting period.</li>
+</ul>
+<p>Keep the matrix, rate computations, approvals, and journals together as the allocation workpaper pack. Define a rounding policy (for example, residue to the largest share) so tie-outs are exact rather than approximate.</p>
+</section>
+<section class="doc-section" id="budget-trueups" style="--sec-acc:var(--acc-amber)" aria-labelledby="budget-trueups-h">
+<div class="sec-head" data-ghost="14"><h2 id="budget-trueups-h"><span class="h-num">14.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-percent"/></svg></span>Budget vs Actual Effort and True-Ups</h2><button type="button" class="sec-anchor" data-anchor="budget-trueups" aria-label="Copy link to section 14: Budget vs Actual Effort and True-Ups" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Budgeted LOE is the plan; recorded effort is the truth. A healthy system charges interim amounts on a defensible basis, monitors the gap, and corrects it. The variance for object \(i\) is:</p>
+<p>\[ \Delta_i = \left( e_i^{\text{actual}} - e_i^{\text{budget}} \right) \times C_{\text{loaded}} \]</p>
+<p>Example: the USD 5,000-loaded officer from Section 7 was budgeted 60/30/10 but actually worked 55/35/10:</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-680" data-caption="Effort Variance and True-Up (Monthly, USD)" aria-label="Effort Variance and True-Up (Monthly, USD)">
+<thead><tr><th scope="col">Cost object</th><th scope="col">Budget LOE</th><th scope="col">Actual effort</th><th scope="col">Variance</th><th scope="col">Action</th></tr></thead>
+<tbody>
+<tr><th scope="row">Project A</th><td class="num">60%</td><td class="num">55%</td><td class="num">(250)</td><td>Credit Project A — reduce charge</td></tr>
+<tr><th scope="row">Project B</th><td class="num">30%</td><td class="num">35%</td><td class="num">250</td><td>Debit Project B — increase charge</td></tr>
+<tr><th scope="row">Operations pool</th><td class="num">10%</td><td class="num">10%</td><td class="num">—</td><td>No adjustment</td></tr>
+</tbody>
+</table>
+</div>
+<p class="table-note">True-up journal: debit Project B 250, credit Project A 250, referencing the approved timesheet and the original allocation.</p>
+</div>
+<ul>
+<li><strong>Frequency:</strong> reconcile monthly or quarterly, and at minimum annually; never leave a budget-based year unreconciled.</li>
+<li><strong>Materiality and approvals:</strong> set a variance threshold for investigation, and obtain donor approval where budget transfers require it.</li>
+<li><strong>Over-recovery:</strong> amounts charged above actual entitlement are credited back to the award — not quietly absorbed.</li>
+</ul>
+<div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Persistent variance is a symptom.</strong> Large recurring gaps between budget and actual effort mean either the plan or the timesheets are wrong. Investigate the cause; a true-up journal alone does not fix a broken process.</p></div>
+</section>
+<section class="doc-section" id="controls" style="--sec-acc:var(--acc-emerald)" aria-labelledby="controls-h">
+<div class="sec-head" data-ghost="15"><h2 id="controls-h"><span class="h-num">15.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>Internal Controls and Audit Evidence</h2><button type="button" class="sec-anchor" data-anchor="controls" aria-label="Copy link to section 15: Internal Controls and Audit Evidence" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Auditors test the allocation <em>system</em>, not just the numbers. The control environment should make the right result the easy result:</p>
+<ul>
+<li><strong>Segregation of duties:</strong> preparation, approval, and posting of allocations are separate roles.</li>
+<li><strong>System gates:</strong> periods lock after close; retroactive changes require dated, approved adjustments with a change log.</li>
+<li><strong>Validation rules:</strong> effort must total 100%; activity codes must be open and eligible; pools must close to zero.</li>
+<li><strong>Access control:</strong> only authorized staff edit rate tables, bases, and mapping rules.</li>
+<li><strong>Independent review:</strong> periodic internal review of a sample of months, recomputing allocations end to end.</li>
+<li><strong>Retention:</strong> keep records per the strictest applicable rule — for US federal awards, generally three years from submission of the final expenditure report (2 CFR 200.334), longer if litigation or audit requires.</li>
+</ul>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-680" data-caption="Audit-Ready Evidence Checklist" aria-label="Audit-Ready Evidence Checklist">
+<thead><tr><th scope="col">Evidence</th><th scope="col">Purpose</th><th scope="col">Typical owner</th></tr></thead>
+<tbody>
+<tr><th scope="row">Approved allocation policy</th><td>Defines bases, pools, fringe method, calendars</td><td>Controller</td></tr>
+<tr><th scope="row">Signed timesheets / effort certifications</th><td>Proves actual work and the 100% distribution</td><td>HR / supervisors</td></tr>
+<tr><th scope="row">Approval trail</th><td>Shows review before posting</td><td>Supervisors / Finance</td></tr>
+<tr><th scope="row">Payroll-to-GL reconciliation</th><td>Proves completeness of the cost pool</td><td>Payroll / Finance</td></tr>
+<tr><th scope="row">Allocation matrix with checks</th><td>Proves arithmetic and eligibility</td><td>Finance</td></tr>
+<tr><th scope="row">Fringe rate computation and reconciliation</th><td>Proves the loaded basis</td><td>Finance</td></tr>
+<tr><th scope="row">Journal vouchers with support</th><td>Links ledger to evidence</td><td>Accounting</td></tr>
+<tr><th scope="row">Retention archive</th><td>Meets donor and legal record-keeping terms</td><td>Controller</td></tr>
+</tbody>
+</table>
+</div>
 </div>
 </section>
-<section id="definition" class="doc-section" style="--sec-acc:var(--acc-blue)" aria-labelledby="h-definition">
-<header class="sec-head" data-ghost="01"><h2 id="h-definition"><span class="h-num">1.</span> Definition and Purpose</h2><button type="button" class="sec-anchor" data-anchor="definition" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
-<p><strong>Definition.</strong> Staff cost allocation assigns the full cost of employing people — not just take-home pay — to the cost objects that consume their effort, using a documented, causal, and consistently applied basis.</p>
-<p><strong>Why it matters:</strong></p>
-<ul><li><strong>True cost of programs/projects</strong> — pricing, budgeting, and cost-recovery decisions depend on it.</li><li><strong>Donor compliance</strong> — most grant agreements only reimburse the portion of staff cost attributable to that grant.</li><li><strong>Fairness across funders</strong> — no funder subsidizes another's work.</li><li><strong>Financial reporting</strong> — functional split between program, management &amp; general, and fundraising costs.</li><li><strong>Internal control</strong> — prevents double charging and cost "parking" on grants with remaining budget.</li></ul>
+<section class="doc-section" id="risks" style="--sec-acc:var(--acc-red)" aria-labelledby="risks-h">
+<div class="sec-head" data-ghost="16"><h2 id="risks-h"><span class="h-num">16.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg></span>Common Mistakes and Their Consequences</h2><button type="button" class="sec-anchor" data-anchor="risks" aria-label="Copy link to section 16: Common Mistakes and Their Consequences" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>These failures recur across organizations and audits. Each is preventable with the controls in this guide:</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-620" data-caption="Common Mistakes and Consequences" aria-label="Common Mistakes and Consequences">
+<thead><tr><th scope="col">No.</th><th scope="col">Mistake</th><th scope="col">Consequence</th></tr></thead>
+<tbody>
+<tr><td class="idx">1</td><td>Flat fixed percentages with no underlying time records</td><td>Unsupported charges; disallowance and refund</td></tr>
+<tr><td class="idx">2</td><td>Effort totaling more than 100% across grants</td><td>Double charging; potential fraud finding</td></tr>
+<tr><td class="idx">3</td><td>Charging fundraising or proposal work to grants</td><td>Ineligible costs; donor sanctions</td></tr>
+<tr><td class="idx">4</td><td>Allocating gross salary only, ignoring fringe</td><td>Systematic under-recovery of true cost</td></tr>
+<tr><td class="idx">5</td><td>Fringe counted twice (composite rate plus actual components)</td><td>Overcharge; questioned costs</td></tr>
+<tr><td class="idx">6</td><td>Budget percentages used as final support</td><td>Finding under 2 CFR 200.430; required rework</td></tr>
+<tr><td class="idx">7</td><td>Leave and holidays ignored in hourly rates</td><td>Roughly 15–20% of staff cost unrecovered</td></tr>
+<tr><td class="idx">8</td><td>Retroactive timesheet edits without an audit trail</td><td>Records lose credibility; whole population suspect</td></tr>
+<tr><td class="idx">9</td><td>Shared pools left undistributed at close</td><td>Distorted program costs and overhead</td></tr>
+<tr><td class="idx">10</td><td>Same pool recovered via direct charges and indirect rate</td><td>Double recovery; refund with interest possible</td></tr>
+<tr><td class="idx">11</td><td>No payroll–GL–time–matrix reconciliation</td><td>Errors persist and compound across periods</td></tr>
+<tr><td class="idx">12</td><td>One cost billed to two donors</td><td>Questioned costs, refunds, reputational damage</td></tr>
+</tbody>
+</table>
+</div>
+<p class="table-note">Rows 2, 3, 10, and 12 are the findings most likely to escalate beyond a management letter.</p>
+</div>
+<div class="callout danger"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Disallowed costs are paid from unrestricted funds.</strong> When a donor disallows staff charges, the organization refunds from its own reserves. For thin-margin NGOs, allocation failure is an existential risk, not an accounting inconvenience.</p></div>
 </section>
-<section id="terminology" class="doc-section" style="--sec-acc:var(--acc-blue)" aria-labelledby="h-terminology">
-<header class="sec-head" data-ghost="02"><h2 id="h-terminology"><span class="h-num">2.</span> Key Terminology</h2><button type="button" class="sec-anchor" data-anchor="terminology" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
-<figure class="table-shell"><div class="table-container"><table class="doc-table tw-680" data-caption="Key terminology" aria-label="Key terminology">
-<thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody>
-<tr><td>Cost object</td><td>What receives the cost: project, grant, department, program, product.</td></tr>
-<tr><td>Cost pool</td><td>A grouping of costs before distribution (e.g., all finance-team salaries).</td></tr>
-<tr><td>Allocation base / cost driver</td><td>The measure used to split costs (hours worked, headcount served, transactions).</td></tr>
-<tr><td>Direct staff cost</td><td>Work traceable to one cost object (e.g., a project officer on one grant).</td></tr>
-<tr><td>Shared staff cost</td><td>Staff serving several cost objects; must be split (e.g., program manager over 3 grants).</td></tr>
-<tr><td>Indirect / support staff cost</td><td>Cannot be traced economically (HR, finance, IT, general management); recovered via allocation or an overhead rate.</td></tr>
-<tr><td>LoE (Level of Effort)</td><td>Planned percentage of a person's time devoted to a project.</td></tr>
-<tr><td>FTE</td><td>Full-time equivalent; 0.5 FTE = half of a full-time workload.</td></tr>
-<tr><td>Fully loaded cost</td><td>Salary plus all employer on-costs (social security, insurance, leave, THR/bonus accruals).</td></tr>
-<tr><td>Charge-out rate</td><td>Fully loaded cost per hour/day used to bill cost objects.</td></tr>
-<tr><td>Cost transfer</td><td>Reclassification of an already-posted cost from one cost object to another.</td></tr>
-</tbody></table></div></figure>
-</section>
-<section id="components" class="doc-section" style="--sec-acc:var(--acc-blue)" aria-labelledby="h-components">
-<header class="sec-head" data-ghost="03"><h2 id="h-components"><span class="h-num">3.</span> What Is Included in "Staff Cost"</h2><button type="button" class="sec-anchor" data-anchor="components" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
-<figure class="table-shell"><div class="table-container"><table class="doc-table tw-680" data-caption="Staff cost components" aria-label="Staff cost components">
-<thead><tr><th>Component</th><th>Allocation note</th></tr></thead><tbody>
-<tr><td>Basic salary / wages</td><td>Core base; follows effort records.</td></tr>
-<tr><td>Fixed allowances (position, housing, transport)</td><td>Include if policy treats them as compensation; apply consistently.</td></tr>
-<tr><td>Overtime</td><td>Charge directly to the project that caused it, where identifiable.</td></tr>
-<tr><td>Bonus / THR (13th-month pay)</td><td>Accrue monthly and allocate on the same basis as salary.</td></tr>
-<tr><td>Employer social security / pension (e.g., BPJS Ketenagakerjaan &amp; Kesehatan in Indonesia)</td><td>Part of staff cost; allocate proportionally with salary.</td></tr>
-<tr><td>Paid leave, holidays, sick leave</td><td>Cost of leave follows the productive-work split (never dump 100% on one donor).</td></tr>
-<tr><td>Health/life insurance provided by employer</td><td>Usually part of a fringe/benefits pool.</td></tr>
-<tr><td>Severance / end-of-service accruals</td><td>Accrue per accounting policy (IAS 19 / PSAK 24); donor allowability varies.</td></tr>
-<tr><td>Staff training, recruitment, relocation</td><td>Often indirect or restricted by donors; check eligibility.</td></tr>
-<tr><td>Per diem / travel while on mission</td><td>Usually travel, not staff cost — classify per chart of accounts.</td></tr>
-</tbody></table></div></figure>
-<p><strong>Watch:</strong> consultants' fees are generally <em>not</em> staff cost (different procurement, tax, and documentation regime). Mislabeling employees as consultants — or vice versa — distorts allocation and creates legal/tax risk.</p>
-</section>
-<section id="principles" class="doc-section" style="--sec-acc:var(--acc-cyan)" aria-labelledby="h-principles">
-<header class="sec-head" data-ghost="04"><h2 id="h-principles"><span class="h-num">4.</span> Core Principles</h2><button type="button" class="sec-anchor" data-anchor="principles" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
-<ol><li><strong>Causality / benefit received</strong> — the base must reflect how the cost object actually consumes the staff effort.</li><li><strong>Allocability</strong> — a cost is allocable to a grant only to the extent the grant benefits from it (the logic of 2 CFR 200.405).</li><li><strong>Reasonableness and consistency</strong> — compensation must conform to a written policy applied consistently to grant and non-grant activities alike; US federal rules make this explicit. <span class="cite">[[1]]</span></li><li><strong>The 100% rule</strong> — total allocation of one person's cost across all activities can never exceed 100% of compensated activity. <span class="cite">[[9]]</span></li><li><strong>No double charging</strong> — the same salary rupiah must never be claimed from two funders.</li><li><strong>Actuals, not convenience</strong> — budget percentages alone do not justify charges; US rules allow budget estimates only for interim accounting with reasonable approximation, prompt updates for significant changes, and periodic after-the-fact true-ups. <span class="cite">[[1]]</span></li><li><strong>Documented and auditable</strong> — an independent reviewer must be able to re-perform the allocation from source records.</li></ol>
-</section>
-<section id="direct-shared-indirect" class="doc-section" style="--sec-acc:var(--acc-cyan)" aria-labelledby="h-direct-shared-indirect">
-<header class="sec-head" data-ghost="05"><h2 id="h-direct-shared-indirect"><span class="h-num">5.</span> Direct vs. Shared vs. Indirect Staff Costs</h2><button type="button" class="sec-anchor" data-anchor="direct-shared-indirect" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
-<figure class="table-shell"><div class="table-container"><table class="doc-table tw-760" data-caption="Direct vs shared vs indirect staff costs" aria-label="Direct vs shared vs indirect staff costs">
-<thead><tr><th>Type</th><th>Example</th><th>Treatment</th></tr></thead><tbody>
-<tr><td>Direct</td><td>Field officer working only on Grant A</td><td>Charge 100% to Grant A, supported by employment terms + activity records.</td></tr>
-<tr><td>Shared (multi-project)</td><td>Program manager over Grants A, B and unrestricted work</td><td>Split monthly using timesheets/effort records.</td></tr>
-<tr><td>Shared support</td><td>Finance officer serving all units</td><td>Allocate on a causal base (headcount, transactions) or include in an overhead pool.</td></tr>
-<tr><td>Indirect / governance</td><td>Executive director, HR, internal audit, board costs</td><td>Recover via approved indirect-cost rate or allocate per policy; some frameworks keep governance separate.</td></tr>
-</tbody></table></div></figure>
-<p><strong>Rule:</strong> classify consistently. A cost treated as indirect for one funder cannot be direct-charged to another funder for the same work in the same period.</p>
-</section>
-<section id="bases" class="doc-section" style="--sec-acc:var(--acc-cyan)" aria-labelledby="h-bases">
-<header class="sec-head" data-ghost="06"><h2 id="h-bases"><span class="h-num">6.</span> Allocation Bases and Methods</h2><button type="button" class="sec-anchor" data-anchor="bases" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
-<figure class="table-shell"><div class="table-container"><table class="doc-table tw-900 sticky-col" data-caption="Allocation bases and methods" aria-label="Allocation bases and methods">
-<thead><tr><th>Method</th><th>Base</th><th>Best for</th><th>Weakness</th></tr></thead><tbody>
-<tr><td>Actual time (timesheets)</td><td>Hours per project</td><td>Multi-project program staff; most donor-preferred</td><td>Administrative burden; needs discipline</td></tr>
-<tr><td>Effort reporting / % distribution</td><td>Certified % of total activity</td><td>Salaried professional staff</td><td>Must still reflect actual work, ≤100%</td></tr>
-<tr><td>Budgeted LoE + true-up</td><td>Planned %, reconciled to actuals</td><td>Stable workloads; interim charging</td><td>Only valid with periodic reconciliation (see §4.6)</td></tr>
-<tr><td>FTE / headcount served</td><td>Staff numbers per unit</td><td>HR, payroll, general admin support</td><td>Ignores intensity differences</td></tr>
-<tr><td>Transaction volume</td><td>Vouchers, payments, recruitments processed</td><td>Finance, procurement teams</td><td>Needs reliable statistics</td></tr>
-<tr><td>Direct salary base</td><td>Direct staff cost per project</td><td>Fringe/benefit pools, some overhead rates</td><td>Distorted if salary mixes differ</td></tr>
-<tr><td>Activity-based costing (ABC)</td><td>Activity drivers</td><td>Mature organizations, complex service mixes</td><td>Costly to maintain</td></tr>
-<tr><td>Step-down / reciprocal</td><td>Sequential or simultaneous pool allocation</td><td>Allocating support departments to each other then to programs</td><td>Order/assumptions must be documented</td></tr>
-<tr><td>Statistical sampling / case counts</td><td>Valid samples</td><td>High-volume casework; US states/local governments/tribes may use approved substitute systems</td><td>Requires statistical validity and, under US rules, cognizant-agency approval. <span class="cite">[[1]]</span></td></tr>
-</tbody></table></div></figure>
-<p><strong>Choosing a base:</strong> pick the one that best mirrors cause-and-effect, is measurable from existing records, and is cheap enough to maintain. Document <em>why</em> the base was chosen; review it at least annually; apply it consistently across funders.</p>
-</section>
-<section id="rates" class="doc-section" style="--sec-acc:var(--acc-plum)" aria-labelledby="h-rates">
-<header class="sec-head" data-ghost="07"><h2 id="h-rates"><span class="h-num">7.</span> Calculating Charge-Out Rates</h2><button type="button" class="sec-anchor" data-anchor="rates" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
-<p><strong>Fully loaded hourly rate = Total annual employer cost ÷ Annual productive (chargeable) hours</strong></p>
-<p>Illustrative build-up (any currency works; Rp used here):</p>
-<figure class="table-shell"><div class="table-container"><table class="doc-table tw-560" data-caption="Fully loaded hourly rate build-up" aria-label="Fully loaded hourly rate build-up">
-<thead><tr><th>Item</th><th>Amount / hours</th></tr></thead><tbody>
-<tr><td>Basic salary Rp15,000,000 × 12</td><td class="num">Rp180,000,000</td></tr>
-<tr><td>THR (1 month)</td><td class="num">Rp15,000,000</td></tr>
-<tr><td>Employer BPJS + insurance</td><td class="num">Rp25,000,000</td></tr>
-<tr><td><strong>Total annual staff cost</strong></td><td class="num"><strong>Rp220,000,000</strong></td></tr>
-<tr><td>Paid hours (40 × 52)</td><td class="num">2,080 h</td></tr>
-<tr><td>Less: annual leave (12 d)</td><td class="num">(96 h)</td></tr>
-<tr><td>Less: public holidays (16 d)</td><td class="num">(128 h)</td></tr>
-<tr><td>Less: average sick leave (5 d)</td><td class="num">(40 h)</td></tr>
-<tr><td>Less: training (5 d)</td><td class="num">(40 h)</td></tr>
-<tr><td>Less: general/non-chargeable time</td><td class="num">(176 h)</td></tr>
-<tr><td><strong>Productive hours</strong></td><td class="num"><strong>1,600 h</strong></td></tr>
-<tr><td><strong>Hourly rate = 220,000,000 ÷ 1,600</strong></td><td class="num"><strong>Rp137,500/h</strong></td></tr>
-</tbody></table></div></figure>
-<p>Key points:</p>
-<ul><li>Dividing by <strong>paid</strong> hours (2,080) instead of productive hours understates the rate and causes systematic under-recovery.</li><li>Leave/holiday cost is <em>inside</em> the rate — do not also charge leave hours separately to donors.</li><li><strong>EU contrast:</strong> Horizon Europe prescribes a daily rate = annual eligible personnel costs ÷ 215 day-equivalents. <span class="cite">[[27]]</span></li><li>Review rates when salaries, benefits, or workload assumptions change; track over/under-recovery in a cost-recovery account and true up (see Example C).</li></ul>
-</section>
-<section id="examples" class="doc-section" style="--sec-acc:var(--acc-plum)" aria-labelledby="h-examples">
-<header class="sec-head" data-ghost="08"><h2 id="h-examples"><span class="h-num">8.</span> Worked Examples</h2><button type="button" class="sec-anchor" data-anchor="examples" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
-<h3>Example A — Multi-project staff, timesheet allocation</h3>
-<p>Program Officer, monthly gross salary Rp12,000,000; approved monthly timesheet:</p>
-<figure class="table-shell"><div class="table-container"><table class="doc-table tw-620" data-caption="Example A - Timesheet allocation" aria-label="Example A - Timesheet allocation">
-<thead><tr><th>Cost object</th><th>Hours</th><th>%</th><th>Allocated cost</th></tr></thead><tbody>
-<tr><td>Grant A</td><td class="num">80</td><td class="num">50%</td><td class="num">Rp6,000,000</td></tr>
-<tr><td>Grant B</td><td class="num">40</td><td class="num">25%</td><td class="num">Rp3,000,000</td></tr>
-<tr><td>General admin (unrestricted)</td><td class="num">40</td><td class="num">25%</td><td class="num">Rp3,000,000</td></tr>
-<tr><td><strong>Total</strong></td><td class="num"><strong>160</strong></td><td class="num"><strong>100%</strong></td><td class="num"><strong>Rp12,000,000</strong></td></tr>
-</tbody></table></div></figure>
-<p>Illustrative journal (PPh 21 withheld Rp500,000 assumed for simplicity):</p>
-<figure class="table-shell"><div class="table-container"><table class="doc-table tw-620" data-caption="Example A - Illustrative journal entry" aria-label="Example A - Illustrative journal entry">
-<thead><tr><th>Account</th><th>Debit (Rp)</th><th>Credit (Rp)</th></tr></thead><tbody>
-<tr><td>Staff cost — Grant A</td><td class="num">6,000,000</td><td class="num">—</td></tr>
-<tr><td>Staff cost — Grant B</td><td class="num">3,000,000</td><td class="num">—</td></tr>
-<tr><td>Staff cost — Admin/unrestricted</td><td class="num">3,000,000</td><td class="num">—</td></tr>
-<tr><td>Salaries payable (net)</td><td class="num">—</td><td class="num">11,500,000</td></tr>
-<tr><td>PPh 21 payable</td><td class="num">—</td><td class="num">500,000</td></tr>
-</tbody></table></div></figure>
-<p>Employer BPJS for the month is allocated on the same 50/25/25 split. If policy spreads paid-leave hours proportionally over worked hours, document that convention and apply it every month.</p>
-<h3>Example B — Shared support staff, headcount base</h3>
-<p>Finance Manager, Rp20,000,000/month, serving all units. Base = average staff headcount served:</p>
-<figure class="table-shell"><div class="table-container"><table class="doc-table tw-620" data-caption="Example B - Headcount allocation" aria-label="Example B - Headcount allocation">
-<thead><tr><th>Cost object</th><th>Headcount</th><th>%</th><th>Allocated cost</th></tr></thead><tbody>
-<tr><td>Grant A team</td><td class="num">10</td><td class="num">50%</td><td class="num">Rp10,000,000</td></tr>
-<tr><td>Grant B team</td><td class="num">6</td><td class="num">30%</td><td class="num">Rp6,000,000</td></tr>
-<tr><td>Unrestricted operations</td><td class="num">4</td><td class="num">20%</td><td class="num">Rp4,000,000</td></tr>
-<tr><td><strong>Total</strong></td><td class="num"><strong>20</strong></td><td class="num"><strong>100%</strong></td><td class="num"><strong>Rp20,000,000</strong></td></tr>
-</tbody></table></div></figure>
-<p>The headcount statistics must be retained as audit evidence, and the portion allocated to unrestricted operations must be funded from unrestricted income — not quietly re-charged to grants.</p>
-<h3>Example C — Rate billing and recovery variance</h3>
-<p>Using §7's rate of Rp137,500/h:</p>
-<ul><li>Month with 100 recorded project hours → charge Rp13,750,000 to the grant.</li><li>If only 1,400 of the planned 1,600 productive hours are actually chargeable in the year: recovered = 1,400 × 137,500 = Rp192,500,000 vs. actual cost Rp220,000,000 → <strong>under-recovery Rp27,500,000</strong>, absorbed by unrestricted funds (or recovered per donor-approved true-up). Never "fix" the gap by inflating hours charged to a grant.</li></ul>
-<h3>Example D — Support-cost pool allocation (step-down logic)</h3>
-<p>Monthly support staff pool Rp60,000,000 (HR 15m, Finance 25m, IT 10m, ED office 10m), allocated by headcount served:</p>
-<figure class="table-shell"><div class="table-container"><table class="doc-table tw-560" data-caption="Example D - Support pool allocation" aria-label="Example D - Support pool allocation">
-<thead><tr><th>Receiving activity</th><th>%</th><th>Allocated</th></tr></thead><tbody>
-<tr><td>Program X</td><td class="num">50%</td><td class="num">Rp30,000,000</td></tr>
-<tr><td>Program Y</td><td class="num">30%</td><td class="num">Rp18,000,000</td></tr>
-<tr><td>Fundraising &amp; governance</td><td class="num">20%</td><td class="num">Rp12,000,000</td></tr>
-</tbody></table></div></figure>
-<p>Under a <strong>step-down</strong> method, pools that serve other support units (e.g., IT serving HR) are allocated first, then the enlarged pools go to programs. Under the <strong>reciprocal</strong> method, mutual services are solved simultaneously. The fundraising/governance share is generally <strong>not chargeable to grants</strong>.</p>
-<h3>Example E — THR/bonus accrual follows effort</h3>
-<p>Employee entitled to one month's THR (Rp12,000,000): accrue Rp1,000,000/month, split by that month's allocation percentages. At 50/25/25 (Example A): Grant A Rp500,000, Grant B Rp250,000, Admin Rp250,000. When THR is paid, relieve the accrual — do not charge the whole payment to whichever grant is active in the payment month.</p>
-</section>
-<section id="timesheets" class="doc-section" style="--sec-acc:var(--acc-amber)" aria-labelledby="h-timesheets">
-<header class="sec-head" data-ghost="09"><h2 id="h-timesheets"><span class="h-num">9.</span> Timesheets and Effort Reporting</h2><button type="button" class="sec-anchor" data-anchor="timesheets" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
-<p>Under US federal awards, salary charges must be based on records that accurately reflect the work performed, supported by internal controls, incorporated into official records, and covering all compensated activity on an integrated basis. <span class="cite">[[1]]</span> These standards now sit in <strong>2 CFR 200.430(g)</strong> after the 2024 Uniform Guidance revision (older guides cite paragraph (i)). <span class="cite">[[7]]</span></p>
-<p><strong>Minimum timesheet content:</strong></p>
-<figure class="table-shell"><div class="table-container"><table class="doc-table tw-680" data-caption="Minimum timesheet content" aria-label="Minimum timesheet content">
-<thead><tr><th>Field</th><th>Requirement</th></tr></thead><tbody>
-<tr><td>Employee &amp; period</td><td>Name/ID, pay period covered</td></tr>
-<tr><td>Activity detail</td><td>Project/grant/cost code + activity per day</td></tr>
-<tr><td>Hours</td><td>Daily hours per code; non-exempt (hourly) staff under US awards need total hours worked each day. <span class="cite">[[1]]</span></td></tr>
-<tr><td>Completeness</td><td>All paid time incl. leave, holidays, admin — totals tie to payroll (≤100%).</td></tr>
-<tr><td>Timing</td><td>Completed after the fact (contemporaneous), not pre-signed</td></tr>
-<tr><td>Certification</td><td>Employee signature + supervisor approval, dated</td></tr>
-<tr><td>Corrections</td><td>Traceable, approved, no silent edits after locking</td></tr>
-</tbody></table></div></figure>
-<p><strong>Alternatives:</strong> percentage-distribution records are acceptable where they reasonably reflect total activity. <span class="cite">[[1]]</span> Horizon Europe allows a monthly declaration of days worked on the action instead of hourly timesheets. <span class="cite">[[23]]</span> Cost-sharing/matching staff time must be documented to the same standard as reimbursed time. <span class="cite">[[1]]</span></p>
-</section>
-<section id="frameworks" class="doc-section" style="--sec-acc:var(--acc-amber)" aria-labelledby="h-frameworks">
-<header class="sec-head" data-ghost="10"><h2 id="h-frameworks"><span class="h-num">10.</span> Donor and Reporting Frameworks</h2><button type="button" class="sec-anchor" data-anchor="frameworks" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
-<figure class="table-shell"><div class="table-container"><table class="doc-table tw-760" data-caption="Donor and reporting frameworks" aria-label="Donor and reporting frameworks">
-<thead><tr><th>Framework</th><th>Key staff-cost allocation rules</th></tr></thead><tbody>
-<tr><td><strong>US federal (Uniform Guidance, 2 CFR 200)</strong></td><td>Reasonable, consistently applied compensation (§200.430); documentation per §200.430(g); fringe benefits per §200.431; indirect recovery via negotiated rate or a de minimis rate of up to 15% of modified total direct costs (§200.414(f), raised from 10% effective 1 Oct 2024). <span class="cite">[[12]]</span></td></tr>
-<tr><td><strong>EU — Horizon Europe</strong></td><td>Actual eligible personnel costs; daily rate = annual personnel costs ÷ 215; a person may declare at most 215 day-equivalents per calendar year <strong>across all EU grants combined</strong>. <span class="cite">[[24]]</span></td></tr>
-<tr><td><strong>UK — Charities SORP (FRS 102)</strong></td><td>Module 8 governs allocating costs by activity in the SoFA, including support and governance costs, on a reasonable and disclosed basis. <span class="cite">[[31]]</span></td></tr>
-<tr><td><strong>UN agencies / pooled funds</strong></td><td>Contract-driven: charge actual attributable cost with timesheets/LoE evidence; overhead recovered as program support cost (PSC), not by inflating staff lines.</td></tr>
-<tr><td><strong>Private foundations / individual donors</strong></td><td>Whatever the grant agreement says — read salary eligibility, caps, and overhead policy before budgeting.</td></tr>
-</tbody></table></div></figure>
-<p><strong>Functional reporting.</strong> For financial statements, staff cost also splits into <em>program</em>, <em>management &amp; general</em>, and <em>fundraising</em> (US: ASC 958; Indonesia: ISAK 35 activity-based presentation). UK charity support costs are central functions such as finance, IT, HR, premises management and governance. <span class="cite">[[34]]</span> Keep the grant-allocation dimension and the functional dimension in the same chart of accounts so one payroll posting feeds both views.</p>
-</section>
-<section id="accounting" class="doc-section" style="--sec-acc:var(--acc-emerald)" aria-labelledby="h-accounting">
-<header class="sec-head" data-ghost="11"><h2 id="h-accounting"><span class="h-num">11.</span> Accounting Treatment</h2><button type="button" class="sec-anchor" data-anchor="accounting" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
-<ul><li><strong>Accrual basis:</strong> recognize staff cost in the period worked (IAS 19 / PSAK 24), including leave and severance accruals where required.</li><li><strong>Coding:</strong> every payroll line carries cost object + grant + function + natural account; allocation happens at posting, not in off-system spreadsheets that never reconcile.</li><li><strong>Fringe pools:</strong> employer taxes/benefits may post to a fringe pool, then clear to projects on the salary base; the pool should end each period at (or near) zero after true-up.</li><li><strong>Cost transfers:</strong> Dr Staff cost — correct grant / Cr Staff cost — wrong grant, with dated justification and approval (see §14).</li><li><strong>Capitalization:</strong> staff time directly attributable to constructing an asset (IAS 16), developing an intangible (IAS 38), or producing inventory (IAS 2) may be capitalized instead of expensed — apply the same effort records.</li><li><strong>Nonprofit governance caution:</strong> compensation of trustees/officers must be reasonable payment for services, not a disguised distribution of earnings — US rules state this explicitly for nonprofits. <span class="cite">[[1]]</span></li></ul>
-</section>
-<section id="budgeting" class="doc-section" style="--sec-acc:var(--acc-emerald)" aria-labelledby="h-budgeting">
-<header class="sec-head" data-ghost="12"><h2 id="h-budgeting"><span class="h-num">12.</span> Budgeting Staff Costs Across Grants (LoE Planning)</h2><button type="button" class="sec-anchor" data-anchor="budgeting" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
-<p>Build an LoE matrix at proposal stage; every row must total 100%:</p>
-<figure class="table-shell"><div class="table-container"><table class="doc-table tw-620" data-caption="LoE planning matrix" aria-label="LoE planning matrix">
-<thead><tr><th>Position</th><th>Grant A</th><th>Grant B</th><th>Unrestricted</th><th>Total</th></tr></thead><tbody>
-<tr><td>Program Manager</td><td class="num">40%</td><td class="num">40%</td><td class="num">20%</td><td class="num">100%</td></tr>
-<tr><td>Finance Officer</td><td class="num">30%</td><td class="num">30%</td><td class="num">40%</td><td class="num">100%</td></tr>
-<tr><td>M&amp;E Officer</td><td class="num">50%</td><td class="num">25%</td><td class="num">25%</td><td class="num">100%</td></tr>
-<tr><td>Field Officers (×4)</td><td class="num">100%</td><td class="num">—</td><td class="num">—</td><td class="num">100%</td></tr>
-</tbody></table></div></figure>
-<p>Budget fully loaded cost (salary scale + on-costs + THR + inflation/step increases) × LoE per grant. Identify the <strong>unrestricted funding gap</strong> explicitly — if no funder pays the 20–40% admin shares, the organization must raise unrestricted income or restructure, not shift the gap onto grants. Reconcile budgeted LoE to actual effort regularly and adjust promptly when work patterns change. <span class="cite">[[1]]</span></p>
-</section>
-<section id="workflow" class="doc-section" style="--sec-acc:var(--acc-blue)" aria-labelledby="h-workflow">
-<header class="sec-head" data-ghost="13"><h2 id="h-workflow"><span class="h-num">13.</span> Month-End Allocation Workflow</h2><button type="button" class="sec-anchor" data-anchor="workflow" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
-<ol><li><strong>Close HR inputs</strong> — new hires, exits, salary changes, leave balances.</li><li><strong>Collect timesheets/effort records</strong> — completeness check against payroll roster (every paid employee, ≤100%).</li><li><strong>Approve</strong> — supervisors certify; finance locks the period.</li><li><strong>Compute allocation</strong> — gross pay + employer on-costs + accruals per approved base; system-generated schedule.</li><li><strong>Reconcile</strong> — payroll register ↔ GL staff-cost accounts ↔ allocation schedule ↔ grant ledgers (must tie to zero difference).</li><li><strong>Review anomalies</strong> — &gt;100% LoE, charges to closed/ending grants, unusual spikes, duplicate charges across grants.</li><li><strong>Post and report</strong> — journals with project/grant/function codes; donor financial reports drawn from the same ledger.</li><li><strong>Archive</strong> — timesheets, schedules, bases/statistics, approvals retained per donor retention rules (commonly ≥3–5 years, longer if required).</li></ol>
-</section>
-<section id="controls" class="doc-section" style="--sec-acc:var(--acc-cyan)" aria-labelledby="h-controls">
-<header class="sec-head" data-ghost="14"><h2 id="h-controls"><span class="h-num">14.</span> Internal Controls, Audit Trail, and Cost Transfers</h2><button type="button" class="sec-anchor" data-anchor="controls" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
-<p><strong>Controls:</strong></p>
-<ul><li>Segregate HR master-data changes, payroll computation, allocation posting, and payment release.</li><li>System-enforced 100% cap per employee per period; block posting to closed grants.</li><li>Independent monthly reconciliation (maker–checker) and periodic internal-audit re-performance of allocations.</li><li>Annual review of allocation bases, charge-out rates, and recovery variances.</li><li>Ghost-employee checks: roster ↔ timesheets ↔ bank accounts.</li></ul>
-<p><strong>Audit-trail checklist:</strong></p>
-<figure class="table-shell"><div class="table-container"><table class="doc-table tw-680" data-caption="Audit-trail checklist" aria-label="Audit-trail checklist">
-<thead><tr><th>#</th><th>Document</th><th>Purpose</th></tr></thead><tbody>
-<tr><td class="idx">1</td><td>Employment contract / appointment letter</td><td>Salary basis, position, funding plan</td></tr>
-<tr><td class="idx">2</td><td>Approved salary scale &amp; HR policy</td><td>Reasonableness, consistency</td></tr>
-<tr><td class="idx">3</td><td>Approved budget &amp; LoE matrix</td><td>Planned allocation per grant</td></tr>
-<tr><td class="idx">4</td><td>Timesheets / effort certifications</td><td>Actual work evidence</td></tr>
-<tr><td class="idx">5</td><td>Allocation schedule + base statistics</td><td>Re-performable computation</td></tr>
-<tr><td class="idx">6</td><td>Payroll register &amp; bank payment evidence</td><td>Cost actually incurred and paid</td></tr>
-<tr><td class="idx">7</td><td>Employer tax/social-security filings</td><td>On-costs substantiation</td></tr>
-<tr><td class="idx">8</td><td>Rate calculation &amp; approval memo</td><td>Charge-out rate governance</td></tr>
-<tr><td class="idx">9</td><td>Cost-transfer forms &amp; approvals</td><td>Justified reclassifications</td></tr>
-<tr><td class="idx">10</td><td>Reconciliation sign-offs</td><td>Completeness and accuracy</td></tr>
-</tbody></table></div></figure>
-<p><strong>Cost transfers:</strong> allow only to correct errors or record actual benefit — never to spend remaining budget or "park" costs. Require written justification (what, why, which grant benefited), approval by an authorized official, prompt processing (many institutions impose ~90-day limits), and flag late or pattern transfers for management review.</p>
-</section>
-<section id="pitfalls" class="doc-section" style="--sec-acc:var(--acc-red)" aria-labelledby="h-pitfalls">
-<header class="sec-head" data-ghost="15"><h2 id="h-pitfalls"><span class="h-num">15.</span> Common Pitfalls</h2><button type="button" class="sec-anchor" data-anchor="pitfalls" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
-<figure class="table-shell"><div class="table-container"><table class="doc-table tw-760" data-caption="Common pitfalls and consequences" aria-label="Common pitfalls and consequences">
-<thead><tr><th>#</th><th>Mistake</th><th>Consequence</th></tr></thead><tbody>
-<tr><td class="idx">1</td><td>Allocating by budget % with no actual-work records</td><td>Ineligible charges; audit disallowance</td></tr>
-<tr><td class="idx">2</td><td>Total LoE &gt; 100% across grants</td><td>Double charging; potential fraud finding</td></tr>
-<tr><td class="idx">3</td><td>Same salary claimed from two funders</td><td>Recovery of funds, reputational damage</td></tr>
-<tr><td class="idx">4</td><td>Charging 100% to one donor while staff serve others</td><td>Cross-subsidy; questioned costs</td></tr>
-<tr><td class="idx">5</td><td>Pre-signed or "evergreen" timesheets</td><td>Records don't reflect actual work</td></tr>
-<tr><td class="idx">6</td><td>Dumping leave/THR on whichever grant is active</td><td>Distorted, ineligible charges</td></tr>
-<tr><td class="idx">7</td><td>Rate built on paid hours, not productive hours</td><td>Chronic under-recovery</td></tr>
-<tr><td class="idx">8</td><td>Excluding employer on-costs from allocation</td><td>Understated project cost</td></tr>
-<tr><td class="idx">9</td><td>Charging fundraising/governance staff to program grants</td><td>Donor-ineligible expenditure</td></tr>
-<tr><td class="idx">10</td><td>Different treatment for grant vs non-grant work</td><td>Breaches consistency requirements. <span class="cite">[[1]]</span></td></tr>
-<tr><td class="idx">11</td><td>Late, unjustified cost transfers to burn budget</td><td>Classic audit red flag</td></tr>
-<tr><td class="idx">12</td><td>Ignoring the EU 215-day annual cap across grants</td><td>Over-declaration to the EU. <span class="cite">[[24]]</span></td></tr>
-</tbody></table></div></figure>
-</section>
-<section id="policy" class="doc-section" style="--sec-acc:var(--acc-plum)" aria-labelledby="h-policy">
-<header class="sec-head" data-ghost="16"><h2 id="h-policy"><span class="h-num">16.</span> What a Staff Cost Allocation Policy Should Contain</h2><button type="button" class="sec-anchor" data-anchor="policy" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
-<ol><li>Definitions and cost components included/excluded.</li><li>Staff categories and the allocation base for each (with rationale).</li><li>Timesheet/effort-reporting rules: format, deadlines, certification, leave treatment, corrections.</li><li>Charge-out rate methodology, review frequency, variance/true-up handling.</li><li>Treatment of THR/bonus, severance, and other accruals.</li><li>Direct vs indirect classification rules and consistency safeguards.</li><li>Cost-transfer criteria, time limits, and approval matrix.</li><li>Reconciliation and monitoring routines; documentation retention.</li><li>Donor-specific overrides (US, EU, UN, private) and how conflicts are resolved (strictest applicable rule).</li><li>Roles: HR, payroll, finance, budget holders, supervisors, internal audit.</li></ol>
-</section>
-<section id="indonesia" class="doc-section" style="--sec-acc:var(--acc-amber)" aria-labelledby="h-indonesia">
-<header class="sec-head" data-ghost="17"><h2 id="h-indonesia"><span class="h-num">17.</span> Indonesia-Specific Notes</h2><button type="button" class="sec-anchor" data-anchor="indonesia" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
-<ul><li><strong>PPh 21</strong> (withholding under PMK 168/2023) reduces net pay, not the allocable gross cost; if the employer gross-ups tax, the grossed-up amount is part of staff cost — apply the method consistently.</li><li><strong>Employer BPJS contributions</strong> (JHT, JP, JKK, JKM, Kesehatan — subject to prevailing rates and wage caps) are allocable staff cost, split with salary.</li><li><strong>THR</strong> is a statutory annual entitlement; accrue it monthly across funding sources rather than expensing it in the payment month.</li><li><strong>PSAK 24</strong> (converged with IAS 19) governs employee-benefit accruals (severance, long-service leave); <strong>ISAK 35</strong> guides activity-based presentation for nonprofits, which the functional allocation should support.</li></ul>
-</section>
-<section id="takeaway" class="doc-section" style="--sec-acc:var(--acc-emerald)" aria-labelledby="h-takeaway">
-<header class="sec-head" data-ghost="18"><h2 id="h-takeaway"><span class="h-num">18.</span> Key Takeaway</h2><button type="button" class="sec-anchor" data-anchor="takeaway" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
-<div class="closing-panel"><p class="principle">Allocate the <strong>full employer cost</strong>, on a <strong>causal and documented basis</strong>, supported by <strong>actual-work records covering 100% of paid activity</strong>, applied <strong>consistently across all funders</strong>, reconciled monthly, and corrected only through justified, approved transfers. If an independent reviewer can re-perform every rupiah of the allocation from your records, the system is audit-ready.</p></div>
-</section>
-<section id="referensi" class="doc-section" style="--sec-acc:var(--acc-cyan)" aria-labelledby="h-referensi">
-<header class="sec-head" data-ghost="19"><h2 id="h-referensi"><span class="h-num">19.</span> Referensi</h2><button type="button" class="sec-anchor" data-anchor="referensi" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
-<ol class="ref-list">
-<li class="ref-card plain"><span class="ref-title">eCFR — 2 CFR 200.430, <em>Compensation—personal services</em> (documentation standards in §200.430(g); current text). <span class="cite">[[1]]</span></span></li>
-<li class="ref-card plain"><span class="ref-title">eCFR — 2 CFR 200.414, <em>Indirect costs</em> (de minimis rate). <span class="cite">[[11]]</span></span></li>
-<li class="ref-card plain"><span class="ref-title">GrantCue — 2 CFR 200.414(f): 15% de minimis rate, effective 1 October 2024. <span class="cite">[[12]]</span></span></li>
-<li class="ref-card plain"><span class="ref-title">FFG (Austrian Research Promotion Agency) — <em>Personnel costs in Horizon Europe</em> (215-day limit). <span class="cite">[[22]]</span></span></li>
-<li class="ref-card plain"><span class="ref-title">Arturion — <em>The 215-day limit across Horizon Europe grants</em> (cap applies across all EU grants per person per year). <span class="cite">[[24]]</span></span></li>
-<li class="ref-card plain"><span class="ref-title">Accelopment — <em>Horizon Europe financial rules</em> (daily rate = annual personnel costs ÷ 215). <span class="cite">[[27]]</span></span></li>
-<li class="ref-card plain"><span class="ref-title">Grant Wiki — <em>Timesheets (time records)</em> (monthly declaration of days in Horizon Europe). <span class="cite">[[23]]</span></span></li>
-<li class="ref-card plain"><span class="ref-title">Charity SORP — <em>Module 8: Allocating costs by activity in the statement of financial activities</em>. <span class="cite">[[31]]</span></span></li>
-<li class="ref-card plain"><span class="ref-title">Charity SORP / CIPFA — <em>Support Costs and the Charities SORP</em> briefing. <span class="cite">[[34]]</span></span></li>
-<li class="ref-card plain"><span class="ref-title">WiserTrack — <em>2 CFR 200.430 time documentation for INGOs</em> (2024 revision; standards moved to paragraph (g)). <span class="cite">[[7]]</span></span></li>
+<section class="doc-section" id="roadmap" style="--sec-acc:var(--acc-plum)" aria-labelledby="roadmap-h">
+<div class="sec-head" data-ghost="17"><h2 id="roadmap-h"><span class="h-num">17.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg></span>Implementation Roadmap and KPIs</h2><button type="button" class="sec-anchor" data-anchor="roadmap" aria-label="Copy link to section 17: Implementation Roadmap and KPIs" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>Building or repairing an allocation system is a six-phase project, typically one to three months for a small or mid-sized organization:</p>
+<ol>
+<li><strong>Diagnose.</strong> Inventory staff, funding sources, current practice, and the gaps against donor terms.</li>
+<li><strong>Design the policy.</strong> Choose bases per pool, the fringe method, leave treatment, close calendar, materiality thresholds, and approval matrix.</li>
+<li><strong>Configure.</strong> Set up chart-of-accounts dimensions, activity codes, timesheet templates or software, and the matrix with built-in checks.</li>
+<li><strong>Pilot.</strong> Run one full month in parallel with the old method; reconcile and fix before rollout.</li>
+<li><strong>Train and roll out.</strong> Train staff on honest recording and supervisors on meaningful approval; communicate that timesheets protect funding, not police people.</li>
+<li><strong>Automate and monitor.</strong> Move the matrix into the ERP allocation module where possible; publish the KPIs below at every close.</li>
 </ol>
-<p class="muted">Additional standing references: 2 CFR 200.405 (allocability) and 200.431 (fringe benefits); IAS 19 / IAS 2 / IAS 16 / IAS 38 (PSAK equivalents); DJP PMK 168/2023 (PPh 21); ISAK 35. Verify current donor agreements and regulations before adopting any rule into your SOP.</p>
+<div class="table-shell">
+<div class="table-container">
+<table class="doc-table tw-680" data-caption="Allocation Health KPIs" aria-label="Allocation Health KPIs">
+<thead><tr><th scope="col">KPI</th><th scope="col">Definition</th><th scope="col">Target</th></tr></thead>
+<tbody>
+<tr><th scope="row">Time-record coverage</th><td>In-scope staff with complete, approved records</td><td>100%</td></tr>
+<tr><th scope="row">On-time approval rate</th><td>Records approved by the close deadline</td><td>≥ 95%</td></tr>
+<tr><th scope="row">Effort-vs-budget variance</th><td>Absolute deviation per person per object</td><td>Investigate &gt; 10 pp</td></tr>
+<tr><th scope="row">Unallocated pool balance</th><td>Shared pools remaining after close</td><td>Zero</td></tr>
+<tr><th scope="row">Payroll–GL–matrix tie-out</th><td>Unexplained differences</td><td>Zero</td></tr>
+<tr><th scope="row">Recurring audit adjustments</th><td>Repeat findings on staff costs</td><td>Zero</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section class="doc-section" id="references" style="--sec-acc:var(--acc-blue)" aria-labelledby="references-h">
+<div class="sec-head" data-ghost="18"><h2 id="references-h"><span class="h-num">18.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>References and Further Reading</h2><button type="button" class="sec-anchor" data-anchor="references" aria-label="Copy link to section 18: References and Further Reading" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div>
+<p>The sources below are the primary texts behind the regulatory statements in this guide, current as of 5 December 2026. Regulations change — re-verify the live text and your award terms before adopting any rate, base, or method.</p>
+<ol class="ref-list">
+<li class="ref-card"><a href="https://www.ecfr.gov/current/title-2/subtitle-A/chapter-II/part-200/subpart-E/subject-group-ECFRed1f39f9b3d4e72/section-200.430" target="_blank" rel="noopener noreferrer">eCFR — 2 CFR 200.430, Compensation—personal services<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">ecfr.gov</span><p>Standards for Documentation of Personnel Expenses (paragraph (g) in the current text; formerly (i)), including the interim use of budget estimates.</p></li>
+<li class="ref-card"><a href="https://www.ecfr.gov/current/title-2/section-200.431" target="_blank" rel="noopener noreferrer">eCFR — 2 CFR 200.431, Compensation—fringe benefits<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">ecfr.gov</span><p>Allowability of fringe, leave, and severance costs under established, consistently applied policies.</p></li>
+<li class="ref-card"><a href="https://www.ecfr.gov/current/title-2/section-200.405" target="_blank" rel="noopener noreferrer">eCFR — 2 CFR 200.405, Allocable costs<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">ecfr.gov</span><p>The relative-benefits-received principle that governs every allocation base.</p></li>
+<li class="ref-card"><a href="https://www.ecfr.gov/current/title-2/subtitle-A/chapter-II/part-200/subpart-E/subject-group-ECFRd93f2a98b1f6455/section-200.414" target="_blank" rel="noopener noreferrer">eCFR — 2 CFR 200.414, Indirect costs<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">ecfr.gov</span><p>Negotiated rates and the de minimis rate of up to 15% of modified total direct costs (raised from 10% by the 2024 OMB revisions, effective 1 October 2024).</p></li>
+<li class="ref-card"><a href="https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf" target="_blank" rel="noopener noreferrer">European Commission — Annotated Grant Agreement (AGA)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">ec.europa.eu</span><p>Horizon Europe personnel cost rules: daily rate (annual personnel costs ÷ 215), day-equivalents, and the optional simplified unit cost.</p></li>
+<li class="ref-card"><a href="https://www.ffg.at/en/europe/heu/legal-financial/theme_personnel-costs" target="_blank" rel="noopener noreferrer">FFG — Personnel costs in Horizon Europe<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">ffg.at</span><p>Practical guidance on the 215-day annual ceiling across EU grants and avoiding double funding.</p></li>
+<li class="ref-card plain"><span class="ref-title">Your award agreements, approved budgets, and local labor and tax law</span><p>The controlling documents for any specific engagement: donor terms, salary caps, approval clauses, statutory benefits, and retention rules.</p></li>
+</ol>
+</section>
+<section aria-labelledby="summary-h">
+<div class="sec-head" data-ghost="§"><h2 id="summary-h">Summary</h2></div>
+<div class="closing-panel">
+<p>Staff cost allocation done well is one equation executed with discipline: <strong>actual effort × fully loaded cost × a consistent, documented policy</strong>, reconciled from payroll to donor report every period. Record time honestly, load salaries completely, choose causal bases, close every pool, true up to actuals, and keep the evidence chain intact. The mechanics are simple; the credibility comes from doing them the same way, every month, for everyone.</p>
+<p class="principle">Charge every hour once, charge it to the activity that benefited, and be able to prove it.</p>
+</div>
 <a class="back-top-link" href="#top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg>Back to top</a>
 </section>
 </main>
-<footer>Chat_0007 · rev2 · Staff Cost Allocation — verbatim transcript · Tables Viewer v2.1 · Benchmark: Chat_0004.html · Shared assets referenced unchanged.</footer>
-<button type="button" id="backToTop" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button>
+<button id="backToTop" type="button" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button>
 <div id="toastRoot" class="toast-root" aria-live="polite"></div>
+<footer>HTML document • Staff Cost Allocation • Prepared 5 December 2026 — general guidance, not legal or tax advice.</footer>
+<script>
+/* Reconstructed from the shared script_chat.js text (transport artifacts repaired),
+   cross-checked against the live asset. Page-scoped adaptations are marked. */
+/* Pre-paint theme (same storage key as the benchmark toggleMode) */
+(function(){try{var m=localStorage.getItem('uiMode');if(m==='dark')document.documentElement.setAttribute('data-theme','dark');else if(m==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();
+/* TOC engine (reference behavior) + Theme + table search + per-table Copy/Excel.
+   Table captions come from data-caption (unique phrases), not headings. */
+(function () {
+'use strict';
+var doc = document, root = doc.documentElement;
+var header = doc.getElementById('stickyMainHeader');
+var tocBar = doc.getElementById('tocBar');
+var progressFill = doc.getElementById('tocProgressFill');
+var backToTop = doc.getElementById('backToTop');
+var fadeL = doc.querySelector('.toc-fade.left');
+var fadeR = doc.querySelector('.toc-fade.right');
+var watermark = doc.querySelector('.hero-watermark');
+var searchBox = doc.getElementById('searchBox');
+var searchWrap = doc.getElementById('searchWrap');
+var searchCount = doc.getElementById('searchCount');
+var searchClear = doc.getElementById('searchClear');
+var modeBtn = doc.getElementById('modeBtn');
+var modeIcon = doc.getElementById('modeIcon');
+var reduceMotion = false;
+try { reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+var links = tocBar ? Array.prototype.slice.call(tocBar.querySelectorAll('a[href^="#"]')) : [];
+var targets = links.map(function (a) { return doc.getElementById(a.getAttribute('href').slice(1)); });
+var activeId = null, headerH = 96;
+function syncHeader() {
+if (!header) return;
+headerH = header.offsetHeight || 96;
+root.style.setProperty('--tv-header-h', headerH + 'px');
+}
+try {
+if (window.ResizeObserver && header) new ResizeObserver(function () { syncHeader(); requestTick(); }).observe(header);
+} catch (e) {}
+syncHeader();
+function scrollToY(top, smooth) {
+var opts = { top: Math.max(0, top), behavior: (smooth && !reduceMotion) ? 'smooth' : 'auto' };
+try { window.scrollTo(opts); } catch (e) { window.scrollTo(0, opts.top); }
+}
+function pageY() { return window.pageYOffset || root.scrollTop || 0; }
+function updateFades() {
+if (!tocBar || !fadeL || !fadeR) return;
+var m = tocBar.scrollWidth - tocBar.clientWidth;
+fadeL.style.opacity = tocBar.scrollLeft > 4 ? 1 : 0;
+fadeR.style.opacity = (m > 0 && tocBar.scrollLeft < m - 4) ? 1 : 0;
+}
+/* ---------- scroll spy ---------- */
+function tick() {
+var y = pageY();
+if (header) header.classList.toggle('scrolled', y > 4);
+if (backToTop) backToTop.classList.toggle('show', y > 200);
+var max = root.scrollHeight - window.innerHeight;
+if (progressFill) progressFill.style.width = (max > 0 ? Math.min(100, (y / max) * 100) : 0) + '%';
+if (watermark && !reduceMotion) watermark.style.transform = 'translateY(' + (y * 0.12) + 'px) rotate(-8deg)';
+updateFades();
+if (!links.length) return;
+var line = y + headerH + 20, best = null, bestTop = -Infinity;
+for (var i = 0; i < links.length; i++) {
+var t = targets[i];
+if (!t) continue;
+if (t.style && t.style.display === 'none') continue;
+var r = t.getBoundingClientRect();
+if (r.height === 0 && r.width === 0) continue;
+var top = r.top + y;
+if (top <= line && top > bestTop) { bestTop = top; best = links[i]; }
+}
+var id = best ? best.getAttribute('href').slice(1) : null;
+if (id !== activeId) {
+activeId = id;
+links.forEach(function (a) {
+var on = a.getAttribute('href').slice(1) === id;
+a.classList.toggle('toc-active', on);
+if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+});
+}
+if (best && tocBar.scrollWidth > tocBar.clientWidth) {
+var lr = best.getBoundingClientRect();
+var br = tocBar.getBoundingClientRect();
+if (lr.left < br.left || lr.right > br.right) {
+try { best.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', inline: 'center', block: 'nearest' }); } catch (e) {}
+}
+}
+}
+var ticking = false;
+function requestTick() {
+if (ticking) return;
+ticking = true;
+requestAnimationFrame(function () { ticking = false; try { tick(); } catch (e) {} });
+}
+window.addEventListener('scroll', requestTick, { passive: true });
+window.addEventListener('resize', function () { syncHeader(); requestTick(); }, { passive: true });
+if (tocBar) tocBar.addEventListener('scroll', updateFades, { passive: true });
+/* ---------- delegated anchor clicks ---------- */
+doc.addEventListener('click', function (e) {
+var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+if (!a) return;
+var id = a.getAttribute('href').slice(1);
+if (!id) return;
+e.preventDefault();
+if (id === 'daftar-isi') {
+scrollToY(0, true);
+if (header) {
+header.classList.remove('pulse'); void header.offsetWidth; header.classList.add('pulse');
+setTimeout(function () { header.classList.remove('pulse'); }, 1000);
+}
+} else if (id === 'top') {
+scrollToY(0, true);
+} else {
+var target = doc.getElementById(id);
+if (!target) return;
+var top = target.getBoundingClientRect().top + pageY();
+scrollToY(top - headerH - 5, true);
+try { target.setAttribute('tabindex', '-1'); target.focus({ preventScroll: true }); } catch (err) {}
+}
+try { history.replaceState(null, '', '#' + id); } catch (err) {}
+try { if (doc.activeElement === a) a.blur(); } catch (err) {}
+});
+/* ---------- TOC keyboard nav ---------- */
+if (tocBar) tocBar.addEventListener('keydown', function (e) {
+var idx = links.indexOf(doc.activeElement);
+if (idx === -1) return;
+var next = null;
+if (e.key === 'ArrowRight') next = links[Math.min(links.length - 1, idx + 1)];
+else if (e.key === 'ArrowLeft') next = links[Math.max(0, idx - 1)];
+else if (e.key === 'Home') next = links[0];
+else if (e.key === 'End') next = links[links.length - 1];
+if (next) {
+e.preventDefault(); next.focus();
+try { next.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', inline: 'center', block: 'nearest' }); } catch (err) {}
+}
+});
+/* ---------- Theme ---------- */
+function systemDark() {
+try { return window.matchMedia('(prefers-color-scheme: dark)').matches; } catch (e) { return false; }
+}
+function isDark() {
+var attr = root.getAttribute('data-theme');
+if (attr === 'dark') return true;
+if (attr === 'light') return false;
+return systemDark();
+}
+function syncThemeUI() {
+var dark = isDark();
+if (modeBtn) modeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+if (modeIcon) modeIcon.setAttribute('href', dark ? '#i-sun' : '#i-moon');
+if (modeBtn) modeBtn.title = dark ? 'Switch to light theme' : 'Switch to dark theme';
+}
+if (modeBtn) modeBtn.addEventListener('click', function () {
+var dark = !isDark();
+root.setAttribute('data-theme', dark ? 'dark' : 'light');
+try { localStorage.setItem('uiMode', dark ? 'dark' : 'light'); } catch (e) {}
+syncThemeUI();
+toast(dark ? 'Dark theme enabled' : 'Light theme enabled', 'info');
+});
+try {
+var mq = window.matchMedia('(prefers-color-scheme: dark)');
+var onSys = function () { if (!root.getAttribute('data-theme')) syncThemeUI(); };
+if (mq.addEventListener) mq.addEventListener('change', onSys); else if (mq.addListener) mq.addListener(onSys);
+} catch (e) {}
+syncThemeUI();
+/* ---------- toasts ---------- */
+var toastRoot = doc.getElementById('toastRoot');
+function toast(msg, type) {
+if (!toastRoot) return;
+type = type || 'info';
+while (toastRoot.children.length >= 3) toastRoot.removeChild(toastRoot.firstChild);
+var el = doc.createElement('div');
+el.className = 'toast ' + type;
+var icon = type === 'success' ? 'i-check' : (type === 'warn' ? 'i-alert' : 'i-info');
+el.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#' + icon + '"/></svg>';
+var span = doc.createElement('span'); span.textContent = msg; el.appendChild(span);
+toastRoot.appendChild(el);
+requestAnimationFrame(function () { el.classList.add('on'); });
+var life = Math.min(5000, 1800 + msg.length * 22);
+var to = setTimeout(dismiss, life);
+function dismiss() {
+clearTimeout(to);
+el.classList.remove('on');
+setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 220);
+}
+el.addEventListener('click', dismiss, { passive: true });
+}
+/* ---------- clipboard + modal ---------- */
+function copyText(text) {
+return new Promise(function (resolve, reject) {
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(text).then(resolve, function () { legacy(); });
+} else legacy();
+function legacy() {
+try {
+var ta = doc.createElement('textarea');
+ta.value = text; ta.setAttribute('readonly', '');
+ta.style.position = 'fixed'; ta.style.left = '-9999px';
+doc.body.appendChild(ta); ta.select();
+var ok = doc.execCommand('copy');
+doc.body.removeChild(ta);
+ok ? resolve() : reject(new Error('copy failed'));
+} catch (err) { reject(err); }
+}
+});
+}
+function showCopyModal(text, title) {
+var old = doc.getElementById('copyModal'); if (old) old.remove();
+var overlay = doc.createElement('div');
+overlay.id = 'copyModal'; overlay.className = 'copy-modal';
+var panel = doc.createElement('div'); panel.className = 'copy-panel';
+panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-modal', 'true');
+var head = doc.createElement('header');
+var strong = doc.createElement('strong'); strong.textContent = title || 'Copy text';
+var close = doc.createElement('button'); close.type = 'button';
+close.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>Close';
+close.addEventListener('click', function () { overlay.remove(); });
+head.appendChild(strong); head.appendChild(close);
+var ta = doc.createElement('textarea'); ta.value = text; ta.setAttribute('aria-label', 'Text to copy');
+var row = doc.createElement('div'); row.className = 'row';
+var sel = doc.createElement('button'); sel.type = 'button'; sel.textContent = 'Select All';
+sel.addEventListener('click', function () { ta.focus(); ta.select(); });
+var cp = doc.createElement('button'); cp.type = 'button'; cp.className = 'btn-primary'; cp.textContent = 'Copy';
+cp.addEventListener('click', function () {
+copyText(ta.value).then(function () { toast('Copied to clipboard', 'success'); overlay.remove(); },
+function () { toast('Copy failed — copy manually from the text box', 'warn'); });
+});
+var dl = doc.createElement('button'); dl.type = 'button';
+dl.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-dl"/></svg>Download';
+dl.addEventListener('click', function () {
+try {
+var blob = new Blob([ta.value], { type: 'text/plain;charset=utf-8' });
+var url = URL.createObjectURL(blob);
+var a = doc.createElement('a'); a.href = url; a.download = 'staff-cost-allocation.txt'; /* page-scoped: document-specific filename */
+doc.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+toast('Text file downloaded', 'success');
+} catch (err) { toast('Download failed', 'warn'); }
+});
+row.appendChild(sel); row.appendChild(cp); row.appendChild(dl);
+panel.appendChild(head); panel.appendChild(ta); panel.appendChild(row);
+overlay.appendChild(panel); doc.body.appendChild(overlay);
+overlay.addEventListener('click', function (e) { if (e.target === overlay) overlay.remove(); });
+ta.focus(); ta.select();
+}
+/* ---------- per-table toolbar: Copy + Excel ---------- */
+function sanitizeFileName(name) {
+try {
+if (!name) return 'table';
+return String(name).trim().replace(/[\/\\:*?"<>|]/g, '').replace(/\s+/g, '_').slice(0, 120) || 'table';
+} catch (e) { return 'table'; }
+}
+function downloadBlob(blob, filename) {
+try {
+var url = URL.createObjectURL(blob);
+var a = doc.createElement('a');
+a.href = url; a.download = sanitizeFileName(filename);
+doc.body.appendChild(a); a.click(); a.remove();
+URL.revokeObjectURL(url);
+return true;
+} catch (e) { return false; }
+}
+function getTableFromBtn(btn) {
+var shell = btn && btn.closest ? btn.closest('.table-shell') : null;
+return shell ? shell.querySelector('table') : null;
+}
+function tableTitle(table) {
+var t = table.getAttribute('aria-label');
+if (t && t.trim()) return t.trim();
+var sec = table.closest('.doc-section');
+var h = sec && sec.querySelector('h2');
+return h ? h.textContent.replace(/\s+/g, ' ').trim() : 'Table';
+}
+function tableCaption(table) {
+var c = table.getAttribute('data-caption');
+return (c && c.trim()) ? c.trim() : tableTitle(table);
+}
+function tableAOA(table) {
+var aoa = [];
+for (var r = 0; r < table.rows.length; r++) {
+var row = [];
+for (var c = 0; c < table.rows[r].cells.length; c++) {
+row.push((table.rows[r].cells[c].textContent || '').replace(/\s+/g, ' ').trim());
+}
+aoa.push(row);
+}
+return aoa;
+}
+function flashCopied(btn) {
+var span = btn.querySelector('span');
+var use = btn.querySelector('use');
+var oldLabel = span ? span.textContent : '';
+btn.classList.add('copied');
+if (span) span.textContent = 'Copied';
+if (use) use.setAttribute('href', '#i-check');
+setTimeout(function () {
+btn.classList.remove('copied');
+if (span) span.textContent = oldLabel;
+if (use) use.setAttribute('href', '#i-copy');
+}, 1600);
+}
+function copyTable(btn) {
+var table = getTableFromBtn(btn);
+if (!table) { toast('Table not found', 'warn'); return; }
+var title = tableTitle(table);
+var text = title + '\n' + tableAOA(table).map(function (r) { return r.join('\t'); }).join('\n');
+copyText(text).then(function () {
+toast('Table copied as text', 'success');
+flashCopied(btn);
+}, function () { showCopyModal(text, 'Copy table: ' + title); });
+}
+var xlsxPromise = null;
+function loadScript(src) {
+return new Promise(function (res, rej) {
+var s = doc.createElement('script');
+s.src = src; s.async = true;
+var to = setTimeout(function () { s.onload = s.onerror = null; try { s.remove(); } catch (_) {} rej(new Error('timeout')); }, 7000);
+s.onload = function () { clearTimeout(to); res(); };
+s.onerror = function () { clearTimeout(to); try { s.remove(); } catch (_) {} rej(new Error('load failed')); };
+(doc.head || doc.documentElement).appendChild(s);
+});
+}
+function ensureXLSX() {
+if (window.XLSX && window.XLSX.utils) return Promise.resolve(window.XLSX);
+if (xlsxPromise) return xlsxPromise;
+/* Page-scoped for standalone delivery: sibling file first, then CDNs; .xls fallback below. */
+var candidates = [
+'xlsx.full.min.js',
+'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js',
+'https://cdn.jsdelivr.net/npm/xlsx@0.20.3/dist/xlsx.full.min.js'
+];
+xlsxPromise = new Promise(function (resolve) {
+var i = 0;
+function next() {
+if (window.XLSX && window.XLSX.utils) { resolve(window.XLSX); return; }
+if (i >= candidates.length) { resolve(null); return; }
+loadScript(candidates[i++]).then(next, next);
+}
+next();
+});
+return xlsxPromise;
+}
+function xlsFallback(aoa, base) {
+var tsv = aoa.map(function (r) {
+return r.map(function (v) { return String(v == null ? '' : v).replace(/\t/g, ' ').replace(/\r?\n/g, ' '); }).join('\t');
+}).join('\r\n');
+var ok = downloadBlob(new Blob(['\uFEFF', tsv], { type: 'application/vnd.ms-excel' }), base + '.xls');
+toast(ok ? 'SheetJS unavailable — downloaded as .xls (fallback)' : 'Excel export failed', 'warn');
+}
+function exportTableXLSX(btn) {
+var table = getTableFromBtn(btn);
+if (!table) { toast('Table not found', 'warn'); return; }
+var aoa = tableAOA(table);
+if (!aoa.length) { toast('Table is empty', 'warn'); return; }
+var title = tableTitle(table);
+var base = sanitizeFileName(title);
+btn.disabled = true; btn.setAttribute('aria-busy', 'true');
+ensureXLSX().then(function (X) {
+if (X && X.utils) {
+try {
+var wb = X.utils.book_new();
+var ws = X.utils.aoa_to_sheet(aoa);
+var sheet = (title.replace(/[\/\\?*\[\]:]/g, '').trim().slice(0, 31)) || 'Sheet1';
+X.utils.book_append_sheet(wb, ws, sheet);
+if (typeof X.writeFile === 'function') {
+X.writeFile(wb, base + '.xlsx');
+} else {
+var out = X.write(wb, { bookType: 'xlsx', type: 'array' });
+downloadBlob(new Blob([out], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), base + '.xlsx');
+}
+toast('Excel file downloaded: ' + base + '.xlsx', 'success');
+return;
+} catch (err) { /* fall through */ }
+}
+xlsFallback(aoa, base);
+}).catch(function () {
+try { xlsFallback(aoa, base); } catch (e) { toast('Excel export failed', 'warn'); }
+}).then(function () {
+btn.disabled = false; btn.removeAttribute('aria-busy');
+});
+}
+function bodyRowCount(table) {
+var tb = table.tBodies && table.tBodies[0];
+return tb ? tb.rows.length : 0;
+}
+function buildTableToolbars() {
+var shells = doc.querySelectorAll('.table-shell');
+Array.prototype.forEach.call(shells, function (shell) {
+if (shell.querySelector('.table-toolbar')) return;
+var table = shell.querySelector('table');
+if (!table) return;
+var bar = doc.createElement('div');
+bar.className = 'table-toolbar';
+var meta = doc.createElement('div');
+meta.className = 'table-toolbar-meta';
+var label = doc.createElement('span');
+label.className = 'table-toolbar-label';
+label.setAttribute('data-decor', '');
+label.setAttribute('aria-hidden', 'true');
+label.textContent = tableCaption(table);
+var count = doc.createElement('span');
+count.className = 'row-count';
+count.setAttribute('data-decor', '');
+count.textContent = bodyRowCount(table) + ' rows';
+meta.appendChild(label); meta.appendChild(count);
+var actions = doc.createElement('div');
+actions.className = 'table-toolbar-actions';
+var copyBtn = doc.createElement('button');
+copyBtn.type = 'button';
+copyBtn.className = 'tbl-copy-btn';
+copyBtn.title = 'Copy table as text (TSV)';
+copyBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span>';
+var xlsxBtn = doc.createElement('button');
+xlsxBtn.type = 'button';
+xlsxBtn.className = 'tbl-xlsx-btn';
+xlsxBtn.title = 'Download table as Excel (.xlsx)';
+xlsxBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-dl"/></svg><span>Excel</span>';
+actions.appendChild(copyBtn);
+actions.appendChild(xlsxBtn);
+bar.appendChild(meta);
+bar.appendChild(actions);
+shell.insertBefore(bar, shell.firstChild);
+});
+}
+doc.addEventListener('click', function (e) {
+var t = e.target;
+if (!t || !t.closest) return;
+var c = t.closest('.tbl-copy-btn');
+if (c) { copyTable(c); return; }
+var x = t.closest('.tbl-xlsx-btn');
+if (x && !x.disabled) exportTableXLSX(x);
+});
+/* ---------- table search ---------- */
+function normalizeForSearchLocal(s) {
+try {
+return (s || '').toLowerCase().normalize('NFD')
+.replace(/[\u0300-\u036f]/g, '')
+.replace(/[^\p{L}\p{N}\s]/gu, '')
+.replace(/\s+/g, ' ').trim();
+} catch (e) {
+return (s || '').toLowerCase().normalize('NFD')
+.replace(/[\u0300-\u036f]/g, '')
+.replace(/[^\w\s]/g, '')
+.replace(/\s+/g, ' ').trim();
+}
+}
+function debounce(fn, wait) {
+var t;
+return function () {
+var args = arguments, self = this;
+clearTimeout(t);
+t = setTimeout(function () { try { fn.apply(self, args); } catch (e) {} }, wait);
+};
+}
+function clearHighlights(cell) {
+if (!cell) return;
+if (cell.dataset && cell.dataset.origHtml) { cell.innerHTML = cell.dataset.origHtml; return; }
+var marks = Array.prototype.slice.call(cell.querySelectorAll('mark'));
+marks.forEach(function (m) {
+var tn = doc.createTextNode(m.textContent);
+if (m.parentNode) m.parentNode.replaceChild(tn, m);
+});
+}
+function buildNormalizedMapForCell(cell) {
+var nodes = [];
+var walker = doc.createTreeWalker(cell, NodeFilter.SHOW_TEXT, null, false);
+while (walker.nextNode()) {
+var tn = walker.currentNode;
+if (!tn.nodeValue || tn.nodeValue.length === 0) continue;
+if (tn.nodeValue.trim() === '') continue;
+nodes.push(tn);
+}
+var normStr = '', map = [];
+for (var ni = 0; ni < nodes.length; ni++) {
+var raw = nodes[ni].nodeValue;
+for (var i = 0; i < raw.length;) {
+var cp = raw.codePointAt(i);
+var ch = String.fromCodePoint(cp);
+var charLen = cp > 0xFFFF ? 2 : 1;
+var decomposed = ch.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+var filtered;
+try { filtered = decomposed.replace(/[^\p{L}\p{N}\s]/gu, ''); }
+catch (e) { filtered = decomposed.replace(/[^\w\s]/g, ''); }
+if (filtered.length > 0) {
+for (var k = 0; k < filtered.length; k++) {
+normStr += filtered[k];
+map.push({ nodeIndex: ni, offsetInNode: i });
+}
+}
+i += charLen;
+}
+}
+return { normStr: normStr, map: map, nodes: nodes };
+}
+function highlightMatches(cell, filterNorm) {
+if (!cell || !filterNorm) return;
+if (cell.dataset && cell.dataset.origHtml) cell.innerHTML = cell.dataset.origHtml;
+var built;
+try { built = buildNormalizedMapForCell(cell); } catch (e) { return; }
+var normStr = built.normStr.toLowerCase();
+if (!normStr) return;
+var map = built.map, nodes = built.nodes;
+var needle = filterNorm.toLowerCase();
+var matches = [], pos = 0;
+while (true) {
+var idx = normStr.indexOf(needle, pos);
+if (idx === -1) break;
+matches.push(idx);
+pos = idx + needle.length;
+}
+for (var mi = matches.length - 1; mi >= 0; mi--) {
+var startNorm = matches[mi];
+var endNormExclusive = startNorm + needle.length;
+var startMap = map[startNorm], endMap = map[endNormExclusive - 1];
+if (!startMap || !endMap) continue;
+var sNi = startMap.nodeIndex, eNi = endMap.nodeIndex;
+var sOff = Math.max(0, Math.min(startMap.offsetInNode, nodes[sNi].nodeValue.length));
+var eOff = Math.max(0, Math.min(endMap.offsetInNode, nodes[eNi].nodeValue.length));
+try {
+var endRaw = nodes[eNi].nodeValue;
+var cp2 = endRaw.codePointAt(eOff);
+eOff = Math.min(eOff + (cp2 > 0xFFFF ? 2 : 1), endRaw.length);
+} catch (e) { eOff = Math.min(eOff + 1, nodes[eNi].nodeValue.length); }
+try {
+if (sNi === eNi) {
+var tn = nodes[sNi];
+var rawLen = tn.nodeValue.length;
+var s = Math.max(0, Math.min(sOff, rawLen));
+var e2 = Math.max(0, Math.min(eOff, rawLen));
+if (s >= e2) continue;
+tn.splitText(e2);
+var middle = tn.splitText(s);
+var mark = doc.createElement('mark');
+mark.appendChild(doc.createTextNode(middle.data));
+middle.parentNode.replaceChild(mark, middle);
+} else {
+var startNode = nodes[sNi], endNode = nodes[eNi];
+var s2 = Math.max(0, Math.min(sOff, startNode.nodeValue.length));
+var e3 = Math.max(0, Math.min(eOff, endNode.nodeValue.length));
+endNode.splitText(e3);
+var middleStart = startNode.splitText(s2);
+var wrapNodes = [], cur = middleStart;
+while (cur) {
+wrapNodes.push(cur);
+if (cur === endNode) break;
+cur = cur.nextSibling;
+if (!cur) break;
+}
+if (!wrapNodes.length) continue;
+var parent = wrapNodes[0].parentNode;
+if (!parent) continue;
+var mark2 = doc.createElement('mark');
+parent.insertBefore(mark2, wrapNodes[0]);
+wrapNodes.forEach(function (n) { try { mark2.appendChild(n); } catch (e) {} });
+}
+} catch (e) { continue; }
+}
+}
+function updateRowCount(shell, visible, total, filtered) {
+var rc = shell && shell.querySelector('.row-count');
+if (!rc) return;
+rc.textContent = filtered ? ('Showing ' + visible + ' of ' + total) : (total + ' rows');
+}
+function syncSearchAffordances() {
+if (!searchBox) return;
+var raw = searchBox.value || '';
+if (searchWrap) searchWrap.classList.toggle('typing', !!raw);
+if (searchClear) searchClear.hidden = !raw;
+}
+function searchTable() {
+if (!searchBox) return;
+var raw = searchBox.value || '';
+var norm = normalizeForSearchLocal(raw);
+var totalMatches = 0, firstMatch = null;
+var shells = doc.querySelectorAll('.table-shell');
+Array.prototype.forEach.call(shells, function (shell) {
+var table = shell.querySelector('table');
+if (!table) return;
+var tbody = table.tBodies && table.tBodies[0];
+if (!tbody) return;
+var total = tbody.rows.length, visible = 0;
+Array.prototype.forEach.call(tbody.rows, function (row) {
+var cells = Array.prototype.slice.call(row.cells);
+cells.forEach(clearHighlights);
+var rowMatches = false;
+if (norm) {
+for (var i = 0; i < cells.length; i++) {
+if (normalizeForSearchLocal(cells[i].textContent || '').indexOf(norm) !== -1) { rowMatches = true; break; }
+}
+}
+row.style.display = (!norm || rowMatches) ? '' : 'none';
+if (!norm || rowMatches) visible++;
+if (norm && rowMatches) {
+cells.forEach(function (c) { highlightMatches(c, norm); });
+totalMatches++;
+if (!firstMatch) firstMatch = row;
+}
+});
+updateRowCount(shell, visible, total, !!norm);
+});
+if (searchCount) {
+if (norm) {
+searchCount.hidden = false;
+searchCount.textContent = totalMatches === 0 ? 'No results' : (totalMatches + (totalMatches === 1 ? ' result' : ' results'));
+} else searchCount.hidden = true;
+}
+syncSearchAffordances();
+if (norm && firstMatch) {
+var rect = firstMatch.getBoundingClientRect();
+scrollToY(pageY() + rect.top - headerH - 5, true);
+}
+requestTick();
+}
+if (searchBox) {
+var debSearch = debounce(searchTable, 150);
+searchBox.addEventListener('input', function () { syncSearchAffordances(); debSearch(); });
+searchBox.addEventListener('focus', syncSearchAffordances);
+searchBox.addEventListener('blur', syncSearchAffordances);
+searchBox.addEventListener('keyup', function (e) {
+if (e.key === 'Enter') { e.preventDefault(); searchTable(); }
+if (e.key === 'Escape') {
+if (searchBox.value) { searchBox.value = ''; searchTable(); }
+else searchBox.blur();
+}
+});
+}
+if (searchClear) searchClear.addEventListener('click', function () {
+if (!searchBox) return;
+searchBox.value = '';
+searchTable();
+searchBox.focus();
+});
+/* "/" focuses search; Escape clears or goes top */
+doc.addEventListener('keydown', function (e) {
+try {
+var active = doc.activeElement;
+var tag = active && (active.tagName || '').toLowerCase();
+if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+if (tag === 'input' || tag === 'textarea' || (active && active.isContentEditable)) return;
+e.preventDefault();
+if (searchBox) { searchBox.focus(); searchBox.select(); }
+return;
+}
+if (e.key === 'Escape' && active !== searchBox) {
+if (searchBox && searchBox.value) { searchBox.value = ''; searchTable(); return; }
+scrollToY(0, true);
+}
+} catch (err) {}
+});
+/* ---------- structured plain-text export ---------- */
+function collectDocumentText() {
+var parts = [];
+var SKIP = 'button,svg,nav,.hero-actions,.hero-quicklinks,.sec-anchor,[data-decor],.skip-link,.table-toolbar';
+function walk(node) {
+var kids = node.children || [];
+for (var i = 0; i < kids.length; i++) {
+var el = kids[i];
+if (el.matches && el.matches(SKIP)) continue;
+var tag = el.tagName.toLowerCase();
+if (tag === 'h1' || tag === 'h2' || tag === 'h3' || tag === 'h4') parts.push(el.textContent.replace(/\s+/g, ' ').trim());
+else if (tag === 'p') parts.push(el.textContent.replace(/\s+/g, ' ').trim());
+else if (tag === 'ul' || tag === 'ol') {
+var lines = [], n = 1, lis = el.children;
+for (var j = 0; j < lis.length; j++) if (lis[j].tagName === 'LI')
+lines.push((tag === 'ol' ? (n++) + '. ' : '\u2022 ') + lis[j].textContent.replace(/\s+/g, ' ').trim());
+if (lines.length) parts.push(lines.join('\n'));
+}
+else if (tag === 'table') {
+var rows = [];
+for (var r = 0; r < el.rows.length; r++) {
+var cells = [];
+for (var c = 0; c < el.rows[r].cells.length; c++) cells.push(el.rows[r].cells[c].textContent.replace(/\s+/g, ' ').trim());
+rows.push(cells.join('\t'));
+}
+if (rows.length) parts.push(rows.join('\n'));
+}
+else if (tag === 'blockquote') parts.push(el.textContent.replace(/\s+/g, ' ').trim());
+else if (el.classList && el.classList.contains('chat-row')) {
+var l = el.querySelector('.chat-label'), b = el.querySelector('.bubble');
+parts.push((l ? l.textContent.trim() + ' ' : '') + (b ? b.textContent.replace(/\s+/g, ' ').trim() : ''));
+}
+else if (tag === 'figure' || tag === 'section' || tag === 'div' || tag === 'aside' || tag === 'header' || tag === 'main') walk(el);
+else { var t = el.textContent.replace(/\s+/g, ' ').trim(); if (t) parts.push(t); }
+}
+}
+var main = doc.getElementById('mainContent');
+if (main) walk(main);
+return parts.filter(Boolean).join('\n\n');
+}
+/* ---------- hero actions ---------- */
+var printBtn = doc.getElementById('printBtn');
+if (printBtn) printBtn.addEventListener('click', function () {
+try { window.print(); } catch (e) { toast('Print is not available in this environment', 'warn'); }
+});
+var copyBtn = doc.getElementById('copyTextBtn');
+if (copyBtn) copyBtn.addEventListener('click', function () {
+var text = collectDocumentText();
+if (!text) { toast('No text to copy', 'warn'); return; }
+copyText(text).then(function () { toast('Document text copied', 'success'); },
+function () { showCopyModal(text, 'Copy document text'); });
+});
+/* ---------- per-section anchor copy ---------- */
+doc.addEventListener('click', function (e) {
+var btn = e.target && e.target.closest ? e.target.closest('.sec-anchor') : null;
+if (!btn) return;
+var id = btn.getAttribute('data-anchor');
+var url = location.href.split('#')[0] + '#' + id;
+copyText(url).then(function () { toast('Section link copied', 'success'); },
+function () { showCopyModal(url, 'Section link'); });
+});
+/* ---------- back to top ---------- */
+if (backToTop) backToTop.addEventListener('click', function () { scrollToY(0, true); });
+/* ---------- scroll reveal ---------- */
+try {
+if ('IntersectionObserver' in window && !reduceMotion) {
+var sections = doc.querySelectorAll('.doc-section');
+sections.forEach(function (s) { s.classList.add('rv'); });
+var io = new IntersectionObserver(function (entries) {
+entries.forEach(function (en) {
+if (en.isIntersecting) { en.target.classList.add('rv-in'); io.unobserve(en.target); }
+});
+}, { threshold: 0.06, rootMargin: '0px 0px -30px 0px' });
+sections.forEach(function (s) { io.observe(s); });
+}
+} catch (e) {}
+/* ---------- LaTeX / MathJax rendering ----------
+Supports inline \(...\), $...$ and display \[...\], $$...$$.
+MathJax is loaded lazily from a CDN; viewer interactions remain unchanged. */
+function loadMathJax() {
+if (window.MathJax && window.MathJax.typesetPromise) return Promise.resolve(window.MathJax);
+if (window.__chatMathJaxPromise) return window.__chatMathJaxPromise;
+window.MathJax = window.MathJax || {};
+window.MathJax.tex = Object.assign({
+inlineMath: [['\\(', '\\)'], ['$', '$']],
+displayMath: [['\\[', '\\]'], ['$$', '$$']],
+processEscapes: true,
+packages: { '[+]': ['ams'] }
+}, window.MathJax.tex || {});
+window.MathJax.options = Object.assign({
+skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+}, window.MathJax.options || {});
+window.MathJax.startup = Object.assign({ typeset: false }, window.MathJax.startup || {});
+window.__chatMathJaxPromise = new Promise(function (resolve, reject) {
+var sources = [
+'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js',
+'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.js'
+];
+var index = 0;
+function tryNext() {
+if (window.MathJax && window.MathJax.typesetPromise) { resolve(window.MathJax); return; }
+if (index >= sources.length) { reject(new Error('MathJax could not be loaded from the available CDNs')); return; }
+var script = doc.createElement('script');
+script.src = sources[index++]; script.async = true;
+script.onload = function () {
+var mj = window.MathJax;
+if (mj && mj.startup && mj.startup.promise) mj.startup.promise.then(function () { resolve(mj); }, reject);
+else if (mj && mj.typesetPromise) resolve(mj);
+else tryNext();
+};
+script.onerror = function () { script.remove(); tryNext(); };
+(doc.head || doc.documentElement).appendChild(script);
+}
+tryNext();
+});
+return window.__chatMathJaxPromise;
+}
+/* Benchmark helper: wrap bare (BC_i)-style notation in MathJax delimiters.
+Inert for this document, which already carries explicit delimiters. */
+function prepareRawMath(main) {
+if (!main || main.dataset.mathPrepared === 'true') return;
+var walker = doc.createTreeWalker(main, window.NodeFilter.SHOW_TEXT, {
+acceptNode: function (node) {
+var parent = node.parentElement;
+if (!parent) return window.NodeFilter.FILTER_REJECT;
+if (parent.closest('script,style,textarea,pre,code,button,svg,mjx-container,[data-no-math]'))
+return window.NodeFilter.FILTER_REJECT;
+return /\(((?:BC|T|V)_i|(?:BC|T|V)_{\\text{(?:shared|total)}})\)/.test(node.nodeValue)
+? window.NodeFilter.FILTER_ACCEPT : window.NodeFilter.FILTER_REJECT;
+}
+});
+var nodes = [], current;
+while ((current = walker.nextNode())) nodes.push(current);
+nodes.forEach(function (node) {
+node.nodeValue = node.nodeValue.replace(
+/\(((?:BC|T|V)_i|(?:BC|T|V)_{\\text{(?:shared|total)}})\)/g,
+function (_, expression) { return '\\(' + expression + '\\)'; }
+);
+});
+main.dataset.mathPrepared = 'true';
+}
+function renderDocumentMath() {
+var main = doc.getElementById('mainContent') || doc.body;
+if (!main || main.dataset.mathTypeset === 'true' || main.dataset.mathTypeset === 'loading') return;
+prepareRawMath(main);
+main.dataset.mathTypeset = 'loading';
+loadMathJax().then(function (mj) {
+return mj.typesetPromise([main]).then(function () {
+main.dataset.mathTypeset = 'true';
+doc.documentElement.classList.add('math-rendered');
+});
+}).catch(function (err) {
+main.dataset.mathTypeset = 'unavailable';
+doc.documentElement.classList.add('math-render-fallback');
+if (window.console && console.warn) console.warn('Mathematical notation remains in source form because MathJax did not load.', err);
+});
+}
+/* ---------- initial state ---------- */
+function init() {
+syncHeader();
+buildTableToolbars();
+Array.prototype.forEach.call(doc.querySelectorAll('.doc-table tbody tr'), function (row) {
+Array.prototype.forEach.call(row.cells, function (c) {
+if (!c.dataset.origHtml) c.dataset.origHtml = c.innerHTML;
+});
+});
+syncSearchAffordances();
+renderDocumentMath();
+var hash = location.hash ? location.hash.slice(1) : '';
+if (hash && hash !== 'top' && hash !== 'daftar-isi') {
+var t = doc.getElementById(hash);
+if (t) setTimeout(function () {
+scrollToY(t.getBoundingClientRect().top + pageY() - headerH - 5, false);
+requestTick();
+}, 80);
+}
+tick();
+}
+if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init);
+else init();
+window.addEventListener('load', function () { syncHeader(); requestTick(); });
+})();
+</script>
 </body>
 </html>
