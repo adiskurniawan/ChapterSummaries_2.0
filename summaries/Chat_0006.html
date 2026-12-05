@@ -28,7 +28,7 @@
 <html lang="id" class="no-js">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="Transkrip verbatim: alokasi biaya staf (staff cost allocation) untuk NGO — komponen biaya, metode alokasi, timesheet, aturan donor, pajak dan akuntansi Indonesia, jurnal, dan pengendalian internal.">
 <title>Chat 0006 — Alokasi Biaya Staf (Staff Cost Allocation)</title>
@@ -44,17 +44,20 @@ html.js .sec-anchor{display:inline-flex!important}
 html.js .tv-search-wrap{display:flex!important}
 html.js .theme-btn{display:inline-flex!important}
 }
-/* Mobile Safari can mis-composite a sticky element while its entrance animation
-   applies a transform. Keep the shared header sticky, but remove that transform
-   animation on narrow screens so it remains anchored during scrolling. */
-@media screen and (max-width:760px){
+
+/* Mobile sticky-header safe-area alignment.
+   The viewport opts into viewport-fit=cover; keep the sticky header content
+   below iOS status-bar/notch insets. Padding remains part of offsetHeight,
+   so script_chat.js continues to measure the actual header height. */
+@media (max-width:760px){
   #stickyMainHeader{
     position:-webkit-sticky;
     position:sticky;
     top:0;
-    z-index:1001;
-    animation:none!important;
-    transform:none!important;
+    padding-top:constant(safe-area-inset-top);
+    padding-top:env(safe-area-inset-top, 0px);
+    padding-left:env(safe-area-inset-left, 0px);
+    padding-right:env(safe-area-inset-right, 0px);
   }
 }
 </style>
