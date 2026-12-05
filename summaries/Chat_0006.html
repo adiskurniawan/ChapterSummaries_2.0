@@ -1,17 +1,4 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Chat 0006 — Alokasi Biaya Staf (Staff Cost Allocation): panduan praktis NGO/yayasan Indonesia, komponen biaya, metode alokasi, timesheet, donor, pajak, jurnal, dan kontrol.">
-<title>Chat 0006 — Alokasi Biaya Staf (Staff Cost Allocation)</title>
-<script>
-/* Pre-paint theme (same storage key as assets/script.js toggleMode) */
-(function(){try{var m=localStorage.getItem('uiMode');if(m==='dark')document.documentElement.setAttribute('data-theme','dark');else if(m==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();
-</script>
-<style>
-/* ===== style_chat.css — shared Tables Viewer v2.1 stylesheet (embedded, cleaned) ===== */
-:root{
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Panduan referensi komprehensif alokasi biaya staf untuk NGO dan organisasi nirlaba di Indonesia."><title>Alokasi Biaya Staf — Panduan Referensi</title><style>:root{
 color-scheme:light dark;
 --acc-blue:#1D4ED8;--acc-blue-2:#2563EB;--acc-blue-3:#3B82F6;
 --acc-cyan:#0E7490;--acc-plum:#6D28D9;
@@ -45,7 +32,7 @@ color-scheme:light dark;
 --dur:160ms;--ease:cubic-bezier(.2,.9,.2,1);
 --grain-op:.045;--tenun-op:.55;--ghost-op:.08;
 }
-@media (prefers-color-scheme:dark){
+@media (prefers-color-scheme: dark){
 :root:not([data-theme="light"]){
 color-scheme:dark;
 --acc-blue:#60A5FA;--acc-blue-2:#3B82F6;--acc-blue-3:#93C5FD;
@@ -104,28 +91,12 @@ color-scheme:dark;
 --grain-op:.06;--tenun-op:.38;--ghost-op:.13;
 }
 :root[data-theme="light"]{color-scheme:light}
-/* ---------- Base ---------- */
 *,::before,::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
-margin:0;background:var(--paper);color:var(--ink);
-font-family:var(--font-sans);font-size:16px;line-height:1.7;
--webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
--webkit-text-size-adjust:100%;overflow-x:clip;min-height:100vh;
-transition:background-color var(--dur) var(--ease),color var(--dur) var(--ease);
-}
-.bg-mesh{position:fixed;inset:-22%;z-index:0;pointer-events:none;
-background:
-radial-gradient(720px 480px at 12% 6%,var(--wash-blue),transparent 68%),
-radial-gradient(640px 460px at 88% 12%,var(--wash-amber),transparent 70%),
-radial-gradient(760px 560px at 78% 88%,var(--wash-cyan),transparent 72%),
-radial-gradient(560px 420px at 8% 82%,var(--wash-plum),transparent 70%);
-animation:meshDrift 46s ease-in-out infinite alternate;
-}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-sans);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;-webkit-text-size-adjust:100%;overflow-x:clip;min-height:100vh;transition:background-color var(--dur) var(--ease),color var(--dur) var(--ease)}
+.bg-mesh{position:fixed;inset:-22%;z-index:0;pointer-events:none;background:radial-gradient(720px 480px at 12% 6%,var(--wash-blue),transparent 68%),radial-gradient(640px 460px at 88% 12%,var(--wash-amber),transparent 70%),radial-gradient(760px 560px at 78% 88%,var(--wash-cyan),transparent 72%),radial-gradient(560px 420px at 8% 82%,var(--wash-plum),transparent 70%);animation:meshDrift 46s ease-in-out infinite alternate}
 @keyframes meshDrift{0%{transform:translate3d(0,0,0) rotate(0deg)}100%{transform:translate3d(2.5%,3%,0) rotate(1.2deg)}}
-.bg-grain{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:var(--grain-op);
-background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
-}
+.bg-grain{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:var(--grain-op);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 #stickyMainHeader,main,footer,#backToTop,.toast-root,.copy-modal{position:relative;z-index:1}
 a{color:var(--acc-blue);text-decoration:none;transition:color var(--dur) var(--ease),background var(--dur) var(--ease)}
 img,svg{display:block;max-width:100%}
@@ -142,15 +113,7 @@ mark{background:#FDE68A;color:#1F2937;padding:0 2px;border-radius:3px}
 ::-webkit-scrollbar-thumb:hover{background:var(--acc-blue)}
 #tocBar::-webkit-scrollbar,.table-container::-webkit-scrollbar{height:6px}
 #tocBar::-webkit-scrollbar-thumb,.table-container::-webkit-scrollbar-thumb{border:0;background:var(--acc-blue-2);border-radius:3px}
-/* ---------- Sticky header ---------- */
-#stickyMainHeader{
-position:sticky;top:0;z-index:1001;
-background:var(--header-bg);
--webkit-backdrop-filter:blur(12px) saturate(1.35);backdrop-filter:blur(12px) saturate(1.35);
-border-bottom:1px solid var(--header-line);
-transition:box-shadow .25s var(--ease),background var(--dur) var(--ease);
-animation:hdrIn .55s var(--ease) both;
-}
+#stickyMainHeader{position:sticky;top:0;z-index:1001;background:var(--header-bg);-webkit-backdrop-filter:blur(12px) saturate(1.35);backdrop-filter:blur(12px) saturate(1.35);border-bottom:1px solid var(--header-line);transition:box-shadow .25s var(--ease),background var(--dur) var(--ease);animation:hdrIn .55s var(--ease) both}
 @keyframes hdrIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
 #stickyMainHeader.scrolled{box-shadow:var(--header-shadow)}
 #stickyMainHeader.pulse{animation:tocPulse .95s var(--ease)}
@@ -165,25 +128,15 @@ animation:hdrIn .55s var(--ease) both;
 .toc-brand-text span{font-size:10.5px;color:var(--muted);font-family:var(--font-mono)}
 .tv-search-wrap{position:relative;flex:1 1 auto;min-width:0;display:flex;align-items:center}
 .tv-search-wrap>.icon{position:absolute;left:10px;width:15px;height:15px;color:var(--muted);pointer-events:none}
-#searchBox{
-width:100%;height:34px;padding:6px 78px 6px 32px;font-size:13.5px;font-family:inherit;
-border:1px solid var(--btn-line);border-radius:8px;background:var(--btn-bg);color:var(--ink);
-transition:border-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease);
-}
+#searchBox{width:100%;height:34px;padding:6px 78px 6px 32px;font-size:13.5px;font-family:inherit;border:1px solid var(--btn-line);border-radius:8px;background:var(--btn-bg);color:var(--ink);transition:border-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
 #searchBox::placeholder{color:var(--muted)}
 #searchBox:focus{outline:none;border-color:var(--acc-blue-2);box-shadow:0 0 0 3px var(--focus-ring)}
 #searchBox::-webkit-search-cancel-button{display:none}
-.search-count{position:absolute;right:36px;font:600 10.5px/1 var(--font-mono);color:var(--acc-cyan);
-background:var(--chip-bg);border:1px solid var(--chip-line);padding:4px 7px;border-radius:999px;pointer-events:none;white-space:nowrap}
+.search-count{position:absolute;right:36px;font:600 10.5px/1 var(--font-mono);color:var(--acc-cyan);background:var(--chip-bg);border:1px solid var(--chip-line);padding:4px 7px;border-radius:999px;pointer-events:none;white-space:nowrap}
 #searchClear{position:absolute;right:5px;width:26px;height:26px;padding:0;border-radius:6px;border:0;background:transparent;color:var(--muted);min-height:0}
 #searchClear:hover{background:var(--focus-bg);color:var(--ink);transform:none;box-shadow:none}
 #searchClear .icon{width:13px;height:13px}
-.search-kbd{
-position:absolute;right:9px;pointer-events:none;
-font:600 11px/1 var(--font-mono);color:var(--muted);
-background:var(--chip-bg);border:1px solid var(--chip-line);border-bottom-width:2px;
-padding:4px 8px;border-radius:5px;transition:opacity .15s ease;
-}
+.search-kbd{position:absolute;right:9px;pointer-events:none;font:600 11px/1 var(--font-mono);color:var(--muted);background:var(--chip-bg);border:1px solid var(--chip-line);border-bottom-width:2px;padding:4px 8px;border-radius:5px;transition:opacity .15s ease}
 .tv-search-wrap:focus-within .search-kbd,.tv-search-wrap.typing .search-kbd{opacity:0}
 @media (hover:none),(pointer:coarse){.search-kbd{display:none}}
 .theme-btn{flex:0 0 auto;min-height:34px;padding:6px 11px;font-size:12.5px;font-weight:600}
@@ -191,40 +144,22 @@ padding:4px 8px;border-radius:5px;transition:opacity .15s ease;
 .toc-scroll-wrap{position:relative;flex:1 1 auto;min-width:0;width:100%}
 #tocBar{display:flex;align-items:center;gap:12px;width:100%;overflow-x:auto;padding:4px 2px 6px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
 #tocBar ul{display:flex;gap:7px;list-style:none;margin:0;padding:0;align-items:center}
-#tocBar li{animation:pillIn .5s var(--ease) both;animation-delay:calc(var(--i) * 22ms)}
+#tocBar li{animation:pillIn .5s var(--ease) both;animation-delay:calc(var(--i)*22ms)}
 @keyframes pillIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
-.toc-link{
-display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
-padding:6px 11px;border-radius:8px;font-size:13px;font-weight:500;
-color:var(--toc-link);-webkit-tap-highlight-color:transparent;touch-action:manipulation;
-transition:background .18s ease,color .18s ease,box-shadow .18s ease;
-}
-.toc-num{
-font:600 10.5px/1 var(--font-mono);color:var(--acc,var(--acc-blue));
-background:var(--chip-bg);border:1px solid var(--chip-line);
-padding:3px 5px;border-radius:5px;min-width:21px;text-align:center;
-transition:background .18s ease,color .18s ease,border-color .18s ease;
-}
+.toc-link{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;padding:6px 11px;border-radius:8px;font-size:13px;font-weight:500;color:var(--toc-link);-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:background .18s ease,color .18s ease,box-shadow .18s ease}
+.toc-num{font:600 10.5px/1 var(--font-mono);color:var(--acc,var(--acc-blue));background:var(--chip-bg);border:1px solid var(--chip-line);padding:3px 5px;border-radius:5px;min-width:21px;text-align:center;transition:background .18s ease,color .18s ease,border-color .18s ease}
 @media (hover:hover) and (pointer:fine){
 .toc-link:hover{background:var(--toc-hover-bg);color:var(--toc-hover-ink)}
 .toc-link.toc-active:hover{filter:brightness(.94)}
 }
-.toc-link:not(.toc-active):focus,.toc-link:not(.toc-active):focus-visible,.toc-link:not(.toc-active):active{
-background:transparent!important;outline:none!important;box-shadow:none!important;
-}
-.toc-link.toc-active{
-background:linear-gradient(135deg,var(--acc-blue-2),var(--acc-blue))!important;
-color:#fff!important;font-weight:600!important;
-box-shadow:0 2px 12px rgba(37,99,235,.38);
-}
+.toc-link:not(.toc-active):focus,.toc-link:not(.toc-active):focus-visible,.toc-link:not(.toc-active):active{background:transparent!important;outline:none!important;box-shadow:none!important}
+.toc-link.toc-active{background:linear-gradient(135deg,var(--acc-blue-2),var(--acc-blue))!important;color:#fff!important;font-weight:600!important;box-shadow:0 2px 12px rgba(37,99,235,.38)}
 .toc-link.toc-active .toc-num{background:rgba(255,255,255,.18);color:#fff;border-color:transparent}
 .toc-fade{position:absolute;top:0;bottom:6px;width:28px;pointer-events:none;opacity:0;transition:opacity .2s ease;z-index:2}
 .toc-fade.left{left:0;background:linear-gradient(90deg,var(--header-bg),transparent)}
 .toc-fade.right{right:0;background:linear-gradient(270deg,var(--header-bg),transparent)}
 .toc-progress{height:2.5px;background:transparent;overflow:hidden}
-#tocProgressFill{display:block;height:100%;width:0%;
-background:linear-gradient(90deg,#2563EB,#0891B2,#059669,#F59E0B);
-transition:width .12s linear;border-radius:0 2px 2px 0}
+#tocProgressFill{display:block;height:100%;width:0%;background:linear-gradient(90deg,#2563EB,#0891B2,#059669,#F59E0B);transition:width .12s linear;border-radius:0 2px 2px 0}
 @media (max-width:760px){
 .toc-header-inner{padding:6px 10px;gap:5px}
 .toc-toprow{gap:8px}
@@ -236,72 +171,46 @@ transition:width .12s linear;border-radius:0 2px 2px 0}
 .toc-link{font-size:12px;padding:5px 9px;gap:6px}
 .toc-num{font-size:10px;min-width:19px;padding:2.5px 4px}
 }
-/* ---------- Buttons ---------- */
-button{
-font-family:inherit;background:var(--btn-bg);color:var(--btn-ink);
-border:1px solid var(--btn-line);padding:8px 14px;border-radius:8px;cursor:pointer;
-font-size:14px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:8px;
-transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease),background var(--dur) var(--ease),border-color var(--dur) var(--ease);
-}
+button{font-family:inherit;background:var(--btn-bg);color:var(--btn-ink);border:1px solid var(--btn-line);padding:8px 14px;border-radius:8px;cursor:pointer;font-size:14px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease),background var(--dur) var(--ease),border-color var(--dur) var(--ease)}
 button:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(16,27,45,.08)}
 button:active{transform:scale(.99)}
 button:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px;background:var(--focus-bg)}
 .btn-primary{background:linear-gradient(135deg,var(--acc-blue-2),var(--acc-blue));border-color:transparent;color:#fff;font-weight:600}
 .btn-primary:hover{box-shadow:0 8px 22px rgba(37,99,235,.35)}
 .btn-primary:focus-visible{color:#fff}
-/* ---------- Hero ---------- */
 main{max-width:920px;margin:0 auto;padding:0 24px}
 .hero{position:relative;padding:56px 0 34px}
 .hero>*{position:relative;z-index:1}
-.eyebrow{display:inline-flex;align-items:center;gap:9px;margin:0 0 14px;
-font:600 12px/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--acc-blue);
-animation:fadeUp .6s var(--ease) both .05s}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;margin:0 0 14px;font:600 12px/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--acc-blue);animation:fadeUp .6s var(--ease) both .05s}
 .eyebrow-dot{width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,#2563EB,#0891B2);box-shadow:0 0 0 4px rgba(37,99,235,.14)}
-.hero h1{font-family:var(--font-serif);font-weight:700;letter-spacing:-.012em;
-font-size:clamp(30px,4.6vw,52px);line-height:1.12;margin:0 0 16px;max-width:20ch;
-animation:fadeUp .6s var(--ease) both .12s}
+.hero h1{font-family:var(--font-serif);font-weight:700;letter-spacing:-.012em;font-size:clamp(30px,4.6vw,52px);line-height:1.12;margin:0 0 16px;max-width:20ch;animation:fadeUp .6s var(--ease) both .12s}
 .hero .lead{font-size:17px;color:var(--muted);max-width:64ch;margin:0 0 22px;animation:fadeUp .6s var(--ease) both .2s}
 .meta-badges{display:flex;flex-wrap:wrap;gap:9px;list-style:none;margin:0 0 24px;padding:0;animation:fadeUp .6s var(--ease) both .28s}
-.meta-badges li{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:500;
-padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.meta-badges li{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:500;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
 .meta-badges .icon{width:14px;height:14px}
 .meta-badges li:nth-child(1) .icon{color:var(--acc-amber)}
 .meta-badges li:nth-child(2) .icon{color:var(--acc-cyan)}
 .meta-badges li:nth-child(3) .icon{color:var(--acc-emerald)}
 .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px;animation:fadeUp .6s var(--ease) both .36s}
-.hero-quicklinks{display:flex;gap:18px;font-size:13.5px;font-weight:500;animation:fadeUp .6s var(--ease) both .44s}
+.hero-quicklinks{display:flex;flex-wrap:wrap;gap:18px;font-size:13.5px;font-weight:500;animation:fadeUp .6s var(--ease) both .44s}
 .hero-quicklinks a{display:inline-flex;align-items:center;gap:6px;color:var(--acc-blue);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(37,99,235,.35)}
 .hero-quicklinks a:hover{text-decoration-color:currentColor}
 .hero-quicklinks .icon{width:14px;height:14px}
-.hero-watermark{position:absolute;right:-30px;top:-24px;z-index:0;font:700 250px/1 var(--font-serif);
-color:transparent;background:linear-gradient(160deg,var(--acc-blue-2),var(--acc-plum));
--webkit-background-clip:text;background-clip:text;opacity:.07;pointer-events:none;user-select:none;
-transform:rotate(-8deg);will-change:transform}
-.tenun-band{height:14px;margin-top:30px;opacity:var(--tenun-op);
-background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='14' viewBox='0 0 56 14'%3E%3Cpath d='M0 7h56' stroke='%231D4ED8' stroke-opacity='.22'/%3E%3Cpath d='M7 2l5 5-5 5-5-5z' fill='%232563EB'/%3E%3Cpath d='M21 3.5l3.5 3.5-3.5 3.5-3.5-3.5z' fill='%23F59E0B'/%3E%3Cpath d='M35 2l5 5-5 5-5-5z' fill='%237C3AED'/%3E%3Cpath d='M49 3.5l3.5 3.5-3.5 3.5-3.5-3.5z' fill='%230891B2'/%3E%3C/svg%3E");
-background-repeat:repeat-x;background-position:center;
--webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
-animation:fadeUp .7s var(--ease) both .5s}
+.hero-watermark{position:absolute;right:-30px;top:-24px;z-index:0;font:700 250px/1 var(--font-serif);color:transparent;background:linear-gradient(160deg,var(--acc-blue-2),var(--acc-plum));-webkit-background-clip:text;background-clip:text;opacity:.07;pointer-events:none;user-select:none;transform:rotate(-8deg);will-change:transform}
+.tenun-band{height:14px;margin-top:30px;opacity:var(--tenun-op);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='14' viewBox='0 0 56 14'%3E%3Cpath d='M0 7h56' stroke='%231D4ED8' stroke-opacity='.22'/%3E%3Cpath d='M7 2l5 5-5 5-5-5z' fill='%232563EB'/%3E%3Cpath d='M21 3.5l3.5 3.5-3.5 3.5-3.5-3.5z' fill='%23F59E0B'/%3E%3Cpath d='M35 2l5 5-5 5-5-5z' fill='%237C3AED'/%3E%3Cpath d='M49 3.5l3.5 3.5-3.5 3.5-3.5-3.5z' fill='%230891B2'/%3E%3C/svg%3E");background-repeat:repeat-x;background-position:center;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);animation:fadeUp .7s var(--ease) both .5s}
 @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @media (max-width:900px){.hero-watermark{display:none}}
 @media (max-width:600px){.hero{padding:36px 0 24px}main{padding:0 16px}.hero .lead{font-size:15.5px}}
-/* ---------- Sections ---------- */
 .doc-section{position:relative;margin:54px 0;scroll-margin-top:calc(var(--tv-header-h) + 14px)}
 .doc-section:focus{outline:none}
 .sec-head{position:relative;display:flex;align-items:baseline;gap:10px;margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid var(--line)}
-.sec-head::after{content:"";position:absolute;left:0;bottom:-1px;width:74px;height:2px;border-radius:2px;
-background:linear-gradient(90deg,var(--sec-acc,var(--acc-blue)),transparent)}
-.sec-head::before{content:attr(data-ghost);position:absolute;right:0;top:-46px;z-index:0;
-font:700 108px/1 var(--font-serif);color:transparent;pointer-events:none;user-select:none;
-background:linear-gradient(165deg,var(--sec-acc,var(--acc-blue)),var(--acc-plum));
--webkit-background-clip:text;background-clip:text;opacity:var(--ghost-op)}
+.sec-head::after{content:"";position:absolute;left:0;bottom:-1px;width:74px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--sec-acc,var(--acc-blue)),transparent)}
+.sec-head::before{content:attr(data-ghost);position:absolute;right:0;top:-46px;z-index:0;font:700 108px/1 var(--font-serif);color:transparent;pointer-events:none;user-select:none;background:linear-gradient(165deg,var(--sec-acc,var(--acc-blue)),var(--acc-plum));-webkit-background-clip:text;background-clip:text;opacity:var(--ghost-op)}
 .sec-head h2{position:relative;z-index:1;margin:0;font-size:clamp(20px,2.4vw,25px);font-weight:700;letter-spacing:-.01em;line-height:1.3}
 .h-num{font-family:var(--font-serif);font-weight:700;font-size:1.32em;color:var(--sec-acc,var(--acc-blue));margin-right:2px}
 .h-glyph{display:inline-flex;vertical-align:-3px;margin-right:8px;color:var(--sec-acc,var(--acc-blue))}
 .h-glyph .icon{width:22px;height:22px}
-.sec-anchor{position:relative;z-index:1;margin-left:auto;flex:0 0 auto;width:32px;height:32px;padding:0;border-radius:8px;
-opacity:0;color:var(--muted);transition:opacity .18s ease,transform var(--dur) var(--ease)}
+.sec-anchor{position:relative;z-index:1;margin-left:auto;flex:0 0 auto;width:32px;height:32px;padding:0;border-radius:8px;opacity:0;color:var(--muted);transition:opacity .18s ease,transform var(--dur) var(--ease)}
 .sec-head:hover .sec-anchor,.sec-anchor:focus-visible{opacity:1}
 @media (hover:none){.sec-anchor{opacity:.45}}
 @media (max-width:900px){.sec-head::before{display:none}}
@@ -316,23 +225,14 @@ opacity:0;color:var(--muted);transition:opacity .18s ease,transform var(--dur) v
 .doc-section a:not(.toc-link){text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:.08em}
 .doc-section.rv{opacity:0;transform:translateY(16px)}
 .doc-section.rv-in{opacity:1;transform:none;transition:opacity .55s var(--ease),transform .55s var(--ease)}
-/* ---------- Tables ---------- */
 .table-shell{margin:18px 0}
 .table-container{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--cell-line);border-radius:12px;background:var(--surface)}
 .doc-table{width:100%;border-collapse:separate;border-spacing:0;table-layout:auto;font-size:14.5px;line-height:1.55;background:transparent}
-.doc-table thead th{
-position:static;
-background:var(--th-bg);color:var(--th-ink);text-align:left;vertical-align:middle;
-font-weight:700;font-size:13px;letter-spacing:.02em;padding:11px 14px;
-border-bottom:2px solid var(--line-2);border-right:1px solid var(--cell-line);
-}
+.doc-table thead th{position:static;background:var(--th-bg);color:var(--th-ink);text-align:left;vertical-align:middle;font-weight:700;font-size:13px;letter-spacing:.02em;padding:11px 14px;border-bottom:2px solid var(--line-2);border-right:1px solid var(--cell-line)}
 .doc-table thead th:last-child{border-right:0}
 .doc-table thead th:first-child{border-top-left-radius:11px}
 .doc-table thead th:last-child{border-top-right-radius:11px}
-.doc-table tbody td,.doc-table tbody th{
-padding:11px 14px;vertical-align:top;border-bottom:1px solid var(--cell-line);border-right:1px solid var(--cell-line);
-font-weight:400;text-align:left;word-break:break-word;overflow-wrap:anywhere;
-}
+.doc-table tbody td,.doc-table tbody th{padding:11px 14px;vertical-align:top;border-bottom:1px solid var(--cell-line);border-right:1px solid var(--cell-line);font-weight:400;text-align:left;word-break:break-word;overflow-wrap:anywhere}
 .doc-table tbody th{font-weight:600}
 .doc-table tbody td:last-child,.doc-table tbody th:last-child{border-right:0}
 .doc-table tbody tr:last-child td,.doc-table tbody tr:last-child th{border-bottom:0}
@@ -341,9 +241,7 @@ font-weight:400;text-align:left;word-break:break-word;overflow-wrap:anywhere;
 .doc-table tbody tr:hover :is(td,th){background:var(--row-hover)}
 .doc-table .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .doc-table .idx{color:var(--muted);font-family:var(--font-mono);font-size:12.5px;white-space:nowrap}
-.doc-table.sticky-col tbody :is(td,th):first-child{
-position:sticky;left:0;z-index:2;box-shadow:var(--sticky-shadow);min-width:148px;max-width:190px;
-}
+.doc-table.sticky-col tbody :is(td,th):first-child{position:sticky;left:0;z-index:2;box-shadow:var(--sticky-shadow);min-width:148px;max-width:190px}
 .doc-table.sticky-col thead th:first-child{position:sticky;left:0;top:0;z-index:4;background:var(--th-bg)}
 .doc-table.sticky-col tbody tr:nth-child(odd) :is(td,th):first-child{background:var(--row-odd)}
 .doc-table.sticky-col tbody tr:nth-child(even) :is(td,th):first-child{background:var(--row-even)}
@@ -353,19 +251,12 @@ position:sticky;left:0;z-index:2;box-shadow:var(--sticky-shadow);min-width:148px
 .doc-table thead th{position:sticky;top:var(--tv-header-h);z-index:3;scroll-margin-top:calc(var(--tv-header-h) + 8px)}
 .doc-table.sticky-col thead th:first-child{top:var(--tv-header-h)}
 }
-.tw-520{min-width:520px}.tw-560{min-width:560px}.tw-620{min-width:620px}.tw-680{min-width:680px}.tw-760{min-width:760px}.tw-900{min-width:900px}
+.tw-520{min-width:520px}.tw-560{min-width:560px}.tw-620{min-width:620px}.tw-680{min-width:680px}.tw-760{min-width:760px}
 .table-note{margin:9px 2px 0;font-size:12.5px;color:var(--muted);font-style:italic}
-/* ---------- Per-table toolbar ---------- */
 .table-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 2px 9px}
 .table-toolbar-meta{display:flex;align-items:baseline;gap:9px;min-width:0;flex:1 1 auto;flex-wrap:wrap}
-.table-toolbar-label{
-font-family:var(--font-sans);font-size:13.5px;font-weight:650;line-height:1.35;
-letter-spacing:.005em;color:var(--ink);min-width:0;
-}
-.table-toolbar-label::before{
-content:"";display:inline-block;width:8px;height:8px;border-radius:2px;
-background:var(--sec-acc,var(--acc-blue));margin-right:8px;vertical-align:1px;
-}
+.table-toolbar-label{font-family:var(--font-sans);font-size:13.5px;font-weight:650;line-height:1.35;letter-spacing:.005em;color:var(--ink);min-width:0}
+.table-toolbar-label::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--sec-acc,var(--acc-blue));margin-right:8px;vertical-align:1px}
 .row-count{font:500 11px/1.3 var(--font-mono);color:var(--acc-cyan);white-space:nowrap;flex:0 0 auto}
 .table-toolbar-actions{display:flex;gap:6px;flex:0 0 auto}
 .table-toolbar button{padding:5px 11px;font-size:12.5px;font-weight:600;min-height:30px;border-radius:7px;gap:6px}
@@ -385,9 +276,7 @@ background:var(--sec-acc,var(--acc-blue));margin-right:8px;vertical-align:1px;
 .row-count{display:none}
 .table-toolbar button{padding:5px 9px;font-size:12px}
 }
-/* ---------- Callouts ---------- */
-.callout{display:flex;gap:12px;align-items:flex-start;margin:18px 0;padding:14px 16px;border-radius:12px;
-border:1px solid var(--note-line);border-left-width:4px;background:var(--note-bg);max-width:var(--measure)}
+.callout{display:flex;gap:12px;align-items:flex-start;margin:18px 0;padding:14px 16px;border-radius:12px;border:1px solid var(--note-line);border-left-width:4px;background:var(--note-bg);max-width:var(--measure)}
 .callout .icon{width:19px;height:19px;margin-top:2px;color:var(--note-icon)}
 .callout p{margin:0!important;font-size:14.5px;line-height:1.6}
 .callout strong{color:var(--note-title)}
@@ -401,62 +290,41 @@ border:1px solid var(--note-line);border-left-width:4px;background:var(--note-bg
 .callout.danger .icon{color:var(--danger-icon)}.callout.danger strong{color:var(--danger-title)}
 .callout.success{background:var(--success-bg);border-color:var(--success-line)}
 .callout.success .icon{color:var(--success-icon)}.callout.success strong{color:var(--success-title)}
-/* ---------- Conversation bubbles ---------- */
 .chat-log{display:flex;flex-direction:column;gap:16px;margin:16px 0;max-width:660px}
 .chat-row{display:flex;flex-direction:column;gap:6px}
-.chat-label{
-font-family:var(--font-serif);font-style:italic;font-weight:600;
-font-size:13.5px;line-height:1.3;letter-spacing:.01em;text-transform:none;
-color:var(--muted);
-}
+.chat-label{font-family:var(--font-serif);font-style:italic;font-weight:600;font-size:13.5px;line-height:1.3;letter-spacing:.01em;text-transform:none;color:var(--muted)}
 .bubble{margin:0;padding:12px 16px;border-radius:14px;font-size:15px;line-height:1.6;border:1px solid var(--line)}
 .chat-row.user .bubble{background:var(--info-bg);border-color:var(--info-line);border-top-left-radius:4px}
 .chat-row.system .bubble{background:var(--surface);border-left:4px solid var(--acc-cyan);border-top-left-radius:4px;color:var(--muted)}
-/* ---------- References ---------- */
 .ref-list{list-style:none;margin:16px 0;padding:0;counter-reset:ref;display:flex;flex-direction:column;gap:10px;max-width:var(--measure)}
-.ref-card{counter-increment:ref;position:relative;padding:14px 16px 14px 52px;border:1px solid var(--line);border-radius:12px;background:var(--surface);
-transition:border-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease),transform var(--dur) var(--ease)}
-.ref-card::before{content:counter(ref,decimal-leading-zero);position:absolute;left:14px;top:15px;
-font:700 12px/1 var(--font-mono);color:var(--acc-cyan);background:var(--chip-bg);border:1px solid var(--chip-line);padding:5px 6px;border-radius:7px}
+.ref-card{counter-increment:ref;position:relative;padding:14px 16px 14px 52px;border:1px solid var(--line);border-radius:12px;background:var(--surface);transition:border-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease),transform var(--dur) var(--ease)}
+.ref-card::before{content:counter(ref,decimal-leading-zero);position:absolute;left:14px;top:15px;font:700 12px/1 var(--font-mono);color:var(--acc-cyan);background:var(--chip-bg);border:1px solid var(--chip-line);padding:5px 6px;border-radius:7px}
 .ref-card:hover{border-color:var(--acc-blue-3);box-shadow:0 8px 22px rgba(37,99,235,.10);transform:translateY(-2px)}
 .ref-card a{font-weight:600;font-size:14.5px;display:inline;line-height:1.45}
 .ref-card a .icon{display:inline-block;vertical-align:-3px;width:14px;height:14px;margin-left:5px}
-.ref-domain{display:inline-block;margin-left:8px;font:500 11px/1 var(--font-mono);color:var(--acc-cyan);
-background:var(--chip-bg);border:1px solid var(--chip-line);padding:3px 7px;border-radius:999px;vertical-align:1px}
+.ref-domain{display:inline-block;margin-left:8px;font:500 11px/1 var(--font-mono);color:var(--acc-cyan);background:var(--chip-bg);border:1px solid var(--chip-line);padding:3px 7px;border-radius:999px;vertical-align:1px}
 .ref-card p{margin:6px 0 0!important;font-size:13.5px;color:var(--muted)}
 .ref-card.plain .ref-title{font-weight:600;font-size:14.5px}
-/* ---------- Closing ---------- */
 .closing-panel{border:1px solid var(--success-line);background:var(--success-bg);border-radius:14px;padding:20px 22px;margin-top:6px}
 .closing-panel p{max-width:none}
 .principle{border-left:4px solid var(--acc-emerald);padding:4px 0 4px 14px;font-weight:600;color:var(--success-title)}
 .back-top-link{display:inline-flex;align-items:center;gap:7px;margin:26px 0 8px;font-weight:600;font-size:14px}
 footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 24px 40px;text-align:center;color:var(--muted);font-size:13px}
-/* ---------- Floating back-to-top ---------- */
-#backToTop{position:fixed;bottom:24px;right:24px;z-index:1100;width:46px;height:46px;padding:0;border-radius:50%;
-background:linear-gradient(135deg,var(--acc-blue-2),var(--acc-blue));color:#fff;border:0;
-box-shadow:0 8px 24px rgba(37,99,235,.4);opacity:0;pointer-events:none;transform:translateY(10px);
-transition:opacity .25s var(--ease),transform .25s var(--ease)}
+#backToTop{position:fixed;bottom:24px;right:24px;z-index:1100;width:46px;height:46px;padding:0;border-radius:50%;background:linear-gradient(135deg,var(--acc-blue-2),var(--acc-blue));color:#fff;border:0;box-shadow:0 8px 24px rgba(37,99,235,.4);opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .25s var(--ease),transform .25s var(--ease)}
 #backToTop.show{opacity:1;pointer-events:auto;transform:none}
 #backToTop:hover{transform:translateY(-3px)}
 #backToTop .icon{width:20px;height:20px}
-/* ---------- Toasts ---------- */
 .toast-root{position:fixed;bottom:24px;right:84px;z-index:1300;display:flex;flex-direction:column;gap:8px;align-items:flex-end;pointer-events:none;max-width:min(360px,calc(100vw - 110px))}
-.toast{display:flex;align-items:center;gap:9px;pointer-events:auto;cursor:pointer;
-background:var(--toast-bg);color:var(--toast-ink);padding:10px 14px;border-radius:10px;font-size:13.5px;font-weight:500;
-box-shadow:0 10px 30px rgba(16,27,45,.25);opacity:0;transform:translateY(8px);transition:opacity .2s var(--ease),transform .2s var(--ease)}
+.toast{display:flex;align-items:center;gap:9px;pointer-events:auto;cursor:pointer;background:var(--toast-bg);color:var(--toast-ink);padding:10px 14px;border-radius:10px;font-size:13.5px;font-weight:500;box-shadow:0 10px 30px rgba(16,27,45,.25);opacity:0;transform:translateY(8px);transition:opacity .2s var(--ease),transform .2s var(--ease)}
 .toast.on{opacity:1;transform:none}
 .toast .icon{width:16px;height:16px}
 .toast.success .icon{color:#34D399}.toast.warn .icon{color:#FBBF24}.toast.info .icon{color:#93C5FD}
 @media (max-width:600px){.toast-root{right:16px;bottom:82px}}
-/* ---------- Copy fallback modal ---------- */
 .copy-modal{position:fixed;inset:0;z-index:1400;background:var(--scrim);display:flex;align-items:center;justify-content:center;padding:20px}
-.copy-panel{background:var(--overlay);color:var(--ink);border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.35);
-width:min(92vw,860px);max-height:82vh;display:flex;flex-direction:column;gap:10px;padding:16px}
+.copy-panel{background:var(--overlay);color:var(--ink);border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.35);width:min(92vw,860px);max-height:82vh;display:flex;flex-direction:column;gap:10px;padding:16px}
 .copy-panel header{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.copy-panel textarea{width:100%;height:320px;resize:vertical;font-family:var(--font-mono);font-size:12.5px;line-height:1.55;
-background:var(--surface-2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px}
+.copy-panel textarea{width:100%;height:320px;resize:vertical;font-family:var(--font-mono);font-size:12.5px;line-height:1.55;background:var(--surface-2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px}
 .copy-panel .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
-/* ---------- Motion & print ---------- */
 @media (prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
 *,::before,::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
@@ -466,8 +334,7 @@ html{scroll-behavior:auto}
 @media print{
 :root{color-scheme:light}
 body{background:#fff;color:#000;font-size:12px}
-.bg-mesh,.bg-grain,#stickyMainHeader,.hero-actions,.hero-quicklinks,.hero-watermark,.tenun-band,
-#backToTop,.toast-root,.copy-modal,.sec-anchor,.skip-link,.table-toolbar{display:none!important}
+.bg-mesh,.bg-grain,#stickyMainHeader,.hero-actions,.hero-quicklinks,.hero-watermark,.tenun-band,#backToTop,.toast-root,.copy-modal,.sec-anchor,.skip-link,.table-toolbar{display:none!important}
 .doc-section{margin:22px 0;break-inside:auto}
 .sec-head::before,.sec-head::after{display:none}
 .table-container{overflow:visible!important;border-color:#999}
@@ -483,669 +350,35 @@ a{color:#000!important}
 .hero{padding:10px 0}
 .doc-section.rv{opacity:1!important;transform:none!important}
 }
-/* ---------- Mathematical notation (MathJax 3) ---------- */
 .doc-section mjx-container,.bubble mjx-container,.callout mjx-container,.table-shell mjx-container{color:inherit;max-width:100%}
 .doc-section mjx-container[jax="CHTML"],.bubble mjx-container[jax="CHTML"],.callout mjx-container[jax="CHTML"],.table-shell mjx-container[jax="CHTML"]{font-size:1.02em}
-mjx-container[display="true"]{
-display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;
-padding:.72em .9em;margin:1em 0;
-border:1px solid var(--line);border-left:4px solid var(--acc-blue);
-border-radius:12px;background:var(--surface);
-text-align:left!important;-webkit-overflow-scrolling:touch;
-}
+mjx-container[display="true"]{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:.72em .9em;margin:1em 0;border:1px solid var(--line);border-left:4px solid var(--acc-blue);border-radius:12px;background:var(--surface);text-align:left!important;-webkit-overflow-scrolling:touch}
 mjx-container:not([display="true"]){display:inline-block;vertical-align:-0.08em;max-width:100%}
 .doc-section p mjx-container:not([display="true"]),.doc-section li mjx-container:not([display="true"]){margin:0 .06em}
 .doc-table mjx-container[display="true"]{margin:.45em 0;padding:.45em .55em;border-radius:8px}
 .math-render-fallback .doc-section,.math-render-fallback .bubble,.math-render-fallback .callout{overflow-wrap:anywhere}
-@media (max-width:600px){
-mjx-container[display="true"]{padding:.55em .6em;margin:.75em 0;font-size:.94em}
-}
-@media print{
-mjx-container[display="true"]{overflow:visible!important;border-color:#bbb!important;background:#fff!important;color:#000!important;break-inside:avoid}
-}
+@media (max-width:600px){mjx-container[display="true"]{padding:.55em .6em;margin:.75em 0;font-size:.94em}}
+@media print{mjx-container[display="true"]{overflow:visible!important;border-color:#bbb!important;background:#fff!important;color:#000!important;break-inside:avoid}}
 #mainContent mjx-container{color:inherit}
-#mainContent mjx-container[display="true"]{
-display:block;box-sizing:border-box;max-width:100%;
-overflow-x:auto;overflow-y:hidden;
-padding:.7em .85em;margin:.9em 0;
-border:1px solid var(--line);border-left:4px solid var(--acc-blue);
-border-radius:11px;background:var(--surface);
-text-align:left!important;-webkit-overflow-scrolling:touch;
-}
+#mainContent mjx-container[display="true"]{display:block;box-sizing:border-box;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:.7em .85em;margin:.9em 0;border:1px solid var(--line);border-left:4px solid var(--acc-blue);border-radius:11px;background:var(--surface);text-align:left!important;-webkit-overflow-scrolling:touch}
 #mainContent mjx-container:not([display="true"]){display:inline-block;max-width:100%;vertical-align:-0.08em}
 #mainContent li mjx-container:not([display="true"]),#mainContent p mjx-container:not([display="true"]){margin-inline:.08em}
 #mainContent mjx-container mjx-math{color:inherit}
 .math-render-fallback #mainContent{overflow-wrap:anywhere}
-@media (max-width:600px){
-#mainContent mjx-container[display="true"]{padding:.5em .55em;margin:.7em 0;font-size:.92em}
-}
-@media print{
-#mainContent mjx-container[display="true"]{overflow:visible!important;background:#fff!important;color:#000!important;border-color:#bbb!important;break-inside:avoid}
-}
-/* ==========================================================================
-   PAGE-LOCAL FIX — mobile right-side gap (diagnosis vs Chat_0004 / Chat_0005)
-   --------------------------------------------------------------------------
-   Why 0006 showed blank space on the right in mobile view while the
-   benchmarks did not:
-   1) The benchmarks keep EVERY wide child inside a scroll/clip boundary:
-      tables (min-width 520–760px) live in .table-container{overflow-x:auto},
-      the pill nav in #tocBar{overflow-x:auto}, and body{overflow-x:clip}
-      clips the decorative overflow (.hero-watermark right:-30px, ghost
-      numerals). The broken 0006 markup let wide content escape those
-      boundaries, so the layout viewport grew wider than the device —
-      rendering as an empty band on the right.
-   2) The opening bubble contains one unbreakable 74-character URL
-      (https://adiskurniawan.github.io/...Chat_0004.html). .bubble has no
-      overflow-wrap in the shared CSS, so on a 360px phone that single
-      token is ~550px wide and pushes the page open. `overflow-x:clip`
-      alone is not a safe net: it is unsupported on older mobile browsers
-      (Safari < 16), where the declaration is dropped entirely.
-   Fix applied below (shared stylesheet untouched):
-   - root-level clip WITH an `overflow-x:hidden` fallback for old engines
-     (hidden on <html> propagates to the viewport and keeps sticky working);
-   - overflow-wrap:anywhere on prose/bubbles so long URLs wrap instead of
-     widening the page (also lets flex items shrink: min-content becomes
-     the longest character, not the longest token);
-   - min-width:0 on main + wrap on hero quicklinks for 320px devices.
-   ========================================================================== */
+@media (max-width:600px){#mainContent mjx-container[display="true"]{padding:.5em .55em;margin:.7em 0;font-size:.92em}}
+@media print{#mainContent mjx-container[display="true"]{overflow:visible!important;background:#fff!important;color:#000!important;border-color:#bbb!important;break-inside:avoid}}
+/* Page-scoped containment hardening (disclosed deviation) */
 html{overflow-x:hidden;overflow-x:clip}
-body{overflow-x:clip}
-main{min-width:0}
-.bubble,.doc-section p,.doc-section li,.callout p,.ref-card p,.ref-card a,
-.table-toolbar-label,.meta-badges li,.math-plain{overflow-wrap:anywhere}
-.hero-quicklinks{flex-wrap:wrap}
-/* ---------- Page-local: graceful math fallback ---------- */
-.math-plain{display:none;font-family:var(--font-mono);font-size:14px}
-.math-render-fallback .math-tex{display:none}
-.math-render-fallback .math-plain{display:block;padding:.7em .85em;margin:.9em 0;border:1px solid var(--line);border-left:4px solid var(--acc-blue);border-radius:11px;background:var(--surface)}
-</style>
-</head>
-<body>
-
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
-<symbol id="i-book" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></symbol>
-<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></symbol>
-<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
-<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
-<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
-<symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
-<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
-<symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></symbol>
-<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
-<symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
-<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
-<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
-<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></symbol>
-<symbol id="i-ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></symbol>
-<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
-<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
-<symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
-<symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></symbol>
-<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></symbol>
-<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/></symbol>
-<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
-<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></symbol>
-<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></symbol>
-<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3"/><path d="M1 14h6M9 8h6M17 16h6"/></symbol>
-<symbol id="i-calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8"/><path d="M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></symbol>
-<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
-<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
-<symbol id="i-percent" viewBox="0 0 24 24"><path d="M19 5L5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></symbol>
-<symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 22V4"/><path d="M4 4c3-2 6 2 9 0s5-1 7 0v10c-2-1-4-2-7 0s-6-2-9 0"/></symbol>
-<symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 7l7-4 7 4"/><path d="M5 7l-3 7a3.5 3.5 0 0 0 6 0z"/><path d="M19 7l-3 7a3.5 3.5 0 0 0 6 0z"/><path d="M8 21h8"/></symbol>
-</svg>
-
-<div class="bg-mesh" aria-hidden="true"></div>
-<div class="bg-grain" aria-hidden="true"></div>
-<a class="skip-link" href="#mainContent">Skip to content</a>
-<span class="anchor-point" id="top" aria-hidden="true"></span>
-<span class="anchor-point" id="daftar-isi" aria-hidden="true"></span>
-
-<header id="stickyMainHeader">
-<div class="toc-header-inner">
-<div class="toc-toprow">
-<a class="toc-brand" href="#daftar-isi" title="Back to contents">
-<svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>
-<span class="toc-brand-text"><strong>Contents</strong><span>Chat 0006 • 15 sections</span></span>
-</a>
-<div class="tv-search-wrap" id="searchWrap">
-<svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
-<input id="searchBox" type="search" placeholder="Search tables…" autocomplete="off" spellcheck="false" aria-label="Search tables">
-<span id="searchCount" class="search-count" hidden></span>
-<button id="searchClear" type="button" hidden aria-label="Clear search"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
-<kbd class="search-kbd" aria-hidden="true">/</kbd>
-</div>
-<button id="modeBtn" class="theme-btn" type="button" aria-pressed="false" title="Switch to dark theme">
-<svg class="icon" aria-hidden="true"><use id="modeIcon" href="#i-moon"/></svg><span>Theme</span>
-</button>
-</div>
-<div class="toc-scroll-wrap">
-<div class="toc-fade left" aria-hidden="true"></div>
-<nav id="tocBar" aria-label="Table of contents">
-<ul>
-<li style="--i:0"><a class="toc-link" href="#awal-percakapan"><span class="toc-num">0</span>Awal Percakapan</a></li>
-<li style="--i:1"><a class="toc-link" href="#pengertian-tujuan"><span class="toc-num">1</span>Pengertian &amp; Tujuan</a></li>
-<li style="--i:2"><a class="toc-link" href="#komponen-biaya-staf"><span class="toc-num">2</span>Komponen Biaya Staf</a></li>
-<li style="--i:3"><a class="toc-link" href="#klasifikasi-biaya-staf"><span class="toc-num">3</span>Klasifikasi Biaya</a></li>
-<li style="--i:4"><a class="toc-link" href="#metode-alokasi"><span class="toc-num">4</span>Metode Alokasi</a></li>
-<li style="--i:5"><a class="toc-link" href="#contoh-perhitungan"><span class="toc-num">5</span>Contoh Perhitungan</a></li>
-<li style="--i:6"><a class="toc-link" href="#timesheet"><span class="toc-num">6</span>Timesheet</a></li>
-<li style="--i:7"><a class="toc-link" href="#aturan-donor"><span class="toc-num">7</span>Aturan Donor</a></li>
-<li style="--i:8"><a class="toc-link" href="#pajak-akuntansi"><span class="toc-num">8</span>Pajak &amp; Akuntansi</a></li>
-<li style="--i:9"><a class="toc-link" href="#jurnal-ilustratif"><span class="toc-num">9</span>Jurnal Ilustratif</a></li>
-<li style="--i:10"><a class="toc-link" href="#kebijakan-cap"><span class="toc-num">10</span>Kebijakan (CAP)</a></li>
-<li style="--i:11"><a class="toc-link" href="#rekonsiliasi-kontrol"><span class="toc-num">11</span>Rekonsiliasi &amp; Kontrol</a></li>
-<li style="--i:12"><a class="toc-link" href="#kesalahan-umum"><span class="toc-num">12</span>Kesalahan Umum</a></li>
-<li style="--i:13"><a class="toc-link" href="#ringkasan-implementasi"><span class="toc-num">13</span>Ringkasan</a></li>
-<li style="--i:14"><a class="toc-link" href="#referensi"><span class="toc-num">14</span>Referensi</a></li>
-</ul>
-</nav>
-<div class="toc-fade right" aria-hidden="true"></div>
-</div>
-</div>
-<div class="toc-progress" aria-hidden="true"><span id="tocProgressFill"></span></div>
-</header>
-
-<main id="mainContent">
-
-<section class="hero">
-<p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Panduan NGO • Indonesia</p>
-<h1>Alokasi Biaya Staf (Staff Cost Allocation)</h1>
-<p class="lead">Panduan praktis mengenai konsep, komponen biaya, metode alokasi, timesheet, kepatuhan donor, pajak dan akuntansi, jurnal, pengendalian internal, hingga audit atas biaya staf yang dibebankan ke proyek, hibah, dan cost centre.</p>
-<ul class="meta-badges">
-<li><svg class="icon" aria-hidden="true"><use href="#i-cal"/></svg>Tanggal referensi: 5 Desember 2026</li>
-<li><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Bahasa: Indonesia</li>
-<li><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>Cakupan: NGO / yayasan / organisasi nirlaba dengan pendanaan multi-donor</li>
-</ul>
-<div class="hero-actions">
-<button id="printBtn" class="btn-primary" type="button"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg><span>Print / Save as PDF</span></button>
-<button id="copyTextBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy text</span></button>
-</div>
-<div class="hero-quicklinks">
-<a href="#daftar-isi"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>Daftar isi</a>
-<a href="#referensi"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>Lihat referensi</a>
-</div>
-<div class="hero-watermark" aria-hidden="true">§</div>
-<div class="tenun-band" aria-hidden="true"></div>
-</section>
-
-<!-- ================= 0. Awal Percakapan ================= -->
-<section class="doc-section" id="awal-percakapan" style="--sec-acc:var(--acc-blue)">
-<div class="sec-head" data-ghost="00">
-<h2><span class="h-num">0.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></span>Awal Percakapan</h2>
-<button class="sec-anchor" type="button" data-anchor="awal-percakapan" title="Copy section link" aria-label="Copy link to section 0"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
-</div>
-<div class="chat-log">
-<div class="chat-row user">
-<span class="chat-label">Pertanyaan pertama:</span>
-<div class="bubble">Explain about Staff cost allocation comprehensively. Example of explanation: <a href="https://adiskurniawan.github.io/ChapterSummaries_2.0/summaries/Chat_0004.html" target="_blank" rel="noopener">https://adiskurniawan.github.io/ChapterSummaries_2.0/summaries/Chat_0004.html</a> — Don't ask questions at the end of the response.</div>
-</div>
-<div class="chat-row system">
-<span class="chat-label">Catatan penyusunan dokumen:</span>
-<div class="bubble">Jawaban asisten atas pertanyaan ini direproduksi lengkap dan verbatim pada bagian 1–14 di bawah, dengan judul, tabel, angka, dan penanda sitasi [[…]] apa adanya. Bagian meta-konten (pertukaran lanjutan) dihapus atas permintaan pengguna pada rev 2; rinciannya dicatat dalam komentar HTML dan laporan revisi.</div>
-</div>
-</div>
-</section>
-
-<!-- ================= 1. Pengertian & Tujuan ================= -->
-<section class="doc-section" id="pengertian-tujuan" style="--sec-acc:var(--acc-blue)">
-<div class="sec-head" data-ghost="01">
-<h2><span class="h-num">1.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></span>Pengertian dan Tujuan</h2>
-<button class="sec-anchor" type="button" data-anchor="pengertian-tujuan" title="Copy section link" aria-label="Copy link to section 1"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
-</div>
-<p><strong>Staff cost allocation</strong> adalah proses membebankan biaya pegawai (gaji, tunjangan, kontribusi BPJS pemberi kerja, THR, dan imbalan kerja lain) ke objek biaya yang tepat: proyek/hibah, program, kegiatan, cost centre, atau dana unrestricted — berdasarkan porsi kerja yang benar-benar diberikan staf untuk objek tersebut.</p>
-<p>Tujuannya:</p>
-<div class="table-shell">
-<div class="table-container">
-<table class="doc-table tw-560" data-caption="Tujuan alokasi biaya staf" aria-label="Tujuan alokasi biaya staf">
-<thead><tr><th scope="col">No.</th><th scope="col">Tujuan</th><th scope="col">Penjelasan</th></tr></thead>
-<tbody>
-<tr><td class="idx">1</td><td><strong>Akurasi biaya program</strong></td><td>Laporan donor mencerminkan biaya staf yang sebenarnya dipakai program.</td></tr>
-<tr><td class="idx">2</td><td><strong>Kepatuhan donor</strong></td><td>Biaya hanya boleh dibebankan sebesar porsi kerja untuk hibah tersebut (allocable).</td></tr>
-<tr><td class="idx">3</td><td><strong>Mencegah double charging</strong></td><td>Satu rupiah biaya gaji tidak boleh ditagih ke dua sumber dana.</td></tr>
-<tr><td class="idx">4</td><td><strong>Cost recovery</strong></td><td>NGO memulihkan biaya staf pendukung secara wajar melalui alokasi atau indirect cost.</td></tr>
-<tr><td class="idx">5</td><td><strong>Keputusan manajemen</strong></td><td>Harga proposal, budgeting, dan analisis efisiensi berbasis biaya penuh (full cost).</td></tr>
-<tr><td class="idx">6</td><td><strong>Audit trail</strong></td><td>Setiap angka di laporan keuangan donor dapat ditelusuri ke payroll dan bukti waktu kerja.</td></tr>
-</tbody>
-</table>
-</div>
-</div>
-<div class="callout success">
-<svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
-<p><strong>Prinsip kunci:</strong> total alokasi satu staf harus = 100% biaya pemberi kerja staf tersebut — tidak lebih, tidak kurang. Kelebihan &gt;100% berarti double charging; kekurangan berarti ada biaya yang "menganggur" tanpa sumber pendanaan.</p>
-</div>
-</section>
-
-<!-- ================= 2. Komponen Biaya Staf ================= -->
-<section class="doc-section" id="komponen-biaya-staf" style="--sec-acc:var(--acc-cyan)">
-<div class="sec-head" data-ghost="02">
-<h2><span class="h-num">2.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span>Komponen Biaya Staf (Full Employer Cost)</h2>
-<button class="sec-anchor" type="button" data-anchor="komponen-biaya-staf" title="Copy section link" aria-label="Copy link to section 2"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
-</div>
-<p>Yang dialokasikan bukan hanya gaji yang diterima staf, tetapi <strong>total biaya pemberi kerja</strong>:</p>
-<div class="table-shell">
-<div class="table-container">
-<table class="doc-table tw-680" data-caption="Komponen full employer cost" aria-label="Komponen biaya staf — full employer cost">
-<thead><tr><th scope="col">Komponen</th><th scope="col">Contoh / tarif ilustratif</th><th scope="col">Perlakuan alokasi</th></tr></thead>
-<tbody>
-<tr><td><strong>Gaji pokok</strong></td><td class="num">Rp8.000.000/bulan</td><td>Komponen utama.</td></tr>
-<tr><td><strong>Tunjangan tetap</strong></td><td class="num">Rp2.000.000 (jabatan, kemahalan)</td><td>Ikut dialokasikan; juga dasar iuran BPJS.</td></tr>
-<tr><td><strong>Tunjangan tidak tetap</strong></td><td>Transport/makan berbasis kehadiran</td><td>Dialokasikan mengikuti pola kerja.</td></tr>
-<tr><td><strong>THR keagamaan</strong></td><td>1 bulan upah/tahun (masa kerja ≥12 bulan), proporsional bila &lt;12 bulan</td><td>Diakru 1/12 per bulan agar tidak membebani satu donor di bulan pembayaran.</td></tr>
-<tr><td><strong>BPJS Kesehatan — pemberi kerja</strong></td><td>4% (batas upah Rp12 juta)</td><td>Biaya pemberi kerja; dialokasikan.</td></tr>
-<tr><td><strong>BPJS JHT — pemberi kerja</strong></td><td>3,7%</td><td>Dialokasikan.</td></tr>
-<tr><td><strong>BPJS JP — pemberi kerja</strong></td><td>2% (batas upah ditetapkan tahunan)</td><td>Dialokasikan.</td></tr>
-<tr><td><strong>BPJS JKK — pemberi kerja</strong></td><td>0,24%–1,74% sesuai kelas risiko</td><td>Dialokasikan.</td></tr>
-<tr><td><strong>BPJS JKM — pemberi kerja</strong></td><td>0,3%</td><td>Dialokasikan.</td></tr>
-<tr><td><strong>Lembur, bonus, insentif</strong></td><td>Sesuai kebijakan penggajian</td><td>Sering dibatasi donor; periksa grant agreement.</td></tr>
-<tr><td><strong>Provisi pesangon / imbalan pasca-kerja</strong></td><td>PSAK 219</td><td>Banyak donor tidak mendanai; bebankan ke dana unrestricted/cadangan.</td></tr>
-<tr><td><strong>Potongan pegawai (PPh 21, BPJS bagian pegawai)</strong></td><td>1% Kesehatan, 2% JHT, 1% JP, PPh 21</td><td><strong>Bukan biaya tambahan</strong> — sudah bagian dari gaji bruto; hanya mengurangi pembayaran neto.</td></tr>
-<tr><td><strong>Tunjangan pajak (metode gross-up)</strong></td><td>Sesuai kebijakan</td><td>Menjadi biaya pemberi kerja; ikut dialokasikan.</td></tr>
-</tbody>
-</table>
-</div>
-</div>
-<div class="callout warn">
-<svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
-<p><strong>Catatan klasifikasi:</strong> fee konsultan perorangan bukan staff cost — itu professional fee dengan dokumen, pajak (umumnya diuji PPh 21 Bukan Pegawai), dan kontrol berbeda. Jangan mencampur staf (hubungan kerja) dan konsultan dalam satu garis "personnel" tanpa pemisahan yang jelas.</p>
-</div>
-</section>
-
-<!-- ================= 3. Klasifikasi ================= -->
-<section class="doc-section" id="klasifikasi-biaya-staf" style="--sec-acc:var(--acc-plum)">
-<div class="sec-head" data-ghost="03">
-<h2><span class="h-num">3.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></span>Klasifikasi Biaya Staf: Direct, Shared, Indirect</h2>
-<button class="sec-anchor" type="button" data-anchor="klasifikasi-biaya-staf" title="Copy section link" aria-label="Copy link to section 3"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
-</div>
-<div class="table-shell">
-<div class="table-container">
-<table class="doc-table tw-680" data-caption="Klasifikasi direct, shared, indirect" aria-label="Klasifikasi biaya staf: direct, shared, indirect">
-<thead><tr><th scope="col">Kategori</th><th scope="col">Contoh</th><th scope="col">Cara pembebanan</th></tr></thead>
-<tbody>
-<tr><td><strong>Direct staff</strong></td><td>Project Officer yang 100% bekerja untuk Hibah A</td><td>Direct charge 100% ke Hibah A.</td></tr>
-<tr><td><strong>Shared / split-funded staff</strong></td><td>Program Manager untuk 3 hibah; M&amp;E Officer lintas proyek</td><td>Dialokasikan berdasarkan waktu kerja atau driver lain (timesheet / LOE).</td></tr>
-<tr><td><strong>Support staff (bisa direct atau indirect)</strong></td><td>Finance, HR, IT, procurement</td><td>Tergantung kebijakan: dialokasikan langsung sebagai direct support cost, ATAU dikumpulkan dalam pool indirect/overhead — <strong>tidak boleh keduanya</strong>.</td></tr>
-<tr><td><strong>Management / governance</strong></td><td>Direktur Eksekutif, pengurus yayasan</td><td>Umumnya indirect/overhead; porsi kerja program tertentu dapat direct bila terdokumentasi dan diizinkan donor.</td></tr>
-<tr><td><strong>Idle time / cuti / pelatihan umum</strong></td><td>Cuti tahunan, rapat umum organisasi</td><td>Dibebankan proporsional mengikuti alokasi kerja produktif, atau ke overhead, sesuai kebijakan konsisten.</td></tr>
-</tbody>
-</table>
-</div>
-</div>
-<div class="callout info">
-<svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
-<p><strong>Konsistensi adalah kewajiban:</strong> biaya yang incurred untuk tujuan yang sama harus diperlakukan sama (direct vs indirect) di semua hibah — ini prinsip consistent treatment dalam 2 CFR 200.403 dan 200.412, dan praktik baik untuk semua donor.</p>
-</div>
-</section>
-
-<!-- ================= 4. Metode Alokasi ================= -->
-<section class="doc-section" id="metode-alokasi" style="--sec-acc:var(--acc-amber)">
-<div class="sec-head" data-ghost="04">
-<h2><span class="h-num">4.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg></span>Metode Alokasi</h2>
-<button class="sec-anchor" type="button" data-anchor="metode-alokasi" title="Copy section link" aria-label="Copy link to section 4"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
-</div>
-<div class="table-shell">
-<div class="table-container">
-<table class="doc-table tw-760" data-caption="Perbandingan metode alokasi" aria-label="Perbandingan metode alokasi biaya staf">
-<thead><tr><th scope="col">Metode</th><th scope="col">Basis</th><th scope="col">Cocok untuk</th><th scope="col">Kelemahan</th></tr></thead>
-<tbody>
-<tr><td><strong>Direct charge 100%</strong></td><td>Penugasan eksklusif</td><td>Staf yang didedikasikan penuh ke satu hibah</td><td>Perlu bukti dedikasi (kontrak/surat penugasan).</td></tr>
-<tr><td><strong>Timesheet / time recording</strong></td><td>Jam/hari aktual per proyek</td><td>Shared staff, donor yang mensyaratkan bukti aktual</td><td>Beban administrasi; harus disiplin dan tepat waktu.</td></tr>
-<tr><td><strong>LOE % tetap (budget-based)</strong></td><td>Persentase level of effort yang disetujui di budget</td><td>Pola kerja stabil dan dapat diprediksi</td><td>Harus direview berkala terhadap aktual; estimasi saja tidak cukup untuk donor tertentu.</td></tr>
-<tr><td><strong>Cost driver</strong></td><td>Jumlah transaksi, staf yang dilayani, beneficiary, jurnal yang diproses</td><td>Staf pendukung (finance, HR, IT)</td><td>Driver harus adil, terukur, dan didokumentasikan.</td></tr>
-<tr><td><strong>Prorata gaji / proporsi pendanaan</strong></td><td>Rasio nilai hibah atau porsi gaji di budget</td><td>Praktik sederhana pada NGO kecil</td><td>Paling lemah secara audit; hindari untuk donor ketat.</td></tr>
-<tr><td><strong>Daily/hourly rate</strong></td><td>Biaya tahunan ÷ hari kerja standar</td><td>Skema unit cost donor (mis. EU)</td><td>Harus mengikuti formula donor, bukan formula sendiri.</td></tr>
-</tbody>
-</table>
-</div>
-</div>
-<h3>Penjelasan singkat</h3>
-<h4>a. Timesheet (paling kuat secara audit)</h4>
-<p>Staf mencatat waktu aktual per proyek per hari/minggu; biaya dialokasikan = tarif × waktu tercatat. Untuk hibah pemerintah AS, pembebanan gaji harus berbasis catatan yang akurat mencerminkan pekerjaan yang dilakukan — estimasi budget saja tidak memenuhi standar dokumentasi 2 CFR 200.430 <a href="https://ecfr.gov" target="_blank" rel="noopener">[[1]]</a>.</p>
-<h4>b. LOE tetap + review</h4>
-<p>Persentase disepakati dalam grant budget (mis. Program Manager: A 50%, B 30%, umum 20%), payroll dialokasikan otomatis tiap bulan, lalu direview triwulanan terhadap kondisi aktual; perubahan signifikan direalisasi melalui revisi budget/realokasi dengan persetujuan donor bila disyaratkan.</p>
-<h4>c. Cost driver untuk shared support</h4>
-<p>Contoh: biaya Finance Manager dialokasikan ke hibah berdasarkan jumlah transaksi yang diproses per hibah. Driver harus masuk akal (cause-and-effect atau benefits received), bukan sekadar "siapa yang masih punya sisa budget".</p>
-<h4>d. Daily rate gaya EU</h4>
-<p>Horizon Europe menghitung biaya personel per orang: daily rate = biaya personel tahunan ÷ 215 hari, dikalikan hari yang dideklarasikan untuk proyek; maksimum 215 day-equivalents per orang per tahun lintas semua hibah EU untuk mencegah double funding <a href="https://www.ffg.at/en/europe/heu/legal-financial/theme_eligible-costs" target="_blank" rel="noopener">[[32]]</a>.</p>
-</section>
-
-<!-- ================= 5. Contoh Perhitungan ================= -->
-<section class="doc-section" id="contoh-perhitungan" style="--sec-acc:var(--acc-emerald)">
-<div class="sec-head" data-ghost="05">
-<h2><span class="h-num">5.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-calc"/></svg></span>Contoh Perhitungan Lengkap</h2>
-<button class="sec-anchor" type="button" data-anchor="contoh-perhitungan" title="Copy section link" aria-label="Copy link to section 5"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
-</div>
-<p>
-<span class="math-tex">\[ \text{Alokasi}_i \;=\; \text{Biaya pemberi kerja penuh} \times \text{Porsi}_i, \qquad \sum_i \text{Porsi}_i = 100\% \]</span>
-<span class="math-plain" data-no-math>Alokasiᵢ = Biaya pemberi kerja penuh × Porsiᵢ&nbsp;&nbsp;;&nbsp;&nbsp;Σ Porsiᵢ = 100%</span>
-</p>
-<h3>5.1 Menghitung full employer cost</h3>
-<p>Staf dengan gaji pokok Rp8.000.000 + tunjangan tetap Rp2.000.000 (dasar BPJS Rp10.000.000, di bawah batas upah JP dan Kesehatan; JKK kelas risiko terendah):</p>
-<div class="table-shell">
-<div class="table-container">
-<table class="doc-table tw-560" data-caption="Perhitungan full employer cost" aria-label="Contoh perhitungan full employer cost bulanan">
-<thead><tr><th scope="col">Komponen</th><th scope="col">Perhitungan</th><th scope="col">Jumlah (Rp)</th></tr></thead>
-<tbody>
-<tr><td>Gaji + tunjangan tetap</td><td>—</td><td class="num">10.000.000</td></tr>
-<tr><td>BPJS Kesehatan (pemberi kerja)</td><td>4% × 10 jt</td><td class="num">400.000</td></tr>
-<tr><td>JHT (pemberi kerja)</td><td>3,7% × 10 jt</td><td class="num">370.000</td></tr>
-<tr><td>JP (pemberi kerja)</td><td>2% × 10 jt</td><td class="num">200.000</td></tr>
-<tr><td>JKK (pemberi kerja)</td><td>0,24% × 10 jt</td><td class="num">24.000</td></tr>
-<tr><td>JKM (pemberi kerja)</td><td>0,3% × 10 jt</td><td class="num">30.000</td></tr>
-<tr><td>Akrual THR</td><td>10 jt ÷ 12</td><td class="num">833.333</td></tr>
-<tr><td><strong>Total biaya pemberi kerja/bulan</strong></td><td>—</td><td class="num"><strong>11.857.333</strong></td></tr>
-</tbody>
-</table>
-</div>
-</div>
-<h3>5.2 Alokasi metode LOE (50% / 30% / 20%)</h3>
-<div class="table-shell">
-<div class="table-container">
-<table class="doc-table tw-520" data-caption="Alokasi LOE 50/30/20" aria-label="Alokasi metode LOE 50/30/20">
-<thead><tr><th scope="col">Objek biaya</th><th scope="col">LOE</th><th scope="col">Alokasi (Rp)</th></tr></thead>
-<tbody>
-<tr><td>Hibah A — Program Kesehatan</td><td class="num">50%</td><td class="num">5.928.667</td></tr>
-<tr><td>Hibah B — Program Pendidikan</td><td class="num">30%</td><td class="num">3.557.200</td></tr>
-<tr><td>Umum/fundraising (unrestricted)</td><td class="num">20%</td><td class="num">2.371.466</td></tr>
-<tr><td><strong>Total</strong></td><td class="num"><strong>100%</strong></td><td class="num"><strong>11.857.333</strong></td></tr>
-</tbody>
-</table>
-</div>
-</div>
-<h3>5.3 Alokasi metode timesheet</h3>
-<p>Staf lain, total biaya pemberi kerja Rp15.000.000/bulan, 20 hari kerja → daily rate internal Rp750.000:</p>
-<div class="table-shell">
-<div class="table-container">
-<table class="doc-table tw-520" data-caption="Alokasi timesheet harian" aria-label="Alokasi metode timesheet berdasarkan hari aktual">
-<thead><tr><th scope="col">Aktivitas (timesheet bulan berjalan)</th><th scope="col">Hari</th><th scope="col">Alokasi (Rp)</th></tr></thead>
-<tbody>
-<tr><td>Hibah A</td><td class="num">10</td><td class="num">7.500.000</td></tr>
-<tr><td>Hibah B</td><td class="num">5</td><td class="num">3.750.000</td></tr>
-<tr><td>Administrasi umum</td><td class="num">5</td><td class="num">3.750.000</td></tr>
-<tr><td><strong>Total</strong></td><td class="num"><strong>20</strong></td><td class="num"><strong>15.000.000</strong></td></tr>
-</tbody>
-</table>
-</div>
-</div>
-<p class="muted">Cuti/hari libur diperlakukan sesuai kebijakan (mis. di-load proporsional ke hari produktif), konsisten sepanjang tahun.</p>
-<h3>5.4 Alokasi shared staff dengan cost driver</h3>
-<p>Finance Manager, total biaya Rp20.000.000/bulan, driver = jumlah transaksi per hibah:</p>
-<div class="table-shell">
-<div class="table-container">
-<table class="doc-table tw-560" data-caption="Alokasi driver transaksi" aria-label="Alokasi shared staff dengan cost driver jumlah transaksi">
-<thead><tr><th scope="col">Hibah</th><th scope="col">Transaksi</th><th scope="col">Proporsi</th><th scope="col">Alokasi (Rp)</th></tr></thead>
-<tbody>
-<tr><td>A</td><td class="num">500</td><td class="num">50%</td><td class="num">10.000.000</td></tr>
-<tr><td>B</td><td class="num">300</td><td class="num">30%</td><td class="num">6.000.000</td></tr>
-<tr><td>C</td><td class="num">200</td><td class="num">20%</td><td class="num">4.000.000</td></tr>
-<tr><td><strong>Total</strong></td><td class="num"><strong>1.000</strong></td><td class="num"><strong>100%</strong></td><td class="num"><strong>20.000.000</strong></td></tr>
-</tbody>
-</table>
-</div>
-</div>
-<p>Metode, driver, dan sumber datanya harus tertulis dalam kebijakan alokasi dan diterapkan konsisten.</p>
-</section>
-
-<!-- ================= 6. Timesheet ================= -->
-<section class="doc-section" id="timesheet" style="--sec-acc:var(--acc-blue)">
-<div class="sec-head" data-ghost="06">
-<h2><span class="h-num">6.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span>Timesheet: Persyaratan dan Format</h2>
-<button class="sec-anchor" type="button" data-anchor="timesheet" title="Copy section link" aria-label="Copy link to section 6"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
-</div>
-<p>Persyaratan minimum timesheet yang tahan audit:</p>
-<ul>
-<li>Mencakup <strong>seluruh waktu yang dibayar</strong> (semua proyek + administrasi + cuti), total 100% — bukan hanya jam yang ditagih donor.</li>
-<li>Diisi periodik (harian/mingguan) dan diselesaikan tepat waktu, bukan direkonstruksi menjelang audit.</li>
-<li>Ditandatangani staf dan disetujui atasan yang mengetahui pekerjaan staf.</li>
-<li>Konsisten dengan payroll: total biaya teralokasi = total biaya payroll periode itu.</li>
-<li>Menggunakan kode proyek/cost centre yang sama dengan chart of accounts dan grant budget.</li>
-<li>Perubahan setelah approval terdokumentasi (siapa, kapan, mengapa).</li>
-<li>Terarsip dan dapat diambil per staf per bulan per donor.</li>
-</ul>
-<p>Contoh format ringkas (mingguan):</p>
-<div class="table-shell">
-<div class="table-container">
-<table class="doc-table tw-560" data-caption="Format timesheet mingguan" aria-label="Contoh format timesheet mingguan (jam)">
-<thead><tr><th scope="col">Hari</th><th scope="col">Hibah A</th><th scope="col">Hibah B</th><th scope="col">Umum</th><th scope="col">Cuti</th><th scope="col">Total jam</th></tr></thead>
-<tbody>
-<tr><td>Senin</td><td class="num">4</td><td class="num">4</td><td class="num">0</td><td class="num">0</td><td class="num">8</td></tr>
-<tr><td>Selasa</td><td class="num">8</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">8</td></tr>
-<tr><td>Rabu</td><td class="num">0</td><td class="num">6</td><td class="num">2</td><td class="num">0</td><td class="num">8</td></tr>
-<tr><td>Kamis</td><td class="num">4</td><td class="num">0</td><td class="num">4</td><td class="num">0</td><td class="num">8</td></tr>
-<tr><td>Jumat</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">8</td><td class="num">8</td></tr>
-<tr><td><strong>Total</strong></td><td class="num"><strong>16</strong></td><td class="num"><strong>10</strong></td><td class="num"><strong>6</strong></td><td class="num"><strong>8</strong></td><td class="num"><strong>40</strong></td></tr>
-</tbody>
-</table>
-</div>
-</div>
-</section>
-
-<!-- ================= 7. Aturan Donor ================= -->
-<section class="doc-section" id="aturan-donor" style="--sec-acc:var(--acc-red)">
-<div class="sec-head" data-ghost="07">
-<h2><span class="h-num">7.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>Aturan Donor</h2>
-<button class="sec-anchor" type="button" data-anchor="aturan-donor" title="Copy section link" aria-label="Copy link to section 7"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
-</div>
-<div class="table-shell">
-<div class="table-container">
-<table class="doc-table tw-680" data-caption="Aturan donor biaya staf" aria-label="Aturan donor terhadap biaya staf">
-<thead><tr><th scope="col">Donor / skema</th><th scope="col">Aturan kunci biaya staf</th></tr></thead>
-<tbody>
-<tr><td><strong>Pemerintah AS (2 CFR 200)</strong></td><td>Gaji harus berbasis catatan yang akurat mencerminkan pekerjaan, mencakup total aktivitas yang dibayar, dan menjadi bagian pengendalian internal (200.430) <a href="https://ecfr.gov" target="_blank" rel="noopener">[[1]]</a>. Allocability: biaya dapat dibebankan ke hibah sejauh memberi manfaat bagi hibah tersebut (200.405). Fringe benefit, cuti, pesangon diatur 200.431.</td></tr>
-<tr><td><strong>Indirect cost AS</strong></td><td>Tanpa NICRA, boleh memilih de minimis hingga <strong>15% MTDC</strong> (naik dari 10%, berlaku untuk award sejak 1 Oktober 2024) <a href="https://ecfr.gov" target="_blank" rel="noopener">[[11]]</a>. Biaya yang sudah masuk pool indirect tidak boleh juga ditagih direct.</td></tr>
-<tr><td><strong>EU (Horizon Europe)</strong></td><td>Daily rate = biaya personel tahunan ÷ 215; plafon 215 hari/orang/tahun lintas hibah EU; deklarasikan hari aktual untuk action <a href="https://www.ffg.at/en/europe/heu/legal-financial/theme_eligible-costs" target="_blank" rel="noopener">[[32]]</a>. Sebagian skema meminta time record atau deklarasi kerja eksklusif.</td></tr>
-<tr><td><strong>PBB / Global Fund / dana multilateral</strong></td><td>Umumnya berbasis garis budget personel yang disetujui + laporan aktual; beberapa menetapkan salary scale/cap; periksa aturan realokasi antar-garis (sering ada fleksibilitas ±10%).</td></tr>
-<tr><td><strong>Yayasan/filantropi swasta</strong></td><td>Mengikuti grant agreement dan kebijakan organisasi; banyak yang menerima LOE budget-based, tetapi tetap menuntut tidak ada double charging.</td></tr>
-</tbody>
-</table>
-</div>
-</div>
-<div class="callout legal">
-<svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg>
-<p><strong>Aturan praktis:</strong> grant agreement selalu menang. Bila donor mensyaratkan metode tertentu (timesheet, cap gaji, larangan bonus/pesangon), ikuti; bila diam, gunakan kebijakan alokasi organisasi yang wajar dan konsisten.</p>
-</div>
-</section>
-
-<!-- ================= 8. Pajak & Akuntansi ================= -->
-<section class="doc-section" id="pajak-akuntansi" style="--sec-acc:var(--acc-cyan)">
-<div class="sec-head" data-ghost="08">
-<h2><span class="h-num">8.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-percent"/></svg></span>Perlakuan Pajak dan Akuntansi Indonesia</h2>
-<button class="sec-anchor" type="button" data-anchor="pajak-akuntansi" title="Copy section link" aria-label="Copy link to section 8"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
-</div>
-<p><strong>PPh 21.</strong> Pemotongan gaji pegawai menggunakan tarif efektif rata-rata (TER) bulanan sesuai PP 58/2023 dan PMK 168/2023, dengan perhitungan ulang progresif Pasal 17 di masa pajak terakhir. PPh 21 adalah potongan atas gaji bruto pegawai — tidak mengubah dasar alokasi (yang dialokasikan tetap biaya pemberi kerja bruto). Bila NGO menanggung pajak via tunjangan pajak (gross-up), tunjangan itu menjadi biaya tambahan yang ikut dialokasikan.</p>
-<p><strong>BPJS.</strong> Iuran JKK dan JKM yang dibayar pemberi kerja merupakan penambah penghasilan bruto pegawai untuk PPh 21; iuran JHT/JP bagian pemberi kerja tidak dipotong saat penyetoran. Bagian pemberi kerja seluruhnya adalah biaya yang dialokasikan; bagian pegawai hanyalah potongan gaji.</p>
-<p><strong>THR.</strong> Permenaker 6/2016: satu bulan upah bagi masa kerja ≥12 bulan, proporsional bila kurang. Akru bulanan mencegah lonjakan biaya di satu hibah pada bulan pembayaran THR — periksa apakah donor mendanai komponen ini.</p>
-<p><strong>Ketenagakerjaan.</strong> Kerangka hubungan kerja dan hak pegawai mengacu pada UU No. 27 Tahun 2026 tentang Pelindungan Ketenagakerjaan (mencabut UU 13/2003; periksa peraturan pelaksananya). Komponen seperti kompensasi akhir PKWT dan pesangon perlu diestimasi dan dikebijakkan sumber pendanaannya — banyak donor tidak mengizinkan pembebanan pesangon.</p>
-<p><strong>Akuntansi.</strong> PSAK 219 Imbalan Kerja (penomoran baru dari PSAK 24, efektif 1 Januari 2024) mengatur pengakuan liabilitas imbalan pasca-kerja dan imbalan kerja jangka pendek seperti cuti <a href="https://iaiglobal.or.id" target="_blank" rel="noopener">[[30]]</a>. Penyajian laporan keuangan organisasi nirlaba mengikuti ISAK 35; alokasi biaya per program vs pendukung menjadi dasar pengungkapan biaya fungsional. Kebijakan alokasi harus selaras dengan pengakuan akrual (THR, cuti, pesangon), bukan hanya basis kas payroll.</p>
-</section>
-
-<!-- ================= 9. Jurnal ================= -->
-<section class="doc-section" id="jurnal-ilustratif" style="--sec-acc:var(--acc-plum)">
-<div class="sec-head" data-ghost="09">
-<h2><span class="h-num">9.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>Jurnal Ilustratif</h2>
-<button class="sec-anchor" type="button" data-anchor="jurnal-ilustratif" title="Copy section link" aria-label="Copy link to section 9"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
-</div>
-<p>Akrual payroll bulanan staf pada contoh 5.1–5.2 (PPh 21 Rp150.000 dan potongan pegawai Rp400.000 hanya ilustrasi; angka aktual mengikuti TER/PTKP):</p>
-<div class="table-shell">
-<div class="table-container">
-<table class="doc-table tw-620" data-caption="Jurnal akrual payroll" aria-label="Jurnal akrual payroll bulanan dengan alokasi per hibah">
-<thead><tr><th scope="col">Akun</th><th scope="col">Debit (Rp)</th><th scope="col">Kredit (Rp)</th></tr></thead>
-<tbody>
-<tr><td>Staff cost — Hibah A</td><td class="num">5.928.667</td><td class="num">—</td></tr>
-<tr><td>Staff cost — Hibah B</td><td class="num">3.557.200</td><td class="num">—</td></tr>
-<tr><td>Staff cost — Umum/unrestricted</td><td class="num">2.371.466</td><td class="num">—</td></tr>
-<tr><td>Salary payable (neto)</td><td class="num">—</td><td class="num">9.450.000</td></tr>
-<tr><td>PPh 21 payable</td><td class="num">—</td><td class="num">150.000</td></tr>
-<tr><td>BPJS payable — potongan pegawai</td><td class="num">—</td><td class="num">400.000</td></tr>
-<tr><td>BPJS payable — bagian pemberi kerja</td><td class="num">—</td><td class="num">1.024.000</td></tr>
-<tr><td>Accrued THR (liabilitas imbalan kerja)</td><td class="num">—</td><td class="num">833.333</td></tr>
-</tbody>
-</table>
-</div>
-<p class="table-note">Total debit = total kredit = Rp11.857.333 ✓</p>
-</div>
-<p>Saat pembayaran gaji: Debit Salary payable, Kredit Bank. Saat setor pajak/iuran: Debit PPh 21 payable dan BPJS payable, Kredit Bank. Saat pembayaran THR: Debit Accrued THR, Kredit Bank/PPh 21 payable.</p>
-<p><strong>Jurnal realokasi</strong> (setelah review aktual, dengan persetujuan yang disyaratkan donor): Debit Staff cost — Hibah B, Kredit Staff cost — Hibah A, dilampiri kertas kerja revisi alokasi dan approval. Akun, dimensi proyek, dan mata uang mengikuti chart of accounts serta sistem akuntansi organisasi.</p>
-</section>
-
-<!-- ================= 10. CAP ================= -->
-<section class="doc-section" id="kebijakan-cap" style="--sec-acc:var(--acc-amber)">
-<div class="sec-head" data-ghost="10">
-<h2><span class="h-num">10.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg></span>Kebijakan Alokasi / Cost Allocation Plan (CAP)</h2>
-<button class="sec-anchor" type="button" data-anchor="kebijakan-cap" title="Copy section link" aria-label="Copy link to section 10"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
-</div>
-<p>Kerangka isi kebijakan alokasi biaya staf:</p>
-<div class="table-shell">
-<div class="table-container">
-<table class="doc-table tw-620" data-caption="Kerangka Cost Allocation Plan" aria-label="Kerangka isi kebijakan alokasi / Cost Allocation Plan">
-<thead><tr><th scope="col">Bagian</th><th scope="col">Isi</th></tr></thead>
-<tbody>
-<tr><td class="idx">1. Tujuan &amp; ruang lingkup</td><td>Jenis biaya dan staf yang dicakup.</td></tr>
-<tr><td class="idx">2. Definisi</td><td>Direct, shared, indirect, LOE, timesheet, full employer cost.</td></tr>
-<tr><td class="idx">3. Komponen biaya</td><td>Gaji s.d. provisi imbalan kerja; perlakuan potongan pegawai.</td></tr>
-<tr><td class="idx">4. Metode per kategori staf</td><td>Direct charge / timesheet / LOE / driver — ditetapkan per kategori, bukan per kesempatan.</td></tr>
-<tr><td class="idx">5. Basis &amp; dokumentasi</td><td>Format timesheet, sumber data driver, periode review.</td></tr>
-<tr><td class="idx">6. Perlakuan cuti, THR, pesangon</td><td>Load proporsional atau overhead; sumber dana bila donor menolak.</td></tr>
-<tr><td class="idx">7. Direct vs indirect</td><td>Batas tegas; larangan biaya ganda direct + indirect.</td></tr>
-<tr><td class="idx">8. Kepatuhan donor</td><td>Klausul grant agreement mengatasi kebijakan umum.</td></tr>
-<tr><td class="idx">9. Rekonsiliasi &amp; realokasi</td><td>Prosedur bulanan/tahunan, ambang materialitas, approval donor.</td></tr>
-<tr><td class="idx">10. Peran &amp; persetujuan</td><td>Pembuat timesheet, approver, finance, reviewer independen.</td></tr>
-<tr><td class="idx">11. Review kebijakan</td><td>Minimal tahunan dan saat ada perubahan struktur/pendanaan.</td></tr>
-<tr><td class="idx">12. Arsip &amp; retensi</td><td>Sesuai ketentuan donor dan hukum (umumnya ≥5–10 tahun).</td></tr>
-</tbody>
-</table>
-</div>
-</div>
-</section>
-
-<!-- ================= 11. Rekonsiliasi & Kontrol ================= -->
-<section class="doc-section" id="rekonsiliasi-kontrol" style="--sec-acc:var(--acc-emerald)">
-<div class="sec-head" data-ghost="11">
-<h2><span class="h-num">11.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>Rekonsiliasi dan Pengendalian Internal</h2>
-<button class="sec-anchor" type="button" data-anchor="rekonsiliasi-kontrol" title="Copy section link" aria-label="Copy link to section 11"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
-</div>
-<p>Alur bulanan yang disarankan:</p>
-<ol>
-<li><strong>Payroll final</strong> — HR/Finance menetapkan daftar gaji, potongan, dan iuran.</li>
-<li><strong>Kumpulkan basis alokasi</strong> — timesheet tervalidasi atau matriks LOE yang berlaku.</li>
-<li><strong>Hitung alokasi</strong> — total biaya pemberi kerja × porsi per objek biaya.</li>
-<li><strong>Rekonsiliasi</strong> — total teralokasi seluruh staf = total biaya payroll; LOE per staf ≤100%; tidak ada proyek yang sudah tutup menerima biaya.</li>
-<li><strong>Posting</strong> — jurnal per proyek/cost centre/grant.</li>
-<li><strong>Review independen</strong> — checker memverifikasi angka, kode proyek, dan eligibility donor.</li>
-<li><strong>Arsip</strong> — payroll, timesheet, kertas kerja alokasi, approval.</li>
-</ol>
-<p>Kontrol kunci:</p>
-<div class="table-shell">
-<div class="table-container">
-<table class="doc-table tw-620" data-caption="Kontrol kunci alokasi" aria-label="Kontrol kunci alokasi biaya staf dan tujuannya">
-<thead><tr><th scope="col">Kontrol</th><th scope="col">Tujuan</th></tr></thead>
-<tbody>
-<tr><td>Rekonsiliasi payroll ↔ alokasi ↔ general ledger</td><td>Tidak ada biaya hilang/ganda.</td></tr>
-<tr><td>Validasi total LOE per staf = 100%</td><td>Cegah over/under charging.</td></tr>
-<tr><td>Pemisahan tugas: HR (payroll), program (timesheet approval), finance (posting), reviewer independen</td><td>Cegah manipulasi.</td></tr>
-<tr><td>Register hibah aktif &amp; tanggal tutup</td><td>Cegah "parking" biaya ke hibah yang masih buka.</td></tr>
-<tr><td>Review budget vs actual per garis staf</td><td>Deteksi penyimpangan dini; revisi tepat waktu.</td></tr>
-<tr><td>Pembatasan akses data gaji</td><td>Kerahasiaan penggajian.</td></tr>
-<tr><td>Rekonsiliasi tahunan untuk donor berbasis aktual</td><td>Realokasi akhir tahun dengan persetujuan.</td></tr>
-</tbody>
-</table>
-</div>
-</div>
-</section>
-
-<!-- ================= 12. Kesalahan Umum ================= -->
-<section class="doc-section" id="kesalahan-umum" style="--sec-acc:var(--acc-red)">
-<div class="sec-head" data-ghost="12">
-<h2><span class="h-num">12.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg></span>Kesalahan Umum dan Risikonya</h2>
-<button class="sec-anchor" type="button" data-anchor="kesalahan-umum" title="Copy section link" aria-label="Copy link to section 12"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
-</div>
-<div class="table-shell">
-<div class="table-container">
-<table class="doc-table tw-680" data-caption="Kesalahan umum dan risiko" aria-label="Kesalahan umum alokasi biaya staf dan risikonya">
-<thead><tr><th scope="col">No.</th><th scope="col">Kesalahan</th><th scope="col">Risiko</th></tr></thead>
-<tbody>
-<tr><td class="idx">1</td><td>Biaya sama ditagih ke dua donor</td><td>Double charging; temuan audit; pengembalian dana.</td></tr>
-<tr><td class="idx">2</td><td>Alokasi hanya sebesar gaji neto, BPJS/THR tertinggal lalu dibebankan acak</td><td>Salah saji biaya; ineligible cost.</td></tr>
-<tr><td class="idx">3</td><td>Timesheet dibuat massal menjelang audit</td><td>Dokumentasi tidak dapat diandalkan; biaya ditolak.</td></tr>
-<tr><td class="idx">4</td><td>LOE budget dianggap aktual tanpa review</td><td>Alokasi tidak mencerminkan pekerjaan nyata.</td></tr>
-<tr><td class="idx">5</td><td>Memindahkan biaya ke hibah yang masih ada sisa budget</td><td>Charging tidak allocable; pelanggaran serius.</td></tr>
-<tr><td class="idx">6</td><td>Biaya support masuk indirect sekaligus direct</td><td>Double recovery.</td></tr>
-<tr><td class="idx">7</td><td>THR/pesangon dibebankan sekaligus ke donor yang kebetulan aktif</td><td>Biaya tidak wajar dan tidak konsisten.</td></tr>
-<tr><td class="idx">8</td><td>Fee konsultan dicatat sebagai staff cost (atau sebaliknya)</td><td>Salah klasifikasi pajak dan pelaporan.</td></tr>
-<tr><td class="idx">9</td><td>Metode alokasi berbeda-beda antar hibah tanpa dasar</td><td>Melanggar prinsip konsistensi.</td></tr>
-<tr><td class="idx">10</td><td>Tidak ada kebijakan alokasi tertulis</td><td>Tidak ada dasar audit; temuan pengendalian.</td></tr>
-<tr><td class="idx">11</td><td>Melebihi salary cap donor</td><td>Selisih menjadi ineligible.</td></tr>
-<tr><td class="idx">12</td><td>Timesheet tidak mencakup cuti/kegiatan non-proyek</td><td>Total effort tidak 100%; standar dokumentasi gagal.</td></tr>
-</tbody>
-</table>
-</div>
-</div>
-</section>
-
-<!-- ================= 13. Ringkasan ================= -->
-<section class="doc-section" id="ringkasan-implementasi" style="--sec-acc:var(--acc-blue)">
-<div class="sec-head" data-ghost="13">
-<h2><span class="h-num">13.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg></span>Ringkasan Implementasi</h2>
-<button class="sec-anchor" type="button" data-anchor="ringkasan-implementasi" title="Copy section link" aria-label="Copy link to section 13"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
-</div>
-<ol>
-<li>Tetapkan <strong>kebijakan alokasi tertulis</strong>: kategori staf, metode, driver, perlakuan THR/cuti/pesangon.</li>
-<li>Hitung <strong>full employer cost</strong> per staf (gaji bruto + BPJS pemberi kerja + akrual THR + tunjangan pajak bila ada).</li>
-<li>Pilih metode per kategori: direct charge untuk staf dedikasi, timesheet untuk shared staff, LOE + review berkala bila pola stabil dan donor mengizinkan, driver untuk support pool.</li>
-<li>Jalankan <strong>rekonsiliasi bulanan</strong> payroll ↔ alokasi ↔ GL; total per staf tepat 100%.</li>
-<li>Patuhi <strong>grant agreement</strong> masing-masing donor (dokumentasi waktu, cap, indirect, komponen yang dilarang).</li>
-<li>Lakukan review budget vs actual dan <strong>realokasi dengan approval</strong> sebelum tutup buku/tutup hibah.</li>
-<li>Arsipkan seluruh rantai bukti: kontrak kerja → payroll → timesheet/LOE → kertas kerja alokasi → jurnal → laporan donor.</li>
-</ol>
-</section>
-
-<!-- ================= 14. Referensi ================= -->
-<section class="doc-section" id="referensi" style="--sec-acc:var(--acc-cyan)">
-<div class="sec-head" data-ghost="14">
-<h2><span class="h-num">14.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>Referensi</h2>
-<button class="sec-anchor" type="button" data-anchor="referensi" title="Copy section link" aria-label="Copy link to section 14"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
-</div>
-<ol class="ref-list">
-<li class="ref-card"><a href="https://ecfr.gov" target="_blank" rel="noopener">eCFR — 2 CFR 200.430<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">ecfr.gov</span><p>Compensation—personal services (standar dokumentasi biaya personel) [[1]]</p></li>
-<li class="ref-card"><a href="https://ecfr.gov" target="_blank" rel="noopener">eCFR — 2 CFR 200.414<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">ecfr.gov</span><p>Indirect costs (de minimis hingga 15% MTDC) [[11]]</p></li>
-<li class="ref-card"><a href="https://ecfr.gov" target="_blank" rel="noopener">eCFR — 2 CFR 200.405 &amp; 200.431<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">ecfr.gov</span><p>(allocability; fringe benefits, cuti, pesangon)</p></li>
-<li class="ref-card"><a href="https://pajak.go.id" target="_blank" rel="noopener">PP 58/2023 &amp; PMK 168/2023<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">pajak.go.id / jdih.kemenkeu.go.id</span><p>Pemotongan PPh 21 dengan tarif efektif rata-rata.</p></li>
-<li class="ref-card plain"><span class="ref-title">Permenaker 6/2016</span><p>THR keagamaan (periksa status keberlakuan terhadap peraturan pelaksana UU 27/2026).</p></li>
-<li class="ref-card plain"><span class="ref-title">Perpres 64/2020 — iuran BPJS Kesehatan; PP 44/2015 &amp; PP 46/2015</span><p>JKK, JKM, JHT, JP (batas upah JP ditetapkan tahunan).</p></li>
-<li class="ref-card"><a href="https://jdih.kemnaker.go.id" target="_blank" rel="noopener">UU No. 27 Tahun 2026 tentang Pelindungan Ketenagakerjaan<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">jdih.kemnaker.go.id / peraturan.bpk.go.id</span><p>(mencabut UU 13/2003; peraturan pelaksana perlu diperiksa)</p></li>
-<li class="ref-card"><a href="https://iaiglobal.or.id" target="_blank" rel="noopener">IAI — PSAK 219<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">iaiglobal.or.id</span><p>Imbalan Kerja (penomoran baru PSAK 24, efektif 1 Januari 2024) dan ISAK 35 [[30]]</p></li>
-<li class="ref-card"><a href="https://www.ffg.at/en/europe/heu/legal-financial/theme_eligible-costs" target="_blank" rel="noopener">European Commission — Horizon Europe Annotated Grant Agreement<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">ffg.at</span><p>Personel: daily rate = biaya tahunan ÷ 215 — EU Funding &amp; Tenders Portal; panduan FFG [[32]]</p></li>
-</ol>
-<div class="callout">
-<svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
-<p>Status peraturan dan tarif dicatat berdasarkan informasi yang tersedia per <strong>5 Desember 2026</strong>; periksa ulang sebelum mengadopsinya ke dalam kebijakan atau SOP organisasi.</p>
-</div>
-<div class="closing-panel">
-<p class="principle">Total alokasi satu staf harus = 100% biaya pemberi kerja staf tersebut — tidak lebih, tidak kurang.</p>
-<p>Kelebihan &gt;100% berarti double charging; kekurangan berarti ada biaya yang "menganggur" tanpa sumber pendanaan. Rantai bukti yang lengkap — kontrak kerja → payroll → timesheet/LOE → kertas kerja alokasi → jurnal → laporan donor — adalah yang membuat setiap rupiah biaya staf dapat dipertanggungjawabkan di depan donor dan auditor.</p>
-</div>
-<a class="back-top-link" href="#top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg>Kembali ke atas ↑</a>
-</section>
-
-</main>
-
-<footer>
-Chat 0006 • Alokasi Biaya Staf — transkrip verbatim • Tables Viewer v2.1 • Disusun 5 Desember 2026 • Tampilan dan interaksi selaras dengan Chat_0004 &amp; Chat_0005.
-</footer>
-
-<button id="backToTop" type="button" title="Back to top" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button>
-<div id="toastRoot" class="toast-root" aria-live="polite"></div>
-
-<noscript><style>
-.hero-actions,#backToTop,.sec-anchor,.tv-search-wrap,.theme-btn{display:none!important}
-.math-tex{display:none}.math-plain{display:block;padding:.7em .85em;margin:.9em 0;border:1px solid #D6D2C4;border-left:4px solid #1D4ED8;border-radius:11px;background:#FFFFFF}
-</style></noscript>
-
-<script>
-/* ===== script_chat.js — shared Tables Viewer v2.1 engine (embedded, cleaned) =====
-TOC engine + Theme + table search + per-table Copy/Excel.
-Interface strings are English; document content remains Indonesian.
-Table captions come from data-caption (unique phrases), not headings. */
+.doc-section p,.doc-section li,.callout p,.ref-card p,.ref-card a,.bubble,.table-toolbar-label,.hero .lead,.closing-panel p{overflow-wrap:anywhere}
+.toc-toprow,.toc-brand,.hero-actions,.hero-quicklinks{min-width:0}
+@media (max-width:1000px){.hero-watermark{display:none}}
+</style><noscript><style>.hero-actions,#backToTop,.sec-anchor,.tv-search-wrap,.theme-btn{display:none!important}</style></noscript></head><body id="top"><a class="skip-link" href="#mainContent">Skip to content</a><div class="bg-mesh" aria-hidden="true"></div><div class="bg-grain" aria-hidden="true"></div><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol><symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></symbol><symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol><symbol id="i-top" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol><symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol><symbol id="i-ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></symbol><symbol id="i-coins" viewBox="0 0 24 24"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18M7 6h1v4M16.71 13.88l.7.71-2.82 2.82"/></symbol><symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M3 7l9-4 9 4M5 7l-3 7a4 4 0 0 0 6 0L5 7zM19 7l-3 7a4 4 0 0 0 6 0l-3-7zM8 21h8"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></symbol><symbol id="i-flow" viewBox="0 0 24 24"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><path d="M9 6h6a3 3 0 0 1 3 3v6"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></symbol><symbol id="i-law" viewBox="0 0 24 24"><path d="M12 3v18M3 7l9-4 9 4M5 7l-3 7a4 4 0 0 0 6 0L5 7zM19 7l-3 7a4 4 0 0 0 6 0l-3-7zM8 21h8"/></symbol><symbol id="i-ledger" viewBox="0 0 24 24"><path d="M4 3h16v18H4zM8 7h8M8 11h8M8 15h5"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 14l4-4 3 3 5-6"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"/></symbol></defs></svg><header id="stickyMainHeader"><div class="toc-header-inner"><div class="toc-toprow"><a class="toc-brand" href="#top"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg><span class="toc-brand-text"><strong>Tables Viewer</strong><span>v2.1 · panduan referensi</span></span></a><div class="tv-search-wrap" id="searchWrap"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input id="searchBox" type="search" placeholder="Cari di tabel…" aria-label="Cari di tabel" autocomplete="off"><span class="search-count" id="searchCount" hidden></span><button type="button" id="searchClear" aria-label="Bersihkan pencarian" hidden><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button><span class="search-kbd" aria-hidden="true">/</span></div><button type="button" class="theme-btn" id="modeBtn" aria-pressed="false" title="Switch to dark theme"><svg class="icon" aria-hidden="true"><use id="modeIcon" href="#i-moon"/></svg><span>Theme</span></button></div><div class="toc-scroll-wrap" id="daftar-isi"><div class="toc-fade left" aria-hidden="true"></div><nav id="tocBar" aria-label="Daftar isi"><ul><li style="--i:0"><a class="toc-link" href="#konsep"><span class="toc-num">1</span>Konsep dasar dan terminologi</a></li><li style="--i:1"><a class="toc-link" href="#prinsip"><span class="toc-num">2</span>Prinsip alokasi yang sehat</a></li><li style="--i:2"><a class="toc-link" href="#klasifikasi"><span class="toc-num">3</span>Klasifikasi komponen biaya staf</a></li><li style="--i:3"><a class="toc-link" href="#loaded-cost"><span class="toc-num">4</span>Membangun loaded cost</a></li><li style="--i:4"><a class="toc-link" href="#dasar-alokasi"><span class="toc-num">5</span>Memilih dasar alokasi</a></li><li style="--i:5"><a class="toc-link" href="#dokumentasi"><span class="toc-num">6</span>Persyaratan dokumentasi</a></li><li style="--i:6"><a class="toc-link" href="#alur-kerja"><span class="toc-num">7</span>Alur kerja langkah demi langkah</a></li><li style="--i:7"><a class="toc-link" href="#contoh-tunggal"><span class="toc-num">8</span>Contoh 1 — satu staf, tiga proyek</a></li><li style="--i:8"><a class="toc-link" href="#contoh-matriks"><span class="toc-num">9</span>Contoh 2 — matriks alokasi empat staf</a></li><li style="--i:9"><a class="toc-link" href="#distribusi-sekunder"><span class="toc-num">10</span>Distribusi sekunder pool umum (step-down)</a></li><li style="--i:10"><a class="toc-link" href="#kasus-khusus"><span class="toc-num">11</span>Kasus khusus dan tepi</a></li><li style="--i:11"><a class="toc-link" href="#regulasi"><span class="toc-num">12</span>Kerangka regulasi Indonesia (per 5 Desember 2026)</a></li><li style="--i:12"><a class="toc-link" href="#ketentuan-donor"><span class="toc-num">13</span>Ketentuan donor dan standar internasional</a></li><li style="--i:13"><a class="toc-link" href="#jurnal"><span class="toc-num">14</span>Jurnal akuntansi dan pencatatan</a></li><li style="--i:14"><a class="toc-link" href="#anggaran-realisasi"><span class="toc-num">15</span>Anggaran vs realisasi dan true-up</a></li><li style="--i:15"><a class="toc-link" href="#pengendalian"><span class="toc-num">16</span>Pengendalian internal dan bukti audit</a></li><li style="--i:16"><a class="toc-link" href="#risiko"><span class="toc-num">17</span>Risiko umum dan mitigasi</a></li><li style="--i:17"><a class="toc-link" href="#roadmap"><span class="toc-num">18</span>Roadmap implementasi dan KPI</a></li><li style="--i:18"><a class="toc-link" href="#referensi"><span class="toc-num">19</span>Referensi</a></li></ul></nav><div class="toc-fade right" aria-hidden="true"></div></div></div><div class="toc-progress"><span id="tocProgressFill"></span></div></header><div class="toast-root" id="toastRoot" aria-live="polite"></div><button type="button" id="backToTop" aria-label="Kembali ke atas"><svg class="icon" aria-hidden="true"><use href="#i-top"/></svg></button><main id="mainContent"><div class="hero"><div class="hero-watermark" aria-hidden="true">§</div><p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Panduan Keuangan • NGO &amp; Nirlaba</p><h1>Alokasi Biaya Staf (Staff Cost Allocation)</h1><p class="lead">Panduan referensi komprehensif membebankan biaya tenaga kerja ke proyek, program, dan hibah secara wajar dan dapat diaudit: konsep, prinsip, klasifikasi, loaded cost, dasar alokasi, dokumentasi, alur kerja, contoh perhitungan, distribusi pool, regulasi Indonesia, ketentuan donor, jurnal, true-up, pengendalian internal, risiko, dan roadmap.</p><ul class="meta-badges"><li><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>19 bagian</li><li><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>13 tabel</li><li><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Bahasa Indonesia</li><li><svg class="icon" aria-hidden="true"><use href="#i-cal"/></svg>Referensi: 5 Desember 2026</li></ul><div class="hero-actions"><button type="button" class="btn-primary" id="printBtn"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>Print / Save as PDF</button><button type="button" id="copyTextBtn"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy text</button></div><div class="hero-quicklinks"><a href="#daftar-isi"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>Daftar isi</a><a href="#referensi"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Lihat referensi</a></div><div class="tenun-band" aria-hidden="true"></div></div><section class="doc-section" id="konsep" style="--sec-acc:var(--acc-blue)"><div class="sec-head" data-ghost="01"><h2><span class="h-num">1.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>Konsep dasar dan terminologi</h2><button type="button" class="sec-anchor" data-anchor="konsep" aria-label="Salin tautan bagian Konsep dasar dan terminologi"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div><p>Alokasi biaya staf (<em>staff cost allocation</em>) adalah proses membebankan biaya tenaga kerja kepada objek biaya — proyek, program, hibah, atau pusat biaya — secara sistematis, konsisten, dan dapat dipertanggungjawabkan. Tujuannya menghasilkan biaya program yang wajar untuk anggaran, pelaporan donor, penetapan tarif, dan audit.</p><ul><li><strong>Objek biaya</strong>: unit penerima pembebanan (proyek, grant, departemen).</li><li><strong>Cost pool</strong>: kumpulan biaya yang dialokasikan bersama, mis. pool staf pendukung.</li><li><strong>Dasar alokasi</strong>: ukuran pembagi pool, mis. jam kerja atau FTE.</li><li><strong>Cost driver</strong>: pemicu biaya; dasar yang baik mencerminkan sebab-akibat.</li><li><strong>Effort</strong>: proporsi waktu kerja per objek, dalam persen, berjumlah 100%.</li><li><strong>FTE</strong>: setara purna waktu; 1,0 FTE = satu beban kerja penuh.</li><li><strong>Loaded cost</strong>: gaji ditambah seluruh beban pemberi kerja terkait.</li><li><strong>True-up</strong>: penyesuaian berkala dari estimasi ke realisasi.</li></ul><div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Alokasi bukan pemotongan gaji.</strong> Alokasi adalah reklasifikasi beban di pembukuan. Take-home pay staf tidak berubah; yang berubah adalah proyek mana yang menanggung beban.</p></div><p>Manfaat: harga pokok program akurat, kepatuhan pembatasan donor, dasar negosiasi anggaran objektif, dan jejak audit yang jelas.</p></section><section class="doc-section" id="prinsip" style="--sec-acc:var(--acc-cyan)"><div class="sec-head" data-ghost="02"><h2><span class="h-num">2.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></span>Prinsip alokasi yang sehat</h2><button type="button" class="sec-anchor" data-anchor="prinsip" aria-label="Salin tautan bagian Prinsip alokasi yang sehat"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div><p>Empat prinsip dipakai berurutan sebagai hierarki; semakin tinggi tingkatnya, semakin kuat justifikasinya.</p><ol><li><strong>Penelusuran langsung</strong>: staf didedikasikan penuh pada satu proyek dibebankan langsung.</li><li><strong>Sebab-akibat</strong>: pilih dasar yang memicu biaya, mis. jam kerja aktual.</li><li><strong>Manfaat diterima</strong>: bila sebab-akibat sulit diukur, gunakan ukuran manfaat.</li><li><strong>Kewajaran/proksi</strong>: untuk pool kecil tidak material, proksi seperti headcount boleh dipakai dengan alasan tertulis.</li></ol><div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Prinsip 100% effort.</strong> Total alokasi satu orang tidak boleh melebihi 100% waktu kerja yang dibayar. Menagihkan porsi sama ke dua donor adalah double charging.</p></div><p>Konsistensi antarperiode dan materialitas penting: metode sama sepanjang tahun, dan biaya proses alokasi tidak melebihi manfaat informasinya. Penyimpangan dari hierarki didokumentasikan.</p></section><section class="doc-section" id="klasifikasi" style="--sec-acc:var(--acc-plum)"><div class="sec-head" data-ghost="03"><h2><span class="h-num">3.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span>Klasifikasi komponen biaya staf</h2><button type="button" class="sec-anchor" data-anchor="klasifikasi" aria-label="Salin tautan bagian Klasifikasi komponen biaya staf"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div><p>Pisahkan komponen menurut sifat dan perlakuan sebelum mengalokasikan; tidak semuanya boleh dibebankan ke donor.</p><div class="table-shell"><div class="table-container"><table class="doc-table tw-680" data-caption="Klasifikasi komponen biaya staf" aria-label="Klasifikasi komponen biaya staf"><thead><tr><th scope="col">Komponen</th><th scope="col">Sifat umum</th><th scope="col">Perlakuan alokasi</th></tr></thead><tbody><tr><th scope="row">Gaji pokok</th><td>Rutin bulanan</td><td>Dasar utama; ikuti effort atau penelusuran langsung.</td></tr><tr><th scope="row">Tunjangan tetap</th><td>Rutin bulanan</td><td>Ikuti gaji; basis upah BPJS dan THR.</td></tr><tr><th scope="row">Tunjangan tidak tetap / lembur</th><td>Variabel</td><td>Bebankan ke proyek penyebab, bukan diratakan.</td></tr><tr><th scope="row">BPJS bagian pemberi kerja</th><td>Rutin bulanan</td><td>Ikuti gaji sebagai loaded cost.</td></tr><tr><th scope="row">THR dan bonus</th><td>Tahunan / akrual</td><td>Akrual per bulan lalu alokasikan mengikuti gaji.</td></tr><tr><th scope="row">Kompensasi akhir PKWT</th><td>Akrual</td><td>Akrual proporsional masa kerja; verifikasi aturan.</td></tr><tr><th scope="row">Pelatihan dan rekrutmen</th><td>Insidental</td><td>Umumnya pool bersama dengan dasar wajar.</td></tr><tr><th scope="row">Pesangon / PHK</th><td>Insidental</td><td>Uji kelayakan donor; sering unallowable.</td></tr></tbody></table></div></div><ul><li><strong>Langsung</strong>: staf dedikasi satu objek.</li><li><strong>Bersama (shared)</strong>: melayani beberapa proyek; perlu dasar.</li><li><strong>Tidak langsung umum</strong>: masuk pool lalu distribusi sekunder.</li><li><strong>Unallowable</strong>: dilarang donor; keluarkan dari pool hibah.</li></ul></section><section class="doc-section" id="loaded-cost" style="--sec-acc:var(--acc-amber)"><div class="sec-head" data-ghost="04"><h2><span class="h-num">4.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-coins"/></svg></span>Membangun loaded cost</h2><button type="button" class="sec-anchor" data-anchor="loaded-cost" aria-label="Salin tautan bagian Membangun loaded cost"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div><p>Alokasi yang adil memakai loaded cost, bukan gaji pokok saja. Rumus umum:</p><p>\[ LC_{\text{bulanan}} = U + B_{\text{pemberi}} + A_{\text{THR}} + A_{\text{PKWT}} \]</p><p>U = upah (pokok + tunjangan tetap), B = BPJS pemberi kerja, A = akrual. Contoh ilustratif memakai upah Rp10.000.000, diasumsikan di bawah plafon JKN dan JP tahun berjalan; JKK kelas risiko sangat rendah.</p><div class="table-shell"><div class="table-container"><table class="doc-table tw-620" data-caption="Build-up loaded cost bulanan (ilustratif)" aria-label="Build-up loaded cost bulanan (ilustratif)"><thead><tr><th scope="col">Komponen</th><th scope="col">Dasar / tarif</th><th scope="col">Jumlah (Rp)</th></tr></thead><tbody><tr><th scope="row">Upah (pokok + tunjangan tetap)</th><td>Gaji 8.000.000 + tunjangan 2.000.000</td><td class="num">10.000.000</td></tr><tr><th scope="row">JKN — pemberi kerja 4%</th><td>× upah Rp10.000.000</td><td class="num">400.000</td></tr><tr><th scope="row">JHT — pemberi kerja 3,7%</th><td>× upah Rp10.000.000</td><td class="num">370.000</td></tr><tr><th scope="row">JP — pemberi kerja 2%</th><td>× upah Rp10.000.000</td><td class="num">200.000</td></tr><tr><th scope="row">JKK — 0,24% (risiko sangat rendah)</th><td>× upah Rp10.000.000</td><td class="num">24.000</td></tr><tr><th scope="row">JKM — 0,3%</th><td>× upah Rp10.000.000</td><td class="num">30.000</td></tr><tr><th scope="row">Subtotal BPJS pemberi kerja</th><td>Jumlah lima iuran</td><td class="num">1.024.000</td></tr><tr><th scope="row">Akrual THR</th><td>1/12 × upah</td><td class="num">833.333</td></tr><tr><th scope="row">Akrual kompensasi PKWT</th><td>1/12 × upah (ilustrasi)</td><td class="num">833.333</td></tr><tr><th scope="row"><strong>Total loaded cost</strong></th><td></td><td class="num"><strong>12.690.666</strong></td></tr></tbody></table></div><p class="table-note">Angka ilustratif. Iuran pekerja (JKN 1%, JHT 2%, JP 1%) dipotong dari gaji, bukan tambahan beban pemberi kerja. Faktor loaded cost = 126,91% dari upah.</p></div><div class="callout legal"><svg class="icon" aria-hidden="true"><use href="#i-law"/></svg><p><strong>Verifikasi tarif dan plafon.</strong> Tarif BPJS, plafon JP, dan kompensasi PKWT dapat berubah. Ilustrasi per 5 Desember 2026; periksa ketentuan terbaru sebelum dipakai.</p></div></section><section class="doc-section" id="dasar-alokasi" style="--sec-acc:var(--acc-emerald)"><div class="sec-head" data-ghost="05"><h2><span class="h-num">5.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg></span>Memilih dasar alokasi</h2><button type="button" class="sec-anchor" data-anchor="dasar-alokasi" aria-label="Salin tautan bagian Memilih dasar alokasi"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div><p>Dasar alokasi mengubah effort menjadi rupiah. Untuk staf i dan proyek p:</p><p>\[ A_{i,p} = LC_i \times e_{i,p}, \qquad \sum_{p} e_{i,p} = 1 \]</p><p>Untuk pool bersama, tarif alokasi:</p><p>\[ R = \frac{\text{Pool bersama}}{\sum \text{dasar alokasi}} \]</p><div class="table-shell"><div class="table-container"><table class="doc-table tw-760" data-caption="Perbandingan dasar alokasi" aria-label="Perbandingan dasar alokasi"><thead><tr><th scope="col">Metode</th><th scope="col">Cara kerja</th><th scope="col">Kekuatan</th><th scope="col">Kelemahan / cocok untuk</th></tr></thead><tbody><tr><th scope="row">Penelusuran langsung</th><td>Staf 100% satu proyek</td><td>Paling akurat</td><td>Hanya staf dedikasi.</td></tr><tr><th scope="row">Timesheet aktual</th><td>Jam per proyek dicatat harian</td><td>Sebab-akibat kuat</td><td>Beban administrasi.</td></tr><tr><th scope="row">Estimasi effort + true-up</th><td>Persentase disetujui, disesuaikan</td><td>Praktis; boleh interim</td><td>Wajib review after-the-fact.</td></tr><tr><th scope="row">FTE / headcount</th><td>Bagi rata menurut orang</td><td>Sederhana</td><td>Abaikan intensitas; pool kecil.</td></tr><tr><th scope="row">Proporsi gaji</th><td>Bagi menurut gaji langsung</td><td>Cerminkan skala biaya</td><td>Bukan waktu aktual.</td></tr><tr><th scope="row">Aktivitas / transaksi</th><td>Jumlah kasus/layanan</td><td>Cocok staf layanan</td><td>Perlu data andal.</td></tr></tbody></table></div></div><div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Satu sumber kebenaran.</strong> Satu timesheet induk per staf per bulan menjadi dasar semua alokasi lintas hibah; hindari catatan ganda yang membuat porsi melebihi 100%.</p></div></section><section class="doc-section" id="dokumentasi" style="--sec-acc:var(--acc-blue)"><div class="sec-head" data-ghost="06"><h2><span class="h-num">6.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></span>Persyaratan dokumentasi</h2><button type="button" class="sec-anchor" data-anchor="dokumentasi" aria-label="Salin tautan bagian Persyaratan dokumentasi"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div><p>Dokumentasi membedakan alokasi yang dapat diaudit dari tebakan. 2 CFR 200.430(g) menuntut catatan yang akurat mencerminkan pekerjaan, mencakup seluruh aktivitas yang dibayar (≤100%), dan terintegrasi dalam catatan resmi.</p><div class="table-shell"><div class="table-container"><table class="doc-table tw-680" data-caption="Dokumentasi minimum alokasi staf" aria-label="Dokumentasi minimum alokasi staf"><thead><tr><th scope="col">Dokumen</th><th scope="col">Isi minimum</th><th scope="col">Frekuensi</th></tr></thead><tbody><tr><th scope="row">Kebijakan alokasi tertulis</th><td>Metode, dasar, perlakuan pool, materialitas</td><td>Ditetapkan; review tahunan</td></tr><tr><th scope="row">Timesheet / effort report</th><td>Jam atau persen per objek; total 100%</td><td>Bulanan</td></tr><tr><th scope="row">Persetujuan</th><td>Tanda tangan staf dan supervisor</td><td>Bulanan</td></tr><tr><th scope="row">SK estimasi effort</th><td>Persentase disetujui bila memakai estimasi</td><td>Awal periode; ubah bila signifikan</td></tr><tr><th scope="row">Rekonsiliasi payroll–alokasi</th><td>Total alokasi = total loaded payroll</td><td>Bulanan</td></tr><tr><th scope="row">Jurnal dan jejak sistem</th><td>Nomor jurnal, periode, pembuat, penyetuju</td><td>Tiap posting</td></tr><tr><th scope="row">Memo true-up</th><td>Selisih estimasi vs aktual dan koreksi</td><td>Bulanan / triwulanan</td></tr></tbody></table></div></div><p>2 CFR 200.430(g)(1)(vii): estimasi anggaran saja tidak memadai sebagai dasar akhir, tetapi boleh interim bila wajar, perubahan signifikan segera dicatat, dan ada review after-the-fact. Ketentuan ini sebelumnya bernomor (i) sebelum revisi 2024.</p></section><section class="doc-section" id="alur-kerja" style="--sec-acc:var(--acc-cyan)"><div class="sec-head" data-ghost="07"><h2><span class="h-num">7.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-flow"/></svg></span>Alur kerja langkah demi langkah</h2><button type="button" class="sec-anchor" data-anchor="alur-kerja" aria-label="Salin tautan bagian Alur kerja langkah demi langkah"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div><ol><li><strong>Inventarisasi</strong>: daftar staf, objek biaya, status pendanaan.</li><li><strong>Klasifikasi</strong>: langsung/bersama/umum; keluarkan unallowable.</li><li><strong>Hitung loaded cost</strong> per orang.</li><li><strong>Kumpulkan effort</strong>: timesheet atau estimasi disetujui; total 100%.</li><li><strong>Alokasi primer</strong>: loaded cost × effort per objek.</li><li><strong>Distribusi sekunder</strong>: sebar pool umum dengan dasar terpilih.</li><li><strong>Review &amp; persetujuan</strong>: supervisor verifikasi effort; Finance verifikasi angka.</li><li><strong>Posting &amp; rekonsiliasi</strong>: jurnal; total = payroll; true-up.</li></ol><div class="callout success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><strong>Kunci pengendalian.</strong> Tiap langkah menghasilkan bukti: daftar staf, timesheet disetujui, kertas kerja, jurnal, rekonsiliasi. Rangkaian ini yang diminta auditor.</p></div></section><section class="doc-section" id="contoh-tunggal" style="--sec-acc:var(--acc-plum)"><div class="sec-head" data-ghost="08"><h2><span class="h-num">8.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg></span>Contoh 1 — satu staf, tiga proyek</h2><button type="button" class="sec-anchor" data-anchor="contoh-tunggal" aria-label="Salin tautan bagian Contoh 1 — satu staf, tiga proyek"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div><p>Staf M&amp;E ber-loaded cost Rp12.690.666/bulan (bagian 4). Timesheet November 2026: A 50%, B 30%, C 20%. Tiap baris dibulatkan ke rupiah penuh; jumlah baris = loaded cost.</p><div class="table-shell"><div class="table-container"><table class="doc-table tw-620" data-caption="Alokasi satu staf ke tiga proyek" aria-label="Alokasi satu staf ke tiga proyek"><thead><tr><th scope="col">Proyek</th><th scope="col">Effort</th><th scope="col">Perhitungan</th><th scope="col">Alokasi (Rp)</th></tr></thead><tbody><tr><th scope="row">Proyek A</th><td>50%</td><td>Rp12.690.666 × 50%</td><td class="num">6.345.333</td></tr><tr><th scope="row">Proyek B</th><td>30%</td><td>Rp12.690.666 × 30%</td><td class="num">3.807.200</td></tr><tr><th scope="row">Proyek C</th><td>20%</td><td>Rp12.690.666 × 20%</td><td class="num">2.538.133</td></tr><tr><th scope="row"><strong>Total</strong></th><td><strong>100%</strong></td><td></td><td class="num"><strong>12.690.666</strong></td></tr></tbody></table></div><p class="table-note">Pembulatan half-up per baris; total dijumlahkan dari baris dibulatkan sehingga ties tepat.</p></div><p>Secara matematis: \( 12.690.666 \times 0{,}50 = 6.345.333 \), \( 12.690.666 \times 0{,}30 = 3.807.200 \) (dibulatkan), \( 12.690.666 \times 0{,}20 = 2.538.133 \) (dibulatkan). Ketiganya berjumlah tepat Rp12.690.666.</p></section><section class="doc-section" id="contoh-matriks" style="--sec-acc:var(--acc-amber)"><div class="sec-head" data-ghost="09"><h2><span class="h-num">9.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></span>Contoh 2 — matriks alokasi empat staf</h2><button type="button" class="sec-anchor" data-anchor="contoh-matriks" aria-label="Salin tautan bagian Contoh 2 — matriks alokasi empat staf"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div><p>Empat staf dengan loaded cost ilustratif Rp12.000.000, Rp9.000.000, Rp15.000.000, Rp8.000.000 melayani tiga proyek plus pool umum. Effort tiap baris 100%.</p><div class="table-shell"><div class="table-container"><table class="doc-table tw-680" data-caption="Matriks effort empat staf (persen)" aria-label="Matriks effort empat staf (persen)"><thead><tr><th scope="col">Staf / peran</th><th scope="col">Proyek A</th><th scope="col">Proyek B</th><th scope="col">Proyek C</th><th scope="col">Umum</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row">S1 — Koordinator Program</th><td class="num">40%</td><td class="num">40%</td><td class="num">20%</td><td class="num">0%</td><td class="num">100%</td></tr><tr><th scope="row">S2 — Finance Officer</th><td class="num">50%</td><td class="num">0%</td><td class="num">25%</td><td class="num">25%</td><td class="num">100%</td></tr><tr><th scope="row">S3 — Ahli M&amp;E</th><td class="num">0%</td><td class="num">60%</td><td class="num">40%</td><td class="num">0%</td><td class="num">100%</td></tr><tr><th scope="row">S4 — Admin Umum</th><td class="num">0%</td><td class="num">0%</td><td class="num">0%</td><td class="num">100%</td><td class="num">100%</td></tr></tbody></table></div></div><div class="table-shell"><div class="table-container"><table class="doc-table tw-760" data-caption="Matriks alokasi rupiah" aria-label="Matriks alokasi rupiah"><thead><tr><th scope="col">Staf / peran</th><th scope="col">Proyek A</th><th scope="col">Proyek B</th><th scope="col">Proyek C</th><th scope="col">Umum</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row">S1 — Koordinator Program</th><td class="num">4.800.000</td><td class="num">4.800.000</td><td class="num">2.400.000</td><td class="num">0</td><td class="num">12.000.000</td></tr><tr><th scope="row">S2 — Finance Officer</th><td class="num">4.500.000</td><td class="num">0</td><td class="num">2.250.000</td><td class="num">2.250.000</td><td class="num">9.000.000</td></tr><tr><th scope="row">S3 — Ahli M&amp;E</th><td class="num">0</td><td class="num">9.000.000</td><td class="num">6.000.000</td><td class="num">0</td><td class="num">15.000.000</td></tr><tr><th scope="row">S4 — Admin Umum</th><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">8.000.000</td><td class="num">8.000.000</td></tr><tr><th scope="row"><strong>Total kolom</strong></th><td class="num"><strong>9.300.000</strong></td><td class="num"><strong>13.800.000</strong></td><td class="num"><strong>10.650.000</strong></td><td class="num"><strong>10.250.000</strong></td><td class="num"><strong>44.000.000</strong></td></tr></tbody></table></div><p class="table-note">Total baris = loaded cost tiap staf; total kolom = beban tiap objek; grand total Rp44.000.000. Semua ties dihitung ulang programatik.</p></div><p>Kolom Umum belum menjadi biaya program akhir; pool didistribusikan pada bagian berikutnya.</p></section><section class="doc-section" id="distribusi-sekunder" style="--sec-acc:var(--acc-emerald)"><div class="sec-head" data-ghost="10"><h2><span class="h-num">10.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg></span>Distribusi sekunder pool umum (step-down)</h2><button type="button" class="sec-anchor" data-anchor="distribusi-sekunder" aria-label="Salin tautan bagian Distribusi sekunder pool umum (step-down)"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div><p>Pool Umum = Rp10.250.000 (25% Finance Officer + 100% Admin Umum), disebar proporsional terhadap biaya staf langsung tiap proyek (step-down satu tingkat):</p><p>\[ A^{\text{pool}}_{p} = \text{Pool} \times \frac{D_p}{\sum D} \]</p><div class="table-shell"><div class="table-container"><table class="doc-table tw-680" data-caption="Distribusi sekunder pool umum" aria-label="Distribusi sekunder pool umum"><thead><tr><th scope="col">Proyek</th><th scope="col">Biaya langsung (Rp)</th><th scope="col">Alokasi pool (Rp)</th><th scope="col">Biaya penuh (Rp)</th></tr></thead><tbody><tr><th scope="row">A</th><td class="num">9.300.000</td><td class="num">2.824.444</td><td class="num">12.124.444</td></tr><tr><th scope="row">B</th><td class="num">13.800.000</td><td class="num">4.191.111</td><td class="num">17.991.111</td></tr><tr><th scope="row">C</th><td class="num">10.650.000</td><td class="num">3.234.445</td><td class="num">13.884.445</td></tr><tr><th scope="row"><strong>Total</strong></th><td class="num"><strong>33.750.000</strong></td><td class="num"><strong>10.250.000</strong></td><td class="num"><strong>44.000.000</strong></td></tr></tbody></table></div><p class="table-note">Sisa pembulatan Rp1 dialokasikan dengan largest-remainder sehingga total pool tetap tepat Rp10.250.000.</p></div><div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Urutan distribusi.</strong> Bila ada beberapa pool, distribusikan berurutan dan jangan kembalikan biaya ke pool yang sudah ditutup. Untuk interaksi dua arah material, pertimbangkan metode resiprokal.</p></div></section><section class="doc-section" id="kasus-khusus" style="--sec-acc:var(--acc-blue)"><div class="sec-head" data-ghost="11"><h2><span class="h-num">11.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg></span>Kasus khusus dan tepi</h2><button type="button" class="sec-anchor" data-anchor="kasus-khusus" aria-label="Salin tautan bagian Kasus khusus dan tepi"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div><ul><li><strong>Masuk/keluar pertengahan bulan</strong>: prorata menurut hari kerja; effort 100% dari waktu dibayar.</li><li><strong>Cuti tanpa upah</strong>: alokasikan hanya atas upah yang dibayar.</li><li><strong>Lembur</strong>: bebankan ke proyek penyebab.</li><li><strong>Idle/bench time</strong>: sesuai kebijakan tertulis; banyak donor melarang.</li><li><strong>Dua hibah</strong>: satu timesheet induk; rekonsiliasi lintas hibah.</li><li><strong>Perubahan effort</strong>: gunakan aktual per periode; true-up.</li><li><strong>Tunjangan natura</strong>: ikuti kebijakan dan aturan.</li><li><strong>Hibah berakhir</strong>: hentikan pembebanan pada akhir periode kinerja.</li></ul><div class="callout danger"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg><p><strong>Jangan samarkan hubungan kerja.</strong> Alokasi tidak mengubah status hukum. Bila ada pekerjaan, upah, dan perintah, perlakukan sebagai hubungan kerja.</p></div></section><section class="doc-section" id="regulasi" style="--sec-acc:var(--acc-cyan)"><div class="sec-head" data-ghost="12"><h2><span class="h-num">12.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-law"/></svg></span>Kerangka regulasi Indonesia (per 5 Desember 2026)</h2><button type="button" class="sec-anchor" data-anchor="regulasi" aria-label="Salin tautan bagian Kerangka regulasi Indonesia (per 5 Desember 2026)"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div><p>Komponen loaded cost ditentukan regulasi ketenagakerjaan dan jaminan sosial. UU 27/2026 Pelindungan Ketenagakerjaan berlaku 28 Oktober 2026, mencabut UU 13/2003; periksa peraturan pelaksana untuk kompensasi dan PKWT. Seluruh tarif/plafon wajib diverifikasi ulang.</p><div class="table-shell"><div class="table-container"><table class="doc-table tw-760" data-caption="Ringkasan ketentuan regulasi biaya staf" aria-label="Ringkasan ketentuan regulasi biaya staf"><thead><tr><th scope="col">Komponen</th><th scope="col">Ketentuan ringkas</th><th scope="col">Rujukan</th></tr></thead><tbody><tr><th scope="row">BPJS Kesehatan (JKN) PPU</th><td>5% upah: 4% pemberi kerja + 1% pekerja; plafon Rp12.000.000</td><td>Perpres 82/2018 jo. Perpres 64/2020 (terakhir Perpres 59/2024)</td></tr><tr><th scope="row">JHT</th><td>5,7%: 3,7% pemberi kerja + 2% pekerja</td><td>PP 46/2015 Pasal 16</td></tr><tr><th scope="row">Jaminan Pensiun (JP)</th><td>3%: 2% pemberi kerja + 1% pekerja; plafon tahunan (2025: Rp10.547.400)</td><td>PP 45/2015 Pasal 28–29</td></tr><tr><th scope="row">JKK</th><td>0,24%–1,74% menurut kelas risiko; penuh pemberi kerja</td><td>PP 44/2015; PP 6/2025</td></tr><tr><th scope="row">JKM</th><td>0,3% upah; penuh pemberi kerja</td><td>PP 44/2015</td></tr><tr><th scope="row">JKP</th><td>Pemerintah 0,22% + rekomposisi JKK 0,14% &amp; JKM 0,10%; tanpa iuran tambahan pekerja</td><td>PP 6/2025</td></tr><tr><th scope="row">THR keagamaan</th><td>≥1 bulan upah setelah 12 bulan; prorata; ≤H-7; upah = pokok + tunjangan tetap</td><td>Permenaker 6/2016 Pasal 3 &amp; 5</td></tr><tr><th scope="row">PPh 21</th><td>Pemotongan pemberi kerja; TER bulanan; bruto (+tunjangan pajak bila gross-up)</td><td>PP 58/2023; PMK 168/2023</td></tr><tr><th scope="row">Kompensasi akhir PKWT</th><td>Proporsional masa kerja; akrual ilustratif 1/12 upah/bulan</td><td>UU 27/2026 &amp; aturan pelaksana (sebelumnya PP 35/2021) — verifikasi</td></tr></tbody></table></div></div><div class="callout legal"><svg class="icon" aria-hidden="true"><use href="#i-law"/></svg><p><strong>Bukan nasihat hukum/pajak.</strong> Bagian ini memetakan komponen biaya, bukan menghitung kewajiban kasus tertentu. Periksa naskah resmi dan peraturan pelaksana terbaru.</p></div></section><section class="doc-section" id="ketentuan-donor" style="--sec-acc:var(--acc-plum)"><div class="sec-head" data-ghost="13"><h2><span class="h-num">13.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg></span>Ketentuan donor dan standar internasional</h2><button type="button" class="sec-anchor" data-anchor="ketentuan-donor" aria-label="Salin tautan bagian Ketentuan donor dan standar internasional"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div><p>Banyak NGO Indonesia didanai donor yang mensyaratkan standar dokumentasi. 2 CFR 200.430 (Uniform Guidance AS) adalah rujukan umum; praktik baiknya berlaku luas.</p><ul><li>Kompensasi harus <strong>reasonable</strong> dan mengikuti kebijakan tertulis yang konsisten.</li><li>Pembebanan didasarkan catatan yang <strong>akurat mencerminkan pekerjaan</strong>, didukung pengendalian internal.</li><li>Mencakup <strong>total aktivitas</strong> yang dibayar, ≤100%, terintegrasi.</li><li>Catatan mendukung <strong>distribusi</strong> gaji antar award/aktivitas.</li><li><strong>Estimasi</strong> boleh interim, bukan dukungan akhir; wajib review after-the-fact.</li><li>Komponen tertentu dapat <strong>unallowable</strong>; periksa perjanjian.</li></ul><div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Donor non-AS.</strong> Ketentuan kontrak donor tetap mengendalikan. Praktik 200.430 sebagai standar minimum biasanya dapat diterima; konfirmasi persyaratan spesifik.</p></div></section><section class="doc-section" id="jurnal" style="--sec-acc:var(--acc-amber)"><div class="sec-head" data-ghost="14"><h2><span class="h-num">14.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-ledger"/></svg></span>Jurnal akuntansi dan pencatatan</h2><button type="button" class="sec-anchor" data-anchor="jurnal" aria-label="Salin tautan bagian Jurnal akuntansi dan pencatatan"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div><p>Entitas nirlaba menyajikan laporan menurut ISAK 335 (sebelumnya ISAK 35; penomoran ulang berlaku 1 Januari 2024). Alokasi lintas dana terikat diuji terhadap pembatasan dana. Pola jurnal dua langkah:</p><p>Langkah 1 — pengakuan payroll: Debit Beban staf—pool Rp12.690.666; Kredit Utang gaji &amp; akrual Rp12.690.666. Langkah 2 — alokasi ke proyek (Contoh 1):</p><div class="table-shell"><div class="table-container"><table class="doc-table tw-560" data-caption="Jurnal alokasi bulanan" aria-label="Jurnal alokasi bulanan"><thead><tr><th scope="col">Akun</th><th scope="col">Debit (Rp)</th><th scope="col">Kredit (Rp)</th></tr></thead><tbody><tr><th scope="row">Beban staf — Proyek A</th><td class="num">6.345.333</td><td class="num">—</td></tr><tr><th scope="row">Beban staf — Proyek B</th><td class="num">3.807.200</td><td class="num">—</td></tr><tr><th scope="row">Beban staf — Proyek C</th><td class="num">2.538.133</td><td class="num">—</td></tr><tr><th scope="row">Beban staf — pool</th><td class="num">—</td><td class="num">12.690.666</td></tr><tr><th scope="row"><strong>Total</strong></th><td class="num"><strong>12.690.666</strong></td><td class="num"><strong>12.690.666</strong></td></tr></tbody></table></div><p class="table-note">Debit = kredit. Setelah distribusi sekunder, jurnal tambahan memindahkan pool umum ke proyek.</p></div><p>Setiap jurnal membawa dimensi proyek/hibah/pusat biaya sehingga laporan donor dihasilkan langsung dari buku besar.</p></section><section class="doc-section" id="anggaran-realisasi" style="--sec-acc:var(--acc-emerald)"><div class="sec-head" data-ghost="15"><h2><span class="h-num">15.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></span>Anggaran vs realisasi dan true-up</h2><button type="button" class="sec-anchor" data-anchor="anggaran-realisasi" aria-label="Salin tautan bagian Anggaran vs realisasi dan true-up"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div><p>Bandingkan alokasi aktual dengan anggaran untuk mendeteksi penyimpangan dan melakukan true-up. Tabel memakai biaya penuh Contoh 2 terhadap anggaran ilustratif.</p><div class="table-shell"><div class="table-container"><table class="doc-table tw-760" data-caption="Anggaran versus realisasi per proyek" aria-label="Anggaran versus realisasi per proyek"><thead><tr><th scope="col">Proyek</th><th scope="col">Anggaran (Rp)</th><th scope="col">Realisasi penuh (Rp)</th><th scope="col">Selisih (Rp)</th><th scope="col">Selisih (%)</th></tr></thead><tbody><tr><th scope="row">A</th><td class="num">12.000.000</td><td class="num">12.124.444</td><td class="num">124.444</td><td class="num">1,04%</td></tr><tr><th scope="row">B</th><td class="num">18.500.000</td><td class="num">17.991.111</td><td class="num">-508.889</td><td class="num">-2,75%</td></tr><tr><th scope="row">C</th><td class="num">13.500.000</td><td class="num">13.884.445</td><td class="num">384.445</td><td class="num">2,85%</td></tr><tr><th scope="row"><strong>Total</strong></th><td class="num"><strong>44.000.000</strong></td><td class="num"><strong>44.000.000</strong></td><td class="num"><strong>0</strong></td><td class="num"><strong>0,00%</strong></td></tr></tbody></table></div><p class="table-note">Selisih = realisasi − anggaran; persen terhadap anggaran, 2 desimal. Total selisih nol.</p></div><ul><li>True-up bulanan/triwulanan: bandingkan estimasi dengan aktual, posting koreksi.</li><li>Tetapkan ambang materialitas.</li><li>Dokumentasikan memo true-up.</li><li>Review after-the-fact memastikan jumlah akhir akurat dan allowable.</li></ul></section><section class="doc-section" id="pengendalian" style="--sec-acc:var(--acc-blue)"><div class="sec-head" data-ghost="16"><h2><span class="h-num">16.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>Pengendalian internal dan bukti audit</h2><button type="button" class="sec-anchor" data-anchor="pengendalian" aria-label="Salin tautan bagian Pengendalian internal dan bukti audit"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div><ul><li><strong>Pemisahan tugas</strong>: payroll, penyusun alokasi, penyetuju berbeda.</li><li><strong>Rekonsiliasi bulanan</strong>: total alokasi = loaded payroll; selisih nol.</li><li><strong>Review timesheet</strong> oleh supervisor.</li><li><strong>Kunci periode</strong> setelah close; koreksi lewat jurnal berjejak.</li><li><strong>Audit trail</strong>: nomor jurnal, pembuat, penyetuju, waktu, dimensi.</li><li><strong>Kebijakan tertulis</strong> disetujui dan disosialisasikan.</li><li><strong>Uji petik</strong> auditor menelusuri sampel ke bukti.</li><li><strong>Kontrol akses</strong> perubahan master dan formula.</li></ul><div class="callout success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p><strong>Paket bukti auditor.</strong> Kebijakan + timesheet disetujui + matriks + rekonsiliasi + jurnal + memo true-up. Bila keenamnya ties, sebagian besar temuan dapat dicegah.</p></div></section><section class="doc-section" id="risiko" style="--sec-acc:var(--acc-cyan)"><div class="sec-head" data-ghost="17"><h2><span class="h-num">17.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg></span>Risiko umum dan mitigasi</h2><button type="button" class="sec-anchor" data-anchor="risiko" aria-label="Salin tautan bagian Risiko umum dan mitigasi"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div><div class="table-shell"><div class="table-container"><table class="doc-table tw-760" data-caption="Risiko umum dan mitigasi" aria-label="Risiko umum dan mitigasi"><thead><tr><th scope="col">Kesalahan</th><th scope="col">Risiko</th><th scope="col">Mitigasi</th></tr></thead><tbody><tr><th scope="row">Membagi rata tanpa dasar</th><td>Biaya tidak wajar; temuan</td><td>Sebab-akibat; dokumentasikan.</td></tr><tr><th scope="row">Effort &gt;100%</th><td>Double charging</td><td>Timesheet induk; validasi total.</td></tr><tr><th scope="row">Hanya gaji pokok</th><td>Understated</td><td>Masukkan BPJS, THR, akrual.</td></tr><tr><th scope="row">Estimasi tanpa true-up</th><td>Tidak akurat</td><td>Review after-the-fact.</td></tr><tr><th scope="row">Timesheet tanpa approval</th><td>Bukti lemah</td><td>Tanda tangan staf + supervisor.</td></tr><tr><th scope="row">Pool tidak didistribusikan</th><td>Understated; pool menggantung</td><td>Step-down wajar.</td></tr><tr><th scope="row">Unallowable ikut dibebankan</th><td>Ineligible; pengembalian</td><td>Saring sebelum pool hibah.</td></tr><tr><th scope="row">Tanpa rekonsiliasi</th><td>Selisih tak terdeteksi</td><td>Rekonsiliasi bulanan wajib.</td></tr></tbody></table></div></div></section><section class="doc-section" id="roadmap" style="--sec-acc:var(--acc-plum)"><div class="sec-head" data-ghost="18"><h2><span class="h-num">18.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg></span>Roadmap implementasi dan KPI</h2><button type="button" class="sec-anchor" data-anchor="roadmap" aria-label="Salin tautan bagian Roadmap implementasi dan KPI"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div><h3>Roadmap ringkas</h3><ol><li><strong>0–30 hari</strong>: kebijakan, inventarisasi, desain timesheet dan dimensi akun.</li><li><strong>31–60 hari</strong>: uji coba satu payroll, matriks, rekonsiliasi, review.</li><li><strong>61–90 hari</strong>: perluas, aktifkan true-up dan distribusi sekunder, latih, kunci periode.</li></ol><h3>KPI pengendalian</h3><div class="table-shell"><div class="table-container"><table class="doc-table tw-620" data-caption="KPI pengendalian alokasi" aria-label="KPI pengendalian alokasi"><thead><tr><th scope="col">KPI</th><th scope="col">Definisi</th><th scope="col">Target ilustratif</th></tr></thead><tbody><tr><th scope="row">Kelengkapan timesheet</th><td>% staf dengan timesheet disetujui</td><td>100%</td></tr><tr><th scope="row">Selisih rekonsiliasi</th><td>Total alokasi − loaded payroll</td><td>Rp0</td></tr><tr><th scope="row">Ketepatan waktu</th><td>Hari kerja setelah payroll hingga posting</td><td>≤5 hari</td></tr><tr><th scope="row">Porsi estimasi belum true-up</th><td>% beban estimasi belum disesuaikan</td><td>Menurun tiap triwulan</td></tr><tr><th scope="row">Temuan audit mayor</th><td>Jumlah temuan mayor</td><td>0</td></tr></tbody></table></div></div></section><section class="doc-section" id="referensi" style="--sec-acc:var(--acc-amber)"><div class="sec-head" data-ghost="19"><h2><span class="h-num">19.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>Referensi</h2><button type="button" class="sec-anchor" data-anchor="referensi" aria-label="Salin tautan bagian Referensi"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></div><p>Sumber primer/pemerintah diverifikasi per 5 Desember 2026; periksa ulang sebelum adopsi.</p><ol class="ref-list"><li class="ref-card"><a href="https://www.ecfr.gov/current/title-2/subtitle-A/chapter-II/part-200/subpart-E/subject-group-ECFRed1f39f9b3d4e72/section-200.430" target="_blank" rel="noopener noreferrer">eCFR — 2 CFR 200.430 Compensation—personal services<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">ecfr.gov</span><p>Standar dokumentasi, huruf (g); sebelumnya (i).</p></li><li class="ref-card"><a href="https://peraturan.bpk.go.id/Details/359755/uu-no-27-tahun-2026-pelindungan-ketenagakerjaan" target="_blank" rel="noopener noreferrer">JDIH BPK — UU 27/2026 Pelindungan Ketenagakerjaan<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">peraturan.bpk.go.id</span><p>Berlaku 28 Okt 2026; mencabut UU 13/2003.</p></li><li class="ref-card"><a href="https://peraturan.bpk.go.id/Details/136650/perpres-no-64-tahun-2020" target="_blank" rel="noopener noreferrer">JDIH BPK — Perpres 64/2020 (JKN)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">peraturan.bpk.go.id</span><p>Iuran PPU 5% (4%+1%); perubahan Perpres 82/2018.</p></li><li class="ref-card"><a href="https://peraturan.bpk.go.id/Details/5613/pp-no-45-tahun-2015" target="_blank" rel="noopener noreferrer">JDIH BPK — PP 45/2015 (Jaminan Pensiun)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">peraturan.bpk.go.id</span><p>Pasal 28–29: 3% (2%+1%) dan plafon tahunan.</p></li><li class="ref-card"><a href="https://peraturan.bpk.go.id/Details/5614/pp-no-46-tahun-2015" target="_blank" rel="noopener noreferrer">JDIH BPK — PP 46/2015 (Jaminan Hari Tua)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">peraturan.bpk.go.id</span><p>JHT 5,7% (3,7%+2%).</p></li><li class="ref-card"><a href="https://www.bpjsketenagakerjaan.go.id/artikel/18913/artikel-berapa-besaran-iuran-jht,-jkk,-jkm,-jp-dan-jkp" target="_blank" rel="noopener noreferrer">BPJS Ketenagakerjaan — Besaran iuran JHT/JKK/JKM/JP/JKP<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">bpjsketenagakerjaan.go.id</span><p>Kelas risiko JKK; pendanaan JKP.</p></li><li class="ref-card"><a href="https://jdih.kemnaker.go.id/asset/data_puu/permenaker_6_2016.pdf" target="_blank" rel="noopener noreferrer">JDIH Kemnaker — Permenaker 6/2016 (THR)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">jdih.kemnaker.go.id</span><p>Pasal 3 besaran/prorata; Pasal 5 batas H-7.</p></li><li class="ref-card"><a href="https://jdih.kemenkeu.go.id/api/download/e60a82e0-b218-40f5-9d18-b924aa1e11ce/2023pmkeuangan168.pdf" target="_blank" rel="noopener noreferrer">JDIH Kemenkeu — PMK 168/2023 (PPh 21)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">jdih.kemenkeu.go.id</span><p>Petunjuk pemotongan PPh 21; bersama PP 58/2023.</p></li><li class="ref-card"><a href="https://web.iaiglobal.or.id/assets/files/file_publikasi/Perubahan_Penomoran_PSAK_ISAK_dalam_SAK_Indonesia.pdf" target="_blank" rel="noopener noreferrer">IAI — Perubahan penomoran PSAK dan ISAK<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">iaiglobal.or.id</span><p>ISAK 35 → ISAK 335, efektif 1 Jan 2024.</p></li><li class="ref-card plain"><span class="ref-title">Dokumen pengendali lain (tanpa URL stabil dikutip)</span><p>PP 44/2015 (JKK/JKM), PP 58/2023 (TER), PP 6/2025 (JKP), PP 35/2021 (kompensasi PKWT, transisi), KUHPerdata 1320/1338. Tersedia di JDIH BPK/Kemnaker; verifikasi status.</p></li></ol></section><div class="closing-panel" id="ringkasan"><h2>Ringkasan akhir</h2><p>Alokasi biaya staf yang baik dimulai dari klasifikasi benar, loaded cost lengkap, dasar sebab-akibat, timesheet disetujui, dan rekonsiliasi bulanan yang ties ke payroll. Distribusikan pool umum secara wajar, lakukan true-up, dan patuhi donor serta regulasi.</p><p class="principle">Jangan membebankan biaya tanpa dasar yang dapat ditelusuri; total effort satu orang ≤100%, dan total alokasi = total loaded cost.</p><a class="back-top-link" href="#top"><svg class="icon" aria-hidden="true"><use href="#i-top"/></svg>Kembali ke atas ↑</a></div></main><footer>Dokumen HTML • Alokasi Biaya Staf • Panduan referensi (disusun atas commission, bukan transkrip percakapan) • Referensi per 5 Desember 2026<br>Desain Tables Viewer v2.1 · Aset CSS/JS direkonstruksi dari salinan tersedia dan divalidasi statis.</footer><script>/* Reconstructed interaction engine — Tables Viewer v2.1 design.
+   Source: assets/script_chat.js (transport-corrupted copy) + engine DOM contract.
+   Repairs: split identifiers rejoined, comments restored, SVG strings rebuilt,
+   MathJax delimiters escaped. Page-scoped changes (disclosed): single-dollar math
+   delimiters disabled; transcript-specific prepareRawMath removed; text-download
+   filename adapted to this document. */
+(function(){try{var m=localStorage.getItem('uiMode');if(m==='dark')document.documentElement.setAttribute('data-theme','dark');else if(m==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();
 (function () {
 'use strict';
 var doc = document, root = doc.documentElement;
@@ -1187,7 +420,6 @@ var m = tocBar.scrollWidth - tocBar.clientWidth;
 fadeL.style.opacity = tocBar.scrollLeft > 4 ? 1 : 0;
 fadeR.style.opacity = (m > 0 && tocBar.scrollLeft < m - 4) ? 1 : 0;
 }
-/* ---------- scroll spy ---------- */
 function tick() {
 var y = pageY();
 if (header) header.classList.toggle('scrolled', y > 4);
@@ -1233,7 +465,6 @@ requestAnimationFrame(function () { ticking = false; try { tick(); } catch (e) {
 window.addEventListener('scroll', requestTick, { passive: true });
 window.addEventListener('resize', function () { syncHeader(); requestTick(); }, { passive: true });
 if (tocBar) tocBar.addEventListener('scroll', updateFades, { passive: true });
-/* ---------- delegated anchor clicks ---------- */
 doc.addEventListener('click', function (e) {
 var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
 if (!a) return;
@@ -1258,7 +489,6 @@ try { target.setAttribute('tabindex', '-1'); target.focus({ preventScroll: true 
 try { history.replaceState(null, '', '#' + id); } catch (err) {}
 try { if (doc.activeElement === a) a.blur(); } catch (err) {}
 });
-/* ---------- TOC keyboard nav ---------- */
 if (tocBar) tocBar.addEventListener('keydown', function (e) {
 var idx = links.indexOf(doc.activeElement);
 if (idx === -1) return;
@@ -1272,7 +502,6 @@ e.preventDefault(); next.focus();
 try { next.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', inline: 'center', block: 'nearest' }); } catch (err) {}
 }
 });
-/* ---------- Theme ---------- */
 function systemDark() {
 try { return window.matchMedia('(prefers-color-scheme: dark)').matches; } catch (e) { return false; }
 }
@@ -1301,7 +530,6 @@ var onSys = function () { if (!root.getAttribute('data-theme')) syncThemeUI(); }
 if (mq.addEventListener) mq.addEventListener('change', onSys); else if (mq.addListener) mq.addListener(onSys);
 } catch (e) {}
 syncThemeUI();
-/* ---------- toasts ---------- */
 var toastRoot = doc.getElementById('toastRoot');
 function toast(msg, type) {
 if (!toastRoot) return;
@@ -1323,7 +551,6 @@ setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 22
 }
 el.addEventListener('click', dismiss, { passive: true });
 }
-/* ---------- clipboard + modal ---------- */
 function copyText(text) {
 return new Promise(function (resolve, reject) {
 if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1380,11 +607,10 @@ overlay.appendChild(panel); doc.body.appendChild(overlay);
 overlay.addEventListener('click', function (e) { if (e.target === overlay) overlay.remove(); });
 ta.focus(); ta.select();
 }
-/* ---------- per-table toolbar: Copy + Excel ---------- */
 function sanitizeFileName(name) {
 try {
 if (!name) return 'table';
-return String(name).trim().replace(/[\/\\:*?"<>|]/g, '').replace(/\s+/g, '_').slice(0, 120) || 'table';
+return String(name).trim().replace(/[/\\:*?"<>|]/g, '').replace(/\s+/g, ' ').slice(0, 120) || 'table';
 } catch (e) { return 'table'; }
 }
 function downloadBlob(blob, filename) {
@@ -1500,7 +726,7 @@ if (X && X.utils) {
 try {
 var wb = X.utils.book_new();
 var ws = X.utils.aoa_to_sheet(aoa);
-var sheet = (title.replace(/[\/\\?*\[\]:]/g, '').trim().slice(0, 31)) || 'Sheet1';
+var sheet = (title.replace(/[/\\?*[\]:]/g, '').trim().slice(0, 31)) || 'Sheet1';
 X.utils.book_append_sheet(wb, ws, sheet);
 if (typeof X.writeFile === 'function') {
 X.writeFile(wb, base + '.xlsx');
@@ -1555,8 +781,10 @@ xlsxBtn.type = 'button';
 xlsxBtn.className = 'tbl-xlsx-btn';
 xlsxBtn.title = 'Download table as Excel (.xlsx)';
 xlsxBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-dl"/></svg><span>Excel</span>';
-actions.appendChild(copyBtn); actions.appendChild(xlsxBtn);
-bar.appendChild(meta); bar.appendChild(actions);
+actions.appendChild(copyBtn);
+actions.appendChild(xlsxBtn);
+bar.appendChild(meta);
+bar.appendChild(actions);
 shell.insertBefore(bar, shell.firstChild);
 });
 }
@@ -1568,7 +796,6 @@ if (c) { copyTable(c); return; }
 var x = t.closest('.tbl-xlsx-btn');
 if (x && !x.disabled) exportTableXLSX(x);
 });
-/* ---------- table search ---------- */
 function normalizeForSearchLocal(s) {
 try {
 return (s || '').toLowerCase().normalize('NFD')
@@ -1768,7 +995,6 @@ searchBox.value = '';
 searchTable();
 searchBox.focus();
 });
-/* "/" focuses search; Escape clears or goes top */
 doc.addEventListener('keydown', function (e) {
 try {
 var active = doc.activeElement;
@@ -1785,7 +1011,6 @@ scrollToY(0, true);
 }
 } catch (err) {}
 });
-/* ---------- structured plain-text export ---------- */
 function collectDocumentText() {
 var parts = [];
 var SKIP = 'button,svg,nav,.hero-actions,.hero-quicklinks,.sec-anchor,[data-decor],.skip-link,.table-toolbar';
@@ -1800,7 +1025,7 @@ else if (tag === 'p') parts.push(el.textContent.replace(/\s+/g, ' ').trim());
 else if (tag === 'ul' || tag === 'ol') {
 var lines = [], n = 1, lis = el.children;
 for (var j = 0; j < lis.length; j++) if (lis[j].tagName === 'LI')
-lines.push((tag === 'ol' ? (n++) + '. ' : '• ') + lis[j].textContent.replace(/\s+/g, ' ').trim());
+lines.push((tag === 'ol' ? (n++) + '. ' : '\u2022 ') + lis[j].textContent.replace(/\s+/g, ' ').trim());
 if (lines.length) parts.push(lines.join('\n'));
 }
 else if (tag === 'table') {
@@ -1825,7 +1050,6 @@ var main = doc.getElementById('mainContent');
 if (main) walk(main);
 return parts.filter(Boolean).join('\n\n');
 }
-/* ---------- hero actions ---------- */
 var printBtn = doc.getElementById('printBtn');
 if (printBtn) printBtn.addEventListener('click', function () {
 try { window.print(); } catch (e) { toast('Print is not available in this environment', 'warn'); }
@@ -1837,7 +1061,6 @@ if (!text) { toast('No text to copy', 'warn'); return; }
 copyText(text).then(function () { toast('Document text copied', 'success'); },
 function () { showCopyModal(text, 'Copy document text'); });
 });
-/* ---------- per-section anchor copy ---------- */
 doc.addEventListener('click', function (e) {
 var btn = e.target && e.target.closest ? e.target.closest('.sec-anchor') : null;
 if (!btn) return;
@@ -1846,9 +1069,7 @@ var url = location.href.split('#')[0] + '#' + id;
 copyText(url).then(function () { toast('Section link copied', 'success'); },
 function () { showCopyModal(url, 'Section link'); });
 });
-/* ---------- back to top ---------- */
 if (backToTop) backToTop.addEventListener('click', function () { scrollToY(0, true); });
-/* ---------- scroll reveal ---------- */
 try {
 if ('IntersectionObserver' in window && !reduceMotion) {
 var sections = doc.querySelectorAll('.doc-section');
@@ -1861,16 +1082,13 @@ if (en.isIntersecting) { en.target.classList.add('rv-in'); io.unobserve(en.targe
 sections.forEach(function (s) { io.observe(s); });
 }
 } catch (e) {}
-/* ---------- LaTeX / MathJax rendering ----------
-Supports inline \(...\), $...$ and display \[...\], $$...$$.
-MathJax is loaded lazily from a CDN; existing viewer interactions remain unchanged. */
 function loadMathJax() {
 if (window.MathJax && window.MathJax.typesetPromise) return Promise.resolve(window.MathJax);
 if (window.__chatMathJaxPromise) return window.__chatMathJaxPromise;
 window.MathJax = window.MathJax || {};
 window.MathJax.tex = Object.assign({
-inlineMath: [['\\(', '\\)'], ['$', '$']],
-displayMath: [['\\[', '\\]'], ['$$', '$$']],
+inlineMath: [['\\(', '\\)']],
+displayMath: [['\\[', '\\]']],
 processEscapes: true,
 packages: { '[+]': ['ams'] }
 }, window.MathJax.tex || {});
@@ -1902,37 +1120,9 @@ tryNext();
 });
 return window.__chatMathJaxPromise;
 }
-/* Convert bare parenthesized LaTeX notation (BC_i, BC_{\text{shared}}, etc.)
-into MathJax delimiters so MathJax will typeset them. */
-function prepareRawMath(main) {
-if (!main || main.dataset.mathPrepared === 'true') return;
-var re = /((?:BC|T|V)_i|(?:BC|T|V)_\{\\text\{(?:shared|total)\}\})/;
-var walker = doc.createTreeWalker(main, window.NodeFilter.SHOW_TEXT, {
-acceptNode: function (node) {
-var parent = node.parentElement;
-if (!parent) return window.NodeFilter.FILTER_REJECT;
-if (parent.closest('script,style,textarea,pre,code,button,svg,mjx-container,[data-no-math]'))
-return window.NodeFilter.FILTER_REJECT;
-return re.test(node.nodeValue) ? window.NodeFilter.FILTER_ACCEPT : window.NodeFilter.FILTER_REJECT;
-}
-});
-var nodes = [], current;
-while ((current = walker.nextNode())) nodes.push(current);
-nodes.forEach(function (node) {
-node.nodeValue = node.nodeValue.replace(
-/((?:BC|T|V)_i|(?:BC|T|V)_\{\\text\{(?:shared|total)\}\})/g,
-function (_, expression) {
-expression = expression.replace(/\+text/g, '\\text');
-return '\\(' + expression + '\\)';
-}
-);
-});
-main.dataset.mathPrepared = 'true';
-}
 function renderDocumentMath() {
 var main = doc.getElementById('mainContent') || doc.body;
 if (!main || main.dataset.mathTypeset === 'true' || main.dataset.mathTypeset === 'loading') return;
-prepareRawMath(main);
 main.dataset.mathTypeset = 'loading';
 loadMathJax().then(function (mj) {
 return mj.typesetPromise([main]).then(function () {
@@ -1945,7 +1135,6 @@ doc.documentElement.classList.add('math-render-fallback');
 if (window.console && console.warn) console.warn('Mathematical notation remains in source form because MathJax did not load.', err);
 });
 }
-/* ---------- initial state ---------- */
 function init() {
 syncHeader();
 buildTableToolbars();
@@ -1970,6 +1159,4 @@ if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init)
 else init();
 window.addEventListener('load', function () { syncHeader(); requestTick(); });
 })();
-</script>
-</body>
-</html>
+</script></body></html>
