@@ -1,0 +1,398 @@
+<!-- Chat_0007_Staff_Cost_Allocation.html — rev2 (2026-12-05). User-directed revision per PROMPT_133 §2/§7.2: Section 20 "Follow-Up Exchange" removed in full at the user's request — the knowledge-base injection message (four file payloads referenced, not expanded), the assistant's "Yes" acknowledgement, the document-generation instruction with its sample TOC, and both apparatus notes. Dependent counts updated: 20 content sections + hero (21 section elements), 20 TOC links, brand "20 sections", hero badge "1 user · 1 assistant message"; 14 tables unchanged; back-to-top link relocated to the end of Section 19. The removed payloads had shown text-extraction corruption (stripped operators, split identifiers); the published project assets were fetched and used as the inspection basis instead. Substantive transcript content (first user request + full assistant reply, Sections 0–19) is preserved verbatim. Rev1 was a complete verbatim transcript of the accessible conversation (3 user messages, 2 assistant messages).
+Benchmark: Chat_0004.html fetched 2026-12-05 from https://adiskurniawan.github.io/ChapterSummaries_2.0/summaries/Chat_0004.html (70,405 bytes; 22 sections incl. hero, 21 content sections, 20 TOC links, 15 tables, 3 chat rows). Design/structure only; no benchmark prose copied.
+Shared assets referenced UNCHANGED: assets/style_chat.css, assets/script_chat.js (deferred); transitive assets/xlsx.full.min.js loaded by the shared script for Excel export. Naming: highest published page verified as Chat_0006.html; Chat_0007–0010 return 404; index lists only Book_0001–0003.
+Page-scoped overrides (documented per PROMPT_133 §6.1): (1) @media screen html.js restorations of .hero-actions, #backToTop, .sec-anchor, .tv-search-wrap, .theme-btn — the shared style_chat.css contains an unconditional @media all fallback block that hides these controls even when JS runs; html class is swapped no-js→js by the one-line inline script below; genuine no-JS fallback remains intact; screen-scoped so print hiding is unaffected. (2) additive .chat-row.assistant bubble style retained from rev1 (currently unused after the removal). (3) additive .cite marker styling, .payload-note, .kb-head, .sample-toc, .bubble p/ol spacing. No shared asset edited.
+Disclosures (PROMPT_133 §7.2/§7.3): citation markers [[n]] are preserved verbatim (no hyperlink conversion was requested). Internal tool activity (web searches/fetches) was not user-visible message content and is excluded. Apparatus: hero badges, TOC labels, document note, footer. -->
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Verbatim transcript of the Staff Cost Allocation conversation, rendered with the Tables Viewer v2.1 shared assets (benchmark Chat_0004.html).">
+<title>Staff Cost Allocation — Verbatim Chat Transcript (Chat_0007)</title>
+<script>document.documentElement.classList.replace('no-js','js');</script>
+<script src="assets/script_chat.js" defer></script>
+<link rel="stylesheet" href="assets/style_chat.css">
+<style>
+/* Page-scoped overrides — see leading comment. Restore controls hidden by the shared no-JS fallback block, only when JS is on and only on screen. */
+@media screen{
+html.js .hero-actions{display:flex!important}
+html.js #backToTop{display:inline-flex!important}
+html.js .sec-anchor{display:inline-flex!important}
+html.js .tv-search-wrap{display:flex!important}
+html.js .theme-btn{display:inline-flex!important}
+}
+/* Additive: assistant bubble (benchmark styles only .user and .system). */
+.chat-row.assistant .bubble{background:var(--surface);border-left:4px solid var(--acc-emerald);border-top-left-radius:4px}
+.bubble p{margin:8px 0}.bubble p:first-child{margin-top:0}.bubble p:last-child{margin-bottom:0}
+.bubble ol.sample-toc{margin:8px 0;padding-left:30px}
+.cite{font:600 .82em var(--font-mono);color:var(--acc-cyan);white-space:nowrap}
+.kb-head{font-family:var(--font-mono);font-size:13px}
+.payload-ref{color:var(--muted);font-style:italic}
+.payload-note{margin:10px 0 0;padding:10px 12px;border:1px dashed var(--line-2);border-radius:10px;font-size:13px;color:var(--muted);background:var(--surface-2)}
+</style>
+</head>
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.5-4.5"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3z"/><path d="M12 9v4M12 17h.01"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+<symbol id="i-scope" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+</svg>
+<a class="skip-link" href="#mainContent">Skip to content</a>
+<div class="bg-mesh" aria-hidden="true"></div>
+<div class="bg-grain" aria-hidden="true"></div>
+<header id="stickyMainHeader">
+<span id="daftar-isi" class="anchor-point" aria-hidden="true"></span>
+<div class="toc-header-inner">
+<div class="toc-toprow">
+<div class="toc-brand"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><div class="toc-brand-text"><strong>Contents</strong><span>20 sections</span></div></div>
+<div class="tv-search-wrap" id="searchWrap">
+<svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+<input id="searchBox" type="search" placeholder="Search tables…" aria-label="Search all tables" autocomplete="off" spellcheck="false">
+<span id="searchCount" class="search-count" role="status" aria-live="polite" hidden></span>
+<button type="button" id="searchClear" aria-label="Clear search" hidden><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+<kbd class="search-kbd" id="searchKbd" aria-hidden="true" title="Press / to focus search">/</kbd>
+</div>
+<button type="button" id="modeBtn" class="theme-btn" aria-pressed="false" title="Toggle light / dark theme"><svg class="icon" aria-hidden="true"><use id="modeIcon" href="#i-moon"/></svg><span>Theme</span></button>
+</div>
+<div class="toc-scroll-wrap">
+<nav id="tocBar" aria-label="Document contents"><ul>
+<li style="--i:0;--acc:var(--acc-blue)"><a class="toc-link" href="#conversation"><span class="toc-num" aria-hidden="true">•</span>Awal Percakapan</a></li>
+<li style="--i:1;--acc:var(--acc-blue)"><a class="toc-link" href="#definition"><span class="toc-num" aria-hidden="true">1</span>Definition &amp; Purpose</a></li>
+<li style="--i:2;--acc:var(--acc-blue)"><a class="toc-link" href="#terminology"><span class="toc-num" aria-hidden="true">2</span>Key Terminology</a></li>
+<li style="--i:3;--acc:var(--acc-blue)"><a class="toc-link" href="#components"><span class="toc-num" aria-hidden="true">3</span>Staff Cost Components</a></li>
+<li style="--i:4;--acc:var(--acc-cyan)"><a class="toc-link" href="#principles"><span class="toc-num" aria-hidden="true">4</span>Core Principles</a></li>
+<li style="--i:5;--acc:var(--acc-cyan)"><a class="toc-link" href="#direct-shared-indirect"><span class="toc-num" aria-hidden="true">5</span>Direct vs Shared vs Indirect</a></li>
+<li style="--i:6;--acc:var(--acc-cyan)"><a class="toc-link" href="#bases"><span class="toc-num" aria-hidden="true">6</span>Allocation Bases</a></li>
+<li style="--i:7;--acc:var(--acc-plum)"><a class="toc-link" href="#rates"><span class="toc-num" aria-hidden="true">7</span>Charge-Out Rates</a></li>
+<li style="--i:8;--acc:var(--acc-plum)"><a class="toc-link" href="#examples"><span class="toc-num" aria-hidden="true">8</span>Worked Examples</a></li>
+<li style="--i:9;--acc:var(--acc-amber)"><a class="toc-link" href="#timesheets"><span class="toc-num" aria-hidden="true">9</span>Timesheets &amp; Effort</a></li>
+<li style="--i:10;--acc:var(--acc-amber)"><a class="toc-link" href="#frameworks"><span class="toc-num" aria-hidden="true">10</span>Donor Frameworks</a></li>
+<li style="--i:11;--acc:var(--acc-emerald)"><a class="toc-link" href="#accounting"><span class="toc-num" aria-hidden="true">11</span>Accounting Treatment</a></li>
+<li style="--i:12;--acc:var(--acc-emerald)"><a class="toc-link" href="#budgeting"><span class="toc-num" aria-hidden="true">12</span>Budgeting &amp; LoE</a></li>
+<li style="--i:13;--acc:var(--acc-blue)"><a class="toc-link" href="#workflow"><span class="toc-num" aria-hidden="true">13</span>Month-End Workflow</a></li>
+<li style="--i:14;--acc:var(--acc-cyan)"><a class="toc-link" href="#controls"><span class="toc-num" aria-hidden="true">14</span>Controls &amp; Cost Transfers</a></li>
+<li style="--i:15;--acc:var(--acc-red)"><a class="toc-link" href="#pitfalls"><span class="toc-num" aria-hidden="true">15</span>Common Pitfalls</a></li>
+<li style="--i:16;--acc:var(--acc-plum)"><a class="toc-link" href="#policy"><span class="toc-num" aria-hidden="true">16</span>Policy Contents</a></li>
+<li style="--i:17;--acc:var(--acc-amber)"><a class="toc-link" href="#indonesia"><span class="toc-num" aria-hidden="true">17</span>Indonesia Notes</a></li>
+<li style="--i:18;--acc:var(--acc-emerald)"><a class="toc-link" href="#takeaway"><span class="toc-num" aria-hidden="true">18</span>Key Takeaway</a></li>
+<li style="--i:19;--acc:var(--acc-cyan)"><a class="toc-link" href="#referensi"><span class="toc-num" aria-hidden="true">19</span>Referensi</a></li>
+</ul></nav>
+<div class="toc-fade left" aria-hidden="true"></div>
+<div class="toc-fade right" aria-hidden="true"></div>
+</div>
+</div>
+<div class="toc-progress" aria-hidden="true"><span id="tocProgressFill"></span></div>
+</header>
+<main id="mainContent">
+<section class="hero" aria-labelledby="pageTitle">
+<div class="hero-watermark" aria-hidden="true">§</div>
+<p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Chapter Summaries · Verbatim Chat Transcript</p>
+<h1 id="pageTitle">Staff Cost Allocation — A Comprehensive Guide</h1>
+<p class="lead"><em>Reference date: 5 December 2026 · Language: English · Scope: companies, NGOs/yayasan, and grant-funded organizations</em></p>
+<p class="lead">Staff cost allocation is the process of distributing employee costs to the activities, projects, grants, departments, or cost objects that actually benefit from the employees' work. Done correctly, it produces accurate project costs, defensible donor reports, and clean audits. Done incorrectly, it creates double charging, ineligible expenditure, and audit findings.</p>
+<ul class="meta-badges">
+<li><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>1 user · 1 assistant message</li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-scope"/></svg>14 tables</li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>English</li>
+</ul>
+<div class="hero-actions">
+<button type="button" id="printBtn" class="btn-primary"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>Print / Save as PDF</button>
+<button type="button" id="copyTextBtn"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy text</button>
+</div>
+<div class="hero-quicklinks">
+<a href="#daftar-isi"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Daftar isi</a>
+<a href="#referensi"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>Lihat referensi</a>
+</div>
+<div class="tenun-band" aria-hidden="true"></div>
+</section>
+<section id="conversation" class="doc-section" style="--sec-acc:var(--acc-blue)" aria-labelledby="h-conversation">
+<header class="sec-head" data-ghost="00"><h2 id="h-conversation"><span class="h-glyph" aria-hidden="true"><svg class="icon"><use href="#i-chat"/></svg></span>Awal Percakapan</h2><button type="button" class="sec-anchor" data-anchor="conversation" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<div class="chat-log">
+<div class="chat-row user"><span class="chat-label">User — first request</span>
+<blockquote class="bubble">
+<p>Explain about Staff cost allocation comprehensively in English.</p>
+<p>Example of explanation:<br><a href="https://adiskurniawan.github.io/ChapterSummaries_2.0/summaries/Chat_0004.html" target="_blank" rel="noopener">https://adiskurniawan.github.io/ChapterSummaries_2.0/summaries/Chat_0004.html<svg class="icon" aria-hidden="true" style="display:inline-block;vertical-align:-2px;width:13px;height:13px"><use href="#i-ext"/></svg></a></p>
+<p>Don't ask questions at the end of the response.</p>
+</blockquote></div>
+<div class="chat-row system"><span class="chat-label">Document note — apparatus, not a conversation message</span>
+<blockquote class="bubble"><p>The assistant's full reply is reproduced verbatim in Sections 1–19 below. Rev2 (user-directed): the follow-up meta-content — the knowledge-base injection, the assistant's acknowledgement, and the document-generation instruction — was removed at the user's request and is not reproduced here. Internal tool activity (web searches and page fetches) was not user-visible conversation content and is excluded. Citation markers such as [[1]] are preserved exactly as written in the reply.</p></blockquote></div>
+</div>
+</section>
+<section id="definition" class="doc-section" style="--sec-acc:var(--acc-blue)" aria-labelledby="h-definition">
+<header class="sec-head" data-ghost="01"><h2 id="h-definition"><span class="h-num">1.</span> Definition and Purpose</h2><button type="button" class="sec-anchor" data-anchor="definition" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p><strong>Definition.</strong> Staff cost allocation assigns the full cost of employing people — not just take-home pay — to the cost objects that consume their effort, using a documented, causal, and consistently applied basis.</p>
+<p><strong>Why it matters:</strong></p>
+<ul><li><strong>True cost of programs/projects</strong> — pricing, budgeting, and cost-recovery decisions depend on it.</li><li><strong>Donor compliance</strong> — most grant agreements only reimburse the portion of staff cost attributable to that grant.</li><li><strong>Fairness across funders</strong> — no funder subsidizes another's work.</li><li><strong>Financial reporting</strong> — functional split between program, management &amp; general, and fundraising costs.</li><li><strong>Internal control</strong> — prevents double charging and cost "parking" on grants with remaining budget.</li></ul>
+</section>
+<section id="terminology" class="doc-section" style="--sec-acc:var(--acc-blue)" aria-labelledby="h-terminology">
+<header class="sec-head" data-ghost="02"><h2 id="h-terminology"><span class="h-num">2.</span> Key Terminology</h2><button type="button" class="sec-anchor" data-anchor="terminology" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<figure class="table-shell"><div class="table-container"><table class="doc-table tw-680" data-caption="Key terminology" aria-label="Key terminology">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Cost object</td><td>What receives the cost: project, grant, department, program, product.</td></tr>
+<tr><td>Cost pool</td><td>A grouping of costs before distribution (e.g., all finance-team salaries).</td></tr>
+<tr><td>Allocation base / cost driver</td><td>The measure used to split costs (hours worked, headcount served, transactions).</td></tr>
+<tr><td>Direct staff cost</td><td>Work traceable to one cost object (e.g., a project officer on one grant).</td></tr>
+<tr><td>Shared staff cost</td><td>Staff serving several cost objects; must be split (e.g., program manager over 3 grants).</td></tr>
+<tr><td>Indirect / support staff cost</td><td>Cannot be traced economically (HR, finance, IT, general management); recovered via allocation or an overhead rate.</td></tr>
+<tr><td>LoE (Level of Effort)</td><td>Planned percentage of a person's time devoted to a project.</td></tr>
+<tr><td>FTE</td><td>Full-time equivalent; 0.5 FTE = half of a full-time workload.</td></tr>
+<tr><td>Fully loaded cost</td><td>Salary plus all employer on-costs (social security, insurance, leave, THR/bonus accruals).</td></tr>
+<tr><td>Charge-out rate</td><td>Fully loaded cost per hour/day used to bill cost objects.</td></tr>
+<tr><td>Cost transfer</td><td>Reclassification of an already-posted cost from one cost object to another.</td></tr>
+</tbody></table></div></figure>
+</section>
+<section id="components" class="doc-section" style="--sec-acc:var(--acc-blue)" aria-labelledby="h-components">
+<header class="sec-head" data-ghost="03"><h2 id="h-components"><span class="h-num">3.</span> What Is Included in "Staff Cost"</h2><button type="button" class="sec-anchor" data-anchor="components" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<figure class="table-shell"><div class="table-container"><table class="doc-table tw-680" data-caption="Staff cost components" aria-label="Staff cost components">
+<thead><tr><th>Component</th><th>Allocation note</th></tr></thead><tbody>
+<tr><td>Basic salary / wages</td><td>Core base; follows effort records.</td></tr>
+<tr><td>Fixed allowances (position, housing, transport)</td><td>Include if policy treats them as compensation; apply consistently.</td></tr>
+<tr><td>Overtime</td><td>Charge directly to the project that caused it, where identifiable.</td></tr>
+<tr><td>Bonus / THR (13th-month pay)</td><td>Accrue monthly and allocate on the same basis as salary.</td></tr>
+<tr><td>Employer social security / pension (e.g., BPJS Ketenagakerjaan &amp; Kesehatan in Indonesia)</td><td>Part of staff cost; allocate proportionally with salary.</td></tr>
+<tr><td>Paid leave, holidays, sick leave</td><td>Cost of leave follows the productive-work split (never dump 100% on one donor).</td></tr>
+<tr><td>Health/life insurance provided by employer</td><td>Usually part of a fringe/benefits pool.</td></tr>
+<tr><td>Severance / end-of-service accruals</td><td>Accrue per accounting policy (IAS 19 / PSAK 24); donor allowability varies.</td></tr>
+<tr><td>Staff training, recruitment, relocation</td><td>Often indirect or restricted by donors; check eligibility.</td></tr>
+<tr><td>Per diem / travel while on mission</td><td>Usually travel, not staff cost — classify per chart of accounts.</td></tr>
+</tbody></table></div></figure>
+<p><strong>Watch:</strong> consultants' fees are generally <em>not</em> staff cost (different procurement, tax, and documentation regime). Mislabeling employees as consultants — or vice versa — distorts allocation and creates legal/tax risk.</p>
+</section>
+<section id="principles" class="doc-section" style="--sec-acc:var(--acc-cyan)" aria-labelledby="h-principles">
+<header class="sec-head" data-ghost="04"><h2 id="h-principles"><span class="h-num">4.</span> Core Principles</h2><button type="button" class="sec-anchor" data-anchor="principles" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<ol><li><strong>Causality / benefit received</strong> — the base must reflect how the cost object actually consumes the staff effort.</li><li><strong>Allocability</strong> — a cost is allocable to a grant only to the extent the grant benefits from it (the logic of 2 CFR 200.405).</li><li><strong>Reasonableness and consistency</strong> — compensation must conform to a written policy applied consistently to grant and non-grant activities alike; US federal rules make this explicit. <span class="cite">[[1]]</span></li><li><strong>The 100% rule</strong> — total allocation of one person's cost across all activities can never exceed 100% of compensated activity. <span class="cite">[[9]]</span></li><li><strong>No double charging</strong> — the same salary rupiah must never be claimed from two funders.</li><li><strong>Actuals, not convenience</strong> — budget percentages alone do not justify charges; US rules allow budget estimates only for interim accounting with reasonable approximation, prompt updates for significant changes, and periodic after-the-fact true-ups. <span class="cite">[[1]]</span></li><li><strong>Documented and auditable</strong> — an independent reviewer must be able to re-perform the allocation from source records.</li></ol>
+</section>
+<section id="direct-shared-indirect" class="doc-section" style="--sec-acc:var(--acc-cyan)" aria-labelledby="h-direct-shared-indirect">
+<header class="sec-head" data-ghost="05"><h2 id="h-direct-shared-indirect"><span class="h-num">5.</span> Direct vs. Shared vs. Indirect Staff Costs</h2><button type="button" class="sec-anchor" data-anchor="direct-shared-indirect" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<figure class="table-shell"><div class="table-container"><table class="doc-table tw-760" data-caption="Direct vs shared vs indirect staff costs" aria-label="Direct vs shared vs indirect staff costs">
+<thead><tr><th>Type</th><th>Example</th><th>Treatment</th></tr></thead><tbody>
+<tr><td>Direct</td><td>Field officer working only on Grant A</td><td>Charge 100% to Grant A, supported by employment terms + activity records.</td></tr>
+<tr><td>Shared (multi-project)</td><td>Program manager over Grants A, B and unrestricted work</td><td>Split monthly using timesheets/effort records.</td></tr>
+<tr><td>Shared support</td><td>Finance officer serving all units</td><td>Allocate on a causal base (headcount, transactions) or include in an overhead pool.</td></tr>
+<tr><td>Indirect / governance</td><td>Executive director, HR, internal audit, board costs</td><td>Recover via approved indirect-cost rate or allocate per policy; some frameworks keep governance separate.</td></tr>
+</tbody></table></div></figure>
+<p><strong>Rule:</strong> classify consistently. A cost treated as indirect for one funder cannot be direct-charged to another funder for the same work in the same period.</p>
+</section>
+<section id="bases" class="doc-section" style="--sec-acc:var(--acc-cyan)" aria-labelledby="h-bases">
+<header class="sec-head" data-ghost="06"><h2 id="h-bases"><span class="h-num">6.</span> Allocation Bases and Methods</h2><button type="button" class="sec-anchor" data-anchor="bases" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<figure class="table-shell"><div class="table-container"><table class="doc-table tw-900 sticky-col" data-caption="Allocation bases and methods" aria-label="Allocation bases and methods">
+<thead><tr><th>Method</th><th>Base</th><th>Best for</th><th>Weakness</th></tr></thead><tbody>
+<tr><td>Actual time (timesheets)</td><td>Hours per project</td><td>Multi-project program staff; most donor-preferred</td><td>Administrative burden; needs discipline</td></tr>
+<tr><td>Effort reporting / % distribution</td><td>Certified % of total activity</td><td>Salaried professional staff</td><td>Must still reflect actual work, ≤100%</td></tr>
+<tr><td>Budgeted LoE + true-up</td><td>Planned %, reconciled to actuals</td><td>Stable workloads; interim charging</td><td>Only valid with periodic reconciliation (see §4.6)</td></tr>
+<tr><td>FTE / headcount served</td><td>Staff numbers per unit</td><td>HR, payroll, general admin support</td><td>Ignores intensity differences</td></tr>
+<tr><td>Transaction volume</td><td>Vouchers, payments, recruitments processed</td><td>Finance, procurement teams</td><td>Needs reliable statistics</td></tr>
+<tr><td>Direct salary base</td><td>Direct staff cost per project</td><td>Fringe/benefit pools, some overhead rates</td><td>Distorted if salary mixes differ</td></tr>
+<tr><td>Activity-based costing (ABC)</td><td>Activity drivers</td><td>Mature organizations, complex service mixes</td><td>Costly to maintain</td></tr>
+<tr><td>Step-down / reciprocal</td><td>Sequential or simultaneous pool allocation</td><td>Allocating support departments to each other then to programs</td><td>Order/assumptions must be documented</td></tr>
+<tr><td>Statistical sampling / case counts</td><td>Valid samples</td><td>High-volume casework; US states/local governments/tribes may use approved substitute systems</td><td>Requires statistical validity and, under US rules, cognizant-agency approval. <span class="cite">[[1]]</span></td></tr>
+</tbody></table></div></figure>
+<p><strong>Choosing a base:</strong> pick the one that best mirrors cause-and-effect, is measurable from existing records, and is cheap enough to maintain. Document <em>why</em> the base was chosen; review it at least annually; apply it consistently across funders.</p>
+</section>
+<section id="rates" class="doc-section" style="--sec-acc:var(--acc-plum)" aria-labelledby="h-rates">
+<header class="sec-head" data-ghost="07"><h2 id="h-rates"><span class="h-num">7.</span> Calculating Charge-Out Rates</h2><button type="button" class="sec-anchor" data-anchor="rates" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p><strong>Fully loaded hourly rate = Total annual employer cost ÷ Annual productive (chargeable) hours</strong></p>
+<p>Illustrative build-up (any currency works; Rp used here):</p>
+<figure class="table-shell"><div class="table-container"><table class="doc-table tw-560" data-caption="Fully loaded hourly rate build-up" aria-label="Fully loaded hourly rate build-up">
+<thead><tr><th>Item</th><th>Amount / hours</th></tr></thead><tbody>
+<tr><td>Basic salary Rp15,000,000 × 12</td><td class="num">Rp180,000,000</td></tr>
+<tr><td>THR (1 month)</td><td class="num">Rp15,000,000</td></tr>
+<tr><td>Employer BPJS + insurance</td><td class="num">Rp25,000,000</td></tr>
+<tr><td><strong>Total annual staff cost</strong></td><td class="num"><strong>Rp220,000,000</strong></td></tr>
+<tr><td>Paid hours (40 × 52)</td><td class="num">2,080 h</td></tr>
+<tr><td>Less: annual leave (12 d)</td><td class="num">(96 h)</td></tr>
+<tr><td>Less: public holidays (16 d)</td><td class="num">(128 h)</td></tr>
+<tr><td>Less: average sick leave (5 d)</td><td class="num">(40 h)</td></tr>
+<tr><td>Less: training (5 d)</td><td class="num">(40 h)</td></tr>
+<tr><td>Less: general/non-chargeable time</td><td class="num">(176 h)</td></tr>
+<tr><td><strong>Productive hours</strong></td><td class="num"><strong>1,600 h</strong></td></tr>
+<tr><td><strong>Hourly rate = 220,000,000 ÷ 1,600</strong></td><td class="num"><strong>Rp137,500/h</strong></td></tr>
+</tbody></table></div></figure>
+<p>Key points:</p>
+<ul><li>Dividing by <strong>paid</strong> hours (2,080) instead of productive hours understates the rate and causes systematic under-recovery.</li><li>Leave/holiday cost is <em>inside</em> the rate — do not also charge leave hours separately to donors.</li><li><strong>EU contrast:</strong> Horizon Europe prescribes a daily rate = annual eligible personnel costs ÷ 215 day-equivalents. <span class="cite">[[27]]</span></li><li>Review rates when salaries, benefits, or workload assumptions change; track over/under-recovery in a cost-recovery account and true up (see Example C).</li></ul>
+</section>
+<section id="examples" class="doc-section" style="--sec-acc:var(--acc-plum)" aria-labelledby="h-examples">
+<header class="sec-head" data-ghost="08"><h2 id="h-examples"><span class="h-num">8.</span> Worked Examples</h2><button type="button" class="sec-anchor" data-anchor="examples" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<h3>Example A — Multi-project staff, timesheet allocation</h3>
+<p>Program Officer, monthly gross salary Rp12,000,000; approved monthly timesheet:</p>
+<figure class="table-shell"><div class="table-container"><table class="doc-table tw-620" data-caption="Example A - Timesheet allocation" aria-label="Example A - Timesheet allocation">
+<thead><tr><th>Cost object</th><th>Hours</th><th>%</th><th>Allocated cost</th></tr></thead><tbody>
+<tr><td>Grant A</td><td class="num">80</td><td class="num">50%</td><td class="num">Rp6,000,000</td></tr>
+<tr><td>Grant B</td><td class="num">40</td><td class="num">25%</td><td class="num">Rp3,000,000</td></tr>
+<tr><td>General admin (unrestricted)</td><td class="num">40</td><td class="num">25%</td><td class="num">Rp3,000,000</td></tr>
+<tr><td><strong>Total</strong></td><td class="num"><strong>160</strong></td><td class="num"><strong>100%</strong></td><td class="num"><strong>Rp12,000,000</strong></td></tr>
+</tbody></table></div></figure>
+<p>Illustrative journal (PPh 21 withheld Rp500,000 assumed for simplicity):</p>
+<figure class="table-shell"><div class="table-container"><table class="doc-table tw-620" data-caption="Example A - Illustrative journal entry" aria-label="Example A - Illustrative journal entry">
+<thead><tr><th>Account</th><th>Debit (Rp)</th><th>Credit (Rp)</th></tr></thead><tbody>
+<tr><td>Staff cost — Grant A</td><td class="num">6,000,000</td><td class="num">—</td></tr>
+<tr><td>Staff cost — Grant B</td><td class="num">3,000,000</td><td class="num">—</td></tr>
+<tr><td>Staff cost — Admin/unrestricted</td><td class="num">3,000,000</td><td class="num">—</td></tr>
+<tr><td>Salaries payable (net)</td><td class="num">—</td><td class="num">11,500,000</td></tr>
+<tr><td>PPh 21 payable</td><td class="num">—</td><td class="num">500,000</td></tr>
+</tbody></table></div></figure>
+<p>Employer BPJS for the month is allocated on the same 50/25/25 split. If policy spreads paid-leave hours proportionally over worked hours, document that convention and apply it every month.</p>
+<h3>Example B — Shared support staff, headcount base</h3>
+<p>Finance Manager, Rp20,000,000/month, serving all units. Base = average staff headcount served:</p>
+<figure class="table-shell"><div class="table-container"><table class="doc-table tw-620" data-caption="Example B - Headcount allocation" aria-label="Example B - Headcount allocation">
+<thead><tr><th>Cost object</th><th>Headcount</th><th>%</th><th>Allocated cost</th></tr></thead><tbody>
+<tr><td>Grant A team</td><td class="num">10</td><td class="num">50%</td><td class="num">Rp10,000,000</td></tr>
+<tr><td>Grant B team</td><td class="num">6</td><td class="num">30%</td><td class="num">Rp6,000,000</td></tr>
+<tr><td>Unrestricted operations</td><td class="num">4</td><td class="num">20%</td><td class="num">Rp4,000,000</td></tr>
+<tr><td><strong>Total</strong></td><td class="num"><strong>20</strong></td><td class="num"><strong>100%</strong></td><td class="num"><strong>Rp20,000,000</strong></td></tr>
+</tbody></table></div></figure>
+<p>The headcount statistics must be retained as audit evidence, and the portion allocated to unrestricted operations must be funded from unrestricted income — not quietly re-charged to grants.</p>
+<h3>Example C — Rate billing and recovery variance</h3>
+<p>Using §7's rate of Rp137,500/h:</p>
+<ul><li>Month with 100 recorded project hours → charge Rp13,750,000 to the grant.</li><li>If only 1,400 of the planned 1,600 productive hours are actually chargeable in the year: recovered = 1,400 × 137,500 = Rp192,500,000 vs. actual cost Rp220,000,000 → <strong>under-recovery Rp27,500,000</strong>, absorbed by unrestricted funds (or recovered per donor-approved true-up). Never "fix" the gap by inflating hours charged to a grant.</li></ul>
+<h3>Example D — Support-cost pool allocation (step-down logic)</h3>
+<p>Monthly support staff pool Rp60,000,000 (HR 15m, Finance 25m, IT 10m, ED office 10m), allocated by headcount served:</p>
+<figure class="table-shell"><div class="table-container"><table class="doc-table tw-560" data-caption="Example D - Support pool allocation" aria-label="Example D - Support pool allocation">
+<thead><tr><th>Receiving activity</th><th>%</th><th>Allocated</th></tr></thead><tbody>
+<tr><td>Program X</td><td class="num">50%</td><td class="num">Rp30,000,000</td></tr>
+<tr><td>Program Y</td><td class="num">30%</td><td class="num">Rp18,000,000</td></tr>
+<tr><td>Fundraising &amp; governance</td><td class="num">20%</td><td class="num">Rp12,000,000</td></tr>
+</tbody></table></div></figure>
+<p>Under a <strong>step-down</strong> method, pools that serve other support units (e.g., IT serving HR) are allocated first, then the enlarged pools go to programs. Under the <strong>reciprocal</strong> method, mutual services are solved simultaneously. The fundraising/governance share is generally <strong>not chargeable to grants</strong>.</p>
+<h3>Example E — THR/bonus accrual follows effort</h3>
+<p>Employee entitled to one month's THR (Rp12,000,000): accrue Rp1,000,000/month, split by that month's allocation percentages. At 50/25/25 (Example A): Grant A Rp500,000, Grant B Rp250,000, Admin Rp250,000. When THR is paid, relieve the accrual — do not charge the whole payment to whichever grant is active in the payment month.</p>
+</section>
+<section id="timesheets" class="doc-section" style="--sec-acc:var(--acc-amber)" aria-labelledby="h-timesheets">
+<header class="sec-head" data-ghost="09"><h2 id="h-timesheets"><span class="h-num">9.</span> Timesheets and Effort Reporting</h2><button type="button" class="sec-anchor" data-anchor="timesheets" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>Under US federal awards, salary charges must be based on records that accurately reflect the work performed, supported by internal controls, incorporated into official records, and covering all compensated activity on an integrated basis. <span class="cite">[[1]]</span> These standards now sit in <strong>2 CFR 200.430(g)</strong> after the 2024 Uniform Guidance revision (older guides cite paragraph (i)). <span class="cite">[[7]]</span></p>
+<p><strong>Minimum timesheet content:</strong></p>
+<figure class="table-shell"><div class="table-container"><table class="doc-table tw-680" data-caption="Minimum timesheet content" aria-label="Minimum timesheet content">
+<thead><tr><th>Field</th><th>Requirement</th></tr></thead><tbody>
+<tr><td>Employee &amp; period</td><td>Name/ID, pay period covered</td></tr>
+<tr><td>Activity detail</td><td>Project/grant/cost code + activity per day</td></tr>
+<tr><td>Hours</td><td>Daily hours per code; non-exempt (hourly) staff under US awards need total hours worked each day. <span class="cite">[[1]]</span></td></tr>
+<tr><td>Completeness</td><td>All paid time incl. leave, holidays, admin — totals tie to payroll (≤100%).</td></tr>
+<tr><td>Timing</td><td>Completed after the fact (contemporaneous), not pre-signed</td></tr>
+<tr><td>Certification</td><td>Employee signature + supervisor approval, dated</td></tr>
+<tr><td>Corrections</td><td>Traceable, approved, no silent edits after locking</td></tr>
+</tbody></table></div></figure>
+<p><strong>Alternatives:</strong> percentage-distribution records are acceptable where they reasonably reflect total activity. <span class="cite">[[1]]</span> Horizon Europe allows a monthly declaration of days worked on the action instead of hourly timesheets. <span class="cite">[[23]]</span> Cost-sharing/matching staff time must be documented to the same standard as reimbursed time. <span class="cite">[[1]]</span></p>
+</section>
+<section id="frameworks" class="doc-section" style="--sec-acc:var(--acc-amber)" aria-labelledby="h-frameworks">
+<header class="sec-head" data-ghost="10"><h2 id="h-frameworks"><span class="h-num">10.</span> Donor and Reporting Frameworks</h2><button type="button" class="sec-anchor" data-anchor="frameworks" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<figure class="table-shell"><div class="table-container"><table class="doc-table tw-760" data-caption="Donor and reporting frameworks" aria-label="Donor and reporting frameworks">
+<thead><tr><th>Framework</th><th>Key staff-cost allocation rules</th></tr></thead><tbody>
+<tr><td><strong>US federal (Uniform Guidance, 2 CFR 200)</strong></td><td>Reasonable, consistently applied compensation (§200.430); documentation per §200.430(g); fringe benefits per §200.431; indirect recovery via negotiated rate or a de minimis rate of up to 15% of modified total direct costs (§200.414(f), raised from 10% effective 1 Oct 2024). <span class="cite">[[12]]</span></td></tr>
+<tr><td><strong>EU — Horizon Europe</strong></td><td>Actual eligible personnel costs; daily rate = annual personnel costs ÷ 215; a person may declare at most 215 day-equivalents per calendar year <strong>across all EU grants combined</strong>. <span class="cite">[[24]]</span></td></tr>
+<tr><td><strong>UK — Charities SORP (FRS 102)</strong></td><td>Module 8 governs allocating costs by activity in the SoFA, including support and governance costs, on a reasonable and disclosed basis. <span class="cite">[[31]]</span></td></tr>
+<tr><td><strong>UN agencies / pooled funds</strong></td><td>Contract-driven: charge actual attributable cost with timesheets/LoE evidence; overhead recovered as program support cost (PSC), not by inflating staff lines.</td></tr>
+<tr><td><strong>Private foundations / individual donors</strong></td><td>Whatever the grant agreement says — read salary eligibility, caps, and overhead policy before budgeting.</td></tr>
+</tbody></table></div></figure>
+<p><strong>Functional reporting.</strong> For financial statements, staff cost also splits into <em>program</em>, <em>management &amp; general</em>, and <em>fundraising</em> (US: ASC 958; Indonesia: ISAK 35 activity-based presentation). UK charity support costs are central functions such as finance, IT, HR, premises management and governance. <span class="cite">[[34]]</span> Keep the grant-allocation dimension and the functional dimension in the same chart of accounts so one payroll posting feeds both views.</p>
+</section>
+<section id="accounting" class="doc-section" style="--sec-acc:var(--acc-emerald)" aria-labelledby="h-accounting">
+<header class="sec-head" data-ghost="11"><h2 id="h-accounting"><span class="h-num">11.</span> Accounting Treatment</h2><button type="button" class="sec-anchor" data-anchor="accounting" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<ul><li><strong>Accrual basis:</strong> recognize staff cost in the period worked (IAS 19 / PSAK 24), including leave and severance accruals where required.</li><li><strong>Coding:</strong> every payroll line carries cost object + grant + function + natural account; allocation happens at posting, not in off-system spreadsheets that never reconcile.</li><li><strong>Fringe pools:</strong> employer taxes/benefits may post to a fringe pool, then clear to projects on the salary base; the pool should end each period at (or near) zero after true-up.</li><li><strong>Cost transfers:</strong> Dr Staff cost — correct grant / Cr Staff cost — wrong grant, with dated justification and approval (see §14).</li><li><strong>Capitalization:</strong> staff time directly attributable to constructing an asset (IAS 16), developing an intangible (IAS 38), or producing inventory (IAS 2) may be capitalized instead of expensed — apply the same effort records.</li><li><strong>Nonprofit governance caution:</strong> compensation of trustees/officers must be reasonable payment for services, not a disguised distribution of earnings — US rules state this explicitly for nonprofits. <span class="cite">[[1]]</span></li></ul>
+</section>
+<section id="budgeting" class="doc-section" style="--sec-acc:var(--acc-emerald)" aria-labelledby="h-budgeting">
+<header class="sec-head" data-ghost="12"><h2 id="h-budgeting"><span class="h-num">12.</span> Budgeting Staff Costs Across Grants (LoE Planning)</h2><button type="button" class="sec-anchor" data-anchor="budgeting" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p>Build an LoE matrix at proposal stage; every row must total 100%:</p>
+<figure class="table-shell"><div class="table-container"><table class="doc-table tw-620" data-caption="LoE planning matrix" aria-label="LoE planning matrix">
+<thead><tr><th>Position</th><th>Grant A</th><th>Grant B</th><th>Unrestricted</th><th>Total</th></tr></thead><tbody>
+<tr><td>Program Manager</td><td class="num">40%</td><td class="num">40%</td><td class="num">20%</td><td class="num">100%</td></tr>
+<tr><td>Finance Officer</td><td class="num">30%</td><td class="num">30%</td><td class="num">40%</td><td class="num">100%</td></tr>
+<tr><td>M&amp;E Officer</td><td class="num">50%</td><td class="num">25%</td><td class="num">25%</td><td class="num">100%</td></tr>
+<tr><td>Field Officers (×4)</td><td class="num">100%</td><td class="num">—</td><td class="num">—</td><td class="num">100%</td></tr>
+</tbody></table></div></figure>
+<p>Budget fully loaded cost (salary scale + on-costs + THR + inflation/step increases) × LoE per grant. Identify the <strong>unrestricted funding gap</strong> explicitly — if no funder pays the 20–40% admin shares, the organization must raise unrestricted income or restructure, not shift the gap onto grants. Reconcile budgeted LoE to actual effort regularly and adjust promptly when work patterns change. <span class="cite">[[1]]</span></p>
+</section>
+<section id="workflow" class="doc-section" style="--sec-acc:var(--acc-blue)" aria-labelledby="h-workflow">
+<header class="sec-head" data-ghost="13"><h2 id="h-workflow"><span class="h-num">13.</span> Month-End Allocation Workflow</h2><button type="button" class="sec-anchor" data-anchor="workflow" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<ol><li><strong>Close HR inputs</strong> — new hires, exits, salary changes, leave balances.</li><li><strong>Collect timesheets/effort records</strong> — completeness check against payroll roster (every paid employee, ≤100%).</li><li><strong>Approve</strong> — supervisors certify; finance locks the period.</li><li><strong>Compute allocation</strong> — gross pay + employer on-costs + accruals per approved base; system-generated schedule.</li><li><strong>Reconcile</strong> — payroll register ↔ GL staff-cost accounts ↔ allocation schedule ↔ grant ledgers (must tie to zero difference).</li><li><strong>Review anomalies</strong> — &gt;100% LoE, charges to closed/ending grants, unusual spikes, duplicate charges across grants.</li><li><strong>Post and report</strong> — journals with project/grant/function codes; donor financial reports drawn from the same ledger.</li><li><strong>Archive</strong> — timesheets, schedules, bases/statistics, approvals retained per donor retention rules (commonly ≥3–5 years, longer if required).</li></ol>
+</section>
+<section id="controls" class="doc-section" style="--sec-acc:var(--acc-cyan)" aria-labelledby="h-controls">
+<header class="sec-head" data-ghost="14"><h2 id="h-controls"><span class="h-num">14.</span> Internal Controls, Audit Trail, and Cost Transfers</h2><button type="button" class="sec-anchor" data-anchor="controls" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<p><strong>Controls:</strong></p>
+<ul><li>Segregate HR master-data changes, payroll computation, allocation posting, and payment release.</li><li>System-enforced 100% cap per employee per period; block posting to closed grants.</li><li>Independent monthly reconciliation (maker–checker) and periodic internal-audit re-performance of allocations.</li><li>Annual review of allocation bases, charge-out rates, and recovery variances.</li><li>Ghost-employee checks: roster ↔ timesheets ↔ bank accounts.</li></ul>
+<p><strong>Audit-trail checklist:</strong></p>
+<figure class="table-shell"><div class="table-container"><table class="doc-table tw-680" data-caption="Audit-trail checklist" aria-label="Audit-trail checklist">
+<thead><tr><th>#</th><th>Document</th><th>Purpose</th></tr></thead><tbody>
+<tr><td class="idx">1</td><td>Employment contract / appointment letter</td><td>Salary basis, position, funding plan</td></tr>
+<tr><td class="idx">2</td><td>Approved salary scale &amp; HR policy</td><td>Reasonableness, consistency</td></tr>
+<tr><td class="idx">3</td><td>Approved budget &amp; LoE matrix</td><td>Planned allocation per grant</td></tr>
+<tr><td class="idx">4</td><td>Timesheets / effort certifications</td><td>Actual work evidence</td></tr>
+<tr><td class="idx">5</td><td>Allocation schedule + base statistics</td><td>Re-performable computation</td></tr>
+<tr><td class="idx">6</td><td>Payroll register &amp; bank payment evidence</td><td>Cost actually incurred and paid</td></tr>
+<tr><td class="idx">7</td><td>Employer tax/social-security filings</td><td>On-costs substantiation</td></tr>
+<tr><td class="idx">8</td><td>Rate calculation &amp; approval memo</td><td>Charge-out rate governance</td></tr>
+<tr><td class="idx">9</td><td>Cost-transfer forms &amp; approvals</td><td>Justified reclassifications</td></tr>
+<tr><td class="idx">10</td><td>Reconciliation sign-offs</td><td>Completeness and accuracy</td></tr>
+</tbody></table></div></figure>
+<p><strong>Cost transfers:</strong> allow only to correct errors or record actual benefit — never to spend remaining budget or "park" costs. Require written justification (what, why, which grant benefited), approval by an authorized official, prompt processing (many institutions impose ~90-day limits), and flag late or pattern transfers for management review.</p>
+</section>
+<section id="pitfalls" class="doc-section" style="--sec-acc:var(--acc-red)" aria-labelledby="h-pitfalls">
+<header class="sec-head" data-ghost="15"><h2 id="h-pitfalls"><span class="h-num">15.</span> Common Pitfalls</h2><button type="button" class="sec-anchor" data-anchor="pitfalls" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<figure class="table-shell"><div class="table-container"><table class="doc-table tw-760" data-caption="Common pitfalls and consequences" aria-label="Common pitfalls and consequences">
+<thead><tr><th>#</th><th>Mistake</th><th>Consequence</th></tr></thead><tbody>
+<tr><td class="idx">1</td><td>Allocating by budget % with no actual-work records</td><td>Ineligible charges; audit disallowance</td></tr>
+<tr><td class="idx">2</td><td>Total LoE &gt; 100% across grants</td><td>Double charging; potential fraud finding</td></tr>
+<tr><td class="idx">3</td><td>Same salary claimed from two funders</td><td>Recovery of funds, reputational damage</td></tr>
+<tr><td class="idx">4</td><td>Charging 100% to one donor while staff serve others</td><td>Cross-subsidy; questioned costs</td></tr>
+<tr><td class="idx">5</td><td>Pre-signed or "evergreen" timesheets</td><td>Records don't reflect actual work</td></tr>
+<tr><td class="idx">6</td><td>Dumping leave/THR on whichever grant is active</td><td>Distorted, ineligible charges</td></tr>
+<tr><td class="idx">7</td><td>Rate built on paid hours, not productive hours</td><td>Chronic under-recovery</td></tr>
+<tr><td class="idx">8</td><td>Excluding employer on-costs from allocation</td><td>Understated project cost</td></tr>
+<tr><td class="idx">9</td><td>Charging fundraising/governance staff to program grants</td><td>Donor-ineligible expenditure</td></tr>
+<tr><td class="idx">10</td><td>Different treatment for grant vs non-grant work</td><td>Breaches consistency requirements. <span class="cite">[[1]]</span></td></tr>
+<tr><td class="idx">11</td><td>Late, unjustified cost transfers to burn budget</td><td>Classic audit red flag</td></tr>
+<tr><td class="idx">12</td><td>Ignoring the EU 215-day annual cap across grants</td><td>Over-declaration to the EU. <span class="cite">[[24]]</span></td></tr>
+</tbody></table></div></figure>
+</section>
+<section id="policy" class="doc-section" style="--sec-acc:var(--acc-plum)" aria-labelledby="h-policy">
+<header class="sec-head" data-ghost="16"><h2 id="h-policy"><span class="h-num">16.</span> What a Staff Cost Allocation Policy Should Contain</h2><button type="button" class="sec-anchor" data-anchor="policy" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<ol><li>Definitions and cost components included/excluded.</li><li>Staff categories and the allocation base for each (with rationale).</li><li>Timesheet/effort-reporting rules: format, deadlines, certification, leave treatment, corrections.</li><li>Charge-out rate methodology, review frequency, variance/true-up handling.</li><li>Treatment of THR/bonus, severance, and other accruals.</li><li>Direct vs indirect classification rules and consistency safeguards.</li><li>Cost-transfer criteria, time limits, and approval matrix.</li><li>Reconciliation and monitoring routines; documentation retention.</li><li>Donor-specific overrides (US, EU, UN, private) and how conflicts are resolved (strictest applicable rule).</li><li>Roles: HR, payroll, finance, budget holders, supervisors, internal audit.</li></ol>
+</section>
+<section id="indonesia" class="doc-section" style="--sec-acc:var(--acc-amber)" aria-labelledby="h-indonesia">
+<header class="sec-head" data-ghost="17"><h2 id="h-indonesia"><span class="h-num">17.</span> Indonesia-Specific Notes</h2><button type="button" class="sec-anchor" data-anchor="indonesia" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<ul><li><strong>PPh 21</strong> (withholding under PMK 168/2023) reduces net pay, not the allocable gross cost; if the employer gross-ups tax, the grossed-up amount is part of staff cost — apply the method consistently.</li><li><strong>Employer BPJS contributions</strong> (JHT, JP, JKK, JKM, Kesehatan — subject to prevailing rates and wage caps) are allocable staff cost, split with salary.</li><li><strong>THR</strong> is a statutory annual entitlement; accrue it monthly across funding sources rather than expensing it in the payment month.</li><li><strong>PSAK 24</strong> (converged with IAS 19) governs employee-benefit accruals (severance, long-service leave); <strong>ISAK 35</strong> guides activity-based presentation for nonprofits, which the functional allocation should support.</li></ul>
+</section>
+<section id="takeaway" class="doc-section" style="--sec-acc:var(--acc-emerald)" aria-labelledby="h-takeaway">
+<header class="sec-head" data-ghost="18"><h2 id="h-takeaway"><span class="h-num">18.</span> Key Takeaway</h2><button type="button" class="sec-anchor" data-anchor="takeaway" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<div class="closing-panel"><p class="principle">Allocate the <strong>full employer cost</strong>, on a <strong>causal and documented basis</strong>, supported by <strong>actual-work records covering 100% of paid activity</strong>, applied <strong>consistently across all funders</strong>, reconciled monthly, and corrected only through justified, approved transfers. If an independent reviewer can re-perform every rupiah of the allocation from your records, the system is audit-ready.</p></div>
+</section>
+<section id="referensi" class="doc-section" style="--sec-acc:var(--acc-cyan)" aria-labelledby="h-referensi">
+<header class="sec-head" data-ghost="19"><h2 id="h-referensi"><span class="h-num">19.</span> Referensi</h2><button type="button" class="sec-anchor" data-anchor="referensi" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button></header>
+<ol class="ref-list">
+<li class="ref-card plain"><span class="ref-title">eCFR — 2 CFR 200.430, <em>Compensation—personal services</em> (documentation standards in §200.430(g); current text). <span class="cite">[[1]]</span></span></li>
+<li class="ref-card plain"><span class="ref-title">eCFR — 2 CFR 200.414, <em>Indirect costs</em> (de minimis rate). <span class="cite">[[11]]</span></span></li>
+<li class="ref-card plain"><span class="ref-title">GrantCue — 2 CFR 200.414(f): 15% de minimis rate, effective 1 October 2024. <span class="cite">[[12]]</span></span></li>
+<li class="ref-card plain"><span class="ref-title">FFG (Austrian Research Promotion Agency) — <em>Personnel costs in Horizon Europe</em> (215-day limit). <span class="cite">[[22]]</span></span></li>
+<li class="ref-card plain"><span class="ref-title">Arturion — <em>The 215-day limit across Horizon Europe grants</em> (cap applies across all EU grants per person per year). <span class="cite">[[24]]</span></span></li>
+<li class="ref-card plain"><span class="ref-title">Accelopment — <em>Horizon Europe financial rules</em> (daily rate = annual personnel costs ÷ 215). <span class="cite">[[27]]</span></span></li>
+<li class="ref-card plain"><span class="ref-title">Grant Wiki — <em>Timesheets (time records)</em> (monthly declaration of days in Horizon Europe). <span class="cite">[[23]]</span></span></li>
+<li class="ref-card plain"><span class="ref-title">Charity SORP — <em>Module 8: Allocating costs by activity in the statement of financial activities</em>. <span class="cite">[[31]]</span></span></li>
+<li class="ref-card plain"><span class="ref-title">Charity SORP / CIPFA — <em>Support Costs and the Charities SORP</em> briefing. <span class="cite">[[34]]</span></span></li>
+<li class="ref-card plain"><span class="ref-title">WiserTrack — <em>2 CFR 200.430 time documentation for INGOs</em> (2024 revision; standards moved to paragraph (g)). <span class="cite">[[7]]</span></span></li>
+</ol>
+<p class="muted">Additional standing references: 2 CFR 200.405 (allocability) and 200.431 (fringe benefits); IAS 19 / IAS 2 / IAS 16 / IAS 38 (PSAK equivalents); DJP PMK 168/2023 (PPh 21); ISAK 35. Verify current donor agreements and regulations before adopting any rule into your SOP.</p>
+<a class="back-top-link" href="#top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg>Back to top</a>
+</section>
+</main>
+<footer>Chat_0007 · rev2 · Staff Cost Allocation — verbatim transcript · Tables Viewer v2.1 · Benchmark: Chat_0004.html · Shared assets referenced unchanged.</footer>
+<button type="button" id="backToTop" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button>
+<div id="toastRoot" class="toast-root" aria-live="polite"></div>
+</body>
+</html>
