@@ -1,64 +1,77 @@
+<!-- Chat_0017.html — save to: D:\Dropbox\Projects\tables_viewer_v2_1\output_combined\Chat_0017.html
+     Assets are loaded from ./assets/ (style_chat.css, script_chat.js, xlsx.full.min.js).
+     Fix: the header search bar is restored and force-shown when JS is on, because the shared
+     stylesheet carries the benchmark's no-JS fallback as an unconditional "@media all" rule
+     that hides .tv-search-wrap / .theme-btn / .hero-actions / #backToTop / .sec-anchor. -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Authored reference guide to twelve advanced problem-solving methodologies: First Principles, Feynman Technique, 5 Whys, Fishbone, Pareto, Systems Thinking, Lateral Thinking, Design Thinking, Backward Reasoning, Hypothesis Testing, SCAMPER, and Decision Trees.">
 <title>Advanced Problem-Solving Techniques — Reference Guide</title>
-<meta name="description" content="Authored reference guide to twelve structured problem-solving methodologies: first principles, Feynman, 5 Whys, fishbone, Pareto, systems, lateral, design thinking, backward reasoning, hypothesis testing, SCAMPER, decision trees.">
-<link rel="stylesheet" href="assets/style_chat.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='4' width='18' height='16' rx='2' fill='%231D4ED8'/%3E%3Cpath d='M3 10h18M9 10v10M15 10v10' stroke='%23F6F3EC' stroke-width='1.6'/%3E%3C/svg%3E">
 <script>
-/* Pre-paint theme (same storage key as assets/script_chat.js toggleMode) */
-(function(){try{var m=localStorage.getItem('uiMode');if(m==='dark')document.documentElement.setAttribute('data-theme','dark');else if(m==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();
+/* Pre-paint: mark JS availability + restore saved theme (same key as assets/script_chat.js). */
+(function(){var d=document.documentElement;d.classList.add('js');try{var m=localStorage.getItem('uiMode');if(m==='dark')d.setAttribute('data-theme','dark');else if(m==='light')d.setAttribute('data-theme','light');}catch(e){}})();
 </script>
+<link rel="stylesheet" href="assets/style_chat.css">
 <style>
-/* Page-scoped containment + benchmark-defect workarounds (shared assets untouched) */
-html{overflow-x:hidden;overflow-x:clip}
-.doc-section p,.doc-section li,.callout p,.ref-card,.ref-card p,.table-toolbar-label,.bubble{overflow-wrap:anywhere}
-.hero-actions,.hero-quicklinks{min-width:0;flex-wrap:wrap}
-.table-shell{min-width:0}
-.toc-contents{font-size:12.5px;font-weight:600;color:var(--toc-link);white-space:nowrap}
-.toc-count{font:600 11px/1 var(--font-mono);color:var(--muted);white-space:nowrap}
-.closing-panel h2{margin:0 0 10px;font-size:18px}
-/* A8: decorative watermark right:-30px escapes the viewport below ~980px; hide across the whole interval */
-@media (max-width:1000px){.hero-watermark{display:none}}
-@media (max-width:760px){.toc-contents{display:none}}
+/* Search-bar visibility fix (screen only, so print rules keep winning). */
+@media screen{
+  html.js .tv-search-wrap{display:flex!important}
+  html.js .theme-btn{display:inline-flex!important}
+  html.js .hero-actions{display:flex!important}
+  html.js .sec-anchor{display:inline-flex!important}
+  html.js #backToTop{display:inline-flex!important}
+}
+/* Author "button{display:inline-flex}" overrides the UA [hidden] rule — restore it. */
+[hidden]{display:none!important}
+.top-contents{flex:0 0 auto}
+@media (max-width:760px){.top-contents{display:none}}
 </style>
-<noscript><style>
-.hero-actions,#backToTop,.sec-anchor,.tv-search-wrap,.theme-btn,.search-kbd{display:none!important}
-</style></noscript>
+<noscript><style>.hero-actions,#backToTop,.sec-anchor,.tv-search-wrap,.theme-btn,.top-contents{display:none!important}</style></noscript>
+<script src="assets/xlsx.full.min.js" defer></script>
 <script src="assets/script_chat.js" defer></script>
 </head>
-<body>
+<body id="top">
+
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
-<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
-<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
-<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
-<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
-<symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
-<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
-<symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
-<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
-<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
-<symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
-<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
-<symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
-<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
-<symbol id="i-ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></symbol>
-<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
-<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
-<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></symbol>
-<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
-<symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M6 9v6"/><path d="M18 9a9 9 0 0 1-9 9"/></symbol>
-<symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15v3M12 10v8M17 6v12"/></symbol>
-<symbol id="i-loop" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
-<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></symbol>
-<symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
-<symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3"/><path d="M7 15h10"/></symbol>
-<symbol id="i-tree" viewBox="0 0 24 24"><rect x="2" y="9" width="6" height="6" rx="1"/><circle cx="19" cy="5" r="3"/><circle cx="19" cy="19" r="3"/><path d="M8 12h4l4-6"/><path d="M12 12l4 6"/></symbol>
-<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></symbol>
-<symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.2 6.2-6.2 2.2 2.2-6.2z"/></symbol>
-<symbol id="i-reverse" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 6 6v1"/></symbol>
-<symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15.3 15.3 0 0 1 4 9a15.3 15.3 0 0 1-4 9a15.3 15.3 0 0 1-4-9a15.3 15.3 0 0 1 4-9Z"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 9 4.9-9 4.9-9-4.9Z"/><path d="m3 11.9 9 4.9 9-4.9"/><path d="m3 16.9 9 4.9 9-4.9"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2Z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7Z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 2 8 4.5v9L12 20l-8-4.5v-9Z"/><path d="M12 11 4 6.5M12 11l8-4.5M12 11v9"/></symbol>
+  <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-fish" viewBox="0 0 24 24"><path d="M2 12h20"/><path d="M6 12 9 6M6 12l3 6M12 12l3-6M12 12l3 6"/><path d="m19 8 3 4-3 4"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="8"/><rect x="12" y="6" width="3" height="12"/><rect x="17" y="13" width="3" height="5"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.9 7.6-4.4M8.2 13.1l7.6 4.4"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2Z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 21a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M17.5 14.6a6.5 6.5 0 0 1 4 6.4"/></symbol>
+  <symbol id="i-rewind" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 6 6v5"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6L4.7 18a2 2 0 0 0 1.8 3h11a2 2 0 0 0 1.8-3L14 9V3"/><path d="M7.5 14h9"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/></symbol>
+  <symbol id="i-split" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="5" rx="1"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7v4M12 11 5 16.5M12 11l7 5.5"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="m9 4-6 2v14l6-2 6 2 6-2V4l-6 2Z"/><path d="M9 4v14M15 6v14"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1Z"/><path d="M4 22v-7"/></symbol>
+  <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10M15 10v10"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></symbol>
 </svg>
 
 <a class="skip-link" href="#mainContent">Skip to content</a>
@@ -68,24 +81,23 @@ html{overflow-x:hidden;overflow-x:clip}
 <header id="stickyMainHeader">
   <div class="toc-header-inner">
     <div class="toc-toprow">
-      <a class="toc-brand" href="#top" aria-label="Back to top">
-        <svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>
+      <a class="toc-brand" href="#top" aria-label="Tables Viewer — back to top">
+        <svg class="icon" aria-hidden="true"><use href="#i-table"/></svg>
         <span class="toc-brand-text"><strong>Tables Viewer</strong><span>v2.1 · guide</span></span>
       </a>
-      <a class="toc-contents" href="#daftar-isi">Contents</a>
-      <a class="toc-count" href="#daftar-isi">19 sections</a>
+      <a class="toc-link top-contents" href="#daftar-isi">Contents <span class="toc-num">19 sections</span></a>
       <div class="tv-search-wrap" id="searchWrap">
         <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
-        <input id="searchBox" type="search" placeholder="Search all tables…" aria-label="Search tables" autocomplete="off">
+        <input id="searchBox" type="search" placeholder="Search all tables…" aria-label="Search rows across all tables" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
         <span id="searchCount" class="search-count" hidden></span>
         <button id="searchClear" type="button" hidden aria-label="Clear search"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
-        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+        <span class="search-kbd" aria-hidden="true">/</span>
       </div>
-      <button id="modeBtn" type="button" class="theme-btn" aria-pressed="false" title="Switch to dark theme">
+      <button id="modeBtn" class="theme-btn" type="button" aria-pressed="false" title="Switch to dark theme">
         <svg class="icon" aria-hidden="true"><use id="modeIcon" href="#i-moon"/></svg><span>Theme</span>
       </button>
     </div>
-    <div class="toc-scroll-wrap">
+    <div class="toc-scroll-wrap" id="daftar-isi">
       <nav id="tocBar" aria-label="Table of contents">
         <ul>
           <li style="--i:0"><a class="toc-link" href="#start"><span class="toc-num">•</span>About this guide</a></li>
@@ -117,534 +129,593 @@ html{overflow-x:hidden;overflow-x:clip}
 </header>
 
 <main id="mainContent">
-<span id="top" class="anchor-point" aria-hidden="true"></span>
-<span id="daftar-isi" class="anchor-point" aria-hidden="true"></span>
 
-<section class="hero">
-  <div class="hero-watermark" aria-hidden="true">§</div>
-  <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Reference guide · Structured methods</p>
-  <h1>Advanced Problem-Solving Techniques</h1>
-  <p class="lead">A comprehensive, authored reference on twelve structured methodologies — from First Principles Thinking to Decision Trees — explaining what each method trains, when to use it, a step-by-step procedure, worked examples, and how to combine them into an end-to-end problem-solving pipeline.</p>
-  <ul class="meta-badges">
-    <li><svg class="icon" aria-hidden="true"><use href="#i-cal"/></svg>Reference date: 6 December 2026</li>
-    <li><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Language: English</li>
-    <li><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>Scope: 12 methods · 19 sections · 7 tables</li>
-  </ul>
-  <div class="hero-actions">
-    <button id="printBtn" type="button" class="btn-primary"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>Print / Save as PDF</button>
-    <button id="copyTextBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy text</button>
-  </div>
-  <div class="hero-quicklinks">
-    <a href="#daftar-isi">Contents</a>
-    <a href="#references">See references</a>
-  </div>
-  <div class="tenun-band" aria-hidden="true"></div>
-</section>
+  <section class="hero" aria-label="Document header">
+    <div class="hero-watermark" aria-hidden="true">§</div>
+    <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Reference guide · Structured methods</p>
+    <h1>Advanced Problem-Solving Techniques</h1>
+    <p class="lead">A comprehensive, authored reference on twelve structured methodologies — from First Principles Thinking to Decision Trees — explaining what each method trains, when to use it, a step-by-step procedure, worked examples, and how to combine them into an end-to-end problem-solving pipeline.</p>
+    <ul class="meta-badges">
+      <li><svg class="icon" aria-hidden="true"><use href="#i-cal"/></svg>Reference date: 6 December 2026</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Language: English</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>Scope: 12 methods · 19 sections · 7 tables</li>
+    </ul>
+    <div class="hero-actions">
+      <button id="printBtn" class="btn-primary" type="button"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>Print / Save as PDF</button>
+      <button id="copyTextBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy text</button>
+    </div>
+    <div class="hero-quicklinks">
+      <a href="#daftar-isi"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>Contents</a>
+      <a href="#references"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>See references</a>
+    </div>
+    <div class="tenun-band" aria-hidden="true"></div>
+  </section>
 
-<noscript><div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p>JavaScript is disabled. All content remains readable and printable. Table search, the theme toggle, copy buttons, and Excel export require JavaScript.</p></div></noscript>
+  <noscript>
+    <div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>JavaScript is disabled.</strong> All content remains readable and printable. Table search, the theme toggle, copy buttons, and Excel export require JavaScript.</p></div>
+  </noscript>
 
-<section class="doc-section" id="start" style="--sec-acc:var(--acc-blue)" aria-labelledby="start-h">
-  <div class="sec-head" data-ghost="§">
-    <h2 id="start-h"><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-compass"/></svg></span>About this guide</h2>
-    <button class="sec-anchor" type="button" data-anchor="start" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
-  </div>
-  <p>This document is an <strong>authored reference guide</strong> commissioned to explain advanced problem-solving techniques comprehensively in English. It is not a transcript of a conversation. Its premise is the one stated in the commission: <em>learn structured methodologies rather than just solving puzzles</em>. A puzzle has a known answer and a fixed frame; most real problems arrive ill-defined, contested, and embedded in systems. Structured methods are reusable procedures for framing, diagnosing, generating, and deciding — they transfer across domains in a way that puzzle practice does not.</p>
-  <p>The guide covers the twelve methods named in the commission, from First Principles Thinking to Decision Trees. Each method section explains what the method is, what cognitive skill it trains, when to reach for it, a step-by-step procedure, a worked example, and its characteristic failure modes. Later sections show how to select and combine methods, how to practice them, and how to measure whether they are working.</p>
-  <p><strong>How to read it.</strong> Sections 1–2 build the shared vocabulary and the map of the field. Sections 3–14 are self-contained method chapters that can be read in any order. Sections 15–17 are integrative: selection, pitfalls, and a practice roadmap. Section 18 lists verified sources. All numeric examples are illustrative and were recomputed programmatically; currency is written in ISO form (USD) throughout.</p>
-  <div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Scope note.</strong> This is a general methodology reference, not domain-specific legal, medical, or financial advice. Examples labelled <em>illustrative</em> use invented figures for teaching purposes.</p></div>
-</section>
+  <section class="doc-section" id="start" style="--sec-acc:var(--acc-cyan)" aria-labelledby="h-start">
+    <div class="sec-head" data-ghost="§">
+      <h2 id="h-start"><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>About this guide</h2>
+      <button class="sec-anchor" type="button" data-anchor="start" aria-label="Copy link to this section" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </div>
+    <p>This document is an authored reference guide commissioned to explain advanced problem-solving techniques comprehensively in English. It is not a transcript of a conversation. Its premise is the one stated in the commission: learn structured methodologies rather than just solving puzzles. A puzzle has a known answer and a fixed frame; most real problems arrive ill-defined, contested, and embedded in systems. Structured methods are reusable procedures for framing, diagnosing, generating, and deciding — they transfer across domains in a way that puzzle practice does not.</p>
+    <p>The guide covers the twelve methods named in the commission, from First Principles Thinking to Decision Trees. Each method section explains what the method is, what cognitive skill it trains, when to reach for it, a step-by-step procedure, a worked example, and its characteristic failure modes. Later sections show how to select and combine methods, how to practice them, and how to measure whether they are working.</p>
+    <p><strong>How to read it.</strong> Sections 1–2 build the shared vocabulary and the map of the field. Sections 3–14 are self-contained method chapters that can be read in any order. Sections 15–17 are integrative: selection, pitfalls, and a practice roadmap. Section 18 lists verified sources. All numeric examples are illustrative and were recomputed programmatically; currency is written in ISO form (USD) throughout.</p>
+    <div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Scope note.</strong> This is a general methodology reference, not domain-specific legal, medical, or financial advice. Examples labelled illustrative use invented figures for teaching purposes.</p></div>
+  </section>
 
-<section class="doc-section" id="foundations" style="--sec-acc:var(--acc-cyan)" aria-labelledby="foundations-h">
-  <div class="sec-head" data-ghost="01">
-    <h2 id="foundations-h"><span class="h-num">1.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span>Foundations of structured problem-solving</h2>
-    <button class="sec-anchor" type="button" data-anchor="foundations" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
-  </div>
-  <p>Advanced problem-solving rests on a small set of commitments that distinguish it from ad-hoc trial and error. Before any specific method, internalise these principles:</p>
-  <ul>
-    <li><strong>Separate the problem from the solution.</strong> “We need a new CRM” is a solution in disguise. “Customers repeat information to three departments and satisfaction is falling” is a problem statement. Methods fail when applied to disguised solutions.</li>
-    <li><strong>Distinguish symptoms, causes, and constraints.</strong> A symptom is what you observe; a cause is what generates it; a constraint is what you may not change. Confusing the three produces fixes that address the wrong layer.</li>
-    <li><strong>Make assumptions explicit and testable.</strong> Every plan rests on beliefs about how the world works. Advanced solvers surface those beliefs, rank them by uncertainty and impact, and test the riskiest first.</li>
-    <li><strong>Match the method to the problem type.</strong> The Cynefin framework (Snowden and Boone, 2007) distinguishes <em>simple</em> (now often called clear), <em>complicated</em>, <em>complex</em>, and <em>chaotic</em> situations, plus <em>disorder</em> when the type is unknown. Complicated problems yield to expert analysis; complex problems require probe–sense–respond experiments; chaotic situations demand immediate stabilising action before analysis.</li>
-    <li><strong>Define success before searching.</strong> Write down the criteria a good answer must satisfy — cost, time, risk, stakeholder acceptance — and how each will be measured. A solution is only “good” relative to criteria.</li>
-  </ul>
-  <h3>Core vocabulary</h3>
-  <p><strong>Problem statement</strong> — a neutral, observable description of the gap between the current and desired state. <strong>Hypothesis</strong> — a candidate explanation or answer that can be checked against evidence. <strong>Root cause</strong> — the deepest cause whose removal prevents recurrence. <strong>Leverage point</strong> — a place in a system where a small change produces large effects. <strong>Heuristic</strong> — a rule of thumb that speeds search without guaranteeing optimality. <strong>Criterion</strong> — a dimension on which options are judged. <strong>Trade-off</strong> — an unavoidable sacrifice of one criterion for another.</p>
-  <div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>The most common beginner error</strong> is jumping to solutions before the problem is framed. Research on expert–novice differences consistently finds that experts spend proportionally more time understanding and representing the problem before acting.</p></div>
-</section>
+  <section class="doc-section" id="foundations" style="--sec-acc:var(--acc-blue)" aria-labelledby="h-foundations">
+    <div class="sec-head" data-ghost="01">
+      <h2 id="h-foundations"><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span><span class="h-num">1.</span> Foundations of structured problem-solving</h2>
+      <button class="sec-anchor" type="button" data-anchor="foundations" aria-label="Copy link to section 1" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </div>
+    <p>Advanced problem-solving rests on a small set of commitments that distinguish it from ad-hoc trial and error. Before any specific method, internalise these principles:</p>
+    <ol>
+      <li><strong>Separate the problem from the solution.</strong> “We need a new CRM” is a solution in disguise. “Customers repeat information to three departments and satisfaction is falling” is a problem statement. Methods fail when applied to disguised solutions.</li>
+      <li><strong>Distinguish symptoms, causes, and constraints.</strong> A symptom is what you observe; a cause is what generates it; a constraint is what you may not change. Confusing the three produces fixes that address the wrong layer.</li>
+      <li><strong>Make assumptions explicit and testable.</strong> Every plan rests on beliefs about how the world works. Advanced solvers surface those beliefs, rank them by uncertainty and impact, and test the riskiest first.</li>
+      <li><strong>Match the method to the problem type.</strong> The Cynefin framework (Snowden and Boone, 2007) distinguishes simple (now often called clear), complicated, complex, and chaotic situations, plus disorder when the type is unknown. Complicated problems yield to expert analysis; complex problems require probe–sense–respond experiments; chaotic situations demand immediate stabilising action before analysis.</li>
+      <li><strong>Define success before searching.</strong> Write down the criteria a good answer must satisfy — cost, time, risk, stakeholder acceptance — and how each will be measured. A solution is only “good” relative to criteria.</li>
+    </ol>
+    <h3>Core vocabulary</h3>
+    <p><strong>Problem statement</strong> — a neutral, observable description of the gap between the current and desired state. <strong>Hypothesis</strong> — a candidate explanation or answer that can be checked against evidence. <strong>Root cause</strong> — the deepest cause whose removal prevents recurrence. <strong>Leverage point</strong> — a place in a system where a small change produces large effects. <strong>Heuristic</strong> — a rule of thumb that speeds search without guaranteeing optimality. <strong>Criterion</strong> — a dimension on which options are judged. <strong>Trade-off</strong> — an unavoidable sacrifice of one criterion for another.</p>
+    <div class="callout"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p>The most common beginner error is jumping to solutions before the problem is framed. Research on expert–novice differences consistently finds that experts spend proportionally more time understanding and representing the problem before acting.</p></div>
+  </section>
 
-<section class="doc-section" id="landscape" style="--sec-acc:var(--acc-plum)" aria-labelledby="landscape-h">
-  <div class="sec-head" data-ghost="02">
-    <h2 id="landscape-h"><span class="h-num">2.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></span>The method landscape</h2>
-    <button class="sec-anchor" type="button" data-anchor="landscape" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
-  </div>
-  <p>The twelve commissioned methods are not competitors; they occupy different stages of a problem-solving pipeline. The table below reproduces the commission’s classification — each method paired with the skill it trains.</p>
-  <div class="table-shell"><div class="table-container">
-    <table class="doc-table tw-620" data-caption="Method Landscape and Training Focus" aria-label="Method Landscape and Training Focus">
-      <thead><tr><th scope="col">Method</th><th scope="col">What it trains</th></tr></thead>
-      <tbody>
-        <tr><td>First Principles Thinking</td><td>Breaking assumptions down to fundamentals</td></tr>
-        <tr><td>Feynman Technique</td><td>Understanding and explaining complex problems</td></tr>
-        <tr><td>Root Cause Analysis (5 Whys)</td><td>Finding underlying causes</td></tr>
-        <tr><td>Fishbone Diagram</td><td>Categorizing possible causes</td></tr>
-        <tr><td>Pareto Analysis</td><td>Identifying the most significant factors</td></tr>
-        <tr><td>Systems Thinking</td><td>Understanding interconnected components</td></tr>
-        <tr><td>Lateral Thinking</td><td>Finding unconventional solutions</td></tr>
-        <tr><td>Design Thinking</td><td>Human-centered problem-solving</td></tr>
-        <tr><td>Backward Reasoning</td><td>Starting from the desired outcome</td></tr>
-        <tr><td>Hypothesis Testing</td><td>Testing possible explanations</td></tr>
-        <tr><td>SCAMPER</td><td>Generating alternative solutions</td></tr>
-        <tr><td>Decision Trees</td><td>Evaluating multiple possible outcomes</td></tr>
-      </tbody>
-    </table>
-  </div></div>
-  <p>A useful mental grouping is by <strong>purpose</strong>:</p>
-  <ul>
-    <li><strong>Frame and understand:</strong> First Principles Thinking, the Feynman Technique, Systems Thinking, Design Thinking. These methods change how the problem is represented.</li>
-    <li><strong>Diagnose:</strong> 5 Whys, Fishbone Diagram, Pareto Analysis, Hypothesis Testing. These methods move from symptoms to verified causes and priorities.</li>
-    <li><strong>Generate:</strong> Lateral Thinking, SCAMPER, Backward Reasoning. These methods expand the set of candidate solutions.</li>
-    <li><strong>Decide:</strong> Decision Trees (and, implicitly, Pareto and Hypothesis Testing when used to rank options). These methods evaluate alternatives under criteria and uncertainty.</li>
-  </ul>
-  <p>Most real engagements use one method from each group, in sequence or in loops. Section 15 gives a worked end-to-end example of such a pipeline.</p>
-</section>
+  <section class="doc-section" id="landscape" style="--sec-acc:var(--acc-plum)" aria-labelledby="h-landscape">
+    <div class="sec-head" data-ghost="02">
+      <h2 id="h-landscape"><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></span><span class="h-num">2.</span> The method landscape</h2>
+      <button class="sec-anchor" type="button" data-anchor="landscape" aria-label="Copy link to section 2" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </div>
+    <p>The twelve commissioned methods are not competitors; they occupy different stages of a problem-solving pipeline. The table below reproduces the commission’s classification — each method paired with the skill it trains.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-560 sticky-col" aria-label="Method landscape: twelve methods and what each trains" data-caption="Twelve methods and the cognitive skill each one trains">
+          <thead><tr><th scope="col">Method</th><th scope="col">What it trains</th></tr></thead>
+          <tbody>
+            <tr><td>First Principles Thinking</td><td>Breaking assumptions down to fundamentals</td></tr>
+            <tr><td>Feynman Technique</td><td>Understanding and explaining complex problems</td></tr>
+            <tr><td>Root Cause Analysis (5 Whys)</td><td>Finding underlying causes</td></tr>
+            <tr><td>Fishbone Diagram</td><td>Categorizing possible causes</td></tr>
+            <tr><td>Pareto Analysis</td><td>Identifying the most significant factors</td></tr>
+            <tr><td>Systems Thinking</td><td>Understanding interconnected components</td></tr>
+            <tr><td>Lateral Thinking</td><td>Finding unconventional solutions</td></tr>
+            <tr><td>Design Thinking</td><td>Human-centered problem-solving</td></tr>
+            <tr><td>Backward Reasoning</td><td>Starting from the desired outcome</td></tr>
+            <tr><td>Hypothesis Testing</td><td>Testing possible explanations</td></tr>
+            <tr><td>SCAMPER</td><td>Generating alternative solutions</td></tr>
+            <tr><td>Decision Trees</td><td>Evaluating multiple possible outcomes</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Classification reproduced from the commission: each method paired with the skill it trains.</p>
+    </div>
+    <p>A useful mental grouping is by purpose:</p>
+    <ul>
+      <li><strong>Frame and understand:</strong> First Principles Thinking, the Feynman Technique, Systems Thinking, Design Thinking. These methods change how the problem is represented.</li>
+      <li><strong>Diagnose:</strong> 5 Whys, Fishbone Diagram, Pareto Analysis, Hypothesis Testing. These methods move from symptoms to verified causes and priorities.</li>
+      <li><strong>Generate:</strong> Lateral Thinking, SCAMPER, Backward Reasoning. These methods expand the set of candidate solutions.</li>
+      <li><strong>Decide:</strong> Decision Trees (and, implicitly, Pareto and Hypothesis Testing when used to rank options). These methods evaluate alternatives under criteria and uncertainty.</li>
+    </ul>
+    <p>Most real engagements use one method from each group, in sequence or in loops. <a href="#combining">Section 15</a> gives a worked end-to-end example of such a pipeline.</p>
+  </section>
 
-<section class="doc-section" id="first-principles" style="--sec-acc:var(--acc-blue)" aria-labelledby="first-principles-h">
-  <div class="sec-head" data-ghost="03">
-    <h2 id="first-principles-h"><span class="h-num">3.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></span>First Principles Thinking</h2>
-    <button class="sec-anchor" type="button" data-anchor="first-principles" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
-  </div>
-  <p><strong>What it is.</strong> First principles thinking decomposes a problem into fundamental truths that cannot be deduced further, then rebuilds a solution from those truths instead of reasoning by analogy (“we do it this way because it has always been done this way”). The idea traces to Aristotle, who defined a first principle as “the first basis from which a thing is known”; in modern practice it is associated with physicists and entrepreneurs such as Elon Musk, who famously re-derived rocket costs from the commodity price of raw materials rather than accepting market prices.</p>
-  <p><strong>What it trains.</strong> Assumption auditing. You learn to notice which parts of a “given” are laws of nature, which are regulations, which are conventions, and which are merely habits. Only the first category is truly fixed.</p>
-  <h3>Procedure</h3>
-  <ol>
-    <li>State the problem and list every assumption embedded in the current approach.</li>
-    <li>For each assumption ask: <em>How do I know this is true? Is it physics, law, economics, or tradition?</em> Socratic questioning is a disciplined way to do this: clarify, challenge assumptions, seek evidence, consider alternatives, examine consequences, question the question.</li>
-    <li>Keep only what survives scrutiny — the fundamentals (physical limits, verified data, binding constraints).</li>
-    <li>Reconstruct: ask what solutions the fundamentals alone permit, ignoring existing forms.</li>
-    <li>Compare the reconstructed options against the inherited solution on your criteria.</li>
-  </ol>
-  <h3>Worked example (illustrative)</h3>
-  <p>A team believes a training programme “must” be a two-day offsite because that is the standard format. Decompose: the <em>function</em> is that staff can apply a new procedure correctly. Fundamentals: adults learn by doing; feedback accelerates learning; attention is limited. Reconstructed options include short spaced practice sessions with on-the-job feedback — none of which require an offsite. The inherited form was optimising tradition, not function.</p>
-  <div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Failure modes.</strong> Going too deep (you rarely need atomic physics — one or two levels below convention is usually enough); ignoring real constraints such as law and safety; and using “first principles” rhetorically to dismiss evidence you simply dislike. First principles complements, not replaces, continuous improvement.</p></div>
-</section>
+  <section class="doc-section" id="first-principles" style="--sec-acc:var(--acc-blue)" aria-labelledby="h-first-principles">
+    <div class="sec-head" data-ghost="03">
+      <h2 id="h-first-principles"><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-cube"/></svg></span><span class="h-num">3.</span> First Principles Thinking</h2>
+      <button class="sec-anchor" type="button" data-anchor="first-principles" aria-label="Copy link to section 3" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </div>
+    <p><strong>What it is.</strong> First principles thinking decomposes a problem into fundamental truths that cannot be deduced further, then rebuilds a solution from those truths instead of reasoning by analogy (“we do it this way because it has always been done this way”). The idea traces to Aristotle, who defined a first principle as “the first basis from which a thing is known”; in modern practice it is associated with physicists and entrepreneurs such as Elon Musk, who famously re-derived rocket costs from the commodity price of raw materials rather than accepting market prices.</p>
+    <p><strong>What it trains.</strong> Assumption auditing. You learn to notice which parts of a “given” are laws of nature, which are regulations, which are conventions, and which are merely habits. Only the first category is truly fixed.</p>
+    <h3>Procedure</h3>
+    <ol>
+      <li>State the problem and list every assumption embedded in the current approach.</li>
+      <li>For each assumption ask: <em>How do I know this is true? Is it physics, law, economics, or tradition?</em> Socratic questioning is a disciplined way to do this: clarify, challenge assumptions, seek evidence, consider alternatives, examine consequences, question the question.</li>
+      <li>Keep only what survives scrutiny — the fundamentals (physical limits, verified data, binding constraints).</li>
+      <li>Reconstruct: ask what solutions the fundamentals alone permit, ignoring existing forms.</li>
+      <li>Compare the reconstructed options against the inherited solution on your criteria.</li>
+    </ol>
+    <h3>Worked example (illustrative)</h3>
+    <p>A team believes a training programme “must” be a two-day offsite because that is the standard format. Decompose: the function is that staff can apply a new procedure correctly. Fundamentals: adults learn by doing; feedback accelerates learning; attention is limited. Reconstructed options include short spaced practice sessions with on-the-job feedback — none of which require an offsite. The inherited form was optimising tradition, not function.</p>
+    <div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Failure modes.</strong> Going too deep (you rarely need atomic physics — one or two levels below convention is usually enough); ignoring real constraints such as law and safety; and using “first principles” rhetorically to dismiss evidence you simply dislike. First principles complements, not replaces, continuous improvement.</p></div>
+  </section>
 
-<section class="doc-section" id="feynman" style="--sec-acc:var(--acc-amber)" aria-labelledby="feynman-h">
-  <div class="sec-head" data-ghost="04">
-    <h2 id="feynman-h"><span class="h-num">4.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>The Feynman Technique</h2>
-    <button class="sec-anchor" type="button" data-anchor="feynman" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
-  </div>
-  <p><strong>What it is.</strong> A learning and clarification method named after physicist Richard Feynman, renowned for explaining dense ideas in plain language. The core claim: if you cannot explain a concept simply, you do not yet understand it. Jargon and complexity often mask gaps in comprehension.</p>
-  <p><strong>What it trains.</strong> Honest self-assessment and compression. Teaching forces you to confront the difference between knowing the name of something and knowing the thing.</p>
-  <h3>Procedure (four steps)</h3>
-  <ol>
-    <li><strong>Choose and map.</strong> Write the concept at the top of a blank page and record everything you currently know about it.</li>
-    <li><strong>Explain to a novice.</strong> Write an explanation in language a twelve-year-old could follow. Use concrete examples and analogies; ban technical terms unless you define them.</li>
-    <li><strong>Review and refine.</strong> Wherever the explanation stalls, becomes circular, or hides behind a term, return to the source material, relearn that piece, and rewrite.</li>
-    <li><strong>Test and archive.</strong> Deliver the explanation to a real listener without notes. Their questions reveal remaining gaps. Keep the final simple version for future review.</li>
-  </ol>
-  <h3>Worked example (illustrative)</h3>
-  <p>An analyst “understands” expected value. Asked to explain it to a new colleague, she writes: “It’s the probability-weighted average of outcomes.” The colleague asks: “Why weight by probability?” She realises she cannot justify the weighting without the long-run frequency argument — a genuine gap. After restudying, she explains: “If you could repeat this decision a thousand times, it is the average result you would expect; probability tells you how often each branch happens.” The gap is closed and the explanation is now transferable.</p>
-  <p><strong>Where it fits problem-solving.</strong> Use it at the framing stage (can you state the problem simply?), after diagnosis (can you explain the causal chain without jargon?), and before deciding (can you justify the chosen option to a sceptical stakeholder?). It pairs naturally with First Principles Thinking: decomposition finds the fundamentals, the Feynman Technique verifies you actually understand them.</p>
-  <div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Failure modes.</strong> Simplifying into falsehood (a good simple explanation preserves the mechanism, not just the vibe); mistaking fluency for understanding (reciting a memorised definition is not explaining); and stopping at the first draft instead of iterating on the stalls.</p></div>
-</section>
+  <section class="doc-section" id="feynman" style="--sec-acc:var(--acc-cyan)" aria-labelledby="h-feynman">
+    <div class="sec-head" data-ghost="04">
+      <h2 id="h-feynman"><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg></span><span class="h-num">4.</span> The Feynman Technique</h2>
+      <button class="sec-anchor" type="button" data-anchor="feynman" aria-label="Copy link to section 4" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </div>
+    <p><strong>What it is.</strong> A learning and clarification method named after physicist Richard Feynman, renowned for explaining dense ideas in plain language. The core claim: if you cannot explain a concept simply, you do not yet understand it. Jargon and complexity often mask gaps in comprehension.</p>
+    <p><strong>What it trains.</strong> Honest self-assessment and compression. Teaching forces you to confront the difference between knowing the name of something and knowing the thing.</p>
+    <h3>Procedure (four steps)</h3>
+    <ol>
+      <li><strong>Choose and map.</strong> Write the concept at the top of a blank page and record everything you currently know about it.</li>
+      <li><strong>Explain to a novice.</strong> Write an explanation in language a twelve-year-old could follow. Use concrete examples and analogies; ban technical terms unless you define them.</li>
+      <li><strong>Review and refine.</strong> Wherever the explanation stalls, becomes circular, or hides behind a term, return to the source material, relearn that piece, and rewrite.</li>
+      <li><strong>Test and archive.</strong> Deliver the explanation to a real listener without notes. Their questions reveal remaining gaps. Keep the final simple version for future review.</li>
+    </ol>
+    <h3>Worked example (illustrative)</h3>
+    <p>An analyst “understands” expected value. Asked to explain it to a new colleague, she writes: “It’s the probability-weighted average of outcomes.” The colleague asks: “Why weight by probability?” She realises she cannot justify the weighting without the long-run frequency argument — a genuine gap. After restudying, she explains: “If you could repeat this decision a thousand times, it is the average result you would expect; probability tells you how often each branch happens.” The gap is closed and the explanation is now transferable.</p>
+    <div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Where it fits problem-solving.</strong> Use it at the framing stage (can you state the problem simply?), after diagnosis (can you explain the causal chain without jargon?), and before deciding (can you justify the chosen option to a sceptical stakeholder?). It pairs naturally with <a href="#first-principles">First Principles Thinking</a>: decomposition finds the fundamentals, the Feynman Technique verifies you actually understand them.</p></div>
+    <div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Failure modes.</strong> Simplifying into falsehood (a good simple explanation preserves the mechanism, not just the vibe); mistaking fluency for understanding (reciting a memorised definition is not explaining); and stopping at the first draft instead of iterating on the stalls.</p></div>
+  </section>
 
-<section class="doc-section" id="five-whys" style="--sec-acc:var(--acc-emerald)" aria-labelledby="five-whys-h">
-  <div class="sec-head" data-ghost="05">
-    <h2 id="five-whys-h"><span class="h-num">5.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></span>Root Cause Analysis: 5 Whys</h2>
-    <button class="sec-anchor" type="button" data-anchor="five-whys" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
-  </div>
-  <p><strong>What it is.</strong> A questioning technique that peels away layers of symptoms by asking “why” repeatedly — conventionally five times — until the underlying cause emerges. It was developed by Sakichi Toyoda and became a staple of the Toyota Production System; ASQ notes that fewer or more than five iterations may be needed.</p>
-  <p><strong>What it trains.</strong> Causal persistence: the discipline to keep going past the first plausible explanation, which is usually a symptom or a blame assignment.</p>
-  <h3>Procedure</h3>
-  <ol>
-    <li>Write a precise, observable problem statement at the top.</li>
-    <li>Ask “Why does this happen?” and record the answer as a single causal link, grounded in evidence rather than opinion.</li>
-    <li>Repeat on each answer, typically about five times, until removing the cause would prevent recurrence.</li>
-    <li>Verify the chain by reading it backwards: <em>because</em> X, <em>therefore</em> Y. Each “therefore” must be defensible.</li>
-    <li>Fix the root cause, then check that the symptom disappears. Optionally run “five hows” forward from the root cause to design the countermeasure.</li>
-  </ol>
-  <h3>Worked example (illustrative)</h3>
-  <p>Problem: a packaging line stopped.</p>
-  <ol>
-    <li>Why? The motor overheated and tripped its protection.</li>
-    <li>Why? The bearing was not lubricated.</li>
-    <li>Why? The automatic lubrication pump delivered no oil.</li>
-    <li>Why? The pump intake was blocked with metal shavings.</li>
-    <li>Why? There is no filter on the intake, and no scheduled inspection of the reservoir.</li>
-  </ol>
-  <p>Root cause: a design and maintenance gap (missing filter plus missing inspection standard), not “operator error”. The countermeasure — fit a filter and add a reservoir inspection to the maintenance plan — prevents recurrence, whereas resetting the motor only restores the symptom.</p>
-  <div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Failure modes.</strong> Single-chain bias: real problems often have several interacting causes, so one “why” chain can miss parallel branches — pair it with a Fishbone Diagram when causes are plural. Stopping at people (“the operator was careless”) instead of processes. And inventing answers between links: every arrow needs evidence, or the chain is fiction.</p></div>
-</section>
+  <section class="doc-section" id="five-whys" style="--sec-acc:var(--acc-amber)" aria-labelledby="h-five-whys">
+    <div class="sec-head" data-ghost="05">
+      <h2 id="h-five-whys"><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-help"/></svg></span><span class="h-num">5.</span> Root Cause Analysis: 5 Whys</h2>
+      <button class="sec-anchor" type="button" data-anchor="five-whys" aria-label="Copy link to section 5" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </div>
+    <p><strong>What it is.</strong> A questioning technique that peels away layers of symptoms by asking “why” repeatedly — conventionally five times — until the underlying cause emerges. It was developed by Sakichi Toyoda and became a staple of the Toyota Production System; ASQ notes that fewer or more than five iterations may be needed.</p>
+    <p><strong>What it trains.</strong> Causal persistence: the discipline to keep going past the first plausible explanation, which is usually a symptom or a blame assignment.</p>
+    <h3>Procedure</h3>
+    <ol>
+      <li>Write a precise, observable problem statement at the top.</li>
+      <li>Ask “Why does this happen?” and record the answer as a single causal link, grounded in evidence rather than opinion.</li>
+      <li>Repeat on each answer, typically about five times, until removing the cause would prevent recurrence.</li>
+      <li>Verify the chain by reading it backwards: <em>because X, therefore Y</em>. Each “therefore” must be defensible.</li>
+      <li>Fix the root cause, then check that the symptom disappears. Optionally run “five hows” forward from the root cause to design the countermeasure.</li>
+    </ol>
+    <h3>Worked example (illustrative)</h3>
+    <p>Problem: a packaging line stopped.</p>
+    <ol>
+      <li><strong>Why?</strong> The motor overheated and tripped its protection.</li>
+      <li><strong>Why?</strong> The bearing was not lubricated.</li>
+      <li><strong>Why?</strong> The automatic lubrication pump delivered no oil.</li>
+      <li><strong>Why?</strong> The pump intake was blocked with metal shavings.</li>
+      <li><strong>Why?</strong> There is no filter on the intake, and no scheduled inspection of the reservoir.</li>
+    </ol>
+    <p><strong>Root cause:</strong> a design and maintenance gap (missing filter plus missing inspection standard), not “operator error”. The countermeasure — fit a filter and add a reservoir inspection to the maintenance plan — prevents recurrence, whereas resetting the motor only restores the symptom.</p>
+    <div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Failure modes.</strong> Single-chain bias: real problems often have several interacting causes, so one “why” chain can miss parallel branches — pair it with a <a href="#fishbone">Fishbone Diagram</a> when causes are plural. Stopping at people (“the operator was careless”) instead of processes. And inventing answers between links: every arrow needs evidence, or the chain is fiction.</p></div>
+  </section>
 
-<section class="doc-section" id="fishbone" style="--sec-acc:var(--acc-cyan)" aria-labelledby="fishbone-h">
-  <div class="sec-head" data-ghost="06">
-    <h2 id="fishbone-h"><span class="h-num">6.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-branch"/></svg></span>Fishbone (Ishikawa) Diagram</h2>
-    <button class="sec-anchor" type="button" data-anchor="fishbone" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
-  </div>
-  <p><strong>What it is.</strong> A cause-and-effect diagram, created by Kaoru Ishikawa, that organises the many possible causes of a problem into categories. Drawn as a spine pointing at the problem statement with rib-like branches, it is one of the seven basic quality tools and is especially useful for structuring group brainstorming.</p>
-  <p><strong>What it trains.</strong> Breadth before depth: systematically covering the whole causal space instead of fixating on the first familiar cause.</p>
-  <h3>Procedure</h3>
-  <ol>
-    <li>Agree the problem statement (the effect) and write it at the head of the spine.</li>
-    <li>Choose category labels for the main ribs. Ishikawa’s generic “6 Ms” work for operations: <strong>Materials, Machinery, Methods, Measurement, Manpower (people), Mother Nature (environment)</strong>; a seventh, Money, is sometimes added. Rename categories freely to fit the domain — for a service problem, use Policies, Processes, People, Technology, Data, Environment.</li>
-    <li>Brainstorm possible causes onto the ribs, asking “why does this happen?” for each category.</li>
-    <li>Add sub-branches to deepen causes (mini 5-Whys on promising ribs).</li>
-    <li>Look for thin categories — sparse ribs signal unexplored territory.</li>
-    <li>Prioritise candidates and verify them with data; the diagram generates hypotheses, it does not prove causes.</li>
-  </ol>
-  <h3>Worked example (illustrative)</h3>
-  <p>Effect: “monthly report is late”. Ribs and candidate causes — Methods: hand-offs undefined, no deadline calendar; People: single reviewer bottleneck, vacation coverage absent; Machinery: spreadsheet crashes on large files; Measurement: no early-warning metric for slippage; Materials/Data: upstream feeds arrive late; Environment: month-end cluster of competing deadlines. The team then checks timestamps and finds the dominant branches are late upstream feeds plus the single-reviewer bottleneck — two causes a single 5-Whys chain might have missed.</p>
-  <div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Failure modes.</strong> Treating the diagram as proof rather than a hypothesis map; forcing causes into ill-fitting categories; brainstorming without the people who actually know the process; and ending the session without a verification plan. Follow it with Pareto Analysis or Hypothesis Testing to decide which branches to act on.</p></div>
-</section>
+  <section class="doc-section" id="fishbone" style="--sec-acc:var(--acc-plum)" aria-labelledby="h-fishbone">
+    <div class="sec-head" data-ghost="06">
+      <h2 id="h-fishbone"><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-fish"/></svg></span><span class="h-num">6.</span> Fishbone (Ishikawa) Diagram</h2>
+      <button class="sec-anchor" type="button" data-anchor="fishbone" aria-label="Copy link to section 6" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </div>
+    <p><strong>What it is.</strong> A cause-and-effect diagram, created by Kaoru Ishikawa, that organises the many possible causes of a problem into categories. Drawn as a spine pointing at the problem statement with rib-like branches, it is one of the seven basic quality tools and is especially useful for structuring group brainstorming.</p>
+    <p><strong>What it trains.</strong> Breadth before depth: systematically covering the whole causal space instead of fixating on the first familiar cause.</p>
+    <h3>Procedure</h3>
+    <ol>
+      <li>Agree the problem statement (the effect) and write it at the head of the spine.</li>
+      <li>Choose category labels for the main ribs. Ishikawa’s generic “6 Ms” work for operations: Materials, Machinery, Methods, Measurement, Manpower (people), Mother Nature (environment); a seventh, Money, is sometimes added. Rename categories freely to fit the domain — for a service problem, use Policies, Processes, People, Technology, Data, Environment.</li>
+      <li>Brainstorm possible causes onto the ribs, asking “why does this happen?” for each category.</li>
+      <li>Add sub-branches to deepen causes (mini 5-Whys on promising ribs).</li>
+      <li>Look for thin categories — sparse ribs signal unexplored territory.</li>
+      <li>Prioritise candidates and verify them with data; the diagram generates hypotheses, it does not prove causes.</li>
+    </ol>
+    <h3>Worked example (illustrative)</h3>
+    <p>Effect: “monthly report is late”. Ribs and candidate causes — <strong>Methods:</strong> hand-offs undefined, no deadline calendar; <strong>People:</strong> single reviewer bottleneck, vacation coverage absent; <strong>Machinery:</strong> spreadsheet crashes on large files; <strong>Measurement:</strong> no early-warning metric for slippage; <strong>Materials/Data:</strong> upstream feeds arrive late; <strong>Environment:</strong> month-end cluster of competing deadlines. The team then checks timestamps and finds the dominant branches are late upstream feeds plus the single-reviewer bottleneck — two causes a single 5-Whys chain might have missed.</p>
+    <div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Failure modes.</strong> Treating the diagram as proof rather than a hypothesis map; forcing causes into ill-fitting categories; brainstorming without the people who actually know the process; and ending the session without a verification plan. Follow it with <a href="#pareto">Pareto Analysis</a> or <a href="#hypothesis">Hypothesis Testing</a> to decide which branches to act on.</p></div>
+  </section>
 
-<section class="doc-section" id="pareto" style="--sec-acc:var(--acc-plum)" aria-labelledby="pareto-h">
-  <div class="sec-head" data-ghost="07">
-    <h2 id="pareto-h"><span class="h-num">7.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></span>Pareto Analysis</h2>
-    <button class="sec-anchor" type="button" data-anchor="pareto" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
-  </div>
-  <p><strong>What it is.</strong> A prioritisation method based on the observation that a minority of causes usually produces the majority of effects — the “vital few” versus the “trivial many”, often loosely called the 80/20 rule. Named after economist Vilfredo Pareto and popularised for quality work by Joseph Juran, it is operationalised as a Pareto chart: bars sorted in descending order of frequency, cost, or time, with a cumulative-percentage line. ASQ lists it among the seven basic quality tools.</p>
-  <p><strong>What it trains.</strong> Impact-first thinking: allocating effort where it moves the most outcome, rather than where it is easiest or loudest.</p>
-  <h3>Procedure</h3>
-  <ol>
-    <li>Choose categories and a measurement (frequency, cost, time) and a time window.</li>
-    <li>Collect or assemble the data; subtotal per category.</li>
-    <li>Sort categories from largest to smallest; group tiny ones as “Other”.</li>
-    <li>Compute each category’s share and the cumulative share.</li>
-    <li>Draw bars plus the cumulative line; identify the categories that account for roughly 70–80% of the total.</li>
-    <li>Target those first; re-run the analysis after interventions, because the ranking changes.</li>
-  </ol>
-  <p>The cumulative share after the first \(k\) categories is:</p>
-  \[ \text{Cumulative}_k \;=\; \frac{\sum_{i=1}^{k} f_i}{\sum_{i=1}^{n} f_i}\times 100\% \]
-  <h3>Worked example (illustrative)</h3>
-  <p>A support team logs 1,000 tickets in a month:</p>
-  <div class="table-shell"><div class="table-container">
-    <table class="doc-table tw-680" data-caption="Support Ticket Pareto (Illustrative)" aria-label="Support Ticket Pareto (Illustrative)">
-      <thead><tr><th scope="col">Category</th><th scope="col">Tickets</th><th scope="col">Share</th><th scope="col">Cumulative</th></tr></thead>
-      <tbody>
-        <tr><td>Password resets</td><td class="num">480</td><td class="num">48%</td><td class="num">48%</td></tr>
-        <tr><td>Login errors</td><td class="num">320</td><td class="num">32%</td><td class="num">80%</td></tr>
-        <tr><td>Billing questions</td><td class="num">120</td><td class="num">12%</td><td class="num">92%</td></tr>
-        <tr><td>Feature requests</td><td class="num">50</td><td class="num">5%</td><td class="num">97%</td></tr>
-        <tr><td>Bug reports</td><td class="num">20</td><td class="num">2%</td><td class="num">99%</td></tr>
-        <tr><td>Other</td><td class="num">10</td><td class="num">1%</td><td class="num">100%</td></tr>
-      </tbody>
-    </table>
-  </div></div>
-  <p>The top two categories — a third of the categories — generate 80% of tickets. Fixing password-reset friction and login errors therefore dominates any effort spent on the long tail. Note the measurement choice matters: if “Bug reports” were ten times costlier per ticket, a <em>weighted</em> Pareto by cost could reorder the priorities.</p>
-  <div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Failure modes.</strong> Ranking by raw frequency when cost or risk is the real objective; using stale data; treating 80/20 as a law rather than a frequent pattern; and ignoring a low-frequency, catastrophic category (a safety event belongs at the top regardless of count).</p></div>
-</section>
+  <section class="doc-section" id="pareto" style="--sec-acc:var(--acc-emerald)" aria-labelledby="h-pareto">
+    <div class="sec-head" data-ghost="07">
+      <h2 id="h-pareto"><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></span><span class="h-num">7.</span> Pareto Analysis</h2>
+      <button class="sec-anchor" type="button" data-anchor="pareto" aria-label="Copy link to section 7" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </div>
+    <p><strong>What it is.</strong> A prioritisation method based on the observation that a minority of causes usually produces the majority of effects — the “vital few” versus the “trivial many”, often loosely called the 80/20 rule. Named after economist Vilfredo Pareto and popularised for quality work by Joseph Juran, it is operationalised as a Pareto chart: bars sorted in descending order of frequency, cost, or time, with a cumulative-percentage line. ASQ lists it among the seven basic quality tools.</p>
+    <p><strong>What it trains.</strong> Impact-first thinking: allocating effort where it moves the most outcome, rather than where it is easiest or loudest.</p>
+    <h3>Procedure</h3>
+    <ol>
+      <li>Choose categories and a measurement (frequency, cost, time) and a time window.</li>
+      <li>Collect or assemble the data; subtotal per category.</li>
+      <li>Sort categories from largest to smallest; group tiny ones as “Other”.</li>
+      <li>Compute each category’s share and the cumulative share.</li>
+      <li>Draw bars plus the cumulative line; identify the categories that account for roughly 70–80% of the total.</li>
+      <li>Target those first; re-run the analysis after interventions, because the ranking changes.</li>
+    </ol>
+    <p>The cumulative share after the first \(k\) categories is:</p>
+    \[ \text{Cumulative}_k \;=\; \frac{\sum_{i=1}^{k} f_i}{\sum_{i=1}^{n} f_i}\times 100\% \]
+    <h3>Worked example (illustrative)</h3>
+    <p>A support team logs 1,000 tickets in a month:</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-620 sticky-col" aria-label="Pareto analysis of 1,000 support tickets by category" data-caption="Support tickets by category, sorted for Pareto priority">
+          <thead><tr><th scope="col">Category</th><th scope="col" class="num">Tickets</th><th scope="col" class="num">Share</th><th scope="col" class="num">Cumulative</th></tr></thead>
+          <tbody>
+            <tr><td>Password resets</td><td class="num">480</td><td class="num">48%</td><td class="num">48%</td></tr>
+            <tr><td>Login errors</td><td class="num">320</td><td class="num">32%</td><td class="num">80%</td></tr>
+            <tr><td>Billing questions</td><td class="num">120</td><td class="num">12%</td><td class="num">92%</td></tr>
+            <tr><td>Feature requests</td><td class="num">50</td><td class="num">5%</td><td class="num">97%</td></tr>
+            <tr><td>Bug reports</td><td class="num">20</td><td class="num">2%</td><td class="num">99%</td></tr>
+            <tr><td>Other</td><td class="num">10</td><td class="num">1%</td><td class="num">100%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Illustrative data; shares and cumulative sums recomputed exactly (n = 1,000).</p>
+    </div>
+    <p>The top two categories — a third of the categories — generate 80% of tickets. Fixing password-reset friction and login errors therefore dominates any effort spent on the long tail. Note the measurement choice matters: if “Bug reports” were ten times costlier per ticket, a weighted Pareto by cost could reorder the priorities.</p>
+    <div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Failure modes.</strong> Ranking by raw frequency when cost or risk is the real objective; using stale data; treating 80/20 as a law rather than a frequent pattern; and ignoring a low-frequency, catastrophic category (a safety event belongs at the top regardless of count).</p></div>
+  </section>
 
-<section class="doc-section" id="systems" style="--sec-acc:var(--acc-blue)" aria-labelledby="systems-h">
-  <div class="sec-head" data-ghost="08">
-    <h2 id="systems-h"><span class="h-num">8.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-loop"/></svg></span>Systems Thinking</h2>
-    <button class="sec-anchor" type="button" data-anchor="systems" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
-  </div>
-  <p><strong>What it is.</strong> An approach that treats problems as products of interconnected components — stocks, flows, feedback loops, and delays — rather than isolated parts. Its central lesson is that behaviour emerges from structure: the same structure produces the same pattern even when the people change. Donella Meadows’ essay <em>Leverage Points: Places to Intervene in a System</em> is the classic practical statement.</p>
-  <p><strong>What it trains.</strong> Seeing circular causality and second-order effects: “fixes that fail”, shifting the burden, and success-to-the-successful spirals.</p>
-  <h3>Core concepts</h3>
-  <ul>
-    <li><strong>Stocks and flows.</strong> A stock accumulates (inventory, trust, technical debt); flows change it. Bathtub logic: level rises when inflow exceeds outflow.</li>
-    <li><strong>Balancing (negative) loops</strong> seek a goal — a thermostat, a hiring plan closing a capacity gap. <strong>Reinforcing (positive) loops</strong> compound — word of mouth, compound interest, erosion of trust.</li>
-    <li><strong>Delays</strong> between action and feedback cause overshoot and oscillation; the shower with a distant boiler is the canonical example.</li>
-    <li><strong>Leverage points.</strong> Meadows ranks twelve intervention points, from weak to strong: parameters; buffer sizes; stock-and-flow structure; delays; balancing-loop strength; reinforcing-loop gain; information flows; rules; self-organisation; goals; paradigms; and the power to transcend paradigms. Note that the places people push hardest — numbers and parameters — are usually the weakest.</li>
-  </ul>
-  <h3>Procedure</h3>
-  <ol>
-    <li>Define the boundary: what is inside the system, what is environment, and over what time horizon.</li>
-    <li>Map the key stocks and the flows that change them.</li>
-    <li>Draw the feedback loops, label each balancing or reinforcing, and mark delays.</li>
-    <li>Identify the behaviour pattern over time (growth, oscillation, stagnation) and trace it to the loops.</li>
-    <li>Look for missing feedback, perverse incentives, and goals that conflict; choose a leverage point and predict side effects before intervening.</li>
-  </ol>
-  <h3>Worked example (illustrative)</h3>
-  <p>A team “fixes” missed deadlines by adding overtime. Short term, output rises (balancing loop). But fatigue raises error rates, rework consumes capacity, and more overtime is needed — a reinforcing “fixes that fail” loop with a delay. A systems view redirects the intervention to the structure: limit work-in-progress and add an early-warning information flow, higher-leverage changes than pushing the overtime parameter harder.</p>
-  <div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Failure modes.</strong> Drawing a map so large it explains nothing; assuming leverage points are intuitive (Meadows’ warning: people often push them in the wrong direction); and analysing forever without a small probe. Pair with Hypothesis Testing to validate the loop story.</p></div>
-</section>
+  <section class="doc-section" id="systems" style="--sec-acc:var(--acc-cyan)" aria-labelledby="h-systems">
+    <div class="sec-head" data-ghost="08">
+      <h2 id="h-systems"><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg></span><span class="h-num">8.</span> Systems Thinking</h2>
+      <button class="sec-anchor" type="button" data-anchor="systems" aria-label="Copy link to section 8" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </div>
+    <p><strong>What it is.</strong> An approach that treats problems as products of interconnected components — stocks, flows, feedback loops, and delays — rather than isolated parts. Its central lesson is that behaviour emerges from structure: the same structure produces the same pattern even when the people change. Donella Meadows’ essay <em>Leverage Points: Places to Intervene in a System</em> is the classic practical statement.</p>
+    <p><strong>What it trains.</strong> Seeing circular causality and second-order effects: “fixes that fail”, shifting the burden, and success-to-the-successful spirals.</p>
+    <h3>Core concepts</h3>
+    <ul>
+      <li><strong>Stocks and flows.</strong> A stock accumulates (inventory, trust, technical debt); flows change it. Bathtub logic: level rises when inflow exceeds outflow.</li>
+      <li><strong>Balancing (negative) loops</strong> seek a goal — a thermostat, a hiring plan closing a capacity gap. <strong>Reinforcing (positive) loops</strong> compound — word of mouth, compound interest, erosion of trust.</li>
+      <li><strong>Delays</strong> between action and feedback cause overshoot and oscillation; the shower with a distant boiler is the canonical example.</li>
+      <li><strong>Leverage points.</strong> Meadows ranks twelve intervention points, from weak to strong: parameters; buffer sizes; stock-and-flow structure; delays; balancing-loop strength; reinforcing-loop gain; information flows; rules; self-organisation; goals; paradigms; and the power to transcend paradigms. Note that the places people push hardest — numbers and parameters — are usually the weakest.</li>
+    </ul>
+    <h3>Procedure</h3>
+    <ol>
+      <li>Define the boundary: what is inside the system, what is environment, and over what time horizon.</li>
+      <li>Map the key stocks and the flows that change them.</li>
+      <li>Draw the feedback loops, label each balancing or reinforcing, and mark delays.</li>
+      <li>Identify the behaviour pattern over time (growth, oscillation, stagnation) and trace it to the loops.</li>
+      <li>Look for missing feedback, perverse incentives, and goals that conflict; choose a leverage point and predict side effects before intervening.</li>
+    </ol>
+    <h3>Worked example (illustrative)</h3>
+    <p>A team “fixes” missed deadlines by adding overtime. Short term, output rises (balancing loop). But fatigue raises error rates, rework consumes capacity, and more overtime is needed — a reinforcing “fixes that fail” loop with a delay. A systems view redirects the intervention to the structure: limit work-in-progress and add an early-warning information flow, higher-leverage changes than pushing the overtime parameter harder.</p>
+    <div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Failure modes.</strong> Drawing a map so large it explains nothing; assuming leverage points are intuitive (Meadows’ warning: people often push them in the wrong direction); and analysing forever without a small probe. Pair with <a href="#hypothesis">Hypothesis Testing</a> to validate the loop story.</p></div>
+  </section>
 
-<section class="doc-section" id="lateral" style="--sec-acc:var(--acc-amber)" aria-labelledby="lateral-h">
-  <div class="sec-head" data-ghost="09">
-    <h2 id="lateral-h"><span class="h-num">9.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg></span>Lateral Thinking</h2>
-    <button class="sec-anchor" type="button" data-anchor="lateral" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
-  </div>
-  <p><strong>What it is.</strong> Edward de Bono’s deliberate, systematic alternative to purely logical (“vertical”) thinking. Where vertical thinking digs the same hole deeper, lateral thinking tries a different hole. The de Bono Group presents it as a learnable skill with concrete tools rather than a talent you either have or lack.</p>
-  <p><strong>What it trains.</strong> Pattern-breaking: escaping the brain’s default of recycling familiar solutions, and treating provocation as raw material rather than error.</p>
-  <h3>Key tools</h3>
-  <ul>
-    <li><strong>Focus and creative hit list.</strong> Choose deliberately what to rethink — including things nobody complains about.</li>
-    <li><strong>Challenge.</strong> Ask why the dominant way is the only way, constructively, without attacking people.</li>
-    <li><strong>Concept extraction.</strong> Strip an idea to its underlying concept, then breed new ideas from the concept.</li>
-    <li><strong>Random entry.</strong> Introduce an unrelated word or object and force connections to the focus; the detour breaks the habitual path.</li>
-    <li><strong>Provocation (PO).</strong> State a deliberately impossible or reversed statement — “PO: the restaurant has no food” — then use movement techniques to extract a workable idea from it (here: bring-your-own ingredients, chef-only service).</li>
-    <li><strong>Harvesting and treatment.</strong> Capture every idea, then shape starter ideas into practical ones instead of judging them early.</li>
-  </ul>
-  <h3>Procedure</h3>
-  <ol>
-    <li>Define the focus precisely.</li>
-    <li>List the dominant pattern and challenge its assumptions.</li>
-    <li>Generate movement with random entry and provocations; defer judgement entirely.</li>
-    <li>Harvest, then treat: strengthen promising fragments with logic and constraints.</li>
-    <li>Hand survivors to a convergent method (criteria, Decision Trees) for selection.</li>
-  </ol>
-  <h3>Worked example (illustrative)</h3>
-  <p>Focus: “reduce queue time at a clinic”. Provocation: “PO: patients see the doctor before they arrive”. Movement: pre-consultation by message — triage questions answered asynchronously, so the in-person slot starts with history already taken. The provocation is absurd; the extracted idea is practical.</p>
-  <div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Failure modes.</strong> Generating novelty without harvesting (a workshop full of sticky notes and no decisions); using lateral tools on problems that need data, not ideas; and skipping the treatment stage where wild ideas become feasible ones. Lateral thinking complements analytical thinking; it does not replace it.</p></div>
-</section>
+  <section class="doc-section" id="lateral" style="--sec-acc:var(--acc-amber)" aria-labelledby="h-lateral">
+    <div class="sec-head" data-ghost="09">
+      <h2 id="h-lateral"><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg></span><span class="h-num">9.</span> Lateral Thinking</h2>
+      <button class="sec-anchor" type="button" data-anchor="lateral" aria-label="Copy link to section 9" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </div>
+    <p><strong>What it is.</strong> Edward de Bono’s deliberate, systematic alternative to purely logical (“vertical”) thinking. Where vertical thinking digs the same hole deeper, lateral thinking tries a different hole. The de Bono Group presents it as a learnable skill with concrete tools rather than a talent you either have or lack.</p>
+    <p><strong>What it trains.</strong> Pattern-breaking: escaping the brain’s default of recycling familiar solutions, and treating provocation as raw material rather than error.</p>
+    <h3>Key tools</h3>
+    <ul>
+      <li><strong>Focus and creative hit list.</strong> Choose deliberately what to rethink — including things nobody complains about.</li>
+      <li><strong>Challenge.</strong> Ask why the dominant way is the only way, constructively, without attacking people.</li>
+      <li><strong>Concept extraction.</strong> Strip an idea to its underlying concept, then breed new ideas from the concept.</li>
+      <li><strong>Random entry.</strong> Introduce an unrelated word or object and force connections to the focus; the detour breaks the habitual path.</li>
+      <li><strong>Provocation (PO).</strong> State a deliberately impossible or reversed statement — “PO: the restaurant has no food” — then use movement techniques to extract a workable idea from it (here: bring-your-own ingredients, chef-only service).</li>
+      <li><strong>Harvesting and treatment.</strong> Capture every idea, then shape starter ideas into practical ones instead of judging them early.</li>
+    </ul>
+    <h3>Procedure</h3>
+    <ol>
+      <li>Define the focus precisely.</li>
+      <li>List the dominant pattern and challenge its assumptions.</li>
+      <li>Generate movement with random entry and provocations; defer judgement entirely.</li>
+      <li>Harvest, then treat: strengthen promising fragments with logic and constraints.</li>
+      <li>Hand survivors to a convergent method (criteria, Decision Trees) for selection.</li>
+    </ol>
+    <h3>Worked example (illustrative)</h3>
+    <p>Focus: “reduce queue time at a clinic”. Provocation: “PO: patients see the doctor before they arrive”. Movement: pre-consultation by message — triage questions answered asynchronously, so the in-person slot starts with history already taken. The provocation is absurd; the extracted idea is practical.</p>
+    <div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Failure modes.</strong> Generating novelty without harvesting (a workshop full of sticky notes and no decisions); using lateral tools on problems that need data, not ideas; and skipping the treatment stage where wild ideas become feasible ones. Lateral thinking complements analytical thinking; it does not replace it.</p></div>
+  </section>
 
-<section class="doc-section" id="design" style="--sec-acc:var(--acc-emerald)" aria-labelledby="design-h">
-  <div class="sec-head" data-ghost="10">
-    <h2 id="design-h"><span class="h-num">10.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span>Design Thinking</h2>
-    <button class="sec-anchor" type="button" data-anchor="design" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
-  </div>
-  <p><strong>What it is.</strong> A human-centered approach to complex problems that integrates what is <em>desirable</em> for people, <em>feasible</em> with technology, and <em>viable</em> for the organisation — the definition used by IDEO, whose former CEO Tim Brown describes it as drawing from the designer’s toolkit. It is iterative rather than strictly linear.</p>
-  <p><strong>What it trains.</strong> Empathy and reframing: solving the problem people actually have, not the problem the brief assumes.</p>
-  <h3>Phases</h3>
-  <ol>
-    <li><strong>Empathise.</strong> Observe and interview real users in context; look for workarounds and unspoken needs, not just stated preferences.</li>
-    <li><strong>Define.</strong> Synthesise findings into a point-of-view problem statement: “<em>[user]</em> needs <em>[need]</em> because <em>[insight]</em>.”</li>
-    <li><strong>Ideate.</strong> Generate many candidate solutions; defer judgement; build on ideas (SCAMPER and lateral tools fit here).</li>
-    <li><strong>Prototype.</strong> Build the cheapest artefact that can answer a specific question — a sketch, a role-play, a paper interface.</li>
-    <li><strong>Test.</strong> Put prototypes in front of users, capture what surprises you, and loop back to any earlier phase.</li>
-  </ol>
-  <h3>Worked example (illustrative)</h3>
-  <p>A charity assumes donors want a slicker app. Interviews reveal donors actually want confidence that money reached the cause. Redefined problem: “Donors need evidence of impact because they distrust overhead.” A prototype impact letter outperforms an app mock-up in tests — the team solves the trust problem, not the interface problem, and saves the app budget.</p>
-  <p><strong>Where it fits.</strong> Design Thinking is the method of choice when the problem itself is ambiguous and human behaviour is central. It supplies the framing and the test loop; analytic methods (Pareto, Decision Trees) can prioritise and select inside it.</p>
-  <div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Failure modes.</strong> “Design thinking theatre” — workshops without real user contact; prototyping to impress rather than to learn; treating the phases as a one-way checklist; and declaring victory on desirability while ignoring feasibility and viability.</p></div>
-</section>
+  <section class="doc-section" id="design" style="--sec-acc:var(--acc-plum)" aria-labelledby="h-design">
+    <div class="sec-head" data-ghost="10">
+      <h2 id="h-design"><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span><span class="h-num">10.</span> Design Thinking</h2>
+      <button class="sec-anchor" type="button" data-anchor="design" aria-label="Copy link to section 10" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </div>
+    <p><strong>What it is.</strong> A human-centered approach to complex problems that integrates what is desirable for people, feasible with technology, and viable for the organisation — the definition used by IDEO, whose former CEO Tim Brown describes it as drawing from the designer’s toolkit. It is iterative rather than strictly linear.</p>
+    <p><strong>What it trains.</strong> Empathy and reframing: solving the problem people actually have, not the problem the brief assumes.</p>
+    <h3>Phases</h3>
+    <ol>
+      <li><strong>Empathise.</strong> Observe and interview real users in context; look for workarounds and unspoken needs, not just stated preferences.</li>
+      <li><strong>Define.</strong> Synthesise findings into a point-of-view problem statement: “[user] needs [need] because [insight].”</li>
+      <li><strong>Ideate.</strong> Generate many candidate solutions; defer judgement; build on ideas (SCAMPER and lateral tools fit here).</li>
+      <li><strong>Prototype.</strong> Build the cheapest artefact that can answer a specific question — a sketch, a role-play, a paper interface.</li>
+      <li><strong>Test.</strong> Put prototypes in front of users, capture what surprises you, and loop back to any earlier phase.</li>
+    </ol>
+    <h3>Worked example (illustrative)</h3>
+    <p>A charity assumes donors want a slicker app. Interviews reveal donors actually want confidence that money reached the cause. Redefined problem: “Donors need evidence of impact because they distrust overhead.” A prototype impact letter outperforms an app mock-up in tests — the team solves the trust problem, not the interface problem, and saves the app budget.</p>
+    <div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Where it fits.</strong> Design Thinking is the method of choice when the problem itself is ambiguous and human behaviour is central. It supplies the framing and the test loop; analytic methods (Pareto, Decision Trees) can prioritise and select inside it.</p></div>
+    <div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Failure modes.</strong> “Design thinking theatre” — workshops without real user contact; prototyping to impress rather than to learn; treating the phases as a one-way checklist; and declaring victory on desirability while ignoring feasibility and viability.</p></div>
+  </section>
 
-<section class="doc-section" id="backward" style="--sec-acc:var(--acc-cyan)" aria-labelledby="backward-h">
-  <div class="sec-head" data-ghost="11">
-    <h2 id="backward-h"><span class="h-num">11.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-reverse"/></svg></span>Backward Reasoning and Inversion</h2>
-    <button class="sec-anchor" type="button" data-anchor="backward" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
-  </div>
-  <p><strong>What it is.</strong> Starting from the desired outcome and working backwards to the present: what must be true immediately before the goal, and before that, until you reach something you can do today. Its sibling, <strong>inversion</strong>, asks the opposite question — what would guarantee failure, and how do we avoid those things? A planning variant is the <strong>premortem</strong> (Gary Klein, HBR 2007): imagine the project has already failed and write the story of why.</p>
-  <p><strong>What it trains.</strong> Goal-anchored planning and failure imagination — pruning branches that cannot reach the target and surfacing risks that optimistic forward planning hides.</p>
-  <h3>Procedure (backward chaining)</h3>
-  <ol>
-    <li>Define the goal state precisely, with a date and acceptance criteria.</li>
-    <li>Ask: what is the last step that produces it, and what preconditions does that step require?</li>
-    <li>Recurse on each precondition until you reach present capabilities; mark gaps as tasks.</li>
-    <li>Sequence the chain forward, add buffers at delays, and assign owners.</li>
-    <li>Run a premortem: “It is launch day plus 90 and this failed — list the causes.” Convert the top causes into preventive actions or tripwires.</li>
-  </ol>
-  <h3>Worked example (illustrative)</h3>
-  <p>Goal: pass an accreditation audit in 12 weeks. Last step: auditor samples complete records → requires records complete for the last quarter → requires a weekly reconciliation habit → requires a named owner and a checklist → requires training by week 2. Backward chaining exposes that training, not the audit itself, is the critical early task. The premortem adds: “we failed because two staff left and nobody else knew the reconciliation” → cross-train a backup now.</p>
-  <p><strong>Inversion in analysis.</strong> Instead of “how do we make this product succeed?”, ask “what would certainly kill it?” — data loss, hidden fees, slow support — and engineer those out. Avoiding stupidity is often more tractable than seeking brilliance.</p>
-  <div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Failure modes.</strong> Backward chaining from a vague goal produces a vague plan; premortems degenerate into generic risk lists unless causes are specific and owned; and inversion alone cannot tell you what to pursue — it filters, it does not generate.</p></div>
-</section>
+  <section class="doc-section" id="backward" style="--sec-acc:var(--acc-blue)" aria-labelledby="h-backward">
+    <div class="sec-head" data-ghost="11">
+      <h2 id="h-backward"><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-rewind"/></svg></span><span class="h-num">11.</span> Backward Reasoning and Inversion</h2>
+      <button class="sec-anchor" type="button" data-anchor="backward" aria-label="Copy link to section 11" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </div>
+    <p><strong>What it is.</strong> Starting from the desired outcome and working backwards to the present: what must be true immediately before the goal, and before that, until you reach something you can do today. Its sibling, inversion, asks the opposite question — what would guarantee failure, and how do we avoid those things? A planning variant is the premortem (Gary Klein, HBR 2007): imagine the project has already failed and write the story of why.</p>
+    <p><strong>What it trains.</strong> Goal-anchored planning and failure imagination — pruning branches that cannot reach the target and surfacing risks that optimistic forward planning hides.</p>
+    <h3>Procedure (backward chaining)</h3>
+    <ol>
+      <li>Define the goal state precisely, with a date and acceptance criteria.</li>
+      <li>Ask: what is the last step that produces it, and what preconditions does that step require?</li>
+      <li>Recurse on each precondition until you reach present capabilities; mark gaps as tasks.</li>
+      <li>Sequence the chain forward, add buffers at delays, and assign owners.</li>
+      <li>Run a premortem: “It is launch day plus 90 and this failed — list the causes.” Convert the top causes into preventive actions or tripwires.</li>
+    </ol>
+    <h3>Worked example (illustrative)</h3>
+    <p>Goal: pass an accreditation audit in 12 weeks. Last step: auditor samples complete records → requires records complete for the last quarter → requires a weekly reconciliation habit → requires a named owner and a checklist → requires training by week 2. Backward chaining exposes that training, not the audit itself, is the critical early task. The premortem adds: “we failed because two staff left and nobody else knew the reconciliation” → cross-train a backup now.</p>
+    <h3>Inversion in analysis</h3>
+    <p>Instead of “how do we make this product succeed?”, ask “what would certainly kill it?” — data loss, hidden fees, slow support — and engineer those out. Avoiding stupidity is often more tractable than seeking brilliance.</p>
+    <div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Failure modes.</strong> Backward chaining from a vague goal produces a vague plan; premortems degenerate into generic risk lists unless causes are specific and owned; and inversion alone cannot tell you what to pursue — it filters, it does not generate.</p></div>
+  </section>
 
-<section class="doc-section" id="hypothesis" style="--sec-acc:var(--acc-plum)" aria-labelledby="hypothesis-h">
-  <div class="sec-head" data-ghost="12">
-    <h2 id="hypothesis-h"><span class="h-num">12.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-flask"/></svg></span>Hypothesis Testing</h2>
-    <button class="sec-anchor" type="button" data-anchor="hypothesis" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
-  </div>
-  <p><strong>What it is.</strong> The scientific method applied to decisions: form candidate explanations, derive predictions that would distinguish them, and check against evidence designed to disconfirm. In statistics it is formalised as testing a null hypothesis against an alternative; in consulting it is the hypothesis-driven issue tree, where each branch is a testable claim.</p>
-  <p><strong>What it trains.</strong> Falsification discipline — trying to prove yourself wrong before the world does — and comfort with provisional conclusions.</p>
-  <h3>Procedure</h3>
-  <ol>
-    <li>Observe and state the anomaly precisely.</li>
-    <li>Generate competing hypotheses (a Fishbone Diagram helps enumerate them).</li>
-    <li>For each, derive a prediction: “If H is true, we should see X under condition Y.”</li>
-    <li>Design the cheapest decisive test — an experiment, a query, a targeted observation — and pre-commit to what result would change your mind.</li>
-    <li>Run it, compare against the prediction, and update. Distinguish “not yet disconfirmed” from “proven”.</li>
-  </ol>
-  <h3>Statistical reading (illustrative)</h3>
-  <p>An A/B test of a checkout page: variant A converts 40 of 1,000 visitors (4.0%); variant B converts 52 of 1,000 (5.2%). The two-proportion z-statistic is</p>
-  \[ z \;=\; \frac{\hat p_2-\hat p_1}{\sqrt{\hat p\,(1-\hat p)\left(\tfrac{1}{n_1}+\tfrac{1}{n_2}\right)}} \]
-  <p>with pooled \(\hat p = 0.046\). The computed value is \(z \approx 1.28\), two-sided \(p \approx 0.20\) (both rounded to two decimals). At a 0.05 threshold this difference is <strong>not</strong> statistically significant: the honest conclusion is “inconclusive; run longer or test a bolder change”, not “B wins”. Values here are illustrative; currency-free counts keep the arithmetic exact.</p>
-  <p><strong>Errors to name.</strong> Type I: seeing an effect that is noise. Type II: missing a real effect because the test is too small. Confirmation bias: only seeking evidence that agrees with the favourite hypothesis. Guard against all three with pre-registered thresholds, adequate samples, and a designated disconfirming test.</p>
-  <div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Failure modes.</strong> Testing the cheapest hypothesis rather than the riskiest; moving the goalposts after seeing data; and treating a single supportive observation as proof. Pair with Decision Trees when results must feed a choice under uncertainty.</p></div>
-</section>
+  <section class="doc-section" id="hypothesis" style="--sec-acc:var(--acc-emerald)" aria-labelledby="h-hypothesis">
+    <div class="sec-head" data-ghost="12">
+      <h2 id="h-hypothesis"><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-flask"/></svg></span><span class="h-num">12.</span> Hypothesis Testing</h2>
+      <button class="sec-anchor" type="button" data-anchor="hypothesis" aria-label="Copy link to section 12" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </div>
+    <p><strong>What it is.</strong> The scientific method applied to decisions: form candidate explanations, derive predictions that would distinguish them, and check against evidence designed to disconfirm. In statistics it is formalised as testing a null hypothesis against an alternative; in consulting it is the hypothesis-driven issue tree, where each branch is a testable claim.</p>
+    <p><strong>What it trains.</strong> Falsification discipline — trying to prove yourself wrong before the world does — and comfort with provisional conclusions.</p>
+    <h3>Procedure</h3>
+    <ol>
+      <li>Observe and state the anomaly precisely.</li>
+      <li>Generate competing hypotheses (a Fishbone Diagram helps enumerate them).</li>
+      <li>For each, derive a prediction: “If H is true, we should see X under condition Y.”</li>
+      <li>Design the cheapest decisive test — an experiment, a query, a targeted observation — and pre-commit to what result would change your mind.</li>
+      <li>Run it, compare against the prediction, and update. Distinguish “not yet disconfirmed” from “proven”.</li>
+    </ol>
+    <h3>Statistical reading (illustrative)</h3>
+    <p>An A/B test of a checkout page: variant A converts 40 of 1,000 visitors (4.0%); variant B converts 52 of 1,000 (5.2%). The two-proportion z-statistic is</p>
+    \[ z \;=\; \frac{\hat p_2-\hat p_1}{\sqrt{\hat p\,(1-\hat p)\left(\tfrac{1}{n_1}+\tfrac{1}{n_2}\right)}} \]
+    <p>with pooled \(\hat p = 0.046\). The computed value is \(z \approx 1.28\), two-sided \(p \approx 0.20\) (both rounded to two decimals). At a 0.05 threshold this difference is not statistically significant: the honest conclusion is “inconclusive; run longer or test a bolder change”, not “B wins”. Values here are illustrative; currency-free counts keep the arithmetic exact.</p>
+    <p><strong>Errors to name.</strong> Type I: seeing an effect that is noise. Type II: missing a real effect because the test is too small. Confirmation bias: only seeking evidence that agrees with the favourite hypothesis. Guard against all three with pre-registered thresholds, adequate samples, and a designated disconfirming test.</p>
+    <div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Failure modes.</strong> Testing the cheapest hypothesis rather than the riskiest; moving the goalposts after seeing data; and treating a single supportive observation as proof. Pair with <a href="#decision-trees">Decision Trees</a> when results must feed a choice under uncertainty.</p></div>
+  </section>
 
-<section class="doc-section" id="scamper" style="--sec-acc:var(--acc-amber)" aria-labelledby="scamper-h">
-  <div class="sec-head" data-ghost="13">
-    <h2 id="scamper-h"><span class="h-num">13.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-shuffle"/></svg></span>SCAMPER</h2>
-    <button class="sec-anchor" type="button" data-anchor="scamper" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
-  </div>
-  <p><strong>What it is.</strong> A checklist for generating variants of an existing solution, developed by Bob Eberle from Alex Osborn’s brainstorming checklist. Seven verbs — Substitute, Combine, Adapt, Modify (Magnify/Minify), Put to another use, Eliminate, Reverse/Rearrange — systematically perturb a design so ideas do not depend on waiting for inspiration.</p>
-  <p><strong>What it trains.</strong> Directed variation: producing alternatives on demand by operating on the parts of a thing rather than staring at the whole.</p>
-  <h3>Procedure</h3>
-  <ol>
-    <li>Write the current solution or process as a list of components and steps.</li>
-    <li>Walk the seven verbs in order, forcing several answers per verb; quantity before quality.</li>
-    <li>Record every variant without judging.</li>
-    <li>Cluster, then screen survivors against your criteria; hand finalists to a decision method.</li>
-  </ol>
-  <div class="table-shell"><div class="table-container">
-    <table class="doc-table tw-760" data-caption="SCAMPER Applied to a Training Workshop (Illustrative)" aria-label="SCAMPER Applied to a Training Workshop (Illustrative)">
-      <thead><tr><th scope="col">Operation</th><th scope="col">Prompt</th><th scope="col">Example variant</th></tr></thead>
-      <tbody>
-        <tr><td>S — Substitute</td><td>What element, material, person, or rule can be swapped?</td><td>Replace live lectures with recorded micro-lessons plus live Q&amp;A.</td></tr>
-        <tr><td>C — Combine</td><td>What can be merged with another step, product, or audience?</td><td>Combine the workshop with the team’s weekly meeting to cut scheduling friction.</td></tr>
-        <tr><td>A — Adapt</td><td>What idea from another domain can be borrowed?</td><td>Adapt airline checklists to the workshop’s setup routine.</td></tr>
-        <tr><td>M — Modify / Magnify / Minify</td><td>What can be enlarged, reduced, or reshaped?</td><td>Halve session length; double practice time; magnify feedback frequency.</td></tr>
-        <tr><td>P — Put to another use</td><td>Who else could use this, or what else could it do?</td><td>Reuse the exercises as onboarding material for new hires.</td></tr>
-        <tr><td>E — Eliminate</td><td>What can be removed without losing the function?</td><td>Drop the slide deck entirely; teach from live examples.</td></tr>
-        <tr><td>R — Reverse / Rearrange</td><td>What happens if order or roles are flipped?</td><td>Participants teach each other first; the facilitator corrects afterwards.</td></tr>
-      </tbody>
-    </table>
-  </div></div>
-  <p><strong>Where it fits.</strong> SCAMPER is a generation-stage tool: it needs an existing artefact to operate on. When there is nothing to modify yet, start with First Principles or Design Thinking; when the frame itself is stale, start with Lateral Thinking.</p>
-  <div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Failure modes.</strong> Producing cosmetic variants only (renaming is not substituting); skipping verbs because the first few yielded ideas; and selecting the most novel variant instead of the one that best meets the criteria.</p></div>
-</section>
+  <section class="doc-section" id="scamper" style="--sec-acc:var(--acc-amber)" aria-labelledby="h-scamper">
+    <div class="sec-head" data-ghost="13">
+      <h2 id="h-scamper"><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-shuffle"/></svg></span><span class="h-num">13.</span> SCAMPER</h2>
+      <button class="sec-anchor" type="button" data-anchor="scamper" aria-label="Copy link to section 13" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </div>
+    <p><strong>What it is.</strong> A checklist for generating variants of an existing solution, developed by Bob Eberle from Alex Osborn’s brainstorming checklist. Seven verbs — Substitute, Combine, Adapt, Modify (Magnify/Minify), Put to another use, Eliminate, Reverse/Rearrange — systematically perturb a design so ideas do not depend on waiting for inspiration.</p>
+    <p><strong>What it trains.</strong> Directed variation: producing alternatives on demand by operating on the parts of a thing rather than staring at the whole.</p>
+    <h3>Procedure</h3>
+    <ol>
+      <li>Write the current solution or process as a list of components and steps.</li>
+      <li>Walk the seven verbs in order, forcing several answers per verb; quantity before quality.</li>
+      <li>Record every variant without judging.</li>
+      <li>Cluster, then screen survivors against your criteria; hand finalists to a decision method.</li>
+    </ol>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-760 sticky-col" aria-label="SCAMPER: seven operations with prompts and example variants" data-caption="The seven SCAMPER verbs, a prompt, and an example variant">
+          <thead><tr><th scope="col">Operation</th><th scope="col">Prompt</th><th scope="col">Example variant</th></tr></thead>
+          <tbody>
+            <tr><td><strong>S</strong> — Substitute</td><td>What element, material, person, or rule can be swapped?</td><td>Replace live lectures with recorded micro-lessons plus live Q&amp;A.</td></tr>
+            <tr><td><strong>C</strong> — Combine</td><td>What can be merged with another step, product, or audience?</td><td>Combine the workshop with the team’s weekly meeting to cut scheduling friction.</td></tr>
+            <tr><td><strong>A</strong> — Adapt</td><td>What idea from another domain can be borrowed?</td><td>Adapt airline checklists to the workshop’s setup routine.</td></tr>
+            <tr><td><strong>M</strong> — Modify / Magnify / Minify</td><td>What can be enlarged, reduced, or reshaped?</td><td>Halve session length; double practice time; magnify feedback frequency.</td></tr>
+            <tr><td><strong>P</strong> — Put to another use</td><td>Who else could use this, or what else could it do?</td><td>Reuse the exercises as onboarding material for new hires.</td></tr>
+            <tr><td><strong>E</strong> — Eliminate</td><td>What can be removed without losing the function?</td><td>Drop the slide deck entirely; teach from live examples.</td></tr>
+            <tr><td><strong>R</strong> — Reverse / Rearrange</td><td>What happens if order or roles are flipped?</td><td>Participants teach each other first; the facilitator corrects afterwards.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Seven verbs, walked in order; quantity before quality.</p>
+    </div>
+    <div class="callout info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Where it fits.</strong> SCAMPER is a generation-stage tool: it needs an existing artefact to operate on. When there is nothing to modify yet, start with First Principles or Design Thinking; when the frame itself is stale, start with Lateral Thinking.</p></div>
+    <div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Failure modes.</strong> Producing cosmetic variants only (renaming is not substituting); skipping verbs because the first few yielded ideas; and selecting the most novel variant instead of the one that best meets the criteria.</p></div>
+  </section>
 
-<section class="doc-section" id="decision-trees" style="--sec-acc:var(--acc-blue)" aria-labelledby="decision-trees-h">
-  <div class="sec-head" data-ghost="14">
-    <h2 id="decision-trees-h"><span class="h-num">14.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-tree"/></svg></span>Decision Trees and Expected Value</h2>
-    <button class="sec-anchor" type="button" data-anchor="decision-trees" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
-  </div>
-  <p><strong>What it is.</strong> A decision tree lays out choices (decision nodes), uncertain events (chance nodes with probabilities), and outcomes (terminal payoffs). Rolling the tree back — computing the expected monetary value (EMV) at each chance node and choosing the best branch at each decision node — turns a tangle of “what ifs” into an auditable calculation. Probabilities on every chance node must sum to 1.</p>
-  <p><strong>What it trains.</strong> Explicit uncertainty: separating what you control from what you merely bet on, and making the bet’s arithmetic visible.</p>
-  \[ \mathrm{EMV}(a) \;=\; \sum_{i} p_i \, v_i \]
-  <h3>Procedure</h3>
-  <ol>
-    <li>Draw the decision node and its option branches.</li>
-    <li>Attach chance nodes with mutually exclusive, exhaustive outcomes and probabilities; cite the evidence for each probability.</li>
-    <li>Assign terminal payoffs, net of all costs along the path.</li>
-    <li>Roll back: EMV at chance nodes, best value at decision nodes.</li>
-    <li>Run sensitivity analysis: vary the probabilities and payoffs to see when the ranking flips.</li>
-  </ol>
-  <h3>Worked example (illustrative)</h3>
-  <p>A team weighs launching a product now versus piloting first. Demand is High with probability 0.6 and Low with probability 0.4. Payoffs in USD, net of the USD 15,000 pilot cost where applicable:</p>
-  <div class="table-shell"><div class="table-container">
-    <table class="doc-table tw-680" data-caption="Launch Decision Payoffs and EMV (Illustrative, USD)" aria-label="Launch Decision Payoffs and EMV (Illustrative, USD)">
-      <thead><tr><th scope="col">Option</th><th scope="col">High demand (p = 0.6)</th><th scope="col">Low demand (p = 0.4)</th><th scope="col">EMV</th></tr></thead>
-      <tbody>
-        <tr><td>Launch now</td><td class="num">200,000</td><td class="num">−80,000</td><td class="num">88,000</td></tr>
-        <tr><td>Pilot first (net of USD 15,000 pilot cost)</td><td class="num">185,000</td><td class="num">−35,000</td><td class="num">97,000</td></tr>
-        <tr><td>Cancel</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
-      </tbody>
-    </table>
-  </div></div>
-  <p>EMV(Launch) = 0.6 × 200,000 + 0.4 × (−80,000) = 88,000. EMV(Pilot) = 0.6 × 185,000 + 0.4 × (−35,000) = 97,000. Cancel yields 0. The pilot wins by USD 9,000 of expected value because it caps the downside. <strong>Sensitivity:</strong> Launch overtakes Pilot when the probability of high demand exceeds 0.75, so the decision hinges on whether the evidence supports confidence above that threshold. All figures are exact integers; probabilities are exact decimals.</p>
-  <div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Failure modes.</strong> Garbage probabilities dressed as precision; payoffs that forget costs or option value; ignoring risk aversion (EMV is a long-run average, not a utility — a ruinous downside can justify rejecting the highest EMV); and trees so bushy they hide the two or three branches that matter.</p></div>
-</section>
+  <section class="doc-section" id="decision-trees" style="--sec-acc:var(--acc-blue)" aria-labelledby="h-decision-trees">
+    <div class="sec-head" data-ghost="14">
+      <h2 id="h-decision-trees"><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-split"/></svg></span><span class="h-num">14.</span> Decision Trees and Expected Value</h2>
+      <button class="sec-anchor" type="button" data-anchor="decision-trees" aria-label="Copy link to section 14" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </div>
+    <p><strong>What it is.</strong> A decision tree lays out choices (decision nodes), uncertain events (chance nodes with probabilities), and outcomes (terminal payoffs). Rolling the tree back — computing the expected monetary value (EMV) at each chance node and choosing the best branch at each decision node — turns a tangle of “what ifs” into an auditable calculation. Probabilities on every chance node must sum to 1.</p>
+    <p><strong>What it trains.</strong> Explicit uncertainty: separating what you control from what you merely bet on, and making the bet’s arithmetic visible.</p>
+    \[ \mathrm{EMV}(a) \;=\; \sum_{i} p_i \, v_i \]
+    <h3>Procedure</h3>
+    <ol>
+      <li>Draw the decision node and its option branches.</li>
+      <li>Attach chance nodes with mutually exclusive, exhaustive outcomes and probabilities; cite the evidence for each probability.</li>
+      <li>Assign terminal payoffs, net of all costs along the path.</li>
+      <li>Roll back: EMV at chance nodes, best value at decision nodes.</li>
+      <li>Run sensitivity analysis: vary the probabilities and payoffs to see when the ranking flips.</li>
+    </ol>
+    <h3>Worked example (illustrative)</h3>
+    <p>A team weighs launching a product now versus piloting first. Demand is High with probability 0.6 and Low with probability 0.4. Payoffs in USD, net of the USD 15,000 pilot cost where applicable:</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-680 sticky-col" aria-label="Decision tree payoffs and expected monetary values in USD" data-caption="Launch, pilot, or cancel: payoffs and expected value (USD)">
+          <thead><tr><th scope="col">Option</th><th scope="col" class="num">High demand (p = 0.6)</th><th scope="col" class="num">Low demand (p = 0.4)</th><th scope="col" class="num">EMV</th></tr></thead>
+          <tbody>
+            <tr><td>Launch now</td><td class="num">200,000</td><td class="num">−80,000</td><td class="num">88,000</td></tr>
+            <tr><td>Pilot first (net of USD 15,000 pilot cost)</td><td class="num">185,000</td><td class="num">−35,000</td><td class="num">97,000</td></tr>
+            <tr><td>Cancel</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Payoffs in USD, net of costs; probabilities are exact decimals.</p>
+    </div>
+    <p>EMV(Launch) = 0.6 × 200,000 + 0.4 × (−80,000) = 88,000. EMV(Pilot) = 0.6 × 185,000 + 0.4 × (−35,000) = 97,000. Cancel yields 0. The pilot wins by USD 9,000 of expected value because it caps the downside. Sensitivity: Launch overtakes Pilot when the probability of high demand exceeds 0.75, so the decision hinges on whether the evidence supports confidence above that threshold. All figures are exact integers; probabilities are exact decimals.</p>
+    <div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Failure modes.</strong> Garbage probabilities dressed as precision; payoffs that forget costs or option value; ignoring risk aversion (EMV is a long-run average, not a utility — a ruinous downside can justify rejecting the highest EMV); and trees so bushy they hide the two or three branches that matter.</p></div>
+  </section>
 
-<section class="doc-section" id="combining" style="--sec-acc:var(--acc-emerald)" aria-labelledby="combining-h">
-  <div class="sec-head" data-ghost="15">
-    <h2 id="combining-h"><span class="h-num">15.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></span>Choosing and combining methods</h2>
-    <button class="sec-anchor" type="button" data-anchor="combining" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
-  </div>
-  <p>Method selection is itself a problem-solving act. The fastest heuristic is to name the <em>symptom of stuckness</em> and match it:</p>
-  <div class="table-shell"><div class="table-container">
-    <table class="doc-table tw-680" data-caption="Method Selection Matrix" aria-label="Method Selection Matrix">
-      <thead><tr><th scope="col">Symptom</th><th scope="col">Start with</th></tr></thead>
-      <tbody>
-        <tr><td>Inherited assumptions feel like laws; costs “cannot” change</td><td>First Principles Thinking</td></tr>
-        <tr><td>You cannot explain the problem or concept simply</td><td>Feynman Technique</td></tr>
-        <tr><td>A recurring defect with a plausible single causal chain</td><td>5 Whys</td></tr>
-        <tr><td>Many possible causes across functions; brainstorming needed</td><td>Fishbone Diagram</td></tr>
-        <tr><td>Uneven impact; effort must go where it moves the most</td><td>Pareto Analysis</td></tr>
-        <tr><td>Fixes create new problems; oscillations and side effects</td><td>Systems Thinking</td></tr>
-        <tr><td>Conventional options exhausted; the frame itself is stale</td><td>Lateral Thinking</td></tr>
-        <tr><td>The problem is ambiguous and human needs are unclear</td><td>Design Thinking</td></tr>
-        <tr><td>The goal is clear but the path is not; risks feel hidden</td><td>Backward Reasoning / premortem</td></tr>
-        <tr><td>Competing explanations; evidence is available or cheap</td><td>Hypothesis Testing</td></tr>
-        <tr><td>An existing solution needs variants, fast</td><td>SCAMPER</td></tr>
-        <tr><td>A choice must be made under quantifiable uncertainty</td><td>Decision Trees</td></tr>
-      </tbody>
-    </table>
-  </div></div>
-  <h3>End-to-end worked example (illustrative)</h3>
-  <p><strong>Problem:</strong> a membership organisation’s renewal rate fell from 82% to 67% in a year.</p>
-  <ol>
-    <li><strong>Frame (Design Thinking + Feynman).</strong> Interviews reveal members do not understand what membership now includes. The team writes a one-paragraph, jargon-free problem statement — the Feynman test — and a point-of-view: “Members need a visible reason to renew because benefits became invisible.”</li>
-    <li><strong>Diagnose (Fishbone → Pareto → Hypothesis Testing).</strong> A fishbone surfaces candidate causes across communication, pricing, service, and competition. Exit-survey data is Pareto-ranked: “unclear benefits” and “no renewal reminder” dominate. A hypothesis test — a randomised reminder email — confirms reminders lift renewals; the benefit-clarity hypothesis survives a prototype test.</li>
-    <li><strong>Generate (SCAMPER + Backward Reasoning).</strong> SCAMPER variants on the renewal journey produce a one-page impact statement (Eliminate the brochure; Put the annual report to another use as a renewal asset). Backward chaining from “renewed by 31 March” schedules the reminder sequence and the impact statement.</li>
-    <li><strong>Decide (Decision Trees + premortem).</strong> Options — full redesign versus the two targeted fixes — are compared on expected value with sensitivity on response rates; the targeted fixes win. A premortem adds a tripwire: if open rates fall below threshold, escalate to the redesign.</li>
-    <li><strong>Check the system (Systems Thinking).</strong> The team maps the loop: clearer benefits → more renewals → more revenue → more visible benefits (reinforcing), and adds a quarterly benefit-audit so the clarity does not decay (balancing).</li>
-  </ol>
-  <p>No single method solves this; the pipeline does. Note the loops: diagnosis fed generation, and the system map fed back into monitoring.</p>
-</section>
+  <section class="doc-section" id="combining" style="--sec-acc:var(--acc-plum)" aria-labelledby="h-combining">
+    <div class="sec-head" data-ghost="15">
+      <h2 id="h-combining"><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg></span><span class="h-num">15.</span> Choosing and combining methods</h2>
+      <button class="sec-anchor" type="button" data-anchor="combining" aria-label="Copy link to section 15" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </div>
+    <p>Method selection is itself a problem-solving act. The fastest heuristic is to name the symptom of stuckness and match it:</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-620" aria-label="Method selection: symptom of stuckness matched to a starting method" data-caption="Symptom of stuckness → the method to start with">
+          <thead><tr><th scope="col">Symptom</th><th scope="col">Start with</th></tr></thead>
+          <tbody>
+            <tr><td>Inherited assumptions feel like laws; costs “cannot” change</td><td>First Principles Thinking</td></tr>
+            <tr><td>You cannot explain the problem or concept simply</td><td>Feynman Technique</td></tr>
+            <tr><td>A recurring defect with a plausible single causal chain</td><td>5 Whys</td></tr>
+            <tr><td>Many possible causes across functions; brainstorming needed</td><td>Fishbone Diagram</td></tr>
+            <tr><td>Uneven impact; effort must go where it moves the most</td><td>Pareto Analysis</td></tr>
+            <tr><td>Fixes create new problems; oscillations and side effects</td><td>Systems Thinking</td></tr>
+            <tr><td>Conventional options exhausted; the frame itself is stale</td><td>Lateral Thinking</td></tr>
+            <tr><td>The problem is ambiguous and human needs are unclear</td><td>Design Thinking</td></tr>
+            <tr><td>The goal is clear but the path is not; risks feel hidden</td><td>Backward Reasoning / premortem</td></tr>
+            <tr><td>Competing explanations; evidence is available or cheap</td><td>Hypothesis Testing</td></tr>
+            <tr><td>An existing solution needs variants, fast</td><td>SCAMPER</td></tr>
+            <tr><td>A choice must be made under quantifiable uncertainty</td><td>Decision Trees</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Match the symptom of stuckness to a starting method.</p>
+    </div>
+    <h3>End-to-end worked example (illustrative)</h3>
+    <p>Problem: a membership organisation’s renewal rate fell from 82% to 67% in a year.</p>
+    <ol>
+      <li><strong>Frame (Design Thinking + Feynman).</strong> Interviews reveal members do not understand what membership now includes. The team writes a one-paragraph, jargon-free problem statement — the Feynman test — and a point-of-view: “Members need a visible reason to renew because benefits became invisible.”</li>
+      <li><strong>Diagnose (Fishbone → Pareto → Hypothesis Testing).</strong> A fishbone surfaces candidate causes across communication, pricing, service, and competition. Exit-survey data is Pareto-ranked: “unclear benefits” and “no renewal reminder” dominate. A hypothesis test — a randomised reminder email — confirms reminders lift renewals; the benefit-clarity hypothesis survives a prototype test.</li>
+      <li><strong>Generate (SCAMPER + Backward Reasoning).</strong> SCAMPER variants on the renewal journey produce a one-page impact statement (Eliminate the brochure; Put the annual report to another use as a renewal asset). Backward chaining from “renewed by 31 March” schedules the reminder sequence and the impact statement.</li>
+      <li><strong>Decide (Decision Trees + premortem).</strong> Options — full redesign versus the two targeted fixes — are compared on expected value with sensitivity on response rates; the targeted fixes win. A premortem adds a tripwire: if open rates fall below threshold, escalate to the redesign.</li>
+      <li><strong>Check the system (Systems Thinking).</strong> The team maps the loop: clearer benefits → more renewals → more revenue → more visible benefits (reinforcing), and adds a quarterly benefit-audit so the clarity does not decay (balancing).</li>
+    </ol>
+    <p>No single method solves this; the pipeline does. Note the loops: diagnosis fed generation, and the system map fed back into monitoring.</p>
+  </section>
 
-<section class="doc-section" id="pitfalls" style="--sec-acc:var(--acc-red)" aria-labelledby="pitfalls-h">
-  <div class="sec-head" data-ghost="16">
-    <h2 id="pitfalls-h"><span class="h-num">16.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg></span>Pitfalls and failure modes</h2>
-    <button class="sec-anchor" type="button" data-anchor="pitfalls" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
-  </div>
-  <p>Every method has a characteristic way of going wrong. The table collects the recurring failure modes across the twelve methods, with countermeasures. Treat it as a pre-flight checklist before facilitating any session.</p>
-  <div class="table-shell"><div class="table-container">
-    <table class="doc-table tw-760" data-caption="Common Pitfalls and Countermeasures" aria-label="Common Pitfalls and Countermeasures">
-      <thead><tr><th scope="col">Pitfall</th><th scope="col">Method at risk</th><th scope="col">Countermeasure</th></tr></thead>
-      <tbody>
-        <tr><td>Solving a disguised solution</td><td>All methods</td><td>Restate as an observable gap before choosing a method.</td></tr>
-        <tr><td>Single-chain tunnel vision</td><td>5 Whys</td><td>Branch with a Fishbone; verify each link with evidence.</td></tr>
-        <tr><td>Diagram treated as proof</td><td>Fishbone</td><td>Follow with data collection and hypothesis tests.</td></tr>
-        <tr><td>Frequency ranking when cost matters</td><td>Pareto</td><td>Use a weighted measure; keep catastrophic risks on top.</td></tr>
-        <tr><td>Map too big to act on</td><td>Systems Thinking</td><td>Bound the system; pick one leverage point and probe.</td></tr>
-        <tr><td>Novelty without harvest</td><td>Lateral / SCAMPER</td><td>Schedule treatment and selection; judge against criteria.</td></tr>
-        <tr><td>Workshops without users</td><td>Design Thinking</td><td>Require real user contact before ideation closes.</td></tr>
-        <tr><td>Vague goal, vague plan</td><td>Backward Reasoning</td><td>Define acceptance criteria and date first.</td></tr>
-        <tr><td>Confirming the favourite</td><td>Hypothesis Testing</td><td>Pre-commit to a disconfirming result; test the riskiest first.</td></tr>
-        <tr><td>False precision in probabilities</td><td>Decision Trees</td><td>Sensitivity analysis; ranges instead of point estimates.</td></tr>
-        <tr><td>EMV ignores ruin</td><td>Decision Trees</td><td>Check downside survivability; respect risk aversion.</td></tr>
-        <tr><td>Method chosen for fashion</td><td>All methods</td><td>Match to the symptom of stuckness (Section 15).</td></tr>
-      </tbody>
-    </table>
-  </div></div>
-  <div class="callout danger"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Meta-pitfall.</strong> The most expensive error is method–problem mismatch: running a brainstorm when the answer is in the data, or a decision tree when the problem is not yet framed. When a method feels like pushing string, stop and re-diagnose the problem type (Section 1) rather than pushing harder.</p></div>
-</section>
+  <section class="doc-section" id="pitfalls" style="--sec-acc:var(--acc-red)" aria-labelledby="h-pitfalls">
+    <div class="sec-head" data-ghost="16">
+      <h2 id="h-pitfalls"><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg></span><span class="h-num">16.</span> Pitfalls and failure modes</h2>
+      <button class="sec-anchor" type="button" data-anchor="pitfalls" aria-label="Copy link to section 16" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </div>
+    <p>Every method has a characteristic way of going wrong. The table collects the recurring failure modes across the twelve methods, with countermeasures. Treat it as a pre-flight checklist before facilitating any session.</p>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-760" aria-label="Recurring pitfalls, methods at risk, and countermeasures" data-caption="Failure-mode checklist: pitfall, method at risk, countermeasure">
+          <thead><tr><th scope="col">Pitfall</th><th scope="col">Method at risk</th><th scope="col">Countermeasure</th></tr></thead>
+          <tbody>
+            <tr><td>Solving a disguised solution</td><td>All methods</td><td>Restate as an observable gap before choosing a method.</td></tr>
+            <tr><td>Single-chain tunnel vision</td><td>5 Whys</td><td>Branch with a Fishbone; verify each link with evidence.</td></tr>
+            <tr><td>Diagram treated as proof</td><td>Fishbone</td><td>Follow with data collection and hypothesis tests.</td></tr>
+            <tr><td>Frequency ranking when cost matters</td><td>Pareto</td><td>Use a weighted measure; keep catastrophic risks on top.</td></tr>
+            <tr><td>Map too big to act on</td><td>Systems Thinking</td><td>Bound the system; pick one leverage point and probe.</td></tr>
+            <tr><td>Novelty without harvest</td><td>Lateral / SCAMPER</td><td>Schedule treatment and selection; judge against criteria.</td></tr>
+            <tr><td>Workshops without users</td><td>Design Thinking</td><td>Require real user contact before ideation closes.</td></tr>
+            <tr><td>Vague goal, vague plan</td><td>Backward Reasoning</td><td>Define acceptance criteria and date first.</td></tr>
+            <tr><td>Confirming the favourite</td><td>Hypothesis Testing</td><td>Pre-commit to a disconfirming result; test the riskiest first.</td></tr>
+            <tr><td>False precision in probabilities</td><td>Decision Trees</td><td>Sensitivity analysis; ranges instead of point estimates.</td></tr>
+            <tr><td>EMV ignores ruin</td><td>Decision Trees</td><td>Check downside survivability; respect risk aversion.</td></tr>
+            <tr><td>Method chosen for fashion</td><td>All methods</td><td>Match to the symptom of stuckness (Section 15).</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Use as a pre-flight checklist before facilitating any session.</p>
+    </div>
+    <div class="callout danger"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Meta-pitfall.</strong> The most expensive error is method–problem mismatch: running a brainstorm when the answer is in the data, or a decision tree when the problem is not yet framed. When a method feels like pushing string, stop and re-diagnose the problem type (<a href="#foundations">Section 1</a>) rather than pushing harder.</p></div>
+  </section>
 
-<section class="doc-section" id="roadmap" style="--sec-acc:var(--acc-cyan)" aria-labelledby="roadmap-h">
-  <div class="sec-head" data-ghost="17">
-    <h2 id="roadmap-h"><span class="h-num">17.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></span>Practice roadmap and KPIs</h2>
-    <button class="sec-anchor" type="button" data-anchor="roadmap" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
-  </div>
-  <p>Methods are skills; they decay without deliberate practice. A staged roadmap for an individual or team:</p>
-  <ol>
-    <li><strong>Weeks 1–2 — Foundations.</strong> Learn the vocabulary (Section 1). Practise the Feynman Technique daily on one concept from your field. Write problem statements for three live issues and have a colleague check they contain no disguised solutions.</li>
-    <li><strong>Weeks 3–6 — Diagnosis.</strong> Run a 5 Whys on a real recurring defect, then a Fishbone with the people who do the work. Build one Pareto from real data and act on the top category. Pre-commit to one disconfirming test per week.</li>
-    <li><strong>Weeks 7–10 — Generation and decision.</strong> Run a SCAMPER session on an existing process and a lateral session on a stale assumption. Build one decision tree with sensitivity analysis for a live choice. Hold a premortem before the next commitment.</li>
-    <li><strong>Ongoing — Integration.</strong> Map one system you live inside; identify a leverage point above the parameter level. Combine methods end-to-end (Section 15) on a real problem each quarter. Review the KPIs below monthly and retire habits that do not move them.</li>
-  </ol>
-  <div class="table-shell"><div class="table-container">
-    <table class="doc-table tw-760" data-caption="Practice KPIs (Illustrative Targets)" aria-label="Practice KPIs (Illustrative Targets)">
-      <thead><tr><th scope="col">KPI</th><th scope="col">What it measures</th><th scope="col">Illustrative target</th></tr></thead>
-      <tbody>
-        <tr><td>Problem-statement coverage</td><td>Share of initiatives with a written, solution-free problem statement</td><td>≥ 90%</td></tr>
-        <tr><td>Recurrence rate</td><td>Share of “fixed” problems that recur within 90 days</td><td>≤ 10%</td></tr>
-        <tr><td>Time to verified cause</td><td>Median days from symptom to evidence-backed root cause</td><td>Trend downward</td></tr>
-        <tr><td>Disconfirmation habit</td><td>Share of major decisions with a pre-committed falsifying test</td><td>≥ 75%</td></tr>
-        <tr><td>Premortem adoption</td><td>Share of projects running a premortem with owned actions</td><td>100% of major projects</td></tr>
-        <tr><td>Explanation pass rate</td><td>Share of analyses a non-expert can restate correctly after one read</td><td>≥ 80%</td></tr>
-      </tbody>
-    </table>
-  </div></div>
-  <p>Targets are illustrative starting points, not benchmarks; calibrate them to your context and trend them rather than treating any single reading as verdict.</p>
-</section>
+  <section class="doc-section" id="roadmap" style="--sec-acc:var(--acc-emerald)" aria-labelledby="h-roadmap">
+    <div class="sec-head" data-ghost="17">
+      <h2 id="h-roadmap"><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg></span><span class="h-num">17.</span> Practice roadmap and KPIs</h2>
+      <button class="sec-anchor" type="button" data-anchor="roadmap" aria-label="Copy link to section 17" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </div>
+    <p>Methods are skills; they decay without deliberate practice. A staged roadmap for an individual or team:</p>
+    <ol>
+      <li><strong>Weeks 1–2 — Foundations.</strong> Learn the vocabulary (Section 1). Practise the Feynman Technique daily on one concept from your field. Write problem statements for three live issues and have a colleague check they contain no disguised solutions.</li>
+      <li><strong>Weeks 3–6 — Diagnosis.</strong> Run a 5 Whys on a real recurring defect, then a Fishbone with the people who do the work. Build one Pareto from real data and act on the top category. Pre-commit to one disconfirming test per week.</li>
+      <li><strong>Weeks 7–10 — Generation and decision.</strong> Run a SCAMPER session on an existing process and a lateral session on a stale assumption. Build one decision tree with sensitivity analysis for a live choice. Hold a premortem before the next commitment.</li>
+      <li><strong>Ongoing — Integration.</strong> Map one system you live inside; identify a leverage point above the parameter level. Combine methods end-to-end (Section 15) on a real problem each quarter. Review the KPIs below monthly and retire habits that do not move them.</li>
+    </ol>
+    <div class="table-shell">
+      <div class="table-container">
+        <table class="doc-table tw-680 sticky-col" aria-label="Practice KPIs: what each measures and an illustrative target" data-caption="Six KPIs for a deliberate-practice programme">
+          <thead><tr><th scope="col">KPI</th><th scope="col">What it measures</th><th scope="col">Illustrative target</th></tr></thead>
+          <tbody>
+            <tr><td>Problem-statement coverage</td><td>Share of initiatives with a written, solution-free problem statement</td><td class="num">≥ 90%</td></tr>
+            <tr><td>Recurrence rate</td><td>Share of “fixed” problems that recur within 90 days</td><td class="num">≤ 10%</td></tr>
+            <tr><td>Time to verified cause</td><td>Median days from symptom to evidence-backed root cause</td><td>Trend downward</td></tr>
+            <tr><td>Disconfirmation habit</td><td>Share of major decisions with a pre-committed falsifying test</td><td class="num">≥ 75%</td></tr>
+            <tr><td>Premortem adoption</td><td>Share of projects running a premortem with owned actions</td><td>100% of major projects</td></tr>
+            <tr><td>Explanation pass rate</td><td>Share of analyses a non-expert can restate correctly after one read</td><td class="num">≥ 80%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p>Targets are illustrative starting points, not benchmarks; calibrate them to your context and trend them rather than treating any single reading as verdict.</p>
+  </section>
 
-<section class="doc-section" id="references" style="--sec-acc:var(--acc-plum)" aria-labelledby="references-h">
-  <div class="sec-head" data-ghost="18">
-    <h2 id="references-h"><span class="h-num">18.</span><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>References and further reading</h2>
-    <button class="sec-anchor" type="button" data-anchor="references" aria-label="Copy link to this section"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
-  </div>
-  <p>All linked sources below were fetched and verified reachable on 6 December 2026. Re-verify before citing in formal work; web content changes. Books without stable open URLs are listed as plain cards.</p>
-  <ol class="ref-list">
-    <li class="ref-card"><a href="https://asq.org/quality-resources/five-whys" target="_blank" rel="noopener noreferrer">ASQ — Five Whys and Five Hows<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">asq.org</span><p>Quality glossary and procedure; attributes the technique to Sakichi Toyoda and notes that fewer or more than five iterations may be needed.</p></li>
-    <li class="ref-card"><a href="https://asq.org/quality-resources/fishbone" target="_blank" rel="noopener noreferrer">ASQ — Fishbone (Cause-and-Effect) Diagram<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">asq.org</span><p>Overview and eight-step procedure; names Kaoru Ishikawa as creator and describes the 6 M categories.</p></li>
-    <li class="ref-card"><a href="https://asq.org/quality-resources/pareto" target="_blank" rel="noopener noreferrer">ASQ — What Is a Pareto Chart?<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">asq.org</span><p>Definition and chart-building procedure, including shares and cumulative sums; one of the seven basic quality tools.</p></li>
-    <li class="ref-card"><a href="https://designthinking.ideo.com/" target="_blank" rel="noopener noreferrer">IDEO — Design Thinking<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">designthinking.ideo.com</span><p>Human-centered definition integrating desirability, feasibility, and viability; Tim Brown’s framing and learning resources.</p></li>
-    <li class="ref-card"><a href="https://donellameadows.org/archives/leverage-points-places-to-intervene-in-a-system/" target="_blank" rel="noopener noreferrer">Donella Meadows — Leverage Points: Places to Intervene in a System<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">donellameadows.org</span><p>The full essay ranking twelve intervention points, from parameters to transcending paradigms.</p></li>
-    <li class="ref-card"><a href="https://fs.blog/feynman-technique/" target="_blank" rel="noopener noreferrer">Farnam Street — Feynman Technique: How to Learn Faster<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">fs.blog</span><p>Four-step presentation of the technique: map, explain to a child, review and refine, test and archive.</p></li>
-    <li class="ref-card"><a href="https://fs.blog/first-principles/" target="_blank" rel="noopener noreferrer">Farnam Street — First Principles Thinking<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">fs.blog</span><p>Definition, Aristotle’s origin, Socratic questioning and Five Whys as techniques, and Musk’s rocket and battery examples.</p></li>
-    <li class="ref-card"><a href="https://www.debonogroup.com/services/core-programs/lateral-thinking/" target="_blank" rel="noopener noreferrer">The de Bono Group — Lateral Thinking<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">debonogroup.com</span><p>Program outline naming the core tools: focus, challenge, alternatives, random entry, provocation, harvesting and treatment.</p></li>
-    <li class="ref-card"><a href="https://hbr.org/2007/09/performing-a-project-premortem" target="_blank" rel="noopener noreferrer">Gary Klein — Performing a Project Premortem (HBR, September 2007)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">hbr.org</span><p>Origin of the premortem: imagine failure in advance to make dissent safe. Abstract public; full text subscription.</p></li>
-    <li class="ref-card"><a href="https://hbr.org/2007/11/a-leaders-framework-for-decision-making" target="_blank" rel="noopener noreferrer">David J. Snowden and Mary E. Boone — A Leader’s Framework for Decision Making (HBR, November 2007)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">hbr.org</span><p>Introduces Cynefin’s domains (simple, complicated, complex, chaotic, disorder). Abstract public; full text subscription.</p></li>
-    <li class="ref-card plain"><span class="ref-title">Bob Eberle — SCAMPER: Games for Imagination Development (1971)</span><p>Book origin of the SCAMPER checklist, built on Alex Osborn’s brainstorming checklist. No stable open URL; cited as the controlling source for the method’s attribution.</p></li>
-  </ol>
-</section>
+  <section class="doc-section" id="references" style="--sec-acc:var(--acc-cyan)" aria-labelledby="h-references">
+    <div class="sec-head" data-ghost="18">
+      <h2 id="h-references"><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></span><span class="h-num">18.</span> References and further reading</h2>
+      <button class="sec-anchor" type="button" data-anchor="references" aria-label="Copy link to section 18" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </div>
+    <p>All linked sources below were fetched and verified reachable on 6 December 2026. Re-verify before citing in formal work; web content changes. Books without stable open URLs are listed as plain cards.</p>
+    <ol class="ref-list">
+      <li class="ref-card">
+        <a href="https://asq.org/quality-resources/five-whys" target="_blank" rel="noopener noreferrer">ASQ — Five Whys and Five Hows<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">asq.org</span>
+        <p>Quality glossary and procedure; attributes the technique to Sakichi Toyoda and notes that fewer or more than five iterations may be needed.</p>
+      </li>
+      <li class="ref-card">
+        <a href="https://asq.org/quality-resources/fishbone" target="_blank" rel="noopener noreferrer">ASQ — Fishbone (Cause-and-Effect) Diagram<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">asq.org</span>
+        <p>Overview and eight-step procedure; names Kaoru Ishikawa as creator and describes the 6 M categories.</p>
+      </li>
+      <li class="ref-card">
+        <a href="https://asq.org/quality-resources/pareto" target="_blank" rel="noopener noreferrer">ASQ — What Is a Pareto Chart?<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">asq.org</span>
+        <p>Definition and chart-building procedure, including shares and cumulative sums; one of the seven basic quality tools.</p>
+      </li>
+      <li class="ref-card">
+        <a href="https://designthinking.ideo.com/" target="_blank" rel="noopener noreferrer">IDEO — Design Thinking<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">designthinking.ideo.com</span>
+        <p>Human-centered definition integrating desirability, feasibility, and viability; Tim Brown’s framing and learning resources.</p>
+      </li>
+      <li class="ref-card">
+        <a href="https://donellameadows.org/archives/leverage-points-places-to-intervene-in-a-system/" target="_blank" rel="noopener noreferrer">Donella Meadows — Leverage Points: Places to Intervene in a System<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">donellameadows.org</span>
+        <p>The full essay ranking twelve intervention points, from parameters to transcending paradigms.</p>
+      </li>
+      <li class="ref-card">
+        <a href="https://fs.blog/feynman-technique/" target="_blank" rel="noopener noreferrer">Farnam Street — Feynman Technique: How to Learn Faster<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">fs.blog</span>
+        <p>Four-step presentation of the technique: map, explain to a child, review and refine, test and archive.</p>
+      </li>
+      <li class="ref-card">
+        <a href="https://fs.blog/first-principles/" target="_blank" rel="noopener noreferrer">Farnam Street — First Principles Thinking<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">fs.blog</span>
+        <p>Definition, Aristotle’s origin, Socratic questioning and Five Whys as techniques, and Musk’s rocket and battery examples.</p>
+      </li>
+      <li class="ref-card">
+        <a href="https://www.debonogroup.com/services/core-programs/lateral-thinking/" target="_blank" rel="noopener noreferrer">The de Bono Group — Lateral Thinking<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">debonogroup.com</span>
+        <p>Program outline naming the core tools: focus, challenge, alternatives, random entry, provocation, harvesting and treatment.</p>
+      </li>
+      <li class="ref-card">
+        <a href="https://hbr.org/2007/09/performing-a-project-premortem" target="_blank" rel="noopener noreferrer">Gary Klein — Performing a Project Premortem (HBR, September 2007)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">hbr.org</span>
+        <p>Origin of the premortem: imagine failure in advance to make dissent safe. Abstract public; full text subscription.</p>
+      </li>
+      <li class="ref-card">
+        <a href="https://hbr.org/2007/11/a-leaders-framework-for-decision-making" target="_blank" rel="noopener noreferrer">David J. Snowden and Mary E. Boone — A Leader’s Framework for Decision Making (HBR, November 2007)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a><span class="ref-domain">hbr.org</span>
+        <p>Introduces Cynefin’s domains (simple, complicated, complex, chaotic, disorder). Abstract public; full text subscription.</p>
+      </li>
+      <li class="ref-card plain">
+        <span class="ref-title">Bob Eberle — SCAMPER: Games for Imagination Development (1971)</span>
+        <p>Book origin of the SCAMPER checklist, built on Alex Osborn’s brainstorming checklist. No stable open URL; cited as the controlling source for the method’s attribution.</p>
+      </li>
+    </ol>
+  </section>
 
-<div class="closing-panel">
-  <h2>Summary</h2>
-  <p>Advanced problem-solving is a pipeline, not a trick: <strong>frame</strong> the problem (First Principles, Feynman, Design Thinking, Systems), <strong>diagnose</strong> it (5 Whys, Fishbone, Pareto, Hypothesis Testing), <strong>generate</strong> options (Lateral, SCAMPER, Backward Reasoning), and <strong>decide</strong> under criteria and uncertainty (Decision Trees). Match the method to the symptom of stuckness, verify causes with evidence before acting, and watch for the system-level side effects of every fix.</p>
-  <p class="principle">Learn the methodologies, not the puzzles: a structured method transfers to problems you have never seen; a memorised solution does not.</p>
-</div>
-<a class="back-top-link" href="#top"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>Back to top</a>
+  <section class="doc-section" id="summary" style="--sec-acc:var(--acc-emerald)" aria-labelledby="h-summary">
+    <div class="sec-head" data-ghost="✓">
+      <h2 id="h-summary"><span class="h-glyph"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>Summary</h2>
+      <button class="sec-anchor" type="button" data-anchor="summary" aria-label="Copy link to the summary" title="Copy section link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+    </div>
+    <div class="closing-panel">
+      <p>Advanced problem-solving is a pipeline, not a trick: frame the problem (First Principles, Feynman, Design Thinking, Systems), diagnose it (5 Whys, Fishbone, Pareto, Hypothesis Testing), generate options (Lateral, SCAMPER, Backward Reasoning), and decide under criteria and uncertainty (Decision Trees). Match the method to the symptom of stuckness, verify causes with evidence before acting, and watch for the system-level side effects of every fix.</p>
+      <p class="principle">Learn the methodologies, not the puzzles: a structured method transfers to problems you have never seen; a memorised solution does not.</p>
+    </div>
+    <a class="back-top-link" href="#top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg>Back to top</a>
+  </section>
+
 </main>
 
-<footer>
-  HTML document · Advanced Problem-Solving Techniques · Authored reference guide (Mode G) · Generated 6 December 2026 · Tables Viewer v2.1
-</footer>
+<footer>HTML document · Advanced Problem-Solving Techniques · Authored reference guide (Mode G) · Generated 6 December 2026 · Tables Viewer v2.1</footer>
 
-<button id="backToTop" type="button" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
+<button id="backToTop" type="button" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button>
 <div id="toastRoot" class="toast-root" aria-live="polite"></div>
+
 </body>
 </html>
